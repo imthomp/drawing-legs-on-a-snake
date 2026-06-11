@@ -1,0 +1,1093 @@
+{
+  "AppNllbBaseFiftyBleu": {
+    "display": "21.67",
+    "raw": 21.6653,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbBaseFiftyComet": {
+    "display": "0.836",
+    "raw": 0.8361,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbBaseKBleu": {
+    "display": "22.75",
+    "raw": 22.7501,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbBaseKComet": {
+    "display": "0.835",
+    "raw": 0.8346,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbBaseTwoFiftyBleu": {
+    "display": "22.00",
+    "raw": 22.0039,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbBaseTwoFiftyComet": {
+    "display": "0.838",
+    "raw": 0.8376,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbMorphFiftyBleu": {
+    "display": "20.98",
+    "raw": 20.9834,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbMorphFiftyComet": {
+    "display": "0.829",
+    "raw": 0.8293,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbMorphFiftyDBleu": {
+    "display": "$-$0.68",
+    "raw": -0.6819,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbMorphFiftyDComet": {
+    "display": "$-$0.007",
+    "raw": -0.0069,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbMorphKBleu": {
+    "display": "22.30",
+    "raw": 22.2963,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbMorphKComet": {
+    "display": "0.833",
+    "raw": 0.8325,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbMorphKDBleu": {
+    "display": "$-$0.45",
+    "raw": -0.4537,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbMorphKDComet": {
+    "display": "$-$0.002",
+    "raw": -0.0021,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbMorphTwoFiftyBleu": {
+    "display": "21.76",
+    "raw": 21.7583,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbMorphTwoFiftyComet": {
+    "display": "0.834",
+    "raw": 0.8338,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbMorphTwoFiftyDBleu": {
+    "display": "$-$0.25",
+    "raw": -0.2456,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbMorphTwoFiftyDComet": {
+    "display": "$-$0.004",
+    "raw": -0.0038,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbRadFiftyBleu": {
+    "display": "0.66",
+    "raw": 0.6618,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbRadFiftyComet": {
+    "display": "0.291",
+    "raw": 0.2912,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbRadFiftyDBleu": {
+    "display": "$-$21.0",
+    "raw": -21.0035,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbRadFiftyDComet": {
+    "display": "$-$0.545",
+    "raw": -0.545,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbRadKBleu": {
+    "display": "2.21",
+    "raw": 2.2059,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbRadKComet": {
+    "display": "0.439",
+    "raw": 0.4388,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbRadKDBleu": {
+    "display": "$-$20.5",
+    "raw": -20.5441,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbRadKDComet": {
+    "display": "$-$0.396",
+    "raw": -0.3957,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbRadTwoFiftyBleu": {
+    "display": "1.55",
+    "raw": 1.547,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbRadTwoFiftyComet": {
+    "display": "0.404",
+    "raw": 0.4044,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbRadTwoFiftyDBleu": {
+    "display": "$-$20.5",
+    "raw": -20.4569,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbRadTwoFiftyDComet": {
+    "display": "$-$0.433",
+    "raw": -0.4332,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbSpFiftyBleu": {
+    "display": "19.76",
+    "raw": 19.763,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbSpFiftyComet": {
+    "display": "0.818",
+    "raw": 0.8179,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbSpFiftyDBleu": {
+    "display": "$-$1.90",
+    "raw": -1.9023,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbSpFiftyDComet": {
+    "display": "$-$0.018",
+    "raw": -0.0182,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbSpKBleu": {
+    "display": "21.78",
+    "raw": 21.7795,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbSpKComet": {
+    "display": "0.828",
+    "raw": 0.8284,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbSpKDBleu": {
+    "display": "$-$0.97",
+    "raw": -0.9706,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbSpKDComet": {
+    "display": "$-$0.006",
+    "raw": -0.0062,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbSpTwoFiftyBleu": {
+    "display": "20.51",
+    "raw": 20.5094,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbSpTwoFiftyComet": {
+    "display": "0.825",
+    "raw": 0.8247,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbSpTwoFiftyDBleu": {
+    "display": "$-$1.49",
+    "raw": -1.4945,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppNllbSpTwoFiftyDComet": {
+    "display": "$-$0.013",
+    "raw": -0.0129,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusBaseFiftyBleu": {
+    "display": "23.35",
+    "raw": 23.3492,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusBaseFiftyComet": {
+    "display": "0.846",
+    "raw": 0.8464,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusBaseKBleu": {
+    "display": "12.34",
+    "raw": 12.335,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusBaseKComet": {
+    "display": "0.586",
+    "raw": 0.5858,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusBaseTwoFiftyBleu": {
+    "display": "22.10",
+    "raw": 22.0961,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusBaseTwoFiftyComet": {
+    "display": "0.831",
+    "raw": 0.8312,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusMorphFiftyBleu": {
+    "display": "20.10",
+    "raw": 20.0998,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusMorphFiftyComet": {
+    "display": "0.827",
+    "raw": 0.8266,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusMorphFiftyDBleu": {
+    "display": "$-$3.25",
+    "raw": -3.2493,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusMorphFiftyDComet": {
+    "display": "$-$0.020",
+    "raw": -0.0198,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusMorphKBleu": {
+    "display": "10.98",
+    "raw": 10.978,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusMorphKComet": {
+    "display": "0.568",
+    "raw": 0.5675,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusMorphKDBleu": {
+    "display": "$-$1.36",
+    "raw": -1.357,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusMorphKDComet": {
+    "display": "$-$0.018",
+    "raw": -0.0183,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusMorphTwoFiftyBleu": {
+    "display": "17.09",
+    "raw": 17.0894,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusMorphTwoFiftyComet": {
+    "display": "0.793",
+    "raw": 0.7926,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusMorphTwoFiftyDBleu": {
+    "display": "$-$5.01",
+    "raw": -5.0068,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusMorphTwoFiftyDComet": {
+    "display": "$-$0.039",
+    "raw": -0.0386,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusRadFiftyBleu": {
+    "display": "0.69",
+    "raw": 0.6941,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusRadFiftyComet": {
+    "display": "0.288",
+    "raw": 0.2881,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusRadFiftyDBleu": {
+    "display": "$-$22.7",
+    "raw": -22.6551,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusRadFiftyDComet": {
+    "display": "$-$0.558",
+    "raw": -0.5583,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusRadKBleu": {
+    "display": "2.17",
+    "raw": 2.1728,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusRadKComet": {
+    "display": "0.319",
+    "raw": 0.3194,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusRadKDBleu": {
+    "display": "$-$10.2",
+    "raw": -10.1622,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusRadKDComet": {
+    "display": "$-$0.266",
+    "raw": -0.2663,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusRadTwoFiftyBleu": {
+    "display": "1.71",
+    "raw": 1.7082,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusRadTwoFiftyComet": {
+    "display": "0.294",
+    "raw": 0.2944,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusRadTwoFiftyDBleu": {
+    "display": "$-$20.4",
+    "raw": -20.388,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusRadTwoFiftyDComet": {
+    "display": "$-$0.537",
+    "raw": -0.5367,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusSpFiftyBleu": {
+    "display": "18.68",
+    "raw": 18.6787,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusSpFiftyComet": {
+    "display": "0.806",
+    "raw": 0.8059,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusSpFiftyDBleu": {
+    "display": "$-$4.67",
+    "raw": -4.6704,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusSpFiftyDComet": {
+    "display": "$-$0.041",
+    "raw": -0.0405,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusSpKBleu": {
+    "display": "10.78",
+    "raw": 10.7791,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusSpKComet": {
+    "display": "0.564",
+    "raw": 0.5635,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusSpKDBleu": {
+    "display": "$-$1.56",
+    "raw": -1.5559,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusSpKDComet": {
+    "display": "$-$0.022",
+    "raw": -0.0223,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusSpTwoFiftyBleu": {
+    "display": "16.08",
+    "raw": 16.0783,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusSpTwoFiftyComet": {
+    "display": "0.764",
+    "raw": 0.7638,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusSpTwoFiftyDBleu": {
+    "display": "$-$6.02",
+    "raw": -6.0178,
+    "source": "pooled_bootstrap.csv"
+  },
+  "AppOpusSpTwoFiftyDComet": {
+    "display": "$-$0.067",
+    "raw": -0.0674,
+    "source": "pooled_bootstrap.csv"
+  },
+  "DiscNllbSpKDComet": {
+    "display": "$-$0.006",
+    "raw": -0.0062,
+    "source": "pooled_bootstrap.csv"
+  },
+  "GlossNllbAllComet": {
+    "display": "0.509",
+    "raw": 0.5094383499026298,
+    "source": "gloss_injection_results.csv"
+  },
+  "GlossNllbAllDComet": {
+    "display": "$-$0.056",
+    "raw": -0.05612637095153339,
+    "source": "gloss_injection_results.csv"
+  },
+  "GlossNllbTransComet": {
+    "display": "0.521",
+    "raw": 0.5206276658177376,
+    "source": "gloss_injection_results.csv"
+  },
+  "GlossNllbTransDComet": {
+    "display": "$-$0.045",
+    "raw": -0.044937055036425644,
+    "source": "gloss_injection_results.csv"
+  },
+  "GlossNllbUngloComet": {
+    "display": "0.566",
+    "raw": 0.5655647208541632,
+    "source": "gloss_injection_results.csv"
+  },
+  "GlossOpusAllComet": {
+    "display": "0.525",
+    "raw": 0.5254647144675255,
+    "source": "gloss_injection_results.csv"
+  },
+  "GlossOpusAllDComet": {
+    "display": "$-$0.060",
+    "raw": -0.059696680977940564,
+    "source": "gloss_injection_results.csv"
+  },
+  "GlossOpusTransComet": {
+    "display": "0.537",
+    "raw": 0.53694864846766,
+    "source": "gloss_injection_results.csv"
+  },
+  "GlossOpusTransDComet": {
+    "display": "$-$0.048",
+    "raw": -0.04821274697780609,
+    "source": "gloss_injection_results.csv"
+  },
+  "GlossOpusUngloComet": {
+    "display": "0.585",
+    "raw": 0.5851613954454661,
+    "source": "gloss_injection_results.csv"
+  },
+  "InflationNllbMorphTwoFiftyCorpusDBleu": {
+    "display": "$-$0.25",
+    "note": "narrative example: corpus BLEU drop for NLLB morphemes n=250",
+    "raw": -0.25,
+    "source": "manual"
+  },
+  "InflationNllbMorphTwoFiftySentDBleu": {
+    "display": "$-$0.52",
+    "note": "narrative example: sentence BLEU drop for NLLB morphemes n=250",
+    "raw": -0.52,
+    "source": "manual"
+  },
+  "JudgeAyaNllbVsMorphA": {
+    "display": "21",
+    "raw": 21,
+    "source": "llm_eval/judgments.csv"
+  },
+  "JudgeAyaNllbVsMorphB": {
+    "display": "23",
+    "raw": 23,
+    "source": "llm_eval/judgments.csv"
+  },
+  "JudgeAyaNllbVsMorphEq": {
+    "display": "56",
+    "raw": 56,
+    "source": "llm_eval/judgments.csv"
+  },
+  "JudgeAyaNllbVsSpA": {
+    "display": "24",
+    "raw": 24,
+    "source": "llm_eval/judgments.csv"
+  },
+  "JudgeAyaNllbVsSpB": {
+    "display": "17",
+    "raw": 17,
+    "source": "llm_eval/judgments.csv"
+  },
+  "JudgeAyaNllbVsSpEq": {
+    "display": "59",
+    "raw": 59,
+    "source": "llm_eval/judgments.csv"
+  },
+  "JudgeAyaOpusVsMorphA": {
+    "display": "29",
+    "raw": 29,
+    "source": "llm_eval/judgments.csv"
+  },
+  "JudgeAyaOpusVsMorphB": {
+    "display": "44",
+    "raw": 44,
+    "source": "llm_eval/judgments.csv"
+  },
+  "JudgeAyaOpusVsMorphEq": {
+    "display": "27",
+    "raw": 27,
+    "source": "llm_eval/judgments.csv"
+  },
+  "JudgeAyaOpusVsSpA": {
+    "display": "27",
+    "raw": 27,
+    "source": "llm_eval/judgments.csv"
+  },
+  "JudgeAyaOpusVsSpB": {
+    "display": "51",
+    "raw": 51,
+    "source": "llm_eval/judgments.csv"
+  },
+  "JudgeAyaOpusVsSpEq": {
+    "display": "22",
+    "raw": 22,
+    "source": "llm_eval/judgments.csv"
+  },
+  "JudgeLlamaNllbVsMorphA": {
+    "display": "44",
+    "note": "no CSV for Llama 3.1 8B judge",
+    "raw": 44,
+    "source": "manual"
+  },
+  "JudgeLlamaNllbVsMorphB": {
+    "display": "47",
+    "note": "no CSV for Llama 3.1 8B judge",
+    "raw": 47,
+    "source": "manual"
+  },
+  "JudgeLlamaNllbVsMorphEq": {
+    "display": "5",
+    "note": "no CSV for Llama 3.1 8B judge",
+    "raw": 5,
+    "source": "manual"
+  },
+  "JudgeLlamaNllbVsSpA": {
+    "display": "50",
+    "note": "no CSV for Llama 3.1 8B judge",
+    "raw": 50,
+    "source": "manual"
+  },
+  "JudgeLlamaNllbVsSpB": {
+    "display": "38",
+    "note": "no CSV for Llama 3.1 8B judge",
+    "raw": 38,
+    "source": "manual"
+  },
+  "JudgeLlamaNllbVsSpEq": {
+    "display": "8",
+    "note": "no CSV for Llama 3.1 8B judge",
+    "raw": 8,
+    "source": "manual"
+  },
+  "JudgeLlamaOpusVsMorphA": {
+    "display": "47",
+    "note": "no CSV for Llama 3.1 8B judge",
+    "raw": 47,
+    "source": "manual"
+  },
+  "JudgeLlamaOpusVsMorphB": {
+    "display": "43",
+    "note": "no CSV for Llama 3.1 8B judge",
+    "raw": 43,
+    "source": "manual"
+  },
+  "JudgeLlamaOpusVsMorphEq": {
+    "display": "5",
+    "note": "no CSV for Llama 3.1 8B judge",
+    "raw": 5,
+    "source": "manual"
+  },
+  "JudgeLlamaOpusVsSpA": {
+    "display": "47",
+    "note": "no CSV for Llama 3.1 8B judge",
+    "raw": 47,
+    "source": "manual"
+  },
+  "JudgeLlamaOpusVsSpB": {
+    "display": "49",
+    "note": "no CSV for Llama 3.1 8B judge",
+    "raw": 49,
+    "source": "manual"
+  },
+  "JudgeLlamaOpusVsSpEq": {
+    "display": "0",
+    "note": "no CSV for Llama 3.1 8B judge",
+    "raw": 0,
+    "source": "manual"
+  },
+  "JudgeQwenNllbVsMorphA": {
+    "display": "42",
+    "raw": 42,
+    "source": "llm_eval/judgments_qwen32b.csv"
+  },
+  "JudgeQwenNllbVsMorphB": {
+    "display": "18",
+    "raw": 18,
+    "source": "llm_eval/judgments_qwen32b.csv"
+  },
+  "JudgeQwenNllbVsMorphEq": {
+    "display": "39",
+    "raw": 39,
+    "source": "llm_eval/judgments_qwen32b.csv"
+  },
+  "JudgeQwenNllbVsSpA": {
+    "display": "48",
+    "raw": 48,
+    "source": "llm_eval/judgments_qwen32b.csv"
+  },
+  "JudgeQwenNllbVsSpB": {
+    "display": "16",
+    "raw": 16,
+    "source": "llm_eval/judgments_qwen32b.csv"
+  },
+  "JudgeQwenNllbVsSpEq": {
+    "display": "35",
+    "raw": 35,
+    "source": "llm_eval/judgments_qwen32b.csv"
+  },
+  "JudgeQwenOpusVsMorphA": {
+    "display": "47",
+    "raw": 47,
+    "source": "llm_eval/judgments_qwen32b.csv"
+  },
+  "JudgeQwenOpusVsMorphB": {
+    "display": "3",
+    "raw": 3,
+    "source": "llm_eval/judgments_qwen32b.csv"
+  },
+  "JudgeQwenOpusVsMorphEq": {
+    "display": "50",
+    "raw": 50,
+    "source": "llm_eval/judgments_qwen32b.csv"
+  },
+  "JudgeQwenOpusVsSpA": {
+    "display": "48",
+    "raw": 48,
+    "source": "llm_eval/judgments_qwen32b.csv"
+  },
+  "JudgeQwenOpusVsSpB": {
+    "display": "4",
+    "raw": 4,
+    "source": "llm_eval/judgments_qwen32b.csv"
+  },
+  "JudgeQwenOpusVsSpEq": {
+    "display": "48",
+    "raw": 48,
+    "source": "llm_eval/judgments_qwen32b.csv"
+  },
+  "MainNllbBaseBleu": {
+    "display": "22.75",
+    "raw": 22.7501,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbBaseComet": {
+    "display": "0.835",
+    "raw": 0.8346,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbMorphBleu": {
+    "display": "22.30",
+    "raw": 22.2963,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbMorphComet": {
+    "display": "0.833",
+    "raw": 0.8325,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbMorphDBleu": {
+    "display": "$-$0.45",
+    "raw": -0.4537,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbMorphDComet": {
+    "display": "$-$0.002",
+    "raw": -0.0021,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbRadBleu": {
+    "display": "2.21",
+    "raw": 2.2059,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbRadComet": {
+    "display": "0.439",
+    "raw": 0.4388,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbRadDBleu": {
+    "display": "$-$20.5",
+    "raw": -20.5441,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbRadDComet": {
+    "display": "$-$0.396",
+    "raw": -0.3957,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbSpBleu": {
+    "display": "21.78",
+    "raw": 21.7795,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbSpComet": {
+    "display": "0.828",
+    "raw": 0.8284,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbSpDBleu": {
+    "display": "$-$0.97",
+    "raw": -0.9706,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainNllbSpDComet": {
+    "display": "$-$0.006",
+    "raw": -0.0062,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusBaseBleu": {
+    "display": "12.34",
+    "raw": 12.335,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusBaseComet": {
+    "display": "0.586",
+    "raw": 0.5858,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusMorphBleu": {
+    "display": "10.98",
+    "raw": 10.978,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusMorphComet": {
+    "display": "0.568",
+    "raw": 0.5675,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusMorphDBleu": {
+    "display": "$-$1.36",
+    "raw": -1.357,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusMorphDComet": {
+    "display": "$-$0.018",
+    "raw": -0.0183,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusRadBleu": {
+    "display": "2.17",
+    "raw": 2.1728,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusRadComet": {
+    "display": "0.319",
+    "raw": 0.3194,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusRadDBleu": {
+    "display": "$-$10.2",
+    "raw": -10.1622,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusRadDComet": {
+    "display": "$-$0.266",
+    "raw": -0.2663,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusSpBleu": {
+    "display": "10.78",
+    "raw": 10.7791,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusSpComet": {
+    "display": "0.564",
+    "raw": 0.5635,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusSpDBleu": {
+    "display": "$-$1.56",
+    "raw": -1.5559,
+    "source": "pooled_bootstrap.csv"
+  },
+  "MainOpusSpDComet": {
+    "display": "$-$0.022",
+    "raw": -0.0223,
+    "source": "pooled_bootstrap.csv"
+  },
+  "NBootstrapB": {
+    "display": "1000",
+    "note": "experimental design",
+    "raw": 1000,
+    "source": "manual"
+  },
+  "NModelSizeConds": {
+    "display": "20",
+    "note": "2 models \u00d7 10 size conditions (5 sizes \u00d7 2 test sets, approx)",
+    "raw": 20,
+    "source": "manual"
+  },
+  "NSeeds": {
+    "display": "5",
+    "note": "experimental design",
+    "raw": 5,
+    "source": "manual"
+  },
+  "ProbeNllbBaseFreqAcc": {
+    "display": "0.489",
+    "raw": 0.4890666666666667,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbBaseFreqDAcc": {
+    "display": "$+$0.156",
+    "raw": 0.15576666666666666,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbBasePosAcc": {
+    "display": "0.695",
+    "raw": 0.6949333333333333,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbBasePosDAcc": {
+    "display": "$-$0.032",
+    "raw": -0.03236666666666667,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbMorphFreqAcc": {
+    "display": "0.482",
+    "raw": 0.48213333333333336,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbMorphFreqDAcc": {
+    "display": "$+$0.149",
+    "raw": 0.14883333333333332,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbMorphPosAcc": {
+    "display": "0.684",
+    "raw": 0.6842666666666666,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbMorphPosDAcc": {
+    "display": "$-$0.043",
+    "raw": -0.04303333333333334,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbRadFreqAcc": {
+    "display": "0.451",
+    "raw": 0.4512,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbRadFreqDAcc": {
+    "display": "$+$0.118",
+    "raw": 0.11789999999999999,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbRadPosAcc": {
+    "display": "0.641",
+    "raw": 0.6405333333333334,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbRadPosDAcc": {
+    "display": "$-$0.087",
+    "raw": -0.08676666666666667,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbSpFreqAcc": {
+    "display": "0.522",
+    "raw": 0.5221333333333333,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbSpFreqDAcc": {
+    "display": "$+$0.189",
+    "raw": 0.18883333333333333,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbSpPosAcc": {
+    "display": "0.679",
+    "raw": 0.6794666666666667,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeNllbSpPosDAcc": {
+    "display": "$-$0.048",
+    "raw": -0.04783333333333333,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusBaseFreqAcc": {
+    "display": "0.606",
+    "raw": 0.6058666666666667,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusBaseFreqDAcc": {
+    "display": "$+$0.273",
+    "raw": 0.2725666666666667,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusBasePosAcc": {
+    "display": "0.707",
+    "raw": 0.7066666666666667,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusBasePosDAcc": {
+    "display": "$-$0.021",
+    "raw": -0.020633333333333333,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusMorphFreqAcc": {
+    "display": "0.610",
+    "raw": 0.6096,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusMorphFreqDAcc": {
+    "display": "$+$0.276",
+    "raw": 0.2763,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusMorphPosAcc": {
+    "display": "0.734",
+    "raw": 0.7338666666666666,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusMorphPosDAcc": {
+    "display": "$+$0.007",
+    "raw": 0.006566666666666666,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusRadFreqAcc": {
+    "display": "0.484",
+    "raw": 0.48373333333333335,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusRadFreqDAcc": {
+    "display": "$+$0.150",
+    "raw": 0.15043333333333334,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusRadPosAcc": {
+    "display": "0.638",
+    "raw": 0.6378666666666667,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusRadPosDAcc": {
+    "display": "$-$0.089",
+    "raw": -0.08943333333333332,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusSpFreqAcc": {
+    "display": "0.612",
+    "raw": 0.6117333333333334,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusSpFreqDAcc": {
+    "display": "$+$0.278",
+    "raw": 0.2784333333333333,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusSpPosAcc": {
+    "display": "0.686",
+    "raw": 0.6864,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusSpPosDAcc": {
+    "display": "$-$0.041",
+    "raw": -0.040900000000000006,
+    "source": "probing/probe_results.csv"
+  },
+  "SelectNllbRadDComet": {
+    "display": "$-$0.10",
+    "note": "text claim; no CSV for selective \u2014 run selective bootstrap to verify",
+    "raw": -0.1,
+    "source": "manual"
+  },
+  "SelectOpusRadDComet": {
+    "display": "$-$0.15",
+    "note": "text claim; no CSV for selective \u2014 run selective bootstrap to verify",
+    "raw": -0.15,
+    "source": "manual"
+  },
+  "TrainSizeMax": {
+    "display": "1000",
+    "note": "experimental design",
+    "raw": 1000,
+    "source": "manual"
+  },
+  "TrainSizeMin": {
+    "display": "50",
+    "note": "experimental design",
+    "raw": 50,
+    "source": "manual"
+  },
+  "UnseenNllbBaseBleu": {
+    "display": "10.12",
+    "raw": 10.1202,
+    "source": "pooled_bootstrap.csv"
+  },
+  "UnseenNllbBaseComet": {
+    "display": "0.571",
+    "raw": 0.5712,
+    "source": "pooled_bootstrap.csv"
+  },
+  "UnseenNllbMorphBleu": {
+    "display": "8.61",
+    "raw": 8.6101,
+    "source": "pooled_bootstrap.csv"
+  },
+  "UnseenNllbMorphComet": {
+    "display": "0.541",
+    "raw": 0.5414,
+    "source": "pooled_bootstrap.csv"
+  },
+  "UnseenNllbSpBleu": {
+    "display": "9.13",
+    "raw": 9.1271,
+    "source": "pooled_bootstrap.csv"
+  },
+  "UnseenNllbSpComet": {
+    "display": "0.555",
+    "raw": 0.5555,
+    "source": "pooled_bootstrap.csv"
+  },
+  "UnseenOpusBaseBleu": {
+    "display": "10.68",
+    "raw": 10.6827,
+    "source": "pooled_bootstrap.csv"
+  },
+  "UnseenOpusBaseComet": {
+    "display": "0.457",
+    "raw": 0.4574,
+    "source": "pooled_bootstrap.csv"
+  },
+  "UnseenOpusMorphBleu": {
+    "display": "8.74",
+    "raw": 8.7364,
+    "source": "pooled_bootstrap.csv"
+  },
+  "UnseenOpusMorphComet": {
+    "display": "0.440",
+    "raw": 0.4404,
+    "source": "pooled_bootstrap.csv"
+  },
+  "UnseenOpusSpBleu": {
+    "display": "7.82",
+    "raw": 7.8165,
+    "source": "pooled_bootstrap.csv"
+  },
+  "UnseenOpusSpComet": {
+    "display": "0.438",
+    "raw": 0.4377,
+    "source": "pooled_bootstrap.csv"
+  },
+  "ZhEnNllbRadAvgDComet": {
+    "display": "$-$0.458",
+    "raw": -0.45796666666666663,
+    "source": "pooled_bootstrap.csv"
+  },
+  "ZhJaNllbRadAvgDComet": {
+    "display": "$-$0.548",
+    "raw": -0.5475030975477656,
+    "source": "zhja_results_ALL.csv"
+  }
+}

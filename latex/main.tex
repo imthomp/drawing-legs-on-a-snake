@@ -35,6 +35,8 @@ Sub-Character Representations Inflate BLEU Without Improving Chinese MT}
   \texttt{isaacmthomp@gmail.com}
 }
 
+\input{macros}
+
 \begin{document}
 \maketitle
 
@@ -60,7 +62,7 @@ In this paper, we conduct a controlled study of sub-character Chinese MT represe
 \item We provide a mechanistic explanation via probing classifiers on encoder hidden states: radical decomposition destroys frequency-bin and part-of-speech encodings; morpheme segmentation preserves syntax but misaligns with pretrained subword boundaries.
 \item We show the artifact replicates across model families, training sizes (50--1000), and a cross-lingual Zh$\to$Ja extension.
 \item We evaluate three auxiliary hypotheses---that transparency modulates performance, that OOV-only decomposition recovers quality, and that semantic gloss injection helps rare characters---and find no evidence for any of them under neural quality metrics.
-\item We confirm the main finding under LLM-as-judge evaluation \citep{dubey-etal-2024-llama3,ustun-etal-2024-aya,qwen-team-2025-qwen25} using three open models (Llama~3.1~8B, Aya~Expanse~8B, Qwen2.5-32B): the strongest judge prefers the baseline in all conditions, with morphemes receiving only 3/100 wins on opus-mt.
+\item We confirm the main finding under LLM-as-judge evaluation \citep{dubey-etal-2024-llama3,ustun-etal-2024-aya,qwen-team-2025-qwen25} using three open models (Llama~3.1~8B, Aya~Expanse~8B, Qwen2.5-32B): the strongest judge prefers the baseline in all conditions, with morphemes receiving only \JudgeQwenOpusVsMorphB/100 wins on opus-mt.
 \end{enumerate}
 
 %% ============================================================
@@ -163,16 +165,16 @@ Table~\ref{tab:main} presents the primary results at $n=1000$ training sentences
 \textbf{Model} & \textbf{Representation} & \textbf{BLEU} & \textbf{$\Delta$BLEU} & \textbf{COMET} & \textbf{$\Delta$COMET} \\
 \midrule
 \multirow{4}{*}{NLLB-600M}
- & baseline       & 22.75 & ---    & \textbf{0.835} & ---    \\
- & morphemes      & 22.30 & $-$0.45 & 0.833 & $-$0.002 \\
- & sentencepiece  & 21.78 & $-$0.97 & 0.828 & $-$0.006 \\
- & radicals       &  2.21 & $-$20.5 & 0.439 & $-$0.396 \\
+ & baseline       & \MainNllbBaseBleu & ---    & \textbf{\MainNllbBaseComet} & ---    \\
+ & morphemes      & \MainNllbMorphBleu & \MainNllbMorphDBleu & \MainNllbMorphComet & \MainNllbMorphDComet \\
+ & sentencepiece  & \MainNllbSpBleu & \MainNllbSpDBleu & \MainNllbSpComet & \MainNllbSpDComet \\
+ & radicals       & \MainNllbRadBleu & \MainNllbRadDBleu & \MainNllbRadComet & \MainNllbRadDComet \\
 \midrule
 \multirow{4}{*}{opus-mt}
- & baseline       & 12.34 & ---    & \textbf{0.586} & ---    \\
- & morphemes      & 10.98 & $-$1.36 & 0.568 & $-$0.018 \\
- & sentencepiece  & 10.78 & $-$1.56 & 0.564 & $-$0.022 \\
- & radicals       &  2.17 & $-$10.2 & 0.319 & $-$0.267 \\
+ & baseline       & \MainOpusBaseBleu & ---    & \textbf{\MainOpusBaseComet} & ---    \\
+ & morphemes      & \MainOpusMorphBleu & \MainOpusMorphDBleu & \MainOpusMorphComet & \MainOpusMorphDComet \\
+ & sentencepiece  & \MainOpusSpBleu & \MainOpusSpDBleu & \MainOpusSpComet & \MainOpusSpDComet \\
+ & radicals       & \MainOpusRadBleu & \MainOpusRadDBleu & \MainOpusRadComet & \MainOpusRadDComet \\
 \bottomrule
 \end{tabular}
 \caption{Main Zh$\to$En results at $n=1000$, averaged over 5 seeds. COMET (wmt22-comet-da) scores are typically in the range 0--1 for reasonable translations; higher is better. The raw-character baseline achieves the best COMET in every condition. Bootstrap $p$-values for COMET differences are all $>0.46$ for morphemes/SP, indicating the small improvements are not statistically significant; for radicals, $p<0.001$ (not shown---differences are $>$10$\sigma$ in absolute terms).}
@@ -184,14 +186,14 @@ The key pattern is immediately visible: corpus BLEU drops for morphemes and SP r
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/delta_bleu_comet.pdf}
-  \caption{$\Delta$BLEU vs.\ $\Delta$COMET relative to the raw-character baseline, across all training sizes (circles: $n=50$, squares: $n=250$, triangles: $n=1000$). Every point lies in the lower-left quadrant or below the $x$-axis: BLEU and COMET move in the same direction (both decline), but BLEU declines \textit{less} than COMET for morphemes and SentencePiece, consistent with the token-count inflation artifact. Radicals (red) fall far below the $x$-axis with COMET collapsing by up to $-0.55$.}
+  \caption{$\Delta$BLEU vs.\ $\Delta$COMET relative to the raw-character baseline, across all training sizes (circles: $n=50$, squares: $n=250$, triangles: $n=1000$). Every point lies in the lower-left quadrant or below the $x$-axis: BLEU and COMET move in the same direction (both decline), but BLEU declines \textit{less} than COMET for morphemes and SentencePiece, consistent with the token-count inflation artifact. Radicals (red) fall far below the $x$-axis with COMET collapsing by up to \AppOpusRadFiftyDComet.}
   \label{fig:delta_scatter}
 \end{figure*}
 
 \paragraph{The corpus BLEU inflation artifact.}
 Chinese has a second relevant idiom: 买椟还珠 (\textit{mǎi dú huán zhū}, ``buying the box, returning the pearl''). A buyer, dazzled by the jeweler's ornate case, paid the asking price---and handed the pearls back. BLEU is the box. When sub-character representations make outputs longer, BLEU improves because the brevity penalty shrinks; COMET, which measures meaning, does not improve because the translations themselves are worse. The metric is the packaging; translation quality is the pearl.
 
-To verify the inflation mechanism, we compare corpus BLEU to sentence-level BLEU (mean of per-sentence scores). Corpus BLEU is length-sensitive via the global brevity penalty; sentence BLEU is not. For NLLB with morphemes at $n=250$, corpus BLEU drops by 0.25 while sentence BLEU drops by 0.52---the corpus penalty is \textit{smaller} than the sentence penalty, confirming that longer outputs partially offset the quality degradation in the corpus-level aggregation. For representations like byte encoding (which expands each Chinese character into 3 UTF-8 bytes, multiplying token count $\sim$3$\times$), corpus BLEU can be \textit{higher} than baseline despite COMET being markedly lower. The non-linguistic random\_index control---which assigns each character a random token with no semantic relationship to its original---shows the same COMET profile as linguistically-motivated cangjie and wubi, confirming that observed BLEU variation across representations reflects sequence-length mechanics rather than semantic content.
+To verify the inflation mechanism, we compare corpus BLEU to sentence-level BLEU (mean of per-sentence scores). Corpus BLEU is length-sensitive via the global brevity penalty; sentence BLEU is not. For NLLB with morphemes at $n=250$, corpus BLEU drops by \InflationNllbMorphTwoFiftyCorpusDBleu{} while sentence BLEU drops by \InflationNllbMorphTwoFiftySentDBleu---the corpus penalty is \textit{smaller} than the sentence penalty, confirming that longer outputs partially offset the quality degradation in the corpus-level aggregation. For representations like byte encoding (which expands each Chinese character into 3 UTF-8 bytes, multiplying token count $\sim$3$\times$), corpus BLEU can be \textit{higher} than baseline despite COMET being markedly lower. The non-linguistic random\_index control---which assigns each character a random token with no semantic relationship to its original---shows the same COMET profile as linguistically-motivated cangjie and wubi, confirming that observed BLEU variation across representations reflects sequence-length mechanics rather than semantic content.
 
 \paragraph{Training size does not rescue alternatives.}
 The COMET deficit of morphemes and SP relative to baseline is consistent across all three training sizes (50, 250, 1000) for both models. If anything, the gap grows slightly with more data, as the model has more signal to learn the distribution over subword units in the baseline condition.
@@ -208,14 +210,14 @@ A natural objection is that sub-character representations should help specifical
 \textbf{Model} & \textbf{Rep.} & \textbf{BLEU} & \textbf{COMET} \\
 \midrule
 \multirow{3}{*}{NLLB}
- & baseline      & 10.12 & \textbf{0.571} \\
- & morphemes     &  8.61 & 0.541 \\
- & sentencepiece &  9.13 & 0.556 \\
+ & baseline      & \UnseenNllbBaseBleu & \textbf{\UnseenNllbBaseComet} \\
+ & morphemes     & \UnseenNllbMorphBleu & \UnseenNllbMorphComet \\
+ & sentencepiece & \UnseenNllbSpBleu & \UnseenNllbSpComet \\
 \midrule
 \multirow{3}{*}{opus-mt}
- & baseline      & 10.68 & \textbf{0.457} \\
- & morphemes     &  8.74 & 0.440 \\
- & sentencepiece &  7.82 & 0.438 \\
+ & baseline      & \UnseenOpusBaseBleu & \textbf{\UnseenOpusBaseComet} \\
+ & morphemes     & \UnseenOpusMorphBleu & \UnseenOpusMorphComet \\
+ & sentencepiece & \UnseenOpusSpBleu & \UnseenOpusSpComet \\
 \bottomrule
 \end{tabular}
 \caption{Results on the unseen-character test set ($n=1000$ training, 5-seed average). The baseline still leads on COMET despite the presence of characters rare in training.}
@@ -249,26 +251,26 @@ Results are averaged over 5 seeds and reported as accuracy and $\Delta$acc (accu
 \textbf{Rep.} & \textbf{Task} & \textbf{Acc.} & \textbf{$\Delta$Acc} \\
 \midrule
 \multicolumn{4}{l}{\textit{opus-mt}} \\
-baseline      & freq & 0.606 & +0.273 \\
-morphemes     & freq & 0.610 & +0.276 \\
-radicals      & freq & 0.484 & +0.151 \\
-sentencepiece & freq & 0.612 & +0.278 \\
+baseline      & freq & \ProbeOpusBaseFreqAcc & \ProbeOpusBaseFreqDAcc \\
+morphemes     & freq & \ProbeOpusMorphFreqAcc & \ProbeOpusMorphFreqDAcc \\
+radicals      & freq & \ProbeOpusRadFreqAcc & \ProbeOpusRadFreqDAcc \\
+sentencepiece & freq & \ProbeOpusSpFreqAcc & \ProbeOpusSpFreqDAcc \\
 \midrule
-baseline      & POS  & 0.707 & $-$0.021 \\
-morphemes     & POS  & 0.734 & \textbf{+0.007} \\
-radicals      & POS  & 0.638 & $-$0.089 \\
-sentencepiece & POS  & 0.686 & $-$0.041 \\
+baseline      & POS  & \ProbeOpusBasePosAcc & \ProbeOpusBasePosDAcc \\
+morphemes     & POS  & \ProbeOpusMorphPosAcc & \textbf{\ProbeOpusMorphPosDAcc} \\
+radicals      & POS  & \ProbeOpusRadPosAcc & \ProbeOpusRadPosDAcc \\
+sentencepiece & POS  & \ProbeOpusSpPosAcc & \ProbeOpusSpPosDAcc \\
 \midrule
 \multicolumn{4}{l}{\textit{NLLB-600M}} \\
-baseline      & freq & 0.489 & +0.156 \\
-morphemes     & freq & 0.482 & +0.149 \\
-radicals      & freq & 0.451 & +0.118 \\
-sentencepiece & freq & 0.522 & +0.189 \\
+baseline      & freq & \ProbeNllbBaseFreqAcc & \ProbeNllbBaseFreqDAcc \\
+morphemes     & freq & \ProbeNllbMorphFreqAcc & \ProbeNllbMorphFreqDAcc \\
+radicals      & freq & \ProbeNllbRadFreqAcc & \ProbeNllbRadFreqDAcc \\
+sentencepiece & freq & \ProbeNllbSpFreqAcc & \ProbeNllbSpFreqDAcc \\
 \midrule
-baseline      & POS  & 0.695 & $-$0.032 \\
-morphemes     & POS  & 0.684 & $-$0.043 \\
-radicals      & POS  & 0.641 & $-$0.087 \\
-sentencepiece & POS  & 0.679 & $-$0.048 \\
+baseline      & POS  & \ProbeNllbBasePosAcc & \ProbeNllbBasePosDAcc \\
+morphemes     & POS  & \ProbeNllbMorphPosAcc & \ProbeNllbMorphPosDAcc \\
+radicals      & POS  & \ProbeNllbRadPosAcc & \ProbeNllbRadPosDAcc \\
+sentencepiece & POS  & \ProbeNllbSpPosAcc & \ProbeNllbSpPosDAcc \\
 \bottomrule
 \end{tabular}
 \caption{Probing classifier results on encoder hidden states. Majority-class baseline is 0.333 (freq, 3 balanced bins) and 0.727 (POS---NOUN dominates news text in Universal Dependencies, accounting for 73\% of tokens in our test set). Bold marks the only condition where a representation exceeds its majority baseline on POS.}
@@ -290,12 +292,12 @@ We divide test sentences into \textit{high-transparency} ($>$0.6) and \textit{lo
 
 \subsection{Selective Decomposition}
 
-\citet{saunders-etal-2020-subchar} proposed decomposing only OOV tokens, leaving in-vocabulary tokens unchanged. We implement selective radicals and selective morphemes: characters present in the model's pretrained vocabulary are kept as-is; only OOV characters receive sub-character decomposition. Under COMET, selective radicals performs worse than baseline (NLLB: $-$0.10; opus-mt: $-$0.15 at $n=1000$) and slightly better than full radical decomposition, but does not approach baseline quality. This suggests the damage is not solely from OOV handling but from distributional mismatch between the fine-tuning representation and the pretrained model's internal statistics.
+\citet{saunders-etal-2020-subchar} proposed decomposing only OOV tokens, leaving in-vocabulary tokens unchanged. We implement selective radicals and selective morphemes: characters present in the model's pretrained vocabulary are kept as-is; only OOV characters receive sub-character decomposition. Under COMET, selective radicals performs worse than baseline (NLLB: \SelectNllbRadDComet; opus-mt: \SelectOpusRadDComet{} at $n=1000$) and slightly better than full radical decomposition, but does not approach baseline quality. This suggests the damage is not solely from OOV handling but from distributional mismatch between the fine-tuning representation and the pretrained model's internal statistics.
 
 \subsection{Cross-Lingual Generalization: Zh$\to$Ja}
 \label{sec:zhja}
 
-To test whether the artifact is specific to Zh$\to$En, we replicate the main experiment on Zh$\to$Ja using FLORES+. Both scripts use CJK characters, making radical decomposition directly comparable. The pattern replicates: NLLB radical decomposition produces $\Delta$COMET $= -0.548$ (vs.\ baseline) compared to $-$0.458 in Zh$\to$En, confirming that the degradation is not mediated by the target language.
+To test whether the artifact is specific to Zh$\to$En, we replicate the main experiment on Zh$\to$Ja using FLORES+. Both scripts use CJK characters, making radical decomposition directly comparable. The pattern replicates: NLLB radical decomposition produces $\Delta$COMET $=$ \ZhJaNllbRadAvgDComet{} (vs.\ baseline) compared to \ZhEnNllbRadAvgDComet{} in Zh$\to$En, confirming that the degradation is not mediated by the target language.
 
 We also observe an apparent BLEU catastrophe for NLLB Zh$\to$Ja: BLEU drops to near zero ($<$1.0) while COMET remains at 0.83, suggesting the model's translations are fluent and meaning-preserving but diverge stylistically from FLORES+ reference sentences. This is a third demonstration that corpus BLEU can give misleading signals about translation quality. Separately, NLLB fine-tuned on as few as 250 Zh$\to$En examples loses much of its Zh$\to$Ja capability regardless of representation---a practical warning that even small LoRA fine-tuning runs on NLLB can degrade multilingual coverage, and that cross-lingual evaluation is worth including before deploying a fine-tuned model in production.
 
@@ -316,14 +318,14 @@ We test three conditions: unglossed, glossed\_all (all rare characters), and glo
 \textbf{Model} & \textbf{Condition} & \textbf{COMET} \\
 \midrule
 \multirow{3}{*}{NLLB}
- & unglossed              & 0.566 \\
- & glossed\_all           & 0.509 ($-$0.057) \\
- & glossed\_transparent   & 0.521 ($-$0.045) \\
+ & unglossed              & \GlossNllbUngloComet \\
+ & glossed\_all           & \GlossNllbAllComet{} (\GlossNllbAllDComet) \\
+ & glossed\_transparent   & \GlossNllbTransComet{} (\GlossNllbTransDComet) \\
 \midrule
 \multirow{3}{*}{opus-mt}
- & unglossed              & 0.585 \\
- & glossed\_all           & 0.525 ($-$0.060) \\
- & glossed\_transparent   & 0.537 ($-$0.048) \\
+ & unglossed              & \GlossOpusUngloComet \\
+ & glossed\_all           & \GlossOpusAllComet{} (\GlossOpusAllDComet) \\
+ & glossed\_transparent   & \GlossOpusTransComet{} (\GlossOpusTransDComet) \\
 \bottomrule
 \end{tabular}
 \caption{Zero-shot gloss injection at inference. Glosses consistently hurt COMET regardless of transparency filtering. BLEU and chrF are unchanged (the model ignores the gloss prefix in its lexical choices).}
@@ -347,27 +349,27 @@ To provide a human-preference-style evaluation independent of reference-based me
 \textbf{Judge} & \textbf{Condition} & \textbf{A wins} & \textbf{B wins} & \textbf{Equal} \\
 \midrule
 \multicolumn{5}{l}{\textit{NLLB-600M}} \\
-Llama 3.1 8B  & vs.\ morphemes & 44 & 47 & 5  \\
-Llama 3.1 8B  & vs.\ SP        & \textbf{50} & 38 & 8  \\
-Aya 8B        & vs.\ morphemes & 21 & 23 & 56 \\
-Aya 8B        & vs.\ SP        & 24 & 17 & 59 \\
-Qwen2.5-32B   & vs.\ morphemes & \textbf{42} & 18 & 39 \\
-Qwen2.5-32B   & vs.\ SP        & \textbf{48} & 16 & 35 \\
+Llama 3.1 8B  & vs.\ morphemes & \JudgeLlamaNllbVsMorphA & \JudgeLlamaNllbVsMorphB & \JudgeLlamaNllbVsMorphEq \\
+Llama 3.1 8B  & vs.\ SP        & \textbf{\JudgeLlamaNllbVsSpA} & \JudgeLlamaNllbVsSpB & \JudgeLlamaNllbVsSpEq \\
+Aya 8B        & vs.\ morphemes & \JudgeAyaNllbVsMorphA & \JudgeAyaNllbVsMorphB & \JudgeAyaNllbVsMorphEq \\
+Aya 8B        & vs.\ SP        & \JudgeAyaNllbVsSpA & \JudgeAyaNllbVsSpB & \JudgeAyaNllbVsSpEq \\
+Qwen2.5-32B   & vs.\ morphemes & \textbf{\JudgeQwenNllbVsMorphA} & \JudgeQwenNllbVsMorphB & \JudgeQwenNllbVsMorphEq \\
+Qwen2.5-32B   & vs.\ SP        & \textbf{\JudgeQwenNllbVsSpA} & \JudgeQwenNllbVsSpB & \JudgeQwenNllbVsSpEq \\
 \midrule
 \multicolumn{5}{l}{\textit{opus-mt}} \\
-Llama 3.1 8B  & vs.\ morphemes & \textbf{47} & 43 & 5  \\
-Llama 3.1 8B  & vs.\ SP        & 47 & 49 & 0  \\
-Aya 8B        & vs.\ morphemes & 29 & \textbf{44} & 27 \\
-Aya 8B        & vs.\ SP        & 27 & \textbf{51} & 22 \\
-Qwen2.5-32B   & vs.\ morphemes & \textbf{47} &  3 & 50 \\
-Qwen2.5-32B   & vs.\ SP        & \textbf{48} &  4 & 48 \\
+Llama 3.1 8B  & vs.\ morphemes & \textbf{\JudgeLlamaOpusVsMorphA} & \JudgeLlamaOpusVsMorphB & \JudgeLlamaOpusVsMorphEq \\
+Llama 3.1 8B  & vs.\ SP        & \JudgeLlamaOpusVsSpA & \JudgeLlamaOpusVsSpB & \JudgeLlamaOpusVsSpEq \\
+Aya 8B        & vs.\ morphemes & \JudgeAyaOpusVsMorphA & \textbf{\JudgeAyaOpusVsMorphB} & \JudgeAyaOpusVsMorphEq \\
+Aya 8B        & vs.\ SP        & \JudgeAyaOpusVsSpA & \textbf{\JudgeAyaOpusVsSpB} & \JudgeAyaOpusVsSpEq \\
+Qwen2.5-32B   & vs.\ morphemes & \textbf{\JudgeQwenOpusVsMorphA} & \JudgeQwenOpusVsMorphB & \JudgeQwenOpusVsMorphEq \\
+Qwen2.5-32B   & vs.\ SP        & \textbf{\JudgeQwenOpusVsSpA} & \JudgeQwenOpusVsSpB & \JudgeQwenOpusVsSpEq \\
 \bottomrule
 \end{tabular}
 \caption{LLM-as-judge pairwise results. A = baseline (raw chars), B = alternative. Bold marks the winner where the margin exceeds 5 percentage points. Each cell pools 100 sentence-level judgments.}
 \label{tab:llm_judge}
 \end{table}
 
-Results are in Table~\ref{tab:llm_judge}. Qwen2.5-32B, the largest and most capable judge, most strongly corroborates COMET: the baseline wins in all four conditions, most decisively on opus-mt where morphemes receives only 3 wins out of 100 and SP receives only 4. Llama~3.1~8B shows a similar trend with slightly more noise. Aya~Expanse~8B is the outlier: it produces very high Equal rates (56--59\% for NLLB) and favors the alternatives on opus-mt. We speculate this reflects Aya's multilingual training: it may read the Chinese source directly and assess adequacy relative to the source rather than via reference comparison, which would constitute a different evaluation axis than the other two judges. We cannot rule out other causes (e.g., instruction-following differences or length preferences).
+Results are in Table~\ref{tab:llm_judge}. Qwen2.5-32B, the largest and most capable judge, most strongly corroborates COMET: the baseline wins in all four conditions, most decisively on opus-mt where morphemes receives only \JudgeQwenOpusVsMorphB{} wins out of 100 and SP receives only \JudgeQwenOpusVsSpB. Llama~3.1~8B shows a similar trend with slightly more noise. Aya~Expanse~8B is the outlier: it produces very high Equal rates (56--59\% for NLLB) and favors the alternatives on opus-mt. We speculate this reflects Aya's multilingual training: it may read the Chinese source directly and assess adequacy relative to the source rather than via reference comparison, which would constitute a different evaluation axis than the other two judges. We cannot rule out other causes (e.g., instruction-following differences or length preferences).
 
 The LLM judge results are consistent with the COMET story for the best-available judge. Taken together, three independent evaluation signals---COMET, sentence BLEU, and LLM preference---all point in the same direction: raw-character baseline is at least as good as, and usually better than, any sub-character alternative under LoRA fine-tuning.
 
@@ -383,7 +385,7 @@ Pretrained MT models already have a stable, learned mapping from their native to
 An alternative interpretation is that LoRA fine-tuning with very few parameters ($<$1\% of model parameters) is simply too constrained to learn a new representation from scratch. Full fine-tuning might behave differently. We consider this unlikely given that (1) the COMET degradation is consistent at all training sizes and both LoRA ranks tested, and (2) the probing results show that the encoder does form different representations under different input schemes---the problem is not the adapter capacity but the structural mismatch between pretrained and fine-tuning-time input distributions.
 
 \paragraph{Practitioner implications.}
-For low-resource Chinese MT practitioners using pretrained multilingual models, our results strongly favor the raw-character baseline. Sub-character schemes carry no reward and introduce real risk---especially radical decomposition, which can collapse COMET by a third of a point. SentencePiece over the target domain is the closest competitor to the baseline (COMET $\Delta \approx -0.007$ for NLLB), and might be preferred when OOV rate is a concern.
+For low-resource Chinese MT practitioners using pretrained multilingual models, our results strongly favor the raw-character baseline. Sub-character schemes carry no reward and introduce real risk---especially radical decomposition, which can collapse COMET by a third of a point. SentencePiece over the target domain is the closest competitor to the baseline (COMET $\Delta \approx$ \DiscNllbSpKDComet{} for NLLB), and might be preferred when OOV rate is a concern.
 
 \paragraph{Open questions: meaning-grounded character knowledge.}
 Our results close one specific intervention---input-level character decomposition---but leave open whether \textit{representation-level} semantic grounding of characters could help. What humans actually do when learning Chinese is not decompose characters at the surface; they acquire explicit semantic knowledge (``木 [\textit{mù}] means tree; 森 [\textit{sēn}] means forest because three trees'') and absorb radical family structure through contextual exposure. Neither is tested here. Two directions follow directly from our findings. First, the null transparency interaction (\S\ref{sec:transparency}) establishes that the current encoder cannot exploit the meaning signal in radical structure even when it is present and compositionally valid---suggesting that the bottleneck is representational, not informational. Augmenting character embeddings with psycholinguistic features (e.g., imageability, semantic radical transparency from HKCCPN) before LoRA fine-tuning could in principle supply this signal without disrupting the pretrained subword boundary structure. Second, an intermediate training step on character-definition prediction---using dictionary data to train the encoder to associate character tokens with semantic fields before MT fine-tuning---would test whether the model can acquire meaning-grounded representations when given explicit supervision, rather than having to infer them from translation targets alone. Both directions would need to demonstrate gains specifically on semantically transparent rare characters, the subset where the psycholinguistic motivation is strongest and where our gloss injection experiment (\S\ref{sec:gloss}) most cleanly ruled out the inference-time version of the same idea.
@@ -429,33 +431,33 @@ Table~\ref{tab:full_bootstrap} reports morphemes, SentencePiece, and radicals ac
 \textbf{Model} & \textbf{Rep.} & \textbf{$n$} & \textbf{BLEU} & \textbf{$\Delta$BLEU} & \textbf{COMET} & \textbf{$\Delta$COMET} \\
 \midrule
 \multirow{9}{*}{NLLB}
- & \multirow{3}{*}{morphemes}     &  50  & 20.98 & $-$0.68 & 0.829 & $-$0.007 \\
- &                                & 250  & 21.76 & $-$0.25 & 0.834 & $-$0.004 \\
- &                                & 1000 & 22.30 & $-$0.45 & 0.833 & $-$0.002 \\
+ & \multirow{3}{*}{morphemes}     &  50  & \AppNllbMorphFiftyBleu & \AppNllbMorphFiftyDBleu & \AppNllbMorphFiftyComet & \AppNllbMorphFiftyDComet \\
+ &                                & 250  & \AppNllbMorphTwoFiftyBleu & \AppNllbMorphTwoFiftyDBleu & \AppNllbMorphTwoFiftyComet & \AppNllbMorphTwoFiftyDComet \\
+ &                                & 1000 & \AppNllbMorphKBleu & \AppNllbMorphKDBleu & \AppNllbMorphKComet & \AppNllbMorphKDComet \\
 \cmidrule{2-7}
- & \multirow{3}{*}{sentencepiece} &  50  & 19.76 & $-$1.90 & 0.818 & $-$0.018 \\
- &                                & 250  & 20.51 & $-$1.49 & 0.825 & $-$0.013 \\
- &                                & 1000 & 21.78 & $-$0.97 & 0.828 & $-$0.007 \\
+ & \multirow{3}{*}{sentencepiece} &  50  & \AppNllbSpFiftyBleu & \AppNllbSpFiftyDBleu & \AppNllbSpFiftyComet & \AppNllbSpFiftyDComet \\
+ &                                & 250  & \AppNllbSpTwoFiftyBleu & \AppNllbSpTwoFiftyDBleu & \AppNllbSpTwoFiftyComet & \AppNllbSpTwoFiftyDComet \\
+ &                                & 1000 & \AppNllbSpKBleu & \AppNllbSpKDBleu & \AppNllbSpKComet & \AppNllbSpKDComet \\
 \cmidrule{2-7}
- & \multirow{3}{*}{radicals}      &  50  &  0.66 & $-$21.0 & 0.291 & $-$0.545 \\
- &                                & 250  &  1.55 & $-$20.5 & 0.404 & $-$0.433 \\
- &                                & 1000 &  2.21 & $-$20.5 & 0.439 & $-$0.396 \\
+ & \multirow{3}{*}{radicals}      &  50  & \AppNllbRadFiftyBleu & \AppNllbRadFiftyDBleu & \AppNllbRadFiftyComet & \AppNllbRadFiftyDComet \\
+ &                                & 250  & \AppNllbRadTwoFiftyBleu & \AppNllbRadTwoFiftyDBleu & \AppNllbRadTwoFiftyComet & \AppNllbRadTwoFiftyDComet \\
+ &                                & 1000 & \AppNllbRadKBleu & \AppNllbRadKDBleu & \AppNllbRadKComet & \AppNllbRadKDComet \\
 \midrule
 \multirow{9}{*}{opus-mt}
- & \multirow{3}{*}{morphemes}     &  50  & 20.10 & $-$3.25 & 0.827 & $-$0.020 \\
- &                                & 250  & 17.09 & $-$5.01 & 0.793 & $-$0.039 \\
- &                                & 1000 & 10.98 & $-$1.36 & 0.568 & $-$0.018 \\
+ & \multirow{3}{*}{morphemes}     &  50  & \AppOpusMorphFiftyBleu & \AppOpusMorphFiftyDBleu & \AppOpusMorphFiftyComet & \AppOpusMorphFiftyDComet \\
+ &                                & 250  & \AppOpusMorphTwoFiftyBleu & \AppOpusMorphTwoFiftyDBleu & \AppOpusMorphTwoFiftyComet & \AppOpusMorphTwoFiftyDComet \\
+ &                                & 1000 & \AppOpusMorphKBleu & \AppOpusMorphKDBleu & \AppOpusMorphKComet & \AppOpusMorphKDComet \\
 \cmidrule{2-7}
- & \multirow{3}{*}{sentencepiece} &  50  & 18.68 & $-$4.67 & 0.806 & $-$0.041 \\
- &                                & 250  & 16.08 & $-$6.02 & 0.764 & $-$0.067 \\
- &                                & 1000 & 10.78 & $-$1.56 & 0.564 & $-$0.022 \\
+ & \multirow{3}{*}{sentencepiece} &  50  & \AppOpusSpFiftyBleu & \AppOpusSpFiftyDBleu & \AppOpusSpFiftyComet & \AppOpusSpFiftyDComet \\
+ &                                & 250  & \AppOpusSpTwoFiftyBleu & \AppOpusSpTwoFiftyDBleu & \AppOpusSpTwoFiftyComet & \AppOpusSpTwoFiftyDComet \\
+ &                                & 1000 & \AppOpusSpKBleu & \AppOpusSpKDBleu & \AppOpusSpKComet & \AppOpusSpKDComet \\
 \cmidrule{2-7}
- & \multirow{3}{*}{radicals}      &  50  &  0.69 & $-$22.7 & 0.288 & $-$0.558 \\
- &                                & 250  &  1.71 & $-$20.4 & 0.294 & $-$0.537 \\
- &                                & 1000 &  2.17 & $-$10.2 & 0.319 & $-$0.267 \\
+ & \multirow{3}{*}{radicals}      &  50  & \AppOpusRadFiftyBleu & \AppOpusRadFiftyDBleu & \AppOpusRadFiftyComet & \AppOpusRadFiftyDComet \\
+ &                                & 250  & \AppOpusRadTwoFiftyBleu & \AppOpusRadTwoFiftyDBleu & \AppOpusRadTwoFiftyComet & \AppOpusRadTwoFiftyDComet \\
+ &                                & 1000 & \AppOpusRadKBleu & \AppOpusRadKDBleu & \AppOpusRadKComet & \AppOpusRadKDComet \\
 \bottomrule
 \end{tabular}
-\caption{Full bootstrap results (regular test set). Baseline BLEU for NLLB: 21.67/22.00/22.75 at $n=50/250/1000$. Baseline COMET for NLLB: 0.836/0.838/0.835. Baseline BLEU for opus-mt: 23.35/22.10/12.34. Baseline COMET for opus-mt: 0.846/0.831/0.586. All bootstrap $p$-values $>0.45$ for morphemes and SP; radicals are all $>3\sigma$ from zero.}
+\caption{Full bootstrap results (regular test set). Baseline BLEU for NLLB: \AppNllbBaseFiftyBleu/\AppNllbBaseTwoFiftyBleu/\AppNllbBaseKBleu{} at $n=50/250/1000$. Baseline COMET for NLLB: \AppNllbBaseFiftyComet/\AppNllbBaseTwoFiftyComet/\AppNllbBaseKComet. Baseline BLEU for opus-mt: \AppOpusBaseFiftyBleu/\AppOpusBaseTwoFiftyBleu/\AppOpusBaseKBleu. Baseline COMET for opus-mt: \AppOpusBaseFiftyComet/\AppOpusBaseTwoFiftyComet/\AppOpusBaseKComet. All bootstrap $p$-values $>0.45$ for morphemes and SP; radicals are all $>3\sigma$ from zero.}
 \label{tab:full_bootstrap}
 \end{table*}
 

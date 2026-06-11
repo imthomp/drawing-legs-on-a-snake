@@ -20,7 +20,11 @@
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{xeCJK}
-\setCJKmainfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}%
+}{%
+  \setCJKmainfont[BoldFont={FandolSong-Bold.otf}]{FandolSong-Regular.otf}%
+}
 
 % Backup title:
 % \title{Buying the Box, Returning the Pearl:\\

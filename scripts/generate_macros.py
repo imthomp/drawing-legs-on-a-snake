@@ -260,6 +260,54 @@ nllb_sp_d = float(get_boot("nllb-600M", "sentencepiece", 1000)["comet_delta"])
 add("DiscNllbSpKDComet", nllb_sp_d, latex_signed(nllb_sp_d, fmt3), "pooled_bootstrap.csv")
 
 
+# ── §5 probing: majority baselines and Δ-of-Δ comparisons ───────────────────
+
+# Majority-class baselines from the CSV (stored per row)
+freq_maj_vals = [float(r["majority_baseline"]) for r in probe_rows if r["task"] == "frequency"]
+pos_maj_vals  = [float(r["majority_baseline"]) for r in probe_rows if r["task"] == "pos"]
+freq_maj = mean(freq_maj_vals)
+pos_maj  = mean(pos_maj_vals)
+add("ProbeMajFreq", freq_maj, fmt3(freq_maj), "probing/probe_results.csv")
+add("ProbeMajPos",  pos_maj,  fmt3(pos_maj),  "probing/probe_results.csv")
+# POS majority as a percentage (for caption text "73% of tokens")
+add_manual("ProbePosNounPct", 73, "73",
+           "NOUN fraction ≈ 73%; derived from POS majority baseline 0.7273")
+
+# Δ-of-Δ for radicals vs. baseline (opus-mt): how much worse radicals are than baseline
+opus_base_freq_d = mean(v[1] for v in probe_agg[("opus-mt", "baseline", "frequency")])
+opus_rad_freq_d  = mean(v[1] for v in probe_agg[("opus-mt", "radicals",  "frequency")])
+opus_base_pos_d  = mean(v[1] for v in probe_agg[("opus-mt", "baseline", "pos")])
+opus_rad_pos_d   = mean(v[1] for v in probe_agg[("opus-mt", "radicals",  "pos")])
+add("ProbeOpusRadVsBaseFreqDDAcc", opus_rad_freq_d - opus_base_freq_d,
+    latex_signed(opus_rad_freq_d - opus_base_freq_d, fmt3),
+    "probing/probe_results.csv")
+add("ProbeOpusRadVsBasePosDAcc",  opus_rad_pos_d - opus_base_pos_d,
+    latex_signed(opus_rad_pos_d - opus_base_pos_d, fmt3),
+    "probing/probe_results.csv")
+
+
+# ── §4.3 Zh→Ja NLLB baseline COMET (the "0.83" BLEU-catastrophe claim) ───────
+
+nllb_base_zhja_250 = mean(float(r["comet"]) for r in zhja_rows
+                          if r["model"] == "nllb-600M"
+                          and r["representation"] == "baseline"
+                          and int(r["train_size"]) == 250)
+add("ZhJaNllbBaseTwoFiftyComet", nllb_base_zhja_250,
+    f"{nllb_base_zhja_250:.2f}", "zhja_results_ALL.csv")
+
+
+# ── Table 1 caption: min bootstrap p-value for morphemes/SP ──────────────────
+
+boot_p_morph_sp = [float(r["comet_p"]) for r in bootstrap
+                   if r["rep"] in ("morphemes", "sentencepiece")
+                   and r["test_set"] == "regular"]
+min_p = min(boot_p_morph_sp)
+# Display as lower bound "0.46" (floor to 2dp)
+import math
+min_p_floor = math.floor(min_p * 100) / 100
+add("BootMinPMorphSP", min_p, f"{min_p_floor:.2f}", "pooled_bootstrap.csv")
+
+
 # ── design constants ──────────────────────────────────────────────────────────
 
 add_manual("NSeeds",           5,    "5",    "experimental design")

@@ -419,6 +419,11 @@
     "raw": -0.0674,
     "source": "pooled_bootstrap.csv"
   },
+  "BootMinPMorphSP": {
+    "display": "0.46",
+    "raw": 0.463,
+    "source": "pooled_bootstrap.csv"
+  },
   "DiscNllbSpKDComet": {
     "display": "$-$0.006",
     "raw": -0.0062,
@@ -836,6 +841,16 @@
     "raw": 5,
     "source": "manual"
   },
+  "ProbeMajFreq": {
+    "display": "0.333",
+    "raw": 0.3333,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeMajPos": {
+    "display": "0.727",
+    "raw": 0.7273,
+    "source": "probing/probe_results.csv"
+  },
   "ProbeNllbBaseFreqAcc": {
     "display": "0.489",
     "raw": 0.4890666666666667,
@@ -976,6 +991,16 @@
     "raw": -0.08943333333333332,
     "source": "probing/probe_results.csv"
   },
+  "ProbeOpusRadVsBaseFreqDDAcc": {
+    "display": "$-$0.122",
+    "raw": -0.12213333333333334,
+    "source": "probing/probe_results.csv"
+  },
+  "ProbeOpusRadVsBasePosDAcc": {
+    "display": "$-$0.069",
+    "raw": -0.06879999999999999,
+    "source": "probing/probe_results.csv"
+  },
   "ProbeOpusSpFreqAcc": {
     "display": "0.612",
     "raw": 0.6117333333333334,
@@ -995,6 +1020,12 @@
     "display": "$-$0.041",
     "raw": -0.040900000000000006,
     "source": "probing/probe_results.csv"
+  },
+  "ProbePosNounPct": {
+    "display": "73",
+    "note": "NOUN fraction \u2248 73%; derived from POS majority baseline 0.7273",
+    "raw": 73,
+    "source": "manual"
   },
   "SelectNllbRadDComet": {
     "display": "$-$0.10",
@@ -1084,6 +1115,11 @@
     "display": "$-$0.458",
     "raw": -0.45796666666666663,
     "source": "pooled_bootstrap.csv"
+  },
+  "ZhJaNllbBaseTwoFiftyComet": {
+    "display": "0.83",
+    "raw": 0.8316739100329725,
+    "source": "zhja_results_ALL.csv"
   },
   "ZhJaNllbRadAvgDComet": {
     "display": "$-$0.548",

@@ -177,7 +177,7 @@ Table~\ref{tab:main} presents the primary results at $n=1000$ training sentences
  & radicals       & \MainOpusRadBleu & \MainOpusRadDBleu & \MainOpusRadComet & \MainOpusRadDComet \\
 \bottomrule
 \end{tabular}
-\caption{Main Zh$\to$En results at $n=1000$, averaged over 5 seeds. COMET (wmt22-comet-da) scores are typically in the range 0--1 for reasonable translations; higher is better. The raw-character baseline achieves the best COMET in every condition. Bootstrap $p$-values for COMET differences are all $>0.46$ for morphemes/SP, indicating the small improvements are not statistically significant; for radicals, $p<0.001$ (not shown---differences are $>$10$\sigma$ in absolute terms).}
+\caption{Main Zh$\to$En results at $n=1000$, averaged over 5 seeds. COMET (wmt22-comet-da) scores are typically in the range 0--1 for reasonable translations; higher is better. The raw-character baseline achieves the best COMET in every condition. Bootstrap $p$-values for COMET differences are all $>\BootMinPMorphSP$ for morphemes/SP, indicating the small improvements are not statistically significant; for radicals, $p<0.001$ (not shown---differences are $>$10$\sigma$ in absolute terms).}
 \label{tab:main}
 \end{table*}
 
@@ -273,11 +273,11 @@ radicals      & POS  & \ProbeNllbRadPosAcc & \ProbeNllbRadPosDAcc \\
 sentencepiece & POS  & \ProbeNllbSpPosAcc & \ProbeNllbSpPosDAcc \\
 \bottomrule
 \end{tabular}
-\caption{Probing classifier results on encoder hidden states. Majority-class baseline is 0.333 (freq, 3 balanced bins) and 0.727 (POS---NOUN dominates news text in Universal Dependencies, accounting for 73\% of tokens in our test set). Bold marks the only condition where a representation exceeds its majority baseline on POS.}
+\caption{Probing classifier results on encoder hidden states. Majority-class baseline is \ProbeMajFreq{} (freq, 3 balanced bins) and \ProbeMajPos{} (POS---NOUN dominates news text in Universal Dependencies, accounting for \ProbePosNounPct\% of tokens in our test set). Bold marks the only condition where a representation exceeds its majority baseline on POS.}
 \label{tab:probing}
 \end{table}
 
-Two findings stand out. First, \textbf{radicals destroy both frequency and POS information}: $\Delta$acc drops $-$0.12 below baseline on frequency and $-$0.07 on POS (opus-mt). The model cannot recover useful linguistic structure from a representation that is entirely alien to its pretrained subword vocabulary. Second, \textbf{morphemes improve POS encoding above the majority baseline} (opus-mt: +0.007)---the \textit{only} condition where any alternative representation achieves this---but this syntactic advantage does not translate to translation quality. Higher POS accuracy indicates the encoder forms more syntactically-aware representations, yet COMET still drops $-$0.018. This dissociation suggests that local syntactic coherence is not the bottleneck for translation quality in this low-resource fine-tuning regime.
+Two findings stand out. First, \textbf{radicals destroy both frequency and POS information}: $\Delta$acc drops \ProbeOpusRadVsBaseFreqDDAcc{} below baseline on frequency and \ProbeOpusRadVsBasePosDAcc{} on POS (opus-mt). The model cannot recover useful linguistic structure from a representation that is entirely alien to its pretrained subword vocabulary. Second, \textbf{morphemes improve POS encoding above the majority baseline} (opus-mt: \ProbeOpusMorphPosDAcc)---the \textit{only} condition where any alternative representation achieves this---but this syntactic advantage does not translate to translation quality. Higher POS accuracy indicates the encoder forms more syntactically-aware representations, yet COMET still drops \MainOpusMorphDComet. This dissociation suggests that local syntactic coherence is not the bottleneck for translation quality in this low-resource fine-tuning regime.
 
 \subsection{Transparency Stratification}
 \label{sec:transparency}
@@ -299,7 +299,7 @@ We divide test sentences into \textit{high-transparency} ($>$0.6) and \textit{lo
 
 To test whether the artifact is specific to Zh$\to$En, we replicate the main experiment on Zh$\to$Ja using FLORES+. Both scripts use CJK characters, making radical decomposition directly comparable. The pattern replicates: NLLB radical decomposition produces $\Delta$COMET $=$ \ZhJaNllbRadAvgDComet{} (vs.\ baseline) compared to \ZhEnNllbRadAvgDComet{} in Zh$\to$En, confirming that the degradation is not mediated by the target language.
 
-We also observe an apparent BLEU catastrophe for NLLB Zh$\to$Ja: BLEU drops to near zero ($<$1.0) while COMET remains at 0.83, suggesting the model's translations are fluent and meaning-preserving but diverge stylistically from FLORES+ reference sentences. This is a third demonstration that corpus BLEU can give misleading signals about translation quality. Separately, NLLB fine-tuned on as few as 250 Zh$\to$En examples loses much of its Zh$\to$Ja capability regardless of representation---a practical warning that even small LoRA fine-tuning runs on NLLB can degrade multilingual coverage, and that cross-lingual evaluation is worth including before deploying a fine-tuned model in production.
+We also observe an apparent BLEU catastrophe for NLLB Zh$\to$Ja: BLEU drops to near zero ($<$1.0) while COMET remains at \ZhJaNllbBaseTwoFiftyComet, suggesting the model's translations are fluent and meaning-preserving but diverge stylistically from FLORES+ reference sentences. This is a third demonstration that corpus BLEU can give misleading signals about translation quality. Separately, NLLB fine-tuned on as few as 250 Zh$\to$En examples loses much of its Zh$\to$Ja capability regardless of representation---a practical warning that even small LoRA fine-tuning runs on NLLB can degrade multilingual coverage, and that cross-lingual evaluation is worth including before deploying a fine-tuned model in production.
 
 %% ============================================================
 \section{Zero-Shot Gloss Injection}
@@ -332,7 +332,7 @@ We test three conditions: unglossed, glossed\_all (all rare characters), and glo
 \label{tab:gloss}
 \end{table}
 
-Glosses \textit{hurt} COMET by $-$0.05 to $-$0.06, with no change in BLEU or chrF (the model produces the same surface output regardless of the gloss prefix, suggesting the added tokens merely dilute the input representation). This is consistent with the pretraining mismatch story: the model's encoder was trained on parallel text without semantic annotations, and has not learned to use them.
+Glosses \textit{hurt} COMET by \GlossNllbTransDComet{} to \GlossOpusAllDComet, with no change in BLEU or chrF (the model produces the same surface output regardless of the gloss prefix, suggesting the added tokens merely dilute the input representation). This is consistent with the pretraining mismatch story: the model's encoder was trained on parallel text without semantic annotations, and has not learned to use them.
 
 %% ============================================================
 \section{LLM-as-Judge Evaluation}
@@ -457,7 +457,7 @@ Table~\ref{tab:full_bootstrap} reports morphemes, SentencePiece, and radicals ac
  &                                & 1000 & \AppOpusRadKBleu & \AppOpusRadKDBleu & \AppOpusRadKComet & \AppOpusRadKDComet \\
 \bottomrule
 \end{tabular}
-\caption{Full bootstrap results (regular test set). Baseline BLEU for NLLB: \AppNllbBaseFiftyBleu/\AppNllbBaseTwoFiftyBleu/\AppNllbBaseKBleu{} at $n=50/250/1000$. Baseline COMET for NLLB: \AppNllbBaseFiftyComet/\AppNllbBaseTwoFiftyComet/\AppNllbBaseKComet. Baseline BLEU for opus-mt: \AppOpusBaseFiftyBleu/\AppOpusBaseTwoFiftyBleu/\AppOpusBaseKBleu. Baseline COMET for opus-mt: \AppOpusBaseFiftyComet/\AppOpusBaseTwoFiftyComet/\AppOpusBaseKComet. All bootstrap $p$-values $>0.45$ for morphemes and SP; radicals are all $>3\sigma$ from zero.}
+\caption{Full bootstrap results (regular test set). Baseline BLEU for NLLB: \AppNllbBaseFiftyBleu/\AppNllbBaseTwoFiftyBleu/\AppNllbBaseKBleu{} at $n=50/250/1000$. Baseline COMET for NLLB: \AppNllbBaseFiftyComet/\AppNllbBaseTwoFiftyComet/\AppNllbBaseKComet. Baseline BLEU for opus-mt: \AppOpusBaseFiftyBleu/\AppOpusBaseTwoFiftyBleu/\AppOpusBaseKBleu. Baseline COMET for opus-mt: \AppOpusBaseFiftyComet/\AppOpusBaseTwoFiftyComet/\AppOpusBaseKComet. All bootstrap $p$-values $>\BootMinPMorphSP$ for morphemes and SP; radicals are all $>3\sigma$ from zero.}
 \label{tab:full_bootstrap}
 \end{table*}
 

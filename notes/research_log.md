@@ -7,6 +7,59 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-06-11 (SSOT pipeline)
+
+### Goal
+Every quantity cited in the paper should be traceable to an experiment CSV with a
+single command. Implemented CSV → SSOT JSON → LaTeX macros pipeline.
+
+### What was built
+
+**`scripts/generate_macros.py`** — reads all results CSVs, computes aggregated
+values, writes `results/ssot.json` (214 entries, each with `raw`, `display`,
+`source`, and optional `note`) and `latex/macros.tex` (214 `\newcommand`
+definitions). Re-run any time CSVs change.
+
+**`results/ssot.json`** — single source of truth. Every entry records its source
+file. Entries with `source: manual` flag quantities without backing CSV (Llama 3.1
+8B judge counts, selective-decomposition ΔCOMET, narrative inflation example numbers).
+
+**`latex/macros.tex`** — auto-generated, git-tracked so Overleaf compiles without
+running the script. `\input{macros}` added to `main.tex` preamble.
+
+**`latex/main.tex`** — all 6 tables fully macro-ized (Tables 1–5 + appendix), plus
+key in-text quantitative claims. All macro names start uppercase for easy grepping.
+
+### Naming convention
+
+```
+\Main{Model}{Rep}{Metric}       Main table at n=1000
+\Unseen{Model}{Rep}{Metric}     Unseen-char table
+\Probe{Model}{Rep}{Task}{Stat}  Probing classifiers
+\Gloss{Model}{Cond}{Stat}       Gloss injection
+\Judge{Judge}{Model}Vs{Rep}{AB} LLM judge win counts
+\App{Model}{Rep}{Size}{Metric}  Appendix full bootstrap
+\ZhJa*, \ZhEn*                  Cross-lingual in-text claims
+\Select*, \Disc*, \Inflation*   Other in-text claims
+```
+
+### Two small rounding corrections revealed by SSOT
+
+The CSV stores deltas computed from underlying pooled scores (more precision than
+displayed means), so two values differ from the previous draft by 0.001:
+- NLLB SP n=1000 ΔCOMET: **−0.007 → −0.006** (CSV value)
+- opus-mt radicals n=1000 ΔCOMET: **−0.267 → −0.266**
+
+### Remaining before submission
+
+- Upload to Overleaf to verify CJK font (Noto Serif CJK SC) and all macros render.
+- Author read-through for voice and flow.
+- Venue decision: ARR June cycle (~June 15–17).
+- If Llama 3.1 8B judge CSV is ever recovered/rerun, add it to generate_macros.py
+  and remove the `source: manual` flag for those entries.
+
+---
+
 ## Session 1 — Feb 2026 (initial experiments)
 
 ### Setup

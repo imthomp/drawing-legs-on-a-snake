@@ -308,6 +308,258 @@ min_p_floor = math.floor(min_p * 100) / 100
 add("BootMinPMorphSP", min_p, f"{min_p_floor:.2f}", "pooled_bootstrap.csv")
 
 
+# ── §5.1 Frequency-control probe (probe_frequency_control.py) ───────────────────
+
+freq_ctrl_rows = read_csv(ROOT / "results/probing/frequency_control_results.csv")
+
+for model_key, macro_prefix in [("opus-mt", "FreqCtrlOpus"), ("nllb-600M", "FreqCtrlNllb")]:
+    full_row  = next(r for r in freq_ctrl_rows if r["model"] == model_key and r["analysis"] == "full")
+    fonly_row = next(r for r in freq_ctrl_rows if r["model"] == model_key and r["analysis"] == "freq_only")
+    full_acc  = float(full_row["probe_acc"])
+    fonly_acc = float(fonly_row["probe_acc"])
+    chance    = float(full_row["chance"])
+    add(macro_prefix + "FullAcc",  full_acc,  f"{full_acc*100:.1f}\\%",  "probing/frequency_control_results.csv")
+    add(macro_prefix + "FreqAcc",  fonly_acc, f"{fonly_acc*100:.1f}\\%", "probing/frequency_control_results.csv")
+    add(macro_prefix + "FreqMult", float(round(fonly_acc / chance)), str(round(fonly_acc / chance)),
+        "probing/frequency_control_results.csv")
+    add(macro_prefix + "Delta",    full_acc - fonly_acc,
+        f"{(full_acc - fonly_acc)*100:.1f}\\%pp", "probing/frequency_control_results.csv")
+
+# Quintile min/max (opus-mt for reporting)
+opus_strat = [r for r in freq_ctrl_rows if r["model"] == "opus-mt" and r["analysis"] == "stratified"]
+q_accs = [float(r["probe_acc"]) for r in opus_strat]
+add("FreqCtrlOpusQMin", min(q_accs), f"{min(q_accs)*100:.1f}\\%", "probing/frequency_control_results.csv")
+add("FreqCtrlOpusQMax", max(q_accs), f"{max(q_accs)*100:.1f}\\%", "probing/frequency_control_results.csv")
+
+
+# ── §5.1 Kangxi radical probe (probe_radicals.py → probe_radicals_results.csv) ─
+
+kangxi_rows = read_csv(ROOT / "results/probing/probe_radicals_results.csv")
+kangxi = {r["model"]: r for r in kangxi_rows}
+
+for model_key, macro_prefix in [("opus-mt", "KangxiOpus"), ("nllb-600M", "KangxiNllb")]:
+    r = kangxi[model_key]
+    acc      = float(r["probe_acc"])
+    chance   = float(r["chance"])
+    scramble = float(r["scrambled_acc"])
+    mult     = round(acc / chance)
+    add(macro_prefix + "Acc",      acc,      f"{acc*100:.2f}\\%",   "probing/probe_radicals_results.csv")
+    add(macro_prefix + "Chance",   chance,   f"{chance*100:.2f}\\%","probing/probe_radicals_results.csv")
+    add(macro_prefix + "Scramble", scramble, f"{scramble*100:.1f}\\%","probing/probe_radicals_results.csv")
+    add(macro_prefix + "Mult",     float(mult), f"{mult}",          "probing/probe_radicals_results.csv")
+
+# Shared chance (same for both models — 1/204)
+kangxi_chance = float(kangxi["opus-mt"]["chance"])
+add("KangxiChance",   kangxi_chance, f"{kangxi_chance*100:.2f}\\%", "probing/probe_radicals_results.csv")
+add("KangxiNRadicals", float(kangxi["opus-mt"]["n_radicals"]),
+    str(kangxi["opus-mt"]["n_radicals"]), "probing/probe_radicals_results.csv")
+
+# ── §5.1 Generalist model probe (probe_generalist_models.py) ─────────────────────
+
+gen_rows = read_csv(ROOT / "results/probing/generalist_probe_results.csv")
+gen      = {r["model"]: r for r in gen_rows}
+
+for label, macro_prefix in [("mBERT", "GenMbert"), ("XLM-R-L", "GenXlmr"), ("mDeBERTa", "GenMdeberta")]:
+    if label not in gen:
+        continue
+    r    = gen[label]
+    acc  = float(r["probe_acc"])
+    mult = int(float(r["times_chance"]))
+    scr  = float(r["scrambled_acc"])
+    add(macro_prefix + "Acc",  acc,  f"{acc*100:.1f}\\%",  "probing/generalist_probe_results.csv")
+    add(macro_prefix + "Mult", float(mult), str(mult),     "probing/generalist_probe_results.csv")
+    add(macro_prefix + "Scr",  scr,  f"{scr*100:.1f}\\%", "probing/generalist_probe_results.csv")
+
+
+# ── §5.1 Layer-wise probe (probe_radicals_layers.py → probe_layers_results.csv) ─
+
+layer_rows = read_csv(ROOT / "results/probing/probe_layers_results.csv")
+
+for model_key, macro_prefix in [("opus-mt", "LayerOpus"), ("nllb-600M", "LayerNllb")]:
+    model_layers = [r for r in layer_rows if r["model"] == model_key]
+    embed_row = next(r for r in model_layers if r["layer_label"] == "embed")
+    final_row = max(model_layers, key=lambda r: int(r["layer_idx"]))
+    peak_row  = max(model_layers, key=lambda r: float(r["probe_acc"]))
+    add(macro_prefix + "EmbedAcc", float(embed_row["probe_acc"]),
+        f"{float(embed_row['probe_acc'])*100:.1f}\\%", "probing/probe_layers_results.csv")
+    add(macro_prefix + "FinalAcc", float(final_row["probe_acc"]),
+        f"{float(final_row['probe_acc'])*100:.1f}\\%", "probing/probe_layers_results.csv")
+    add(macro_prefix + "PeakAcc",  float(peak_row["probe_acc"]),
+        f"{float(peak_row['probe_acc'])*100:.1f}\\%",  "probing/probe_layers_results.csv")
+
+
+# ── Cross-script probe (probe_crossscript.py) ────────────────────────────────
+
+cs_rows = read_csv(ROOT / "results/probing/crossscript_probe_results.csv")
+
+def get_cs(language, model_label):
+    for r in cs_rows:
+        if r["language"] == language and r["model"] == model_label:
+            return r
+    raise KeyError(f"crossscript: {language}/{model_label}")
+
+_cs_partitions = [
+    ("Chinese",      "ChinaAll"),
+    ("Japanese-all", "JaAll"),
+    ("Japanese-excl","JaExcl"),
+    ("Korean-all",   "KoAll"),
+    ("Korean-excl",  "KoExcl"),
+]
+for lang, lk in _cs_partitions:
+    for model_label, mk in [("mBERT", "Mbert"), ("XLM-R-L", "Xlmr")]:
+        r = get_cs(lang, model_label)
+        acc  = float(r["probe_acc"])
+        mult = int(r["times_chance"])
+        scr  = float(r["scrambled_acc"])
+        pref = f"CS{lk}{mk}"
+        add(pref + "Acc",  acc,          f"{acc*100:.1f}\\%",  "probing/crossscript_probe_results.csv")
+        add(pref + "Mult", float(mult),  str(mult),            "probing/crossscript_probe_results.csv")
+        add(pref + "Scr",  scr,          f"{scr*100:.1f}\\%",  "probing/crossscript_probe_results.csv")
+
+
+# Cross-script summary stats
+_cs_scr_vals = [float(r["scrambled_acc"]) for r in cs_rows]
+_cs_mult_vals = [int(r["times_chance"]) for r in cs_rows]
+add("CSMaxScr",  max(_cs_scr_vals), f"{max(_cs_scr_vals)*100:.1f}\\%", "probing/crossscript_probe_results.csv")
+add("CSMultMin", min(_cs_mult_vals), str(min(_cs_mult_vals)),           "probing/crossscript_probe_results.csv")
+add("CSMultMax", max(_cs_mult_vals), str(max(_cs_mult_vals)),           "probing/crossscript_probe_results.csv")
+
+# ── Japanese zero-shot MT ─────────────────────────────────────────────────────
+
+ja_rows = read_csv(ROOT / "results/japanese_zeroshot_results.csv")
+
+def get_ja(rep):
+    for r in ja_rows:
+        if r["representation"] == rep:
+            return r
+    raise KeyError(f"japanese_zeroshot: {rep}")
+
+ja_base = get_ja("baseline")
+ja_rad  = get_ja("radicals")
+ja_base_comet = float(ja_base["comet"])
+ja_rad_comet  = float(ja_rad["comet"])
+ja_base_bleu  = float(ja_base["bleu"])
+ja_rad_bleu   = float(ja_rad["bleu"])
+
+add("JaZeroBaseComet",  ja_base_comet,                   f"{ja_base_comet:.3f}", "japanese_zeroshot_results.csv")
+add("JaZeroRadComet",   ja_rad_comet,                    f"{ja_rad_comet:.3f}",  "japanese_zeroshot_results.csv")
+add("JaZeroRadDComet",  ja_rad_comet - ja_base_comet,
+    latex_signed(ja_rad_comet - ja_base_comet, fmt3),                            "japanese_zeroshot_results.csv")
+add("JaZeroRadDCometAbs", abs(ja_rad_comet - ja_base_comet),
+    fmt3(abs(ja_rad_comet - ja_base_comet)),                                     "japanese_zeroshot_results.csv")
+add("JaZeroBaseBleu",   ja_base_bleu,                    f"{ja_base_bleu:.1f}",  "japanese_zeroshot_results.csv")
+add("JaZeroRadBleu",    ja_rad_bleu,                     f"{ja_rad_bleu:.1f}",   "japanese_zeroshot_results.csv")
+
+
+# ── Concept erasure (concept_erasure.py) ──────────────────────────────────────
+
+ce_rows = read_csv(ROOT / "results/concept_erasure_results.csv")
+
+def get_ce(condition):
+    for r in ce_rows:
+        if r["condition"] == condition:
+            return r
+    raise KeyError(f"concept_erasure: {condition}")
+
+ce_base  = get_ce("baseline")
+ce_embed = get_ce("erased_embed")
+ce_l1    = get_ce("erased_layer1")
+ce_l6    = get_ce("erased_layer6")
+ce_all   = get_ce("erased_all")
+
+ce_base_comet  = float(ce_base["comet"])
+ce_embed_comet = float(ce_embed["comet"])
+ce_l1_comet    = float(ce_l1["comet"])
+ce_l6_comet    = float(ce_l6["comet"])
+ce_all_comet   = float(ce_all["comet"])
+
+add("CEBaseComet",       ce_base_comet,  fmt3(ce_base_comet),  "concept_erasure_results.csv")
+add("CEEmbedComet",      ce_embed_comet, fmt3(ce_embed_comet), "concept_erasure_results.csv")
+add("CEEmbedDComet",     ce_embed_comet - ce_base_comet,
+    latex_signed(ce_embed_comet - ce_base_comet, fmt3),        "concept_erasure_results.csv")
+add("CEFirstLayerComet", ce_l1_comet,    fmt3(ce_l1_comet),    "concept_erasure_results.csv")
+add("CEFirstLayerDComet",ce_l1_comet - ce_base_comet,
+    latex_signed(ce_l1_comet - ce_base_comet, fmt3),           "concept_erasure_results.csv")
+add("CELastLayerComet",  ce_l6_comet,    fmt3(ce_l6_comet),    "concept_erasure_results.csv")
+add("CELastLayerDComet", ce_l6_comet - ce_base_comet,
+    latex_signed(ce_l6_comet - ce_base_comet, fmt3),           "concept_erasure_results.csv")
+add("CEAllComet",        ce_all_comet,   fmt3(ce_all_comet),   "concept_erasure_results.csv")
+add("CEAllDComet",       ce_all_comet - ce_base_comet,
+    latex_signed(ce_all_comet - ce_base_comet, fmt3),          "concept_erasure_results.csv")
+add("CEEmbedDCometAbs",  abs(ce_embed_comet - ce_base_comet),
+    fmt3(abs(ce_embed_comet - ce_base_comet)),                 "concept_erasure_results.csv")
+add("CEAllDCometAbs",   abs(ce_all_comet - ce_base_comet),
+    fmt3(abs(ce_all_comet - ce_base_comet)),                   "concept_erasure_results.csv")
+
+
+# ── Concept erasure — NLLB-600M replication (concept_erasure_nllb.py) ─────────
+
+nce_rows = read_csv(ROOT / "results/concept_erasure_nllb_results.csv")
+
+def get_nce(condition):
+    for r in nce_rows:
+        if r["condition"] == condition:
+            return r
+    raise KeyError(f"concept_erasure_nllb: {condition}")
+
+nce_base  = get_nce("baseline")
+nce_embed = get_nce("erased_embed")
+nce_l1    = get_nce("erased_layer1")
+nce_l6    = get_nce("erased_layer6")
+nce_all   = get_nce("erased_all")
+
+nce_base_comet  = float(nce_base["comet"])
+nce_embed_comet = float(nce_embed["comet"])
+nce_l1_comet    = float(nce_l1["comet"])
+nce_l6_comet    = float(nce_l6["comet"])
+nce_all_comet   = float(nce_all["comet"])
+
+add("NLLBCEBaseComet",      nce_base_comet,  fmt3(nce_base_comet),  "concept_erasure_nllb_results.csv")
+add("NLLBCEEmbedComet",     nce_embed_comet, fmt3(nce_embed_comet), "concept_erasure_nllb_results.csv")
+add("NLLBCEEmbedDComet",    nce_embed_comet - nce_base_comet,
+    latex_signed(nce_embed_comet - nce_base_comet, fmt3),           "concept_erasure_nllb_results.csv")
+add("NLLBCEEmbedDCometAbs", abs(nce_embed_comet - nce_base_comet),
+    fmt3(abs(nce_embed_comet - nce_base_comet)),                    "concept_erasure_nllb_results.csv")
+add("NLLBCEFirstLayerComet",  nce_l1_comet,    fmt3(nce_l1_comet),   "concept_erasure_nllb_results.csv")
+add("NLLBCEFirstLayerDComet",nce_l1_comet - nce_base_comet,
+    latex_signed(nce_l1_comet - nce_base_comet, fmt3),             "concept_erasure_nllb_results.csv")
+add("NLLBCEMidLayerComet",   nce_l6_comet,    fmt3(nce_l6_comet),   "concept_erasure_nllb_results.csv")
+add("NLLBCEMidLayerDComet",  nce_l6_comet - nce_base_comet,
+    latex_signed(nce_l6_comet - nce_base_comet, fmt3),             "concept_erasure_nllb_results.csv")
+add("NLLBCEAllComet",       nce_all_comet,   fmt3(nce_all_comet),   "concept_erasure_nllb_results.csv")
+add("NLLBCEAllDComet",      nce_all_comet - nce_base_comet,
+    latex_signed(nce_all_comet - nce_base_comet, fmt3),             "concept_erasure_nllb_results.csv")
+add("NLLBCEAllDCometAbs",   abs(nce_all_comet - nce_base_comet),
+    fmt3(abs(nce_all_comet - nce_base_comet)),                      "concept_erasure_nllb_results.csv")
+
+
+# ── Activation patching (activation_patching.py) ─────────────────────────────
+
+ap_rows = read_csv(ROOT / "results/activation_patching_results.csv")
+
+def get_ap(condition):
+    for r in ap_rows:
+        if r["condition"] == condition:
+            return r
+    raise KeyError(f"activation_patching: {condition}")
+
+ap_base = get_ap("baseline")
+ap_rad  = get_ap("radical_no_patch")
+ap_base_comet = float(ap_base["comet"])
+ap_rad_comet  = float(ap_rad["comet"])
+
+add("APBaseComet",  ap_base_comet,  fmt3(ap_base_comet),  "activation_patching_results.csv")
+add("APRadComet",   ap_rad_comet,   fmt3(ap_rad_comet),   "activation_patching_results.csv")
+add("APRadDComet",  ap_rad_comet - ap_base_comet,
+    latex_signed(ap_rad_comet - ap_base_comet, fmt3),     "activation_patching_results.csv")
+
+# Patching range across all layers
+_patch_comets = [float(r["comet"]) for r in ap_rows
+                 if r["condition"].startswith("patched_")]
+add("APPatchMin", min(_patch_comets), f"{min(_patch_comets):.2f}", "activation_patching_results.csv")
+add("APPatchMax", max(_patch_comets), f"{max(_patch_comets):.2f}", "activation_patching_results.csv")
+
+
 # ── design constants ──────────────────────────────────────────────────────────
 
 add_manual("NSeeds",           5,    "5",    "experimental design")

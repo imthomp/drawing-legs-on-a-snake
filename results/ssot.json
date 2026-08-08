@@ -484,6 +484,16 @@
     "raw": 0.6518603932261466,
     "source": "concept_erasure_results.csv"
   },
+  "CEFifthLayerComet": {
+    "display": "0.718",
+    "raw": 0.7178073039054871,
+    "source": "concept_erasure_results.csv"
+  },
+  "CEFifthLayerDComet": {
+    "display": "$-$0.130",
+    "raw": -0.129845153093338,
+    "source": "concept_erasure_results.csv"
+  },
   "CEFirstLayerComet": {
     "display": "0.823",
     "raw": 0.8229622058272362,
@@ -494,6 +504,16 @@
     "raw": -0.02469025117158885,
     "source": "concept_erasure_results.csv"
   },
+  "CEFourthLayerComet": {
+    "display": "0.767",
+    "raw": 0.7669050717949867,
+    "source": "concept_erasure_results.csv"
+  },
+  "CEFourthLayerDComet": {
+    "display": "$-$0.081",
+    "raw": -0.0807473852038384,
+    "source": "concept_erasure_results.csv"
+  },
   "CELastLayerComet": {
     "display": "0.491",
     "raw": 0.49146339896321295,
@@ -502,6 +522,26 @@
   "CELastLayerDComet": {
     "display": "$-$0.356",
     "raw": -0.3561890580356121,
+    "source": "concept_erasure_results.csv"
+  },
+  "CESecondLayerComet": {
+    "display": "0.820",
+    "raw": 0.8196135867834091,
+    "source": "concept_erasure_results.csv"
+  },
+  "CESecondLayerDComet": {
+    "display": "$-$0.028",
+    "raw": -0.028038870215415956,
+    "source": "concept_erasure_results.csv"
+  },
+  "CEThirdLayerComet": {
+    "display": "0.807",
+    "raw": 0.8071562312841415,
+    "source": "concept_erasure_results.csv"
+  },
+  "CEThirdLayerDComet": {
+    "display": "$-$0.040",
+    "raw": -0.04049622571468359,
     "source": "concept_erasure_results.csv"
   },
   "CSChinaAllMbertAcc": {

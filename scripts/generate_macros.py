@@ -464,32 +464,53 @@ def get_ce(condition):
 ce_base  = get_ce("baseline")
 ce_embed = get_ce("erased_embed")
 ce_l1    = get_ce("erased_layer1")
+ce_l2    = get_ce("erased_layer2")
+ce_l3    = get_ce("erased_layer3")
+ce_l4    = get_ce("erased_layer4")
+ce_l5    = get_ce("erased_layer5")
 ce_l6    = get_ce("erased_layer6")
 ce_all   = get_ce("erased_all")
 
 ce_base_comet  = float(ce_base["comet"])
 ce_embed_comet = float(ce_embed["comet"])
 ce_l1_comet    = float(ce_l1["comet"])
+ce_l2_comet    = float(ce_l2["comet"])
+ce_l3_comet    = float(ce_l3["comet"])
+ce_l4_comet    = float(ce_l4["comet"])
+ce_l5_comet    = float(ce_l5["comet"])
 ce_l6_comet    = float(ce_l6["comet"])
 ce_all_comet   = float(ce_all["comet"])
 
-add("CEBaseComet",       ce_base_comet,  fmt3(ce_base_comet),  "concept_erasure_results.csv")
-add("CEEmbedComet",      ce_embed_comet, fmt3(ce_embed_comet), "concept_erasure_results.csv")
-add("CEEmbedDComet",     ce_embed_comet - ce_base_comet,
-    latex_signed(ce_embed_comet - ce_base_comet, fmt3),        "concept_erasure_results.csv")
-add("CEFirstLayerComet", ce_l1_comet,    fmt3(ce_l1_comet),    "concept_erasure_results.csv")
-add("CEFirstLayerDComet",ce_l1_comet - ce_base_comet,
-    latex_signed(ce_l1_comet - ce_base_comet, fmt3),           "concept_erasure_results.csv")
-add("CELastLayerComet",  ce_l6_comet,    fmt3(ce_l6_comet),    "concept_erasure_results.csv")
-add("CELastLayerDComet", ce_l6_comet - ce_base_comet,
-    latex_signed(ce_l6_comet - ce_base_comet, fmt3),           "concept_erasure_results.csv")
-add("CEAllComet",        ce_all_comet,   fmt3(ce_all_comet),   "concept_erasure_results.csv")
-add("CEAllDComet",       ce_all_comet - ce_base_comet,
-    latex_signed(ce_all_comet - ce_base_comet, fmt3),          "concept_erasure_results.csv")
-add("CEEmbedDCometAbs",  abs(ce_embed_comet - ce_base_comet),
-    fmt3(abs(ce_embed_comet - ce_base_comet)),                 "concept_erasure_results.csv")
-add("CEAllDCometAbs",   abs(ce_all_comet - ce_base_comet),
-    fmt3(abs(ce_all_comet - ce_base_comet)),                   "concept_erasure_results.csv")
+SRC = "concept_erasure_results.csv"
+add("CEBaseComet",         ce_base_comet,  fmt3(ce_base_comet),  SRC)
+add("CEEmbedComet",        ce_embed_comet, fmt3(ce_embed_comet), SRC)
+add("CEEmbedDComet",       ce_embed_comet - ce_base_comet,
+    latex_signed(ce_embed_comet - ce_base_comet, fmt3),          SRC)
+add("CEEmbedDCometAbs",    abs(ce_embed_comet - ce_base_comet),
+    fmt3(abs(ce_embed_comet - ce_base_comet)),                   SRC)
+add("CEFirstLayerComet",   ce_l1_comet,    fmt3(ce_l1_comet),    SRC)
+add("CEFirstLayerDComet",  ce_l1_comet - ce_base_comet,
+    latex_signed(ce_l1_comet - ce_base_comet, fmt3),             SRC)
+add("CESecondLayerComet",  ce_l2_comet,    fmt3(ce_l2_comet),    SRC)
+add("CESecondLayerDComet", ce_l2_comet - ce_base_comet,
+    latex_signed(ce_l2_comet - ce_base_comet, fmt3),             SRC)
+add("CEThirdLayerComet",   ce_l3_comet,    fmt3(ce_l3_comet),    SRC)
+add("CEThirdLayerDComet",  ce_l3_comet - ce_base_comet,
+    latex_signed(ce_l3_comet - ce_base_comet, fmt3),             SRC)
+add("CEFourthLayerComet",  ce_l4_comet,    fmt3(ce_l4_comet),    SRC)
+add("CEFourthLayerDComet", ce_l4_comet - ce_base_comet,
+    latex_signed(ce_l4_comet - ce_base_comet, fmt3),             SRC)
+add("CEFifthLayerComet",   ce_l5_comet,    fmt3(ce_l5_comet),    SRC)
+add("CEFifthLayerDComet",  ce_l5_comet - ce_base_comet,
+    latex_signed(ce_l5_comet - ce_base_comet, fmt3),             SRC)
+add("CELastLayerComet",    ce_l6_comet,    fmt3(ce_l6_comet),    SRC)
+add("CELastLayerDComet",   ce_l6_comet - ce_base_comet,
+    latex_signed(ce_l6_comet - ce_base_comet, fmt3),             SRC)
+add("CEAllComet",          ce_all_comet,   fmt3(ce_all_comet),   SRC)
+add("CEAllDComet",         ce_all_comet - ce_base_comet,
+    latex_signed(ce_all_comet - ce_base_comet, fmt3),            SRC)
+add("CEAllDCometAbs",      abs(ce_all_comet - ce_base_comet),
+    fmt3(abs(ce_all_comet - ce_base_comet)),                     SRC)
 
 
 # ── Concept erasure — NLLB-600M replication (concept_erasure_nllb.py) ─────────

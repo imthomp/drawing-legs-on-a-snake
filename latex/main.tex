@@ -340,7 +340,7 @@ Korean-excl$^\dagger$   & \CSKoExclMbertAcc{} & \CSKoExclXlmrAcc{} & \CSKoExclMb
 \label{tab:crossscript}
 \end{table}
 
-Table~\ref{tab:crossscript} and Figure~\ref{fig:combined}a show that radical structure is encoded at \CSMultMin--\CSMultMax$\times$ chance across all five partitions for both models. Two results stand out. First, the Japanese-exclusive and Korean-exclusive subsets---characters \textit{not} in the Chinese WMT19 top-3000---still show \CSJaExclMbertMult$\times$ and \CSKoExclMbertMult$\times$ chance accuracy respectively. This rules out the trivial explanation that the encoding is a side-effect of seeing these exact characters in Chinese text: the model generalizes Kangxi radical structure to characters it primarily encountered in non-Chinese multilingual contexts. The likely mechanism is that mBERT and XLM-R were trained on Japanese and Korean text (Wikipedia, CommonCrawl) containing kanji and Hanja that share Unicode code points---and thus the same visual-compositional properties---with Chinese characters; the radical structure is a property of the characters themselves, and the model acquires it from whatever language happens to use those code points. Second, Korean-all and Korean-exclusive show the strongest encoding (14$\times$ and 12$\times$ chance), suggesting that Korean Hanja characters---which share the Kangxi system but appear in a distinct linguistic context---may be especially cleanly separable by radical in the multilingual representation space. Scrambled-label controls remain near chance ($<$\CSMaxScr{}) throughout, ruling out class imbalance artifacts.
+Table~\ref{tab:crossscript} and Figure~\ref{fig:combined}a show that radical structure is encoded at \CSMultMin--\CSMultMax$\times$ chance across all five partitions for both models. Two results stand out. First, the Japanese-exclusive and Korean-exclusive subsets---characters \textit{not} in the Chinese WMT19 top-3000---still show \CSJaExclMbertMult$\times$ and \CSKoExclMbertMult$\times$ chance accuracy respectively. This rules out the trivial explanation that the encoding is a side-effect of seeing these exact characters in Chinese text: the model generalizes Kangxi radical structure to characters it primarily encountered in non-Chinese multilingual contexts. The likely mechanism is that mBERT and XLM-R were trained on Japanese and Korean text (Wikipedia, CommonCrawl) containing kanji and Hanja that share Unicode code points---and thus the same visual-compositional properties---with Chinese characters; the radical structure is a property of the characters themselves, and the model acquires it from whatever language happens to use those code points. Second, Korean-all and Korean-exclusive show the strongest encoding (\CSKoAllMbertMult$\times$ and \CSKoExclMbertMult$\times$ chance), suggesting that Korean Hanja characters---which share the Kangxi system but appear in a distinct linguistic context---may be especially cleanly separable by radical in the multilingual representation space. Scrambled-label controls remain near chance ($<$\CSMaxScr{}) throughout, ruling out class imbalance artifacts.
 
 \paragraph{Zero-shot Japanese MT.}
 If the radical encoding in multilingual encoders generalizes to Japanese kanji, then disrupting it via decomposition should hurt Japanese MT quality the same way it hurts Chinese---even zero-shot, with no fine-tuning. We test this using FLORES+ Japanese (jpn\_Jpan) $\to$ English (eng\_Latn) with NLLB-200-distilled-600M: baseline raw Japanese vs.\ radical-decomposed kanji (Kangxi radical strings applied to all characters in the CJK block). The result is a direct replication: COMET drops from \JaZeroBaseComet{} (baseline) to \JaZeroRadComet{} (radicals), a $\Delta$COMET of \JaZeroRadDComet{}. BLEU similarly drops from \JaZeroBaseBleu{} to \JaZeroRadBleu{}. The same mechanism operates across a typologically distinct language---the encoder's disruption by unfamiliar radical token sequences is not specific to Chinese-trained fine-tuning.
@@ -504,15 +504,15 @@ Table~\ref{tab:causal_full} reports COMET for every individual encoder layer era
 \toprule
 \textbf{Erasure condition} & \textbf{COMET} & \textbf{$\Delta$COMET} \\
 \midrule
-Baseline                & 0.848 & --- \\
-Erase embed (layer 0)   & 0.196 & $-$0.652 \\
-Erase layer 1           & 0.823 & $-$0.025 \\
-Erase layer 2           & 0.820 & $-$0.028 \\
-Erase layer 3           & 0.807 & $-$0.041 \\
-Erase layer 4           & 0.767 & $-$0.081 \\
-Erase layer 5           & 0.718 & $-$0.130 \\
-Erase layer 6           & 0.491 & $-$0.357 \\
-Erase all layers        & 0.164 & $-$0.684 \\
+Baseline                & \CEBaseComet{}        & ---                    \\
+Erase embed (layer 0)   & \CEEmbedComet{}       & \CEEmbedDComet{}       \\
+Erase layer 1           & \CEFirstLayerComet{}  & \CEFirstLayerDComet{}  \\
+Erase layer 2           & \CESecondLayerComet{} & \CESecondLayerDComet{} \\
+Erase layer 3           & \CEThirdLayerComet{}  & \CEThirdLayerDComet{}  \\
+Erase layer 4           & \CEFourthLayerComet{} & \CEFourthLayerDComet{} \\
+Erase layer 5           & \CEFifthLayerComet{}  & \CEFifthLayerDComet{}  \\
+Erase layer 6           & \CELastLayerComet{}   & \CELastLayerDComet{}   \\
+Erase all layers        & \CEAllComet{}         & \CEAllDComet{}         \\
 \bottomrule
 \end{tabular}
 \caption{Full layer-by-layer concept erasure results (opus-mt, 500 WMT19 test sentences). Layer~0 = embedding layer; layers~1--6 = transformer encoder layers.}

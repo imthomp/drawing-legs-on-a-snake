@@ -709,10 +709,35 @@
     "raw": 9,
     "source": "probing/crossscript_probe_results.csv"
   },
+  "ConfTopPairN": {
+    "display": "25",
+    "raw": 25.0,
+    "source": "probing/probe_top_confusions.csv"
+  },
   "DiscNllbSpKDComet": {
     "display": "$-$0.006",
     "raw": -0.0062,
     "source": "pooled_bootstrap.csv"
+  },
+  "DriftRadicalN": {
+    "display": "0",
+    "raw": 0.0,
+    "source": "probing/probe_drift_results.csv"
+  },
+  "DriftSemanticN": {
+    "display": "17",
+    "raw": 17.0,
+    "source": "probing/probe_drift_results.csv"
+  },
+  "DriftSemanticPct": {
+    "display": "100\\%",
+    "raw": 100.0,
+    "source": "probing/probe_drift_results.csv"
+  },
+  "DriftTotal": {
+    "display": "17",
+    "raw": 17.0,
+    "source": "probing/probe_drift_results.csv"
   },
   "FreqCtrlNllbDelta": {
     "display": "10.8\\%pp",

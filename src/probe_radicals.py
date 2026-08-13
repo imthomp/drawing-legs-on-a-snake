@@ -6,7 +6,7 @@ Approach:
   2. For each model (no fine-tuning), encode individual Chinese characters
   3. Extract encoder hidden state for each character
   4. Train linear probe (logistic regression) to predict radical
-  5. Compare accuracy to chance (1/214 ≈ 0.47%) and scrambled-label control
+  5. Compare accuracy to chance (1/204 ≈ 0.49%) and scrambled-label control
 
 Positive result: accuracy >> chance → model already encodes radical structure,
 explaining why explicit decomposition at fine-tuning time disrupts a working encoding.

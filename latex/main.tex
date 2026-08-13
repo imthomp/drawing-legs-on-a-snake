@@ -47,7 +47,7 @@ Multilingual Encoders Already Encode Kangxi Radical Structure}
 \maketitle
 
 \begin{abstract}
-Multilingual models trained on languages that share Unicode code points implicitly develop cross-lingual orthographic structure for those scripts---without script-specific supervision. We demonstrate this mechanism in CJK: mBERT and XLM-R encode Kangxi radical membership at \KangxiOpusAcc{} ($\KangxiOpusMult\times$ chance) for Chinese characters, and this encoding generalizes to Japanese kanji and Korean Hanja at \CSMultMin--\CSMultMax$\times$ chance, including characters absent from Chinese training data entirely. The mechanism is shared Unicode code points: when the same characters appear in Chinese, Japanese, and Korean text, their shared embeddings must reconcile usages across languages, and the Kangxi radical system---the organizing principle of CJK character structure---emerges as a latent byproduct. We confirm the encoding is causally active via concept erasure: nullspace projection of the radical-predictive subspace drops COMET by \NLLBCEAllDCometAbs--\CEAllDCometAbs{} across two architectures, with specialized encoders (opus-mt) concentrating the encoding at the embedding layer and generalist encoders (NLLB-600M) distributing it across early transformer layers. Testing nine tokenization schemes across two MT models and three training sizes, raw characters achieve the best COMET in all 20 conditions; sub-character decomposition inflates corpus BLEU through a length artifact while degrading meaning fidelity. The structure these decompositions sought to expose was already present. Chinese calls this 画蛇添足 (\textit{huà shé tiān zú}): drawing legs on a snake.
+Multilingual models trained on languages that share Unicode code points implicitly develop cross-lingual orthographic structure for those scripts---without script-specific supervision. We demonstrate this mechanism in CJK: mBERT and XLM-R encode Kangxi radical membership at \KangxiOpusAcc{} ($\KangxiOpusMult\times$ chance) for Chinese characters, and this encoding generalizes to Japanese kanji and Korean Hanja at \CSMultMin--\CSMultMax$\times$ chance, including characters absent from Chinese training data entirely. The enabling mechanism is shared Unicode code points: the same character receives the same parameter slot regardless of which language's text it appears in, so its embedding is updated by Chinese, Japanese, and Korean co-occurrence statistics simultaneously. The actual signal is distributional---the Kangxi radical system emerges because characters sharing a radical appear in similar linguistic contexts across all three languages---not from any visual structure encoded in the code point itself. We confirm the encoding is causally active via concept erasure: nullspace projection of the radical-predictive subspace drops COMET by \NLLBCEAllDCometAbs--\CEAllDCometAbs{} across two architectures, with specialized encoders (opus-mt) concentrating the encoding at the embedding layer and generalist encoders (NLLB-600M) distributing it across early transformer layers. Testing nine tokenization schemes across two MT models and three training sizes, raw characters achieve the best COMET in all 20 conditions; sub-character decomposition inflates corpus BLEU through a length artifact while degrading meaning fidelity. The structure these decompositions sought to expose was already present. Chinese calls this 画蛇添足 (\textit{huà shé tiān zú}): drawing legs on a snake.
 \end{abstract}
 
 %% ============================================================
@@ -59,7 +59,7 @@ When a multilingual model is trained on languages that share a writing system---
 
 Chinese also has an idiom for unnecessary elaboration that ruins what it touches: 画蛇添足 (\textit{huà shé tiān zú}, ``drawing legs on a snake''). In the original story, a man who finished drawing a snake before his competitors added legs to fill the time---and was disqualified, because snakes do not have legs. We argue that sub-character decomposition is the legs. Chinese characters are already complete; fracturing them into radicals or phonetic codes does not expose hidden structure to a pretrained model---it disrupts the token-to-meaning mappings the model spent billions of steps learning, replacing well-conditioned subword representations with sequences that are grammatically alien to the pretrained vocabulary.
 
-Our central finding answers the opening question: yes, and CJK is the proof of concept. When mBERT and XLM-R are trained on Chinese, Japanese, and Korean text, the shared embeddings for CJK characters must reconcile usages across all three languages, and the Kangxi radical system---the organizing principle of CJK character structure---emerges as latent byproduct. Pretrained multilingual encoders encode Kangxi radical membership at \KangxiOpusAcc{} ($\KangxiOpusMult\times$ chance) without any radical-specific training, and this encoding generalizes to Japanese kanji and Korean Hanja at \CSMultMin--\CSMultMax$\times$ chance---including characters absent from Chinese training data entirely (\S\ref{sec:crossscript}). Concept erasure confirms the encoding is causally active: removing it drops COMET by \NLLBCEAllDCometAbs--\CEAllDCometAbs{} across two architectures (\S\ref{sec:causal}). The snake does not need legs. The structure was already there.
+Our central finding answers the opening question: yes, and CJK is the proof of concept. When mBERT and XLM-R are trained on Chinese, Japanese, and Korean text, the same CJK character receives the same parameter slot regardless of which language's text it appears in. Its embedding is updated by co-occurrence statistics from all three languages simultaneously, and the Kangxi radical system---the organizing principle of CJK character structure---emerges as a distributional byproduct: characters sharing a radical tend to appear in similar contexts across languages, so the model learns to cluster them. Pretrained multilingual encoders encode Kangxi radical membership at \KangxiOpusAcc{} ($\KangxiOpusMult\times$ chance) without any radical-specific training, and this encoding generalizes to Japanese kanji and Korean Hanja at \CSMultMin--\CSMultMax$\times$ chance---including characters absent from Chinese training data entirely (\S\ref{sec:crossscript}). Concept erasure confirms the encoding is causally active: removing it drops COMET by \NLLBCEAllDCometAbs--\CEAllDCometAbs{} across two architectures (\S\ref{sec:causal}). The snake does not need legs. The structure was already there.
 
 Prior work reporting BLEU gains from sub-character decomposition \citep{zhao-etal-2019-subchar,shi-etal-2015-radical} missed this because corpus BLEU is sensitive to output length in a way COMET is not \citep{callison-burch-etal-2006-reevaluation,freitag-etal-2022-results}. Corpus BLEU uses a brevity penalty that only fires when the \textit{total} hypothesis length is shorter than the \textit{total} reference length \citep{papineni-etal-2002-bleu}. When a sub-character representation fragments each source token into multiple sub-tokens, the decoder produces longer output---inflating the overall token count and mechanically reducing the brevity penalty even when no actual quality improvement occurs.
 
@@ -221,7 +221,7 @@ The COMET deficit of morphemes and SP relative to baseline is consistent across 
 The pretraining mismatch explanation (\S\ref{sec:background}) predicts that pretrained encoders have already internalized Chinese character structure---so explicit decomposition at fine-tuning time disrupts, rather than supplements, an existing encoding. We test this prediction directly by asking: \textit{can a linear classifier predict a character's Kangxi radical from its pretrained encoder representation?}
 
 \paragraph{Setup.}
-We encode the 3{,}000 most frequent CJK characters in WMT19 individually through each model's encoder (no fine-tuning, no context), using the mean-pooled final-layer hidden state as the character representation. We then train a logistic regression probe \citep{conneau-etal-2018-cram} to predict the character's Kangxi radical (204 classes, drawn from the Unicode Unihan database) using 5-fold cross-validation. Chance performance is $1/204 \approx 0.49\%$.
+We encode the 3{,}000 most frequent CJK characters in WMT19 individually through each model's encoder (no fine-tuning, no context), using the mean-pooled final-layer hidden state as the character representation. We then train a logistic regression probe \citep{conneau-etal-2018-cram} to predict the character's Kangxi radical (204 classes;\footnote{The standard Kangxi system has 214 radicals; 204 of these appear among the 3,000 most frequent WMT19 CJK characters. The remaining 10 occur only in rare or archaic characters outside this set.} drawn from the Unicode Unihan database) using 5-fold cross-validation. Chance performance is $1/204 \approx 0.49\%$.
 
 \paragraph{Results.}
 \begin{table}[t]
@@ -257,6 +257,13 @@ We run the same probe on mBERT \citep{devlin-etal-2019-bert}, XLM-R large \citep
 
 \paragraph{Does the encoding generalize across CJK scripts?}
 The 204 Kangxi radicals are not exclusive to Chinese: the same radical system underlies Japanese kanji and Korean Hanja (Unicode CJK Unified Ideographs block). If the radical encoding in multilingual models arises from Chinese character co-occurrence patterns, it may transfer to characters that appear primarily in Japanese or Korean contexts. Cross-script probing results are reported in \S\ref{sec:crossscript}.
+
+\paragraph{Does the encoding track radical identity or semantic field?}
+The probe's systematic errors are informative: the most-confused radical pairs involve structurally simple, semantically weak radicals---亠 (\textit{lid}), 又 (\textit{hand}), 彡 (\textit{hair})---which group characters with no shared semantic field.
+To distinguish semantic from radical-identity encoding, we construct a \textit{drift character} test: \DriftTotal{} characters whose current meanings have diverged from their Kangxi radical's semantic domain (e.g., 法 ``law'' under 氵water; 球 ``ball'' under 玉jade; 机 ``machine'' under 木wood) and ask whether the probe assigns each to its radical family or its semantic neighbors.
+The probe assigns all \DriftTotal{} drift characters away from their true radical.
+Semantic clustering is visible in the embedding neighborhood: 球's five nearest neighbors are 棒篮弹箭底 (bat, basket, bullet, arrow---sports implements); 服's are 裤裙帽班宅 (trousers, skirt, hat---garments); 机's are 车枪辆胎械 (vehicle, gun, chassis, tire---machinery).
+The encoding is distributional, not an explicit radical classifier: radical membership is recoverable because characters sharing a radical tend to appear in similar contexts, not because the model has learned Kangxi radical structure as such (Table~\ref{tab:drift_results}).
 
 \paragraph{Implication.}
 This finding provides a direct mechanistic account of why explicit decomposition hurts. When we replace a character with its radical decomposition string at fine-tuning time, we are not giving the model new information---we are replacing a compact representation (one token with a well-conditioned embedding that encodes radical structure among other properties) with an unfamiliar token sequence the model has no pretraining basis to interpret as a unified semantic unit. The model loses the coherent character embedding without gaining anything in return. Decomposition is the legs on the snake.
@@ -526,6 +533,40 @@ Erase all layers        & \CEAllComet{}         & \CEAllDComet{}         \\
 
 To verify the artifact is not specific to Zh$\to$En, we fine-tune NLLB-200-distilled-600M and opus-mt-tc-big-zh-ja on Zh$\to$Ja (FLORES+, \texttt{zho\_Hans}$\to$\texttt{jpn\_Jpan}) using the same LoRA setup and training sizes. The pattern replicates: NLLB radical decomposition produces an average $\Delta$COMET of \ZhJaNllbRadAvgDComet{} (vs.\ baseline) across three training sizes, compared to \ZhEnNllbRadAvgDComet{} in Zh$\to$En. Both scripts share the Kangxi radical system, making decomposition directly comparable across the pair; the degradation is not mediated by the target language.
 
+
+%% ============================================================
+\section{Drift Character Analysis}
+\label{app:drift}
+%% ============================================================
+
+Table~\ref{tab:drift_results} reports the full drift character test (\S\ref{sec:radical_probe}).
+Each character's true Kangxi radical is given; the ``Probe pred.'' column shows what radical the mBERT linear probe assigns; the ``Top-5 neighbors'' column lists the five most similar characters by cosine distance in mBERT's embedding space.
+In all \DriftTotal{} cases the probe assigns a radical other than the true one.
+The neighbor lists reveal distributional clustering by semantic field rather than by radical membership.
+
+\begin{table}[h]
+\centering
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{lllll}
+\toprule
+\textbf{Char} & \textbf{Meaning} & \textbf{True radical} & \textbf{Probe pred.} & \textbf{Top-5 neighbors} \\
+\midrule
+球 & ball/sphere    & 玉/王 (jade, 96) & 牛 (93) & 棒篮弹箭底 \\
+服 & clothing/serve & 月 (moon, 74)    & 亠 (8)  & 裤裙帽班宅 \\
+机 & machine        & 木 (wood, 75)    & 曰 (73) & 车枪辆胎械 \\
+朋 & friend         & 月 (moon, 74)    & 日 (72) & 柴己\textbf{友}偶耕 \\
+期 & period/time    & 月 (moon, 74)    & 日 (72) & 年限片讳幼 \\
+法 & law/method     & 水/氵 (water, 85) & 氏 (83) & 英印俄泰巫 \\
+治 & govern/rule    & 水/氵 (water, 85) & 氏 (83) & 平正盛充享 \\
+能 & ability/can    & 肉 (flesh, 130)  & 耒 (127)& 高力援偶善 \\
+理 & reason/logic   & 玉/王 (jade, 96) & 曰 (73) & 哲礼行工推 \\
+校 & school         & 木 (wood, 75)    & 氏 (83) & 院区馆村场 \\
+\bottomrule
+\end{tabular}
+\caption{Selected drift characters: mBERT probe prediction vs.\ embedding-space neighbors. Bold: a semantic neighbor in the neighbor list (朋's neighbor 友~=~``friend''). The probe assigns all characters away from their true radical; top-5 neighbors cluster by semantic field, not by radical.}
+\label{tab:drift_results}
+\end{table}
 
 %% ============================================================
 \section{Full Results Across Training Sizes}

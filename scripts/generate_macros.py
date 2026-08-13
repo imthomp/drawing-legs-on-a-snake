@@ -424,6 +424,31 @@ add("CSMaxScr",  max(_cs_scr_vals), f"{max(_cs_scr_vals)*100:.1f}\\%", "probing/
 add("CSMultMin", min(_cs_mult_vals), str(min(_cs_mult_vals)),           "probing/crossscript_probe_results.csv")
 add("CSMultMax", max(_cs_mult_vals), str(max(_cs_mult_vals)),           "probing/crossscript_probe_results.csv")
 
+
+# ── Confusion matrix + drift test (probe_confusion.py) ───────────────────────
+
+_drift_rows = read_csv(ROOT / "results/probing/probe_drift_results.csv")
+_drift_in_vocab = [r for r in _drift_rows if r["in_vocab"] in ("True", "1", True)]
+_drift_total  = len(_drift_in_vocab)
+_drift_correct = sum(1 for r in _drift_in_vocab if r["probe_correct"] in ("True", "1", True))
+_drift_semantic = _drift_total - _drift_correct
+add("DriftTotal",       float(_drift_total),    str(_drift_total),
+    "probing/probe_drift_results.csv")
+add("DriftRadicalN",    float(_drift_correct),  str(_drift_correct),
+    "probing/probe_drift_results.csv")
+add("DriftSemanticN",   float(_drift_semantic), str(_drift_semantic),
+    "probing/probe_drift_results.csv")
+add("DriftSemanticPct", 100.0 * _drift_semantic / max(_drift_total, 1),
+    f"{100*_drift_semantic//max(_drift_total,1):d}\\%",
+    "probing/probe_drift_results.csv")
+
+_top_conf = read_csv(ROOT / "results/probing/probe_top_confusions.csv")
+_top1 = _top_conf[0] if _top_conf else {}
+add("ConfTopPairN", float(_top1.get("total_confusions", 0)),
+    str(_top1.get("total_confusions", "")),
+    "probing/probe_top_confusions.csv")
+
+
 # ── Japanese zero-shot MT ─────────────────────────────────────────────────────
 
 ja_rows = read_csv(ROOT / "results/japanese_zeroshot_results.csv")

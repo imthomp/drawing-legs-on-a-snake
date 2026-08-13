@@ -435,6 +435,14 @@ Radical decomposition degrades 100\% of opus-mt sentences (mean $\Delta$COMET $=
 \paragraph{Why does the baseline win?}
 Concept erasure (\S\ref{sec:causal}) establishes the mechanism: radical-correlated dimensions encode character \textit{identity} in embedding space, so decomposition destroys rather than supplements the existing encoding. Full fine-tuning corroborates: NLLB-600M baseline COMET (0.839) remains far above radicals (0.470) at $n=1000$.
 
+\paragraph{Why does radical encoding differ by architecture depth?}
+The layer-wise probe (Figure~\ref{fig:probe_layers}a) shows that opus-mt front-loads radical encoding at the embedding layer, while NLLB-600M distributes it across early transformer blocks.
+This depth gradient follows from the unconditional vs.\ conditional expected value of radical features under each training regime.
+In opus-mt (Chinese$\leftrightarrow$English only), every Chinese character token is always task-relevant; radical features carry high unconditional expected value and are absorbed into the embedding before any context is processed.
+In NLLB-600M (200 languages), Chinese tokens are a small fraction of training; radical features carry low unconditional expected value but high conditional expected value once Chinese context is identified---so the model must first establish language context at lower transformer layers, then exploit radical structure at higher ones.
+This predicts a generalizable principle: any specialized bilingual encoder trained heavily on a CJK language should front-load radical encoding; any massively multilingual encoder should distribute it across depth.
+The concept erasure profile (Figure~\ref{fig:combined}b) directly tests this prediction: opus-mt's COMET drops by \CEEmbedDComet{} from embedding erasure alone, while NLLB's drop accumulates gradually across layers 0--6.
+
 \paragraph{Practitioner implications.}
 For low-resource CJK MT with pretrained multilingual models: use raw characters. The same advice extends to Japanese kanji and Korean Hanja: multilingual models have implicitly acquired the Kangxi system through Chinese exposure (\S\ref{sec:crossscript}), so decomposing kanji before a multilingual encoder-decoder will likely cause the same disruption. LLM judges corroborate COMET \citep{dubey-etal-2024-llama3,ustun-etal-2024-aya,qwen-team-2025-qwen25}; see Appendix~\ref{app:llm_judge}.
 

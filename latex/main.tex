@@ -265,6 +265,17 @@ The probe assigns all \DriftTotal{} drift characters away from their true radica
 Semantic clustering is visible in the embedding neighborhood: 球's five nearest neighbors are 棒篮弹箭底 (bat, basket, bullet, arrow---sports implements); 服's are 裤裙帽班宅 (trousers, skirt, hat---garments); 机's are 车枪辆胎械 (vehicle, gun, chassis, tire---machinery).
 The encoding is distributional, not an explicit radical classifier: radical membership is recoverable because characters sharing a radical tend to appear in similar contexts, not because the model has learned Kangxi radical structure as such (Table~\ref{tab:drift_results}).
 
+\paragraph{Can phonological structure explain the above-chance phonetic probe?}
+Kangxi radicals encode semantics; phonetic components (e.g., 青 in 請/清/情, which share Mandarin rhyme but not meaning) encode phonology.
+If mBERT encodes phonetic component co-membership above chance, it would suggest visual glyph structure is somehow captured from text-only input.
+We run the three-condition design: (1) positive control---semantic radical probe on the \PhoneticN{} characters with both radical and phonetic-series labels (\PhoneticNSeries{} effective phonetic series after filtering); (2) scrambled phonetic labels; (3) phonetic series co-membership.
+Condition~1 replicates at \PhoneticSemCtrlMult$\times$ effective chance, confirming the probe design.
+Condition~2 (scrambled) is at \PhoneticScrMult$\times$ chance---near chance, as expected.
+Condition~3 (phonetic series) is at \PhoneticMult$\times$ chance---above chance but far weaker than the semantic radical ($\PhoneticSemCtrlMult\times$).
+The most parsimonious explanation is pronunciation-driven distributional clustering: characters sharing a phonetic component often share Mandarin pronunciation (homophones or near-homophones), and co-pronounced characters appear in similar textual contexts.
+The phonetic probe recovers this phonological neighborhood signal, not visual radical structure.
+This result is additional evidence that the encoding is distributional throughout.
+
 \paragraph{Implication.}
 This finding provides a direct mechanistic account of why explicit decomposition hurts. When we replace a character with its radical decomposition string at fine-tuning time, we are not giving the model new information---we are replacing a compact representation (one token with a well-conditioned embedding that encodes radical structure among other properties) with an unfamiliar token sequence the model has no pretraining basis to interpret as a unified semantic unit. The model loses the coherent character embedding without gaining anything in return. Decomposition is the legs on the snake.
 

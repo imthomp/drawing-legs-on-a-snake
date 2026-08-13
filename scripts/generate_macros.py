@@ -449,6 +449,37 @@ add("ConfTopPairN", float(_top1.get("total_confusions", 0)),
     "probing/probe_top_confusions.csv")
 
 
+# ── Phonetic radical probe (probe_phonetic_radical.py) ───────────────────────
+
+_phono_rows = read_csv(ROOT / "results/probing/probe_phonetic_results.csv")
+_phono = {r["condition"]: r for r in _phono_rows}
+
+def _get_phono(cond):
+    r = _phono.get(cond, {})
+    return float(r.get("probe_acc", "nan")), float(r.get("times_chance", "nan")), int(float(r.get("n_classes", 0)))
+
+_p_sem_acc, _p_sem_mult, _p_sem_n   = _get_phono("semantic_radical_control")
+_p_scr_acc, _p_scr_mult, _p_scr_n   = _get_phono("phonetic_scrambled")
+_p_acc,     _p_mult,     _p_n        = _get_phono("phonetic_series")
+
+_phono_n_chars = int(float(_phono.get("phonetic_series", {}).get("n_chars", 0)))
+
+add("PhoneticN",          float(_phono_n_chars), str(_phono_n_chars),
+    "probing/probe_phonetic_results.csv")
+add("PhoneticNSeries",    float(_p_n),  str(_p_n),
+    "probing/probe_phonetic_results.csv")
+add("PhoneticSemCtrlAcc", _p_sem_acc,   f"{_p_sem_acc*100:.1f}\\%",
+    "probing/probe_phonetic_results.csv")
+add("PhoneticSemCtrlMult", _p_sem_mult, f"{_p_sem_mult:.1f}",
+    "probing/probe_phonetic_results.csv")
+add("PhoneticScrMult",    _p_scr_mult,  f"{_p_scr_mult:.1f}",
+    "probing/probe_phonetic_results.csv")
+add("PhoneticAcc",        _p_acc,       f"{_p_acc*100:.1f}\\%",
+    "probing/probe_phonetic_results.csv")
+add("PhoneticMult",       _p_mult,      f"{_p_mult:.1f}",
+    "probing/probe_phonetic_results.csv")
+
+
 # ── Japanese zero-shot MT ─────────────────────────────────────────────────────
 
 ja_rows = read_csv(ROOT / "results/japanese_zeroshot_results.csv")

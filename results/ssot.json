@@ -1411,6 +1411,41 @@
     "raw": 5,
     "source": "manual"
   },
+  "PhoneticAcc": {
+    "display": "2.7\\%",
+    "raw": 0.0269,
+    "source": "probing/probe_phonetic_results.csv"
+  },
+  "PhoneticMult": {
+    "display": "3.9",
+    "raw": 3.9,
+    "source": "probing/probe_phonetic_results.csv"
+  },
+  "PhoneticN": {
+    "display": "2640",
+    "raw": 2640.0,
+    "source": "probing/probe_phonetic_results.csv"
+  },
+  "PhoneticNSeries": {
+    "display": "145",
+    "raw": 145.0,
+    "source": "probing/probe_phonetic_results.csv"
+  },
+  "PhoneticScrMult": {
+    "display": "0.9",
+    "raw": 0.9,
+    "source": "probing/probe_phonetic_results.csv"
+  },
+  "PhoneticSemCtrlAcc": {
+    "display": "20.8\\%",
+    "raw": 0.2078,
+    "source": "probing/probe_phonetic_results.csv"
+  },
+  "PhoneticSemCtrlMult": {
+    "display": "22.2",
+    "raw": 22.2,
+    "source": "probing/probe_phonetic_results.csv"
+  },
   "ProbeMajFreq": {
     "display": "0.333",
     "raw": 0.3333,

@@ -68,7 +68,7 @@ In this paper, we conduct a controlled study of sub-character Chinese MT represe
 \begin{enumerate}
 \item \textbf{Shared-code-point mechanism for cross-lingual orthographic structure.} Multilingual encoders acquire implicit structure for writing systems shared across Unicode code points. In CJK, mBERT and XLM-R encode Kangxi radical membership at $\KangxiOpusMult\times$ chance for Chinese characters and generalize to Japanese kanji (\CSJaAllMbertMult$\times$ chance) and Korean Hanja (\CSKoAllMbertMult$\times$ chance)---including characters not in Chinese training data (\CSJaExclMbertMult$\times$ and \CSKoExclMbertMult$\times$ chance; \S\ref{sec:crossscript}). Zero-shot Japanese MT with NLLB-200 replicates the mechanism: radical decomposition of kanji drops COMET by \JaZeroRadDCometAbs{} (\JaZeroBaseComet{} $\to$ \JaZeroRadComet{}), showing the same encoding operates cross-lingually. The implication extends beyond CJK: any Unicode block spanning multiple languages (Arabic, Devanagari) is a candidate for analogous latent structure.
 \item \textbf{Causal evidence that the encoding is used.} Concept erasure confirms the causal claim across two architectures. In opus-mt (6-layer, Chinese-specialized), erasing the \textit{embedding layer alone} drops COMET by \CEEmbedDCometAbs{} (\CEBaseComet{} $\to$ \CEEmbedComet{})---nearly as severe as full erasure---showing radical structure is encoded at the token level. In NLLB-600M (12-layer, 200-language), full erasure produces a comparable \NLLBCEAllDCometAbs{} drop, but damage accumulates across layers~2--6, consistent with a shared multilingual embedding space (\S\ref{sec:causal}). Specialized encoders front-load the encoding; generalist encoders build it up through early layers---but both causally rely on it.
-\item \textbf{BLEU artifact and encoder degradation.} Corpus BLEU inflates for any representation increasing token count via the brevity penalty, while COMET ranks the raw-character baseline first across all 20 model$\times$size conditions (\S\ref{sec:results}). Probing fine-tuned encoder states shows that radical decomposition destroys both frequency-bin and POS encodings; morpheme segmentation preserves syntax but misaligns with pretrained subword boundaries (\S\ref{sec:probing}).
+\item \textbf{BLEU artifact and encoder degradation.} Corpus BLEU inflates for any representation increasing token count via the brevity penalty, while COMET ranks the raw-character baseline first across all 20 model$\times$size conditions (\S\ref{sec:results}). Probing fine-tuned encoder states shows that radical decomposition destroys both frequency-bin and POS encodings; morpheme segmentation preserves syntax but misaligns with pretrained subword boundaries (Appendix~\ref{app:probing}).
 \item \textbf{Input-level irreversibility.} Activation patching (broadcasting baseline encoder states into radical-decomposed inputs) does not recover translation quality at any layer (COMET \APPatchMin--\APPatchMax; \S\ref{sec:causal}). The damage from decomposition cannot be repaired at the representation level after the fact---it must be prevented at the input level, ruling out the possibility that the encoder could compensate given the right internal state. Code for all experiments is released as a reusable toolkit for probing implicit structure in multilingual encoders.
 \end{enumerate}
 
@@ -87,7 +87,7 @@ A critical result from \citet{cherry-foster-2018-revisiting} and, most explicitl
 \citet{callison-burch-etal-2006-reevaluation} showed that BLEU improvements do not always align with human judgments. \citet{freitag-etal-2022-results} demonstrated at WMT22 that COMET and other neural metrics correlate significantly better with human evaluation than BLEU. The specific length-based inflation mechanism we document was noted in passing by \citet{post-2018-call} and \citet{kocmi-etal-2021-ship}; our contribution is a systematic demonstration of its effect on sub-character MT representations and a mechanistic account of why the inflation occurs.
 
 \paragraph{Pretraining mismatch.}
-Multilingual pretrained models like NLLB \citep{costa-jussa-etal-2022-no} and opus-mt \citep{tiedemann-thottingal-2020-opus} are trained on subword vocabularies via BPE or SentencePiece. Supplying radical-decomposed characters at fine-tuning time creates a distribution shift: the model's pretrained representations for individual radicals bear no relationship to its representations for whole-character subwords. This is the most parsimonious explanation for the COMET degradation we observe, confirmed by both our probing experiments (\S\ref{sec:probing}) and gloss injection results (Appendix~\ref{app:gloss}). It also explains why prior gains were found in train-from-scratch settings \citep{cao-etal-2018-cw2vec,zhao-etal-2019-subchar}---where no pretrained representations exist to disrupt---but do not replicate under fine-tuning. \citet{ma-etal-2023-subchar-tacl} extend this line of work to sub-character \textit{tokenization} for Chinese PLMs and report downstream task improvements; the key distinction from our setting is that their models are adapted from the pretraining stage with sub-character vocabulary, whereas we study LoRA fine-tuning of models pretrained on character-level subwords.
+Multilingual pretrained models like NLLB \citep{costa-jussa-etal-2022-no} and opus-mt \citep{tiedemann-thottingal-2020-opus} are trained on subword vocabularies via BPE or SentencePiece. Supplying radical-decomposed characters at fine-tuning time creates a distribution shift: the model's pretrained representations for individual radicals bear no relationship to its representations for whole-character subwords. This is the most parsimonious explanation for the COMET degradation we observe, confirmed by both our probing experiments (Appendix~\ref{app:probing}) and gloss injection results (Appendix~\ref{app:gloss}). It also explains why prior gains were found in train-from-scratch settings \citep{cao-etal-2018-cw2vec,zhao-etal-2019-subchar}---where no pretrained representations exist to disrupt---but do not replicate under fine-tuning. \citet{ma-etal-2023-subchar-tacl} extend this line of work to sub-character \textit{tokenization} for Chinese PLMs and report downstream task improvements; the key distinction from our setting is that their models are adapted from the pretraining stage with sub-character vocabulary, whereas we study LoRA fine-tuning of models pretrained on character-level subwords.
 
 \paragraph{What pretrained models know about Chinese characters.}
 Recent work has begun probing what large multilingual models implicitly learn about Chinese orthographic structure. \citet{li-etal-2025-visual-chinese} benchmark GPT-4, Gemini, and Qwen on radical recognition via prompting and find that text-only LLMs exhibit partial implicit radical knowledge. Unlike behavioral benchmarking that asks models to name or identify radicals via prompting, we probe encoder hidden states directly and confirm that the encoding is causally active in translation---demonstrating that radical structure is mechanistically involved in the model's predictions, not merely recoverable from its outputs. Concurrently, \citet{thompson-etal-2026-nllb-probing} probe NLLB-200's encoder for cross-lingual conceptual alignment using the same linear probing methodology we employ; our work is a natural complement, examining orthographic rather than semantic structure in the same model family.
@@ -240,7 +240,7 @@ NLLB-600M  & \KangxiNllbAcc    & \KangxiChance & $\KangxiNllbMult\times$  & \Kan
 \label{tab:radical_probe}
 \end{table}
 
-Both models predict radical membership at $\approx$\KangxiOpusAcc{}---$\KangxiOpusMult\times$ above chance (Table~\ref{tab:radical_probe}). We report multiples of chance rather than raw accuracy because the 204 Kangxi radical classes are highly imbalanced (the most common radicals account for hundreds of characters; the rarest appear fewer than five times in 3,000), making raw accuracy dominated by the majority class. The scrambled-label control confirms this is not an artifact of class imbalance. The structure emerges implicitly from exposure to Chinese text: character co-occurrence patterns, word boundaries, and semantic relationships all carry correlated information about radical membership.
+Both models predict radical membership at \KangxiOpusAcc{}---\KangxiOpusMult$\times$ above chance (Table~\ref{tab:radical_probe}). We report chance multiples because the 204 classes are highly imbalanced; the scrambled-label control rules out class-imbalance artifacts.
 
 \begin{figure}[t]
 \centering
@@ -253,91 +253,27 @@ Both models predict radical membership at $\approx$\KangxiOpusAcc{}---$\KangxiOp
 A frequency-only probe (single log-frequency feature) achieves \FreqCtrlOpusFreqAcc{} (\FreqCtrlOpusFreqMult$\times$ chance)---well below the full probe's \FreqCtrlOpusFullAcc{}---and results hold across all frequency quintiles (Figure~\ref{fig:probe_layers}b).
 
 \paragraph{Is the finding specific to MT models?}
-We run the same probe on mBERT \citep{devlin-etal-2019-bert}, XLM-R large \citep{conneau-etal-2020-xlmr}, and mDeBERTa-v3-base \citep{he-etal-2023-debertav3}---three general-purpose multilingual encoders with no translation objective, spanning three distinct pretraining architectures. All three encode radical structure far above chance: \GenMbertAcc{} ($\GenMbertMult\times$), \GenXlmrAcc{} ($\GenXlmrMult\times$), \GenMdebertaAcc{} ($\GenMdebertaMult\times$); scrambled controls remain near chance (Figure~\ref{fig:probe_layers}c). Convergence across architectures confirms radical encoding is a robust property of multilingual pretraining, not an idiosyncrasy of any one model family. Monolingual English encoders (e.g., RoBERTa-base) map all CJK characters to \texttt{[UNK]}, yielding chance accuracy by construction---confirming that CJK training exposure, not merely scale, is required.
+mBERT, XLM-R-L, and mDeBERTa-v3-base encode radical structure far above chance (\GenMbertAcc{}, \GenXlmrAcc{}, \GenMdebertaAcc{}; Figure~\ref{fig:probe_layers}c), confirming it is a robust property of multilingual pretraining. Monolingual English encoders (e.g., RoBERTa-base) map all CJK to \texttt{[UNK]}, giving chance accuracy: CJK exposure, not scale, is required.
 
 \paragraph{Does the encoding generalize across CJK scripts?}
-The 204 Kangxi radicals are not exclusive to Chinese: the same radical system underlies Japanese kanji and Korean Hanja (Unicode CJK Unified Ideographs block). If the radical encoding in multilingual models arises from Chinese character co-occurrence patterns, it may transfer to characters that appear primarily in Japanese or Korean contexts. Cross-script probing results are reported in \S\ref{sec:crossscript}.
+Yes---cross-script results in \S\ref{sec:crossscript}.
 
 \paragraph{Does the encoding track radical identity or semantic field?}
-The probe's systematic errors are informative: the most-confused radical pairs involve structurally simple, semantically weak radicals---亠 (\textit{lid}), 又 (\textit{hand}), 彡 (\textit{hair})---which group characters with no shared semantic field.
-To distinguish semantic from radical-identity encoding, we construct a \textit{drift character} test: \DriftTotal{} characters whose current meanings have diverged from their Kangxi radical's semantic domain (e.g., 法 ``law'' under 氵water; 球 ``ball'' under 玉jade; 机 ``machine'' under 木wood) and ask whether the probe assigns each to its radical family or its semantic neighbors.
-The probe assigns all \DriftTotal{} drift characters away from their true radical.
-Semantic clustering is visible in the embedding neighborhood: 球's five nearest neighbors are 棒篮弹箭底 (bat, basket, bullet, arrow---sports implements); 服's are 裤裙帽班宅 (trousers, skirt, hat---garments); 机's are 车枪辆胎械 (vehicle, gun, chassis, tire---machinery).
-The encoding is distributional, not an explicit radical classifier: radical membership is recoverable because characters sharing a radical tend to appear in similar contexts, not because the model has learned Kangxi radical structure as such (Table~\ref{tab:drift_results}).
+We construct a \textit{drift character} test: \DriftTotal{} characters whose meanings have diverged from their Kangxi radical (e.g., 球 ``ball'' under 玉jade; 机 ``machine'' under 木wood) and ask whether the probe assigns each with its radical family or its semantic neighbors.
+The probe assigns all \DriftTotal{} drift characters away from their true radical; embedding neighbors cluster by semantic field (球's top-5 neighbors: 棒篮弹箭底, sports implements; 机's: 车枪辆胎械, machinery), confirming distributional rather than radical-identity encoding (Table~\ref{tab:drift_results}).
 
-\paragraph{Can phonological structure explain the above-chance phonetic probe?}
-Kangxi radicals encode semantics; phonetic components (e.g., 青 in 請/清/情, which share Mandarin rhyme but not meaning) encode phonology.
-If mBERT encodes phonetic component co-membership above chance, it would suggest visual glyph structure is somehow captured from text-only input.
-We run the three-condition design: (1) positive control---semantic radical probe on the \PhoneticN{} characters with both radical and phonetic-series labels (\PhoneticNSeries{} effective phonetic series after filtering); (2) scrambled phonetic labels; (3) phonetic series co-membership.
-Condition~1 replicates at \PhoneticSemCtrlMult$\times$ effective chance, confirming the probe design.
-Condition~2 (scrambled) is at \PhoneticScrMult$\times$ chance---near chance, as expected.
-Condition~3 (phonetic series) is at \PhoneticMult$\times$ chance---above chance but far weaker than the semantic radical ($\PhoneticSemCtrlMult\times$).
-The most parsimonious explanation is pronunciation-driven distributional clustering: characters sharing a phonetic component often share Mandarin pronunciation (homophones or near-homophones), and co-pronounced characters appear in similar textual contexts.
-The phonetic probe recovers this phonological neighborhood signal, not visual radical structure.
-This result is additional evidence that the encoding is distributional throughout.
+\paragraph{Phonetic radical probe.}
+Phonetic components (e.g., 青 in 請/清/情) share a visual glyph but not meaning; encoding them above chance would suggest visual structure is somehow captured.
+We run a three-condition design on \PhoneticN{} characters with \PhoneticNSeries{} effective phonetic series: positive control (semantic radical, \PhoneticSemCtrlMult$\times$ chance), scrambled control (\PhoneticScrMult$\times$---near chance), and phonetic series (\PhoneticMult$\times$---above chance but far weaker than semantic radical).
+The most parsimonious explanation is pronunciation-driven distributional clustering: characters sharing a phonetic component often share Mandarin pronunciation, and co-pronounced characters appear in similar textual contexts---not evidence of visual structure encoding.
 
 \paragraph{Implication.}
-This finding provides a direct mechanistic account of why explicit decomposition hurts. When we replace a character with its radical decomposition string at fine-tuning time, we are not giving the model new information---we are replacing a compact representation (one token with a well-conditioned embedding that encodes radical structure among other properties) with an unfamiliar token sequence the model has no pretraining basis to interpret as a unified semantic unit. The model loses the coherent character embedding without gaining anything in return. Decomposition is the legs on the snake.
-
-%% ============================================================
-\subsection{Probing Encoder Representations}
-\label{sec:probing}
-
-Having established what radical structure is already encoded (\S\ref{sec:radical_probe}), we now ask what explicit decomposition \textit{destroys} in the fine-tuned encoder states. We train logistic regression probing classifiers \citep{conneau-etal-2018-cram} on the final encoder hidden states of NLLB-600M and opus-mt, probing two downstream signals that should be intact if the encoder is functioning normally. We probe two tasks:
-
-\begin{itemize}
-\item \textbf{Frequency-bin}: 3-class (low/mid/high frequency in WMT19).
-\item \textbf{POS}: 12-class Universal Dependencies POS tags (via stanza).
-\end{itemize}
-
-Results are averaged over 5 seeds and reported as accuracy and $\Delta$acc (accuracy minus majority-class baseline).
-
-\begin{table}[t]
-\centering
-\setlength{\tabcolsep}{4pt}
-\footnotesize
-\begin{tabular}{llcc}
-\toprule
-\textbf{Rep.} & \textbf{Task} & \textbf{Acc.} & \textbf{$\Delta$Acc} \\
-\midrule
-\multicolumn{4}{l}{\textit{opus-mt}} \\
-baseline  & freq & \ProbeOpusBaseFreqAcc & \ProbeOpusBaseFreqDAcc \\
-morphemes & freq & \ProbeOpusMorphFreqAcc & \ProbeOpusMorphFreqDAcc \\
-radicals  & freq & \ProbeOpusRadFreqAcc & \ProbeOpusRadFreqDAcc \\
-SP        & freq & \ProbeOpusSpFreqAcc & \ProbeOpusSpFreqDAcc \\
-\midrule
-baseline  & POS  & \ProbeOpusBasePosAcc & \ProbeOpusBasePosDAcc \\
-morphemes & POS  & \ProbeOpusMorphPosAcc & \textbf{\ProbeOpusMorphPosDAcc} \\
-radicals  & POS  & \ProbeOpusRadPosAcc & \ProbeOpusRadPosDAcc \\
-SP        & POS  & \ProbeOpusSpPosAcc & \ProbeOpusSpPosDAcc \\
-\midrule
-\multicolumn{4}{l}{\textit{NLLB-600M}} \\
-baseline  & freq & \ProbeNllbBaseFreqAcc & \ProbeNllbBaseFreqDAcc \\
-morphemes & freq & \ProbeNllbMorphFreqAcc & \ProbeNllbMorphFreqDAcc \\
-radicals  & freq & \ProbeNllbRadFreqAcc & \ProbeNllbRadFreqDAcc \\
-SP        & freq & \ProbeNllbSpFreqAcc & \ProbeNllbSpFreqDAcc \\
-\midrule
-baseline  & POS  & \ProbeNllbBasePosAcc & \ProbeNllbBasePosDAcc \\
-morphemes & POS  & \ProbeNllbMorphPosAcc & \ProbeNllbMorphPosDAcc \\
-radicals  & POS  & \ProbeNllbRadPosAcc & \ProbeNllbRadPosDAcc \\
-SP        & POS  & \ProbeNllbSpPosAcc & \ProbeNllbSpPosDAcc \\
-\bottomrule
-\end{tabular}
-\caption{Probing classifier results on encoder hidden states. Majority-class baseline is \ProbeMajFreq{} (freq, 3 balanced bins) and \ProbeMajPos{} (POS---NOUN dominates news text in Universal Dependencies, accounting for \ProbePosNounPct\% of tokens in our test set). Bold marks the only condition where a representation exceeds its majority baseline on POS.}
-\label{tab:probing}
-\end{table}
-
-Two findings stand out. First, \textbf{radicals destroy both frequency and POS information}: $\Delta$acc drops \ProbeOpusRadVsBaseFreqDDAcc{} below baseline on frequency and \ProbeOpusRadVsBasePosDAcc{} on POS (opus-mt). The model cannot recover useful linguistic structure from a representation that is entirely alien to its pretrained subword vocabulary. Second, \textbf{morphemes improve POS encoding above the majority baseline} (opus-mt: \ProbeOpusMorphPosDAcc)---the \textit{only} condition where any alternative representation achieves this---but this syntactic advantage does not translate to translation quality. Higher POS accuracy indicates the encoder forms more syntactically-aware representations, yet COMET still drops \MainOpusMorphDComet. This dissociation suggests that local syntactic coherence is not the bottleneck for translation quality in this low-resource fine-tuning regime.
-
-\paragraph{Additional ablations.}
-Stratifying by character transparency (HKCCPN psycholinguistic norms; \citealt{su-yum-lau-2022-hkccpn}) yields no benefit: the COMET gap between radicals and baseline is equal across high- and low-transparency strata (within 0.03), indicating the encoder cannot exploit compositionally transparent decompositions. Testing three decomposition depths (d1, d2, fully recursive) likewise shows COMET within 0.03 across all depths for both models---the bottleneck is the pretraining mismatch, not the degree of decomposition.
+This finding provides a direct mechanistic account of why explicit decomposition hurts. Replacing a character with its radical decomposition string destroys a compact representation that already encodes radical structure---the model loses the coherent character embedding without gaining anything in return. Probing fine-tuned encoder states confirms the damage: radicals drop frequency-bin accuracy by \ProbeOpusRadVsBaseFreqDDAcc{} and POS accuracy by \ProbeOpusRadVsBasePosDAcc{} (opus-mt; full results in Appendix~\ref{app:probing}). Decomposition is the legs on the snake.
 
 \subsection{Cross-Script Generalization of Radical Encoding}
 \label{sec:crossscript}
 
-The 204 Kangxi radicals are shared across Chinese, Japanese (kanji), and Korean (Hanja), all of which fall in the same Unicode CJK Unified Ideographs block. If the implicit radical encoding in multilingual encoders arises from Chinese character co-occurrence patterns during pretraining, it should transfer to characters that appear primarily in Japanese or Korean contexts---provided they share the same underlying radical structure.
-
-We test this by probing mBERT and XLM-R across five character partitions: Chinese (WMT19 top-3000), Japanese-all (kJapaneseOn characters), Japanese-exclusive (kJapaneseOn minus Chinese top-3000), Korean-all (kKorean characters), and Korean-exclusive (kKorean minus Chinese top-3000). Characters are identified via the Unicode Unihan database (\texttt{kJapaneseOn}, \texttt{kKorean} fields). The exclusive subsets test generalization to characters primarily encountered in Japanese or Korean contexts during pretraining.
+The 204 Kangxi radicals are shared across Chinese, Japanese (kanji), and Korean (Hanja). We probe mBERT and XLM-R across five character partitions---Chinese, Japanese-all/exclusive, Korean-all/exclusive---using Unihan \texttt{kJapaneseOn}/\texttt{kKorean} fields; exclusive subsets exclude the Chinese WMT19 top-3000 to test generalization beyond Chinese co-occurrence.
 
 \begin{table}[t]
 \centering
@@ -358,38 +294,21 @@ Korean-excl$^\dagger$   & \CSKoExclMbertAcc{} & \CSKoExclXlmrAcc{} & \CSKoExclMb
 \label{tab:crossscript}
 \end{table}
 
-Table~\ref{tab:crossscript} and Figure~\ref{fig:combined}a show that radical structure is encoded at \CSMultMin--\CSMultMax$\times$ chance across all five partitions for both models. Two results stand out. First, the Japanese-exclusive and Korean-exclusive subsets---characters \textit{not} in the Chinese WMT19 top-3000---still show \CSJaExclMbertMult$\times$ and \CSKoExclMbertMult$\times$ chance accuracy respectively. This rules out the trivial explanation that the encoding is a side-effect of seeing these exact characters in Chinese text: the model generalizes Kangxi radical structure to characters it primarily encountered in non-Chinese multilingual contexts. The likely mechanism is that mBERT and XLM-R were trained on Japanese and Korean text (Wikipedia, CommonCrawl) containing kanji and Hanja that share Unicode code points---and thus the same visual-compositional properties---with Chinese characters; the radical structure is a property of the characters themselves, and the model acquires it from whatever language happens to use those code points. Second, Korean-all and Korean-exclusive show the strongest encoding (\CSKoAllMbertMult$\times$ and \CSKoExclMbertMult$\times$ chance), suggesting that Korean Hanja characters---which share the Kangxi system but appear in a distinct linguistic context---may be especially cleanly separable by radical in the multilingual representation space. Scrambled-label controls remain near chance ($<$\CSMaxScr{}) throughout, ruling out class imbalance artifacts.
+Table~\ref{tab:crossscript} and Figure~\ref{fig:combined}a show radical encoding at \CSMultMin--\CSMultMax$\times$ chance across all five partitions.
+The Japanese-exclusive and Korean-exclusive subsets (\CSJaExclMbertMult$\times$ and \CSKoExclMbertMult$\times$)---characters \textit{not} in the Chinese WMT19 top-3000---rule out the explanation that encoding is a side-effect of Chinese co-occurrence: the model generalizes to characters primarily encountered in non-Chinese contexts, because radical structure is a property of the Unicode code points shared across CJK scripts.
+Scrambled controls remain below \CSMaxScr{} throughout.
 
 \paragraph{Zero-shot Japanese MT.}
-If the radical encoding in multilingual encoders generalizes to Japanese kanji, then disrupting it via decomposition should hurt Japanese MT quality the same way it hurts Chinese---even zero-shot, with no fine-tuning. We test this using FLORES+ Japanese (jpn\_Jpan) $\to$ English (eng\_Latn) with NLLB-200-distilled-600M: baseline raw Japanese vs.\ radical-decomposed kanji (Kangxi radical strings applied to all characters in the CJK block). The result is a direct replication: COMET drops from \JaZeroBaseComet{} (baseline) to \JaZeroRadComet{} (radicals), a $\Delta$COMET of \JaZeroRadDComet{}. BLEU similarly drops from \JaZeroBaseBleu{} to \JaZeroRadBleu{}. The same mechanism operates across a typologically distinct language---the encoder's disruption by unfamiliar radical token sequences is not specific to Chinese-trained fine-tuning.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{../figures/combined_figure.pdf}
-\caption{%
-\textbf{(a) Cross-script radical probe.}
-mBERT and XLM-R-L predict Kangxi radical membership \CSMultMin--\CSMultMax$\times$ above chance across all five CJK character partitions.
-Shaded columns (Ja-excl, Ko-excl) are characters \emph{not} in the Chinese WMT19 top-3000; the encoding generalizes to characters primarily encountered in Japanese or Korean multilingual context during pretraining, ruling out Chinese-specific co-occurrence as the sole driver.
-\textbf{(b) Concept erasure causal test.}
-COMET drop when the radical-predictive subspace is nullspace-projected at each encoder stage.
-Opus-mt (6-layer, Chinese-specialized) front-loads radical encoding at the embedding layer (0.65~COMET drop from layer~0 alone); NLLB-600M (12-layer, 200-language) distributes it across early transformer layers (0.07 at layer~0, accumulating to 0.59 by layer~6).
-Full erasure degrades translation in both models by \NLLBCEAllDCometAbs--\CEAllDCometAbs\ COMET, confirming causal use.%
-}
-\label{fig:combined}
-\end{figure*}
+The same disruption occurs zero-shot: NLLB-600M COMET drops \JaZeroRadDComet{} on FLORES+ Ja$\to$En when kanji are decomposed, confirming the mechanism is not specific to Chinese fine-tuning.
 
 \subsection{Causal Interventions: Concept Erasure and Activation Patching}
 \label{sec:causal}
 
-Probing establishes that radical structure is encoded; it does not establish that the encoding is \textit{causally used} during translation. We test causality via two complementary interventions on opus-mt.
+Probing shows radical structure is encoded; we now test whether it is \textit{causally used}.
+\textbf{Concept erasure} \citep{ravfogel-etal-2020-nullspace}: we SVD-project the probe weight matrix to obtain the radical-predictive subspace and null it at each encoder layer independently and jointly, measuring the COMET impact on translation.
+\textbf{Activation patching}: we replace the radical-decomposed model's hidden states at each layer $\ell$ with the baseline model's cached states (mean-pooled, broadcast); if radical encoding is the only thing decomposition destroys, COMET should recover from some $\ell$ onward.
 
-\paragraph{Concept erasure.}
-We apply nullspace projection \citep{ravfogel-etal-2020-nullspace} to the encoder representations: the probe weight matrix $W \in \mathbb{R}^{204 \times d}$ is SVD-decomposed to obtain the orthonormal radical-predictive subspace $V$; the projection $P = I - V^\top V$ is applied as a forward hook, removing the directions in which radical membership is linearly decodable. We test this at each encoder layer independently (layer 0 = embedding, layers 1--6 = transformer blocks) and jointly across all layers.
-
-\paragraph{Activation patching.}
-We run the baseline model (raw-character input) through the encoder and cache its mean-pooled hidden states at each layer. We then replace the hidden states of the radical-decomposed input at each layer $\ell$ by broadcasting the cached baseline states to all token positions and measure output COMET. If radical encoding is the only thing destroyed by decomposition, recovery should be possible from some layer $\ell$ onward.
-
-\begin{table}[H]
+\begin{table}[t]
 \centering
 \setlength{\tabcolsep}{3pt}
 \footnotesize
@@ -416,9 +335,23 @@ Patch (any layer)     & \multicolumn{2}{c}{\APPatchMin--\APPatchMax{} (no recov.
 \end{table}
 
 \paragraph{Results.}
-Table~\ref{tab:causal} and Figure~\ref{fig:combined}b show a consistent causal signal across both model families, with architecture-dependent depth. In \textbf{opus-mt}, damage is concentrated at the embedding layer: erasing layer~0 alone drops COMET from \CEBaseComet{} to \CEEmbedComet{} (\CEEmbedDComet{})---nearly as severe as full erasure (\CEAllDComet{}); the first transformer layer contributes only \CEFirstLayerDComet{}. In \textbf{NLLB-600M}, the embedding layer alone causes only \NLLBCEEmbedDComet{}; damage accumulates from layer~2 onward, reaching \NLLBCEMidLayerDComet{} by layer~6 and \NLLBCEAllDComet{} with full erasure---comparable in magnitude to opus-mt.
+Both models show a causal signal (Table~\ref{tab:causal}, Figure~\ref{fig:combined}b), with architecture-dependent depth: opus-mt concentrates damage at the embedding layer (\CEEmbedDComet{} from layer-0 erasure alone, nearly equal to full-erasure \CEAllDComet{}), while NLLB-600M accumulates damage across early transformer layers (\NLLBCEEmbedDComet{} at layer~0, \NLLBCEAllDComet{} full erasure).
+Full erasure yields \NLLBCEAllDCometAbs{}--\CEAllDCometAbs{} COMET drops; activation patching cannot recover quality at any layer (\APPatchMin{}--\APPatchMax{}).
 
-The difference is consistent with each model's architecture. Opus-mt is a Chinese-specialized 6-layer encoder: character identity and radical structure are encoded directly in token embeddings. NLLB-600M is a 12-layer 200-language encoder whose shared embedding space is spread across scripts; CJK-specific structure is consolidated through early transformer layers. Both confirm that the encoding is causally used---full erasure produces \NLLBCEAllDCometAbs{}--\CEAllDCometAbs{} COMET drops---and that activation patching cannot recover quality at any layer (COMET \APPatchMin{}--\APPatchMax{}).
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/combined_figure.pdf}
+\caption{%
+\textbf{(a) Cross-script radical probe.}
+mBERT and XLM-R-L predict Kangxi radical membership \CSMultMin--\CSMultMax$\times$ above chance across all five CJK character partitions.
+Shaded columns (Ja-excl, Ko-excl) are characters \emph{not} in the Chinese WMT19 top-3000; the encoding generalizes to characters primarily encountered in Japanese or Korean multilingual context during pretraining, ruling out Chinese-specific co-occurrence as the sole driver.
+\textbf{(b) Concept erasure causal test.}
+COMET drop when the radical-predictive subspace is nullspace-projected at each encoder stage.
+Opus-mt (6-layer, Chinese-specialized) front-loads radical encoding at the embedding layer (0.65~COMET drop from layer~0 alone); NLLB-600M (12-layer, 200-language) distributes it across early transformer layers (0.07 at layer~0, accumulating to 0.59 by layer~6).
+Full erasure degrades translation in both models by \NLLBCEAllDCometAbs--\CEAllDCometAbs\ COMET, confirming causal use.%
+}
+\label{fig:combined}
+\end{figure*}
 
 \subsection{Selective Decomposition}
 
@@ -444,18 +377,13 @@ Radical decomposition degrades 100\% of opus-mt sentences (mean $\Delta$COMET $=
 %% ============================================================
 
 \paragraph{Why does the baseline win?}
-Concept erasure (\S\ref{sec:causal}) establishes the mechanism: radical-correlated dimensions encode character \textit{identity} in embedding space, so decomposition destroys rather than supplements the existing encoding. Full fine-tuning corroborates: NLLB-600M baseline COMET (0.839) remains far above radicals (0.470) at $n=1000$.
+Concept erasure (\S\ref{sec:causal}) establishes the mechanism: radical-correlated dimensions encode character \textit{identity}, so decomposition destroys rather than supplements the existing encoding.
 
 \paragraph{Why does radical encoding differ by architecture depth?}
-The layer-wise probe (Figure~\ref{fig:probe_layers}a) shows that opus-mt front-loads radical encoding at the embedding layer, while NLLB-600M distributes it across early transformer blocks.
-This depth gradient follows from the unconditional vs.\ conditional expected value of radical features under each training regime.
-In opus-mt (Chinese$\leftrightarrow$English only), every Chinese character token is always task-relevant; radical features carry high unconditional expected value and are absorbed into the embedding before any context is processed.
-In NLLB-600M (200 languages), Chinese tokens are a small fraction of training; radical features carry low unconditional expected value but high conditional expected value once Chinese context is identified---so the model must first establish language context at lower transformer layers, then exploit radical structure at higher ones.
-This predicts a generalizable principle: any specialized bilingual encoder trained heavily on a CJK language should front-load radical encoding; any massively multilingual encoder should distribute it across depth.
-The concept erasure profile (Figure~\ref{fig:combined}b) directly tests this prediction: opus-mt's COMET drops by \CEEmbedDComet{} from embedding erasure alone, while NLLB's drop accumulates gradually across layers 0--6.
+In opus-mt (Chinese$\leftrightarrow$English only), radical features have high unconditional expected value and are front-loaded into embeddings (\CEEmbedDComet{} COMET drop at layer~0); in NLLB-600M (200 languages), they have high conditional but low unconditional value, distributing across early transformer layers (Figure~\ref{fig:combined}b).
 
 \paragraph{Practitioner implications.}
-For low-resource CJK MT with pretrained multilingual models: use raw characters. The same advice extends to Japanese kanji and Korean Hanja: multilingual models have implicitly acquired the Kangxi system through Chinese exposure (\S\ref{sec:crossscript}), so decomposing kanji before a multilingual encoder-decoder will likely cause the same disruption. LLM judges corroborate COMET \citep{dubey-etal-2024-llama3,ustun-etal-2024-aya,qwen-team-2025-qwen25}; see Appendix~\ref{app:llm_judge}.
+For low-resource CJK MT: use raw characters. The advice extends to Japanese kanji and Korean Hanja; LLM judges corroborate COMET \citep{dubey-etal-2024-llama3,ustun-etal-2024-aya,qwen-team-2025-qwen25} (Appendix~\ref{app:llm_judge}).
 
 
 
@@ -552,6 +480,50 @@ Erase all layers        & \CEAllComet{}         & \CEAllDComet{}         \\
 
 To verify the artifact is not specific to Zh$\to$En, we fine-tune NLLB-200-distilled-600M and opus-mt-tc-big-zh-ja on Zh$\to$Ja (FLORES+, \texttt{zho\_Hans}$\to$\texttt{jpn\_Jpan}) using the same LoRA setup and training sizes. The pattern replicates: NLLB radical decomposition produces an average $\Delta$COMET of \ZhJaNllbRadAvgDComet{} (vs.\ baseline) across three training sizes, compared to \ZhEnNllbRadAvgDComet{} in Zh$\to$En. Both scripts share the Kangxi radical system, making decomposition directly comparable across the pair; the degradation is not mediated by the target language.
 
+
+%% ============================================================
+\section{Probing Fine-Tuned Encoder States}
+\label{app:probing}
+%% ============================================================
+
+Table~\ref{tab:probing} reports probing classifier results (logistic regression, 5-fold CV) on the final encoder hidden states of NLLB-600M and opus-mt, probing frequency-bin (3-class, WMT19) and POS (12-class Universal Dependencies via stanza). Majority-class baselines: \ProbeMajFreq{} (freq) and \ProbeMajPos{} (POS).
+
+\begin{table}[h]
+\centering
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{llcc}
+\toprule
+\textbf{Rep.} & \textbf{Task} & \textbf{Acc.} & \textbf{$\Delta$Acc} \\
+\midrule
+\multicolumn{4}{l}{\textit{opus-mt}} \\
+baseline  & freq & \ProbeOpusBaseFreqAcc & \ProbeOpusBaseFreqDAcc \\
+morphemes & freq & \ProbeOpusMorphFreqAcc & \ProbeOpusMorphFreqDAcc \\
+radicals  & freq & \ProbeOpusRadFreqAcc & \ProbeOpusRadFreqDAcc \\
+SP        & freq & \ProbeOpusSpFreqAcc & \ProbeOpusSpFreqDAcc \\
+\midrule
+baseline  & POS  & \ProbeOpusBasePosAcc & \ProbeOpusBasePosDAcc \\
+morphemes & POS  & \ProbeOpusMorphPosAcc & \textbf{\ProbeOpusMorphPosDAcc} \\
+radicals  & POS  & \ProbeOpusRadPosAcc & \ProbeOpusRadPosDAcc \\
+SP        & POS  & \ProbeOpusSpPosAcc & \ProbeOpusSpPosDAcc \\
+\midrule
+\multicolumn{4}{l}{\textit{NLLB-600M}} \\
+baseline  & freq & \ProbeNllbBaseFreqAcc & \ProbeNllbBaseFreqDAcc \\
+morphemes & freq & \ProbeNllbMorphFreqAcc & \ProbeNllbMorphFreqDAcc \\
+radicals  & freq & \ProbeNllbRadFreqAcc & \ProbeNllbRadFreqDAcc \\
+SP        & freq & \ProbeNllbSpFreqAcc & \ProbeNllbSpFreqDAcc \\
+\midrule
+baseline  & POS  & \ProbeNllbBasePosAcc & \ProbeNllbBasePosDAcc \\
+morphemes & POS  & \ProbeNllbMorphPosAcc & \ProbeNllbMorphPosDAcc \\
+radicals  & POS  & \ProbeNllbRadPosAcc & \ProbeNllbRadPosDAcc \\
+SP        & POS  & \ProbeNllbSpPosAcc & \ProbeNllbSpPosDAcc \\
+\bottomrule
+\end{tabular}
+\caption{Probing classifier results. Bold marks the only condition where a representation exceeds its majority baseline on POS (morphemes, opus-mt). NOUN dominates news text in Universal Dependencies, accounting for \ProbePosNounPct\% of POS-tagged tokens in our test set.}
+\label{tab:probing}
+\end{table}
+
+Radicals destroy both frequency ($\Delta$acc \ProbeOpusRadVsBaseFreqDDAcc{}) and POS ($\Delta$acc \ProbeOpusRadVsBasePosDAcc{}) information; morphemes improve POS above the majority baseline (\ProbeOpusMorphPosDAcc{}), yet COMET still drops \MainOpusMorphDComet---local syntactic coherence is not the bottleneck.
 
 %% ============================================================
 \section{Drift Character Analysis}

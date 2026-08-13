@@ -7,6 +7,50 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-08-13 (confusion matrix, drift test, phonetic probe, Discussion EV paragraph)
+
+### Goal
+Complete Items 5–7 from the COLING/NAACL push plan: confusion matrix + drift test, unconditional/conditional EV paragraph in Discussion, and phonetic radical probe.
+
+### What was built
+
+**`src/probe_confusion.py`** — confusion matrix and drift test using cached mBERT embeddings (no GPU). Outputs:
+- `results/probing/probe_confusion_matrix.csv` (204×204)
+- `results/probing/probe_top_confusions.csv` (top 50 confused radical pairs)
+- `results/probing/probe_drift_results.csv` (17 drift characters)
+- `figures/probe_confusion_heatmap.pdf`
+
+**Drift test result:** 0/17 drift characters (meaning diverged from radical) assigned to true radical by mBERT probe. Embedding neighbors cluster by semantic field: 球 (ball/玉jade) → 棒篮弹箭底 (sports), 服 (clothing/月moon) → 裤裙帽 (garments), 机 (machine/木wood) → 车枪辆胎械 (vehicles). Confirms distributional encoding.
+
+**`src/probe_phonetic_radical.py`** — three-condition phonetic radical probe using `kPhonetic` from `data/Unihan.zip` (14,495 CJK chars, 2,640 with both radical+phonetic labels, 145 effective phonetic series after min_class_size=5 filter). Results:
+- Condition 1 (semantic radical, positive control): 22.2× effective chance ✓
+- Condition 2 (scrambled, negative control): 0.9× effective chance ✓
+- Condition 3 (phonetic series, critical test): **3.9× effective chance**
+- Frequency gradient: high=1.9×, mid=5.4×, low=2.3× (non-monotonic)
+
+Key insight: phonetic probe above chance is explained by pronunciation-driven distributional co-occurrence (homophones appear in similar contexts), not visual structure — consistent with distributional mechanism throughout.
+
+**New prose in main.tex:**
+- §5.1 new paragraph: "Does the encoding track radical identity or semantic field?" (drift test)
+- §5.1 new paragraph: "Can phonological structure explain the above-chance phonetic probe?"
+- §6 Discussion new paragraph: "Why does radical encoding differ by architecture depth?" (unconditional/conditional EV — opus-mt front-loads because Chinese-only; NLLB distributes because 200-language training dilutes unconditional EV)
+- Appendix C: drift character table (Table~\ref{tab:drift_results})
+
+**Macros added (342 total):** DriftTotal, DriftSemanticN, DriftSemanticPct, ConfTopPairN, PhoneticN, PhoneticNSeries, PhoneticSemCtrlAcc, PhoneticSemCtrlMult, PhoneticScrMult, PhoneticAcc, PhoneticMult.
+
+**Compile status:** 15 pages, clean, no errors. Two passes needed for cross-references.
+
+### Current state
+All items in the COLING/NAACL plan complete or in progress:
+- ✅ Item 1: 204 vs. 214 footnote
+- ✅ Item 4: Claim B mechanism precision
+- ✅ Item 5: Confusion matrix + drift test
+- ✅ Item 6: Discussion EV paragraph
+- ✅ Item 7: Phonetic radical probe
+- Human tasks pending: Item 2 (venue/page check), Item 3 (author read-through)
+
+---
+
 ## Session — 2026-06-11 (SSOT pipeline)
 
 ### Goal

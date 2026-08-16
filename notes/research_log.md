@@ -7,6 +7,76 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-08-15 (GLM-5.2 reviewer response: prose fixes, CE control, appendices)
+
+### Goal
+Address the review concerns raised by 8 GLM-5.2 mock reviews. All items not requiring a new
+SLURM job are complete. The random-subspace CE control (P1-A) is queued as job 13183693.
+
+### What was done
+
+**P1-B — "Exclusive subset" hedge.** Changed "absent from Chinese training data entirely" →
+"absent from our Chinese fine-tuning data (WMT19 top-3,000)" throughout abstract, intro,
+contributions, cross-script section, figure caption, and Limitations. Added Limitations sentence
+explaining that all probing uses frozen pretrained representations, so the effect cannot be a
+fine-tuning artifact regardless of pretraining corpus composition.
+
+**P1-C — Causal claim reframe.** Changed "radical structure is causally active" →
+"character-level semantic structure, organized along radical lines, is causally active" in abstract,
+intro, Contribution #2, causal results paragraph, and Conclusion. Added drift-test interpretation
+sentence to the causal results paragraph (concept erasure result now explicitly tied to the drift
+test finding that the probe tracks semantic field).
+
+**P2-A — Morphemes/SP significance framing.** Fixed table caption: "small improvements not
+statistically significant" → "small COMET deficits relative to baseline are not statistically
+significant; radical decomposition is significant at p<0.001 in all conditions."
+
+**P2-B — LLM judge claim fix.** Conclusion changed from "all agree" to "largely agree; two of
+three LLM judges." Discussion practitioner implications updated similarly. Limitations section
+updated to explicitly note Aya Expanse 8B prefers morphemes/SP for opus-mt and gives mechanistic
+explanation (multilingual training skews evaluation criteria).
+
+**P2-C — BLEU inflation language.** Abstract changed from "inflates corpus BLEU" → "attenuates the
+BLEU penalty relative to COMET degradation through a length artifact." Contribution #3 updated.
+
+**P2-D — Remove Arabic/Devanagari speculation.** Removed from Contribution #1. Added hedged
+future-work sentence to Discussion instead.
+
+**P2-E — Korean Hanja hedge.** "The advice extends to Japanese kanji and Korean Hanja" →
+"The advice extends to Japanese kanji; we expect it applies to Korean Hanja... though we have not
+conducted Korean MT experiments."
+
+**P3-A — "Five training sizes" → three.** Fixed in Conclusion.
+
+**P3-C/D/E — Reproducibility appendices.** Added three new appendix sections:
+  - App I: Fine-Tuning Hyperparameters (LoRA r=16, alpha=32, dropout=0.1, lr=5e-5, 5 epochs, etc.)
+    All values sourced from `finetune_experiment_v6.py`, added to `ssot.json` as macros.
+  - App J: Representation Construction Details (jieba, CHISE IDS, Cangjie, Wubi, SP, SHA-256)
+  - App K: LLM-as-Judge Prompt Template and Decoding Parameters (system prompt, user template,
+    greedy decoding, max_new_tokens=128, model IDs)
+
+**P1-A — Random-subspace CE control.** Added `random_subspace` condition to `src/concept_erasure.py`:
+rank-204 random orthogonal subspace via QR(randn(512,204)), seed=42, applied at embed layer.
+`generate_macros.py` updated to extract `CometRandomSubspace` macro when result row present.
+Queued as SLURM job 13183693 using existing `scripts/run_concept_erasure.sh`.
+
+### Pending after job returns
+Once job 13183693 completes, check `results/concept_erasure_results.csv` for `random_subspace` row.
+Apply one of two prose patches (plan has both):
+- If COMET_random >> 0.196: causal claim stands; add one confirming sentence.
+- If COMET_random ≈ 0.196: reframe to "character-identity destruction" interpretation in Limitations.
+Then run `generate_macros.py` and recompile.
+
+### Remaining from plan
+- P3-B: "all 20 conditions" arithmetic — remove bare number (deferred; needs careful search)
+- P4: Related work additions (Pires et al. 2019; compositional char embeddings; CE in multilingual)
+  — literature search needed before adding citations
+
+### Compile result
+Clean, 0 errors, Conclusion on page 8, 14 pages total.
+
+---
+
 ## Session — 2026-08-13 (confusion matrix, drift test, phonetic probe, Discussion EV paragraph)
 
 ### Goal

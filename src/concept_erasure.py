@@ -281,6 +281,16 @@ def main():
     P, mean_, scale_ = compute_nullspace_projection(X, y)
     print(f"  Projection matrix: {P.shape}")
 
+    # Random-subspace control: same rank, random orthogonal basis (seed fixed for reproducibility)
+    D = X.shape[1]
+    rank_rs = len(np.unique(y))   # 204, matches probe subspace rank
+    np.random.seed(42)
+    G = np.random.randn(D, rank_rs)
+    Q, _ = np.linalg.qr(G)
+    V_rand = Q[:, :rank_rs]       # (D, rank_rs) — orthonormal columns
+    P_rand = np.eye(D) - V_rand @ V_rand.T
+    print(f"  Random-subspace control projection: {P_rand.shape}, rank={rank_rs}")
+
     # Load test data
     print("\nLoading test data...")
     ds_full  = load_dataset('wmt19', 'zh-en', split='train')
@@ -318,6 +328,14 @@ def main():
     bleu, chrf, comet, comet_std = evaluate(preds_embed, en_sents, zh_sents)
     print(f"  BLEU={bleu:.2f}  chrF={chrf:.2f}" + (f"  COMET={comet:.4f}" if comet else ""))
     results.append(dict(condition='erased_embed', apply_layers='0',
+                        bleu=bleu, chrf=chrf, comet=comet, comet_std=comet_std))
+
+    # Condition 3.5: Random-subspace control at embedding layer (matched rank, random basis)
+    print("\n--- Random-subspace control at embedding only (layer 0) ---")
+    preds_rand = translate_with_erasure(model, tok, zh_sents, P_rand, mean_, scale_, {0})
+    bleu, chrf, comet, comet_std = evaluate(preds_rand, en_sents, zh_sents)
+    print(f"  BLEU={bleu:.2f}  chrF={chrf:.2f}" + (f"  COMET={comet:.4f}" if comet else ""))
+    results.append(dict(condition='random_subspace', apply_layers='0',
                         bleu=bleu, chrf=chrf, comet=comet, comet_std=comet_std))
 
     # Condition 4: Layer-by-layer erasure (find where radical info matters most)

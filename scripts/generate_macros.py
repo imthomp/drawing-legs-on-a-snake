@@ -519,6 +519,7 @@ def get_ce(condition):
 
 ce_base  = get_ce("baseline")
 ce_embed = get_ce("erased_embed")
+ce_rand  = get_ce("random_subspace") if any(r["condition"] == "random_subspace" for r in ce_rows) else None
 ce_l1    = get_ce("erased_layer1")
 ce_l2    = get_ce("erased_layer2")
 ce_l3    = get_ce("erased_layer3")
@@ -567,6 +568,12 @@ add("CEAllDComet",         ce_all_comet - ce_base_comet,
     latex_signed(ce_all_comet - ce_base_comet, fmt3),            SRC)
 add("CEAllDCometAbs",      abs(ce_all_comet - ce_base_comet),
     fmt3(abs(ce_all_comet - ce_base_comet)),                     SRC)
+
+if ce_rand is not None:
+    ce_rand_comet = float(ce_rand["comet"])
+    add("CometRandomSubspace",    ce_rand_comet,                        fmt3(ce_rand_comet),   SRC)
+    add("CometRandomSubspaceDiff", ce_rand_comet - float(ce_embed["comet"]),
+        latex_signed(ce_rand_comet - float(ce_embed["comet"]), fmt3),                          SRC)
 
 
 # ── Concept erasure — NLLB-600M replication (concept_erasure_nllb.py) ─────────
@@ -635,6 +642,23 @@ _patch_comets = [float(r["comet"]) for r in ap_rows
                  if r["condition"].startswith("patched_")]
 add("APPatchMin", min(_patch_comets), f"{min(_patch_comets):.2f}", "activation_patching_results.csv")
 add("APPatchMax", max(_patch_comets), f"{max(_patch_comets):.2f}", "activation_patching_results.csv")
+
+
+# ── LoRA fine-tuning hyperparameters (from src/finetune_experiment_v6.py) ─────
+
+add_manual("LoraR",            16,    "16",     "finetune_experiment_v6.py")
+add_manual("LoraAlpha",        32,    "32",     "finetune_experiment_v6.py")
+add_manual("LoraDropout",      0.1,   "0.1",    "finetune_experiment_v6.py")
+add_manual("LoraTargetModules","q_proj, v_proj", "\\texttt{q\\_proj}, \\texttt{v\\_proj}",
+                                                  "finetune_experiment_v6.py")
+add_manual("LoraLR",           5e-5,  "5e-5",   "finetune_experiment_v6.py")
+add_manual("LoraBatchSize",    4,     "4",      "finetune_experiment_v6.py")
+add_manual("LoraEpochs",       5,     "5",      "finetune_experiment_v6.py")
+add_manual("LoraWeightDecay",  0.01,  "0.01",   "finetune_experiment_v6.py")
+add_manual("LoraMaxLength",    128,   "128",    "finetune_experiment_v6.py")
+add_manual("LoraOptimizer",    "AdamW (HuggingFace default)", "AdamW (HuggingFace default)",
+                                                  "finetune_experiment_v6.py")
+add_manual("LoraHalfPrec",     "fp16", "fp16",   "finetune_experiment_v6.py")
 
 
 # ── design constants ──────────────────────────────────────────────────────────

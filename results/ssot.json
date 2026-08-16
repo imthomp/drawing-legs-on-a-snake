@@ -1198,6 +1198,72 @@
     "raw": 0.1773,
     "source": "probing/probe_layers_results.csv"
   },
+  "LoraAlpha": {
+    "display": "32",
+    "note": "finetune_experiment_v6.py",
+    "raw": 32,
+    "source": "manual"
+  },
+  "LoraBatchSize": {
+    "display": "4",
+    "note": "finetune_experiment_v6.py",
+    "raw": 4,
+    "source": "manual"
+  },
+  "LoraDropout": {
+    "display": "0.1",
+    "note": "finetune_experiment_v6.py",
+    "raw": 0.1,
+    "source": "manual"
+  },
+  "LoraEpochs": {
+    "display": "5",
+    "note": "finetune_experiment_v6.py",
+    "raw": 5,
+    "source": "manual"
+  },
+  "LoraHalfPrec": {
+    "display": "fp16",
+    "note": "finetune_experiment_v6.py",
+    "raw": "fp16",
+    "source": "manual"
+  },
+  "LoraLR": {
+    "display": "5e-5",
+    "note": "finetune_experiment_v6.py",
+    "raw": 5e-05,
+    "source": "manual"
+  },
+  "LoraMaxLength": {
+    "display": "128",
+    "note": "finetune_experiment_v6.py",
+    "raw": 128,
+    "source": "manual"
+  },
+  "LoraOptimizer": {
+    "display": "AdamW (HuggingFace default)",
+    "note": "finetune_experiment_v6.py",
+    "raw": "AdamW (HuggingFace default)",
+    "source": "manual"
+  },
+  "LoraR": {
+    "display": "16",
+    "note": "finetune_experiment_v6.py",
+    "raw": 16,
+    "source": "manual"
+  },
+  "LoraTargetModules": {
+    "display": "\\texttt{q\\_proj}, \\texttt{v\\_proj}",
+    "note": "finetune_experiment_v6.py",
+    "raw": "q_proj, v_proj",
+    "source": "manual"
+  },
+  "LoraWeightDecay": {
+    "display": "0.01",
+    "note": "finetune_experiment_v6.py",
+    "raw": 0.01,
+    "source": "manual"
+  },
   "MainNllbBaseBleu": {
     "display": "22.75",
     "raw": 22.7501,

@@ -709,6 +709,16 @@
     "raw": 9,
     "source": "probing/crossscript_probe_results.csv"
   },
+  "CometRandomSubspace": {
+    "display": "0.194",
+    "raw": 0.19373951300978662,
+    "source": "concept_erasure_results.csv"
+  },
+  "CometRandomSubspaceDiff": {
+    "display": "$-$0.002",
+    "raw": -0.002052550762891764,
+    "source": "concept_erasure_results.csv"
+  },
   "ConfTopPairN": {
     "display": "25",
     "raw": 25.0,

@@ -464,9 +464,19 @@
     "raw": 0.6839831395149231,
     "source": "concept_erasure_results.csv"
   },
+  "CEAllStd": {
+    "display": "0.015",
+    "raw": 0.015461091724030788,
+    "source": "concept_erasure_results.csv"
+  },
   "CEBaseComet": {
     "display": "0.848",
     "raw": 0.8476524569988251,
+    "source": "concept_erasure_results.csv"
+  },
+  "CEBaseStd": {
+    "display": "0.066",
+    "raw": 0.06637395053489062,
     "source": "concept_erasure_results.csv"
   },
   "CEEmbedComet": {
@@ -482,6 +492,11 @@
   "CEEmbedDCometAbs": {
     "display": "0.652",
     "raw": 0.6518603932261466,
+    "source": "concept_erasure_results.csv"
+  },
+  "CEEmbedStd": {
+    "display": "0.026",
+    "raw": 0.025785036597242805,
     "source": "concept_erasure_results.csv"
   },
   "CEFifthLayerComet": {
@@ -717,6 +732,11 @@
   "CometRandomSubspaceDiff": {
     "display": "$-$0.002",
     "raw": -0.002052550762891764,
+    "source": "concept_erasure_results.csv"
+  },
+  "CometRandomSubspaceStd": {
+    "display": "0.027",
+    "raw": 0.02744293953230685,
     "source": "concept_erasure_results.csv"
   },
   "ConfTopPairN": {

@@ -529,7 +529,9 @@ ce_l6    = get_ce("erased_layer6")
 ce_all   = get_ce("erased_all")
 
 ce_base_comet  = float(ce_base["comet"])
+ce_base_std    = float(ce_base["comet_std"])
 ce_embed_comet = float(ce_embed["comet"])
+ce_embed_std   = float(ce_embed["comet_std"])
 ce_l1_comet    = float(ce_l1["comet"])
 ce_l2_comet    = float(ce_l2["comet"])
 ce_l3_comet    = float(ce_l3["comet"])
@@ -537,9 +539,12 @@ ce_l4_comet    = float(ce_l4["comet"])
 ce_l5_comet    = float(ce_l5["comet"])
 ce_l6_comet    = float(ce_l6["comet"])
 ce_all_comet   = float(ce_all["comet"])
+ce_all_std     = float(ce_all["comet_std"])
 
 SRC = "concept_erasure_results.csv"
 add("CEBaseComet",         ce_base_comet,  fmt3(ce_base_comet),  SRC)
+add("CEBaseStd",           ce_base_std,    fmt3(ce_base_std),    SRC)
+add("CEEmbedStd",          ce_embed_std,   fmt3(ce_embed_std),   SRC)
 add("CEEmbedComet",        ce_embed_comet, fmt3(ce_embed_comet), SRC)
 add("CEEmbedDComet",       ce_embed_comet - ce_base_comet,
     latex_signed(ce_embed_comet - ce_base_comet, fmt3),          SRC)
@@ -568,10 +573,12 @@ add("CEAllDComet",         ce_all_comet - ce_base_comet,
     latex_signed(ce_all_comet - ce_base_comet, fmt3),            SRC)
 add("CEAllDCometAbs",      abs(ce_all_comet - ce_base_comet),
     fmt3(abs(ce_all_comet - ce_base_comet)),                     SRC)
+add("CEAllStd",            ce_all_std,     fmt3(ce_all_std),     SRC)
 
 if ce_rand is not None:
     ce_rand_comet = float(ce_rand["comet"])
     add("CometRandomSubspace",    ce_rand_comet,                        fmt3(ce_rand_comet),   SRC)
+    add("CometRandomSubspaceStd", float(ce_rand["comet_std"]),          fmt3(float(ce_rand["comet_std"])), SRC)
     add("CometRandomSubspaceDiff", ce_rand_comet - float(ce_embed["comet"]),
         latex_signed(ce_rand_comet - float(ce_embed["comet"]), fmt3),                          SRC)
 

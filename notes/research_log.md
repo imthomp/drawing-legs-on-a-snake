@@ -7,6 +7,38 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-09-01 (Round-2 GLM-5.2 reviews: causal overclaim fix, OOD limitation, Bonferroni)
+
+### Goal
+Address round-2 mock reviewer findings after the round-1 revisions. GLM-5.2 ran a second pass of
+all 8 reviewer personas. The comparison is at /nobackup/autodelete/usr/it238/glm52/logs/review_comparison/.
+
+### Round-2 verdict
+Partially improved. Reproducibility issues resolved (LoRA hyperparameters appendix). CE control
+experiment added (the main experimental ask). Three remaining critical issues:
+
+1. **Causal overclaiming** (6/8 reviewers): Abstract + intro still said "organized along radical
+   lines, is causally active" after a control showing it isn't radical-specific. Fixed.
+2. **Multiple comparison correction** (stats-pedant): No Bonferroni correction documented. Added to
+   appendix bootstrap table caption (α*=0.05/36≈0.0014; radical results survive, morphemes/SP don't).
+3. **OOD probing** (fair-but-thorough, new issue): Encoding characters in isolation ([CLS] 木 [SEP])
+   is out-of-distribution for mBERT/XLM-R; probe could reflect token-embedding lookup. Added to
+   Limitations with cross-script generalization as partial mitigation.
+
+Also addressed: activation patching description ambiguity — reverted to original (reviewer concern
+is less critical than others).
+
+### Still unresolved after round-2
+- **Impact / so-what**: reviewers say the field has moved past this question. This is hard to fix
+  without new experiments or a more compelling framing. May need a "negative result" framing.
+- **OOD probing** (new): documented in Limitations but not experimentally addressed.
+- **Activation patching trivial failure**: partially addressed by reverting to clearer original text.
+
+### Commit
+c19485e — Address round-2 mock reviewer concerns. Paper: 15 pages, Conclusion on page 8.
+
+---
+
 ## Session — 2026-08-15 (GLM-5.2 reviewer response: prose fixes, CE control, appendices)
 
 ### Goal

@@ -7,6 +7,44 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-09-15 (Round-2 follow-up: all remaining concerns addressed)
+
+### Goal
+Address all remaining concerns from the round-2 GLM-5.2 mock reviews that weren't resolved
+in the 2026-09-01 session. Decision on R1/R2: prose-only fixes (no new experiments).
+
+### Changes (commit f92cc15)
+
+**R1 — Impact / so-what**: Reframed intro paragraph 1 from a weak question ("does it develop...?")
+to a statement establishing the question is live: decade of BLEU-based work (2015–2025) has
+motivated sub-character decomposition. Reframed central finding paragraph to foreground the
+mechanism ("why" it fails) as the contribution, not just the negative result.
+
+**R2 — Activation patching trivial failure**: Added "Activation patching methodology" paragraph
+to the causal appendix (§app:causal). Explains mean-pooled broadcast tests semantic content
+recovery independent of positional structure; the negative result (COMET stays at
+\APPatchMin–\APPatchMax regardless of ℓ) shows damage is irreversible, not merely localized.
+
+**R3 — Abstract non-significance implication**: "masking quality loss" →
+"masking any quality signal" — neutral phrasing that doesn't imply morphemes/SP suffer quality
+loss when the bootstrap test is non-significant.
+
+**R4 — Related work gap (Wu & Dredze 2019)**: Added "Beto, Bentz, Becas" (EMNLP 2019, D19-1077)
+to bib and §2 "What pretrained models know" paragraph. Frames our character-level code-point
+finding as the orthographic analogue of their subword-vocabulary-sharing mechanism.
+
+### Status: ALL round-2 concerns addressed
+- R1 (so-what): intro reframed, mechanism foregrounded
+- R2 (activation patching): clarified in appendix
+- R3 (abstract non-significance): fixed
+- R4 (Wu & Dredze): added
+- Previously addressed (2026-09-01): causal overclaim fix, OOD probing limitation, Bonferroni
+  correction (in appendix bootstrap table), merged Discussion paragraphs
+
+Paper: 15 pages, Conclusion on page 8, clean compile.
+
+---
+
 ## Session — 2026-09-01 (Round-2 GLM-5.2 reviews: causal overclaim fix, OOD limitation, Bonferroni)
 
 ### Goal

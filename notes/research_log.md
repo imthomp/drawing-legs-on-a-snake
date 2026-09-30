@@ -27,7 +27,12 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
   does not establish Ja/Ko co-occurrence as the source.
 **Zh→Ja (NLLB):** radicals −0.56 to −0.59; SP −0.02 to −0.03; morphemes n.s.
 **Patching:** invalid by construction (self-patch 0.23–0.38).
-Pending: LLM judges v2 (13927741-43).
+**LLM judges v2 (randomized order, 200 items/pair, n=1000, results/llm_eval/judgments_v2_*.csv):**
+all three agree with COMET. Baseline vs SP: Llama 135–58 / 120–67, Aya 98–30 / 68–39, Qwen 112–38 /
+95–49 (opus / NLLB; all p<.01). Baseline vs morphemes: opus p=.02–.05 for all three; NLLB n.s. for
+all three. Position bias confirmed (Aya picks B 32% vs A 22%; Qwen A 42% vs B 29%) — old fixed-order
+"Aya prefers SP" was an artifact.
+All reruns complete. Next: decide paper direction, then regenerate every macro from v8 files.
 
 ---
 

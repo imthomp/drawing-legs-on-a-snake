@@ -7,6 +7,74 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-09-29 (FULL AUDIT: multiple result-invalidating bugs found)
+
+Audited every headline claim against code + raw prediction files. Paper is NOT submission- or
+presentation-ready as written. Nothing in the paper has been changed yet — decisions pending.
+
+### Invalidating bugs
+1. **Fine-tuning labels tokenized with the SOURCE tokenizer** (`tok(tgt)` without `text_target=`)
+   in finetune_experiment v1–v6, _zhja, finetune_full_ft (v7 scripts are correct). opus-mt labels
+   become Chinese-SPM character fragments (`▁c red it` for "credit"); NLLB labels get `zho_Hans`
+   tag. Also labels pre-padded with pad ids, not -100 (loss on padding). Symptom: opus-mt baseline
+   COMET 0.846 (n=50) → 0.585 (n=1000); outputs like "fencing fencing fencional". ALL fine-tuned
+   MT results (Table 1, appendix bootstrap, unseen set, selective, Zh→Ja, full-FT, LLM-judge
+   inputs, fine-tuned-state probing) are from corrupted training.
+2. **Bootstrap p-value formula is null**: `p = mean(boot_deltas > obs_delta)` ≈ 0.5 always
+   (radicals at ΔCOMET −0.55 get p=0.53). "Radicals p<0.001" was hand-typed; "morphemes/SP
+   non-significant" is an artifact. Correct paired bootstrap (seed-averaged per sentence, B=10k,
+   two-sided): radicals p<1e-4 all 12; morph/SP significantly WORSE in 23/24 at .05 (15/24
+   Bonferroni); only NLLB n=1000 morphemes is null. (Still on the label-bugged models.)
+   Bonferroni sentence added 2026-09-01 was never computed.
+3. **sacrebleu called as `corpus_bleu(preds, [[r] for r in refs])`** in every script → scores
+   ONLY hypothesis #1. All script-computed corpus BLEU/chrF in results/*.csv are invalid
+   (explains identical BLEU across CE layers, BLEU 17 w/ chrF 5, gloss "no change in BLEU/chrF",
+   JaZero BLEU macros). Main-table BLEU is mean sentence-BLEU (sent_bleus, computed correctly)
+   but the paper calls it corpus BLEU with the `intl` tokenizer (code uses default 13a).
+4. **Concept erasure layer-0 result is meaningless**: P, mean, scale fit on FINAL-layer states but
+   applied at embedding + all intermediate layers; and opus-mt encoder.embed_tokens IS the shared
+   decoder embedding, so the layer-0 hook also projects every decoder input. Random ≈ radical
+   because both are "delete 40% of shared enc+dec embedding space". Only space-correct conditions:
+   opus final layer 0.848→0.491, NLLB final layer 0.835→0.190 — no random control there yet.
+5. **Activation patching fails by construction**: every token's state replaced by the same
+   mean-pooled vector (no token info left); no baseline→baseline sanity check; "layers 0..L"
+   patches only L; N=300. Appendix paragraph added 2026-09-15 misdescribes it — REMOVE.
+6. **BLEU "inflation artifact" is contradicted by the data**: corpus BLEU drops MORE than sentence
+   BLEU in nearly all conditions; the hand-typed example is swapped (actual corpus −0.54 vs sent
+   −0.25; paper says −0.25 vs −0.52); byte BLEU is 0.04–2.2 (never above baseline); radical
+   outputs are shorter than refs at n=1000 (BP stronger, not weaker); opus outputs >1.10× ref so
+   BP=1 everywhere. Contribution #3 unsupported.
+
+### Misstatements / inflated claims
+- "Test set = WMT19 test portion": actually 500 sentences from WMT19 TRAIN (`select(range(3000))`).
+- "36× chance": vs uniform 1/204; majority baseline is 5.6% → 3.1×. 94/204 classes have <5 chars.
+- LLM judges: only Qwen-32B corroborates (p≤.003). Llama: coin flip (all p>.24). Aya: prefers SP
+  over baseline for opus (p=.009). Llama and Aya runs both wrote judgments.csv; Aya overwrote
+  Llama (Llama macros are hand-copied from logs/llm_eval_12114525.out — they match the log).
+- Selective decomposition macros hand-typed: NLLB actual −0.049 (paper −0.10); opus −0.131
+  (paper −0.15); opus selective_radicals == selective_morphemes to 4 decimals (likely no-op).
+- Claims I (Claude) wrote without verification: Bonferroni sentence; activation-patching appendix;
+  Wu & Dredze "degrades when vocabulary overlap is reduced" and Pires "transfer driven by shared
+  subwords" (Pires found transfer works with ZERO overlap — likely mischaracterized); OOD-limitation
+  "kanji/Hanja that rarely appear in Chinese text" (Ja-all/Ko-all mostly overlap Chinese).
+- 33/359 macros are add_manual; error-analysis numbers (100%, −0.54, 99.4%, 70%), "0.65/0.07/0.59",
+  "1,396–1,409", "0.006–0.021", "40%" are hardcoded literals in the .tex — unverified.
+
+### What survives (pretrained-model experiments, unaffected by the label bug)
+- Kangxi probe above majority baseline (3.1×), frequency control, cross-script probe (reframe ×chance).
+- Zero-shot radical decomposition destroys translation (opus/NLLB zero-shot, Ja zero-shot COMET).
+- Final-layer erasure drops COMET (needs matched random control at the final layer).
+
+### Next steps (pending user decision)
+1. Fix labels (`text_target=`, -100 padding) + sacrebleu refs; rerun v6 grid (2 models × 4 reps ×
+   3 sizes × 5 seeds) + unseen + Zh→Ja; recompute bootstrap with corrected test.
+2. CE: fit probe per layer (or apply only at final layer); hook encoder-only embeddings; random
+   control at every erased layer.
+3. Patching: per-position (aligned) patching + baseline→baseline sanity check, or drop the claim.
+4. Drop/rewrite BLEU-artifact contribution; fix test-set description, ×chance framing, judges.
+
+---
+
 ## Session — 2026-09-15 (Round-2 follow-up: all remaining concerns addressed)
 
 ### Goal

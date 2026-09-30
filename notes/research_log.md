@@ -7,6 +7,30 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-09-30 — Corrected results complete (except LLM judges)
+
+**v8 grid (640 runs, held-out newstest, results/v8_stats.csv, Holm over 144 comparisons):**
+- Baseline best in every condition. Character-replacing reps (radicals, cangjie, wubi, pinyin, byte,
+  random_index) −0.34 to −0.53 COMET, zero-shot through n=1000, both models; radicals ≈ random_index
+  ≈ byte → harm is generic vocabulary mismatch, nothing radical-specific.
+- Morphemes −0.003 to −0.020 (sig except opus n=1000); SP −0.020 to −0.055 (all sig);
+  selective_radicals ≈ 0 (few <unk> chars on newstest). Fine-tuning ≤1000 barely moves anything.
+- BLEU artifact: compensation in only 14/72 conditions; BLEU drops relatively MORE than COMET in
+  15/16 morph/SP cases. Only kernel: morpheme outputs slightly longer (BP 1.0 vs ~0.94); one case
+  (opus n=50 morphemes) corpus BLEU +0.08 while COMET −0.015. Contribution #3 does not survive.
+**Concept erasure v2 + shuffled-probe control:** shuffled-label probe subspace (same rank) hurts
+  exactly as much as the radical subspace at every point (opus in1 0.258 vs 0.261; NLLB final 0.271
+  vs 0.270). Probe subspaces remove 50–70% of variance vs 19–39% for random. → No causal evidence
+  for radical structure; erasure result = "removing high-variance directions hurts".
+**Cross-script v2b (known chars only):** within-partition 0.20–0.25 (≈3× majority); transfer
+  Chinese→disjoint Ja/Ko-excl 0.17–0.22 vs majority 0.03–0.05, shuffled 0.02–0.04. Robust positive;
+  does not establish Ja/Ko co-occurrence as the source.
+**Zh→Ja (NLLB):** radicals −0.56 to −0.59; SP −0.02 to −0.03; morphemes n.s.
+**Patching:** invalid by construction (self-patch 0.23–0.38).
+Pending: LLM judges v2 (13927741-43).
+
+---
+
 ## Session — 2026-09-29 (cont. 2) — First corrected results
 
 Queue: moved all jobs from cs QOS (priority 100, 0 free GPUs, low fairshare) to `--qos=gpu

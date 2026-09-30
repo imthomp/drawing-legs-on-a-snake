@@ -165,7 +165,9 @@ def check_labels(tok, model_key, tgt):
     else:
         # target SPM yields whole-word pieces; source SPM fragments English into short pieces
         assert np.mean([len(t.lstrip('▁')) for t in toks[:-1]]) > 2.5, toks
-    assert tok.decode(ids, skip_special_tokens=True).strip() == tgt.strip()
+    # Exact round-trip is too strict: NLLB maps some punctuation (e.g. ’) to <unk>.
+    unk_frac = np.mean([i == tok.unk_token_id for i in ids])
+    assert unk_frac < 0.05, (unk_frac, toks)
 
 
 # ── Train / translate / score ─────────────────────────────────────────────────

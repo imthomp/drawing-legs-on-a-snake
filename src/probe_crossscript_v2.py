@@ -55,15 +55,15 @@ def sample(chars, n):
 
 def reps(chars, mid, device):
     tok, model = AutoTokenizer.from_pretrained(mid), AutoModel.from_pretrained(mid).to(device).eval()
-    out, unk = [], 0
+    out, unk = [], []
     for i in range(0, len(chars), 128):
         enc = tok(chars[i:i + 128], return_tensors='pt', padding=True).to(device)
-        unk += int((enc['input_ids'] == tok.unk_token_id).any(1).sum())
+        unk.extend((enc['input_ids'] == tok.unk_token_id).any(1).cpu().tolist())
         with torch.no_grad():
             h = model(**enc).last_hidden_state
         m = enc['attention_mask'].unsqueeze(-1).float()
         out.append(((h * m).sum(1) / m.sum(1)).cpu().numpy())
-    return np.vstack(out), unk / len(chars)
+    return np.vstack(out), np.array(unk)
 
 
 def fit_eval(Xtr, ytr, Xte, yte):
@@ -101,7 +101,8 @@ def main():
         R = {k: reps(v, mid, device) for k, v in parts.items()}
         Xzh, yzh = R['Chinese'][0], np.array([rm[c] for c in parts['Chinese']])
         for k, chars in parts.items():
-            X, unk = R[k]
+            X, unk_mask = R[k]
+            unk = float(unk_mask.mean())
             y = np.array([rm[c] for c in chars])
             acc, sd = cv(X, y)
             scr, _ = cv(X, y, scramble=True)
@@ -114,10 +115,23 @@ def main():
                 row['transfer_acc'] = fit_eval(Xzh, yzh, X[keep], y[keep])
                 row['transfer_scrambled'] = fit_eval(Xzh, np.random.default_rng(SEED).permutation(yzh), X[keep], y[keep])
                 row['transfer_majority'] = float((y[keep] == Counter(yzh).most_common(1)[0][0]).mean())
+                # same, restricted to characters the tokenizer knows (UNK chars share one vector)
+                kk = keep & ~unk_mask
+                row['transfer_known_n'] = int(kk.sum())
+                row['transfer_known_acc'] = fit_eval(Xzh, yzh, X[kk], y[kk])
+                row['transfer_known_scrambled'] = fit_eval(Xzh, np.random.default_rng(SEED).permutation(yzh), X[kk], y[kk])
+                row['transfer_known_majority'] = float((y[kk] == Counter(yzh).most_common(1)[0][0]).mean())
+            known = ~unk_mask
+            cnt = Counter(y[known])
+            ok = known & np.array([cnt[v] >= MIN_PER_RADICAL for v in y])
+            row['known_n'] = int(ok.sum())
+            row['known_majority'] = Counter(y[ok]).most_common(1)[0][1] / max(ok.sum(), 1)
+            row['known_probe_acc'] = cv(X[ok], y[ok])[0]
+            row['known_scrambled'] = cv(X[ok], y[ok], scramble=True)[0]
             rows.append(row)
             print({a: (round(b, 4) if isinstance(b, float) else b) for a, b in row.items()}, flush=True)
     df = pd.DataFrame(rows)
-    df.to_csv(ROOT / 'results' / 'probing' / 'crossscript_probe_v2.csv', index=False)
+    df.to_csv(ROOT / 'results' / 'probing' / 'crossscript_probe_v2b.csv', index=False)
     print(df.round(4).to_string(index=False))
 
 

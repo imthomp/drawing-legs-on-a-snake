@@ -15,5 +15,5 @@ PROJECT_DIR="/home/it238/projects/subchar-mt"; cd "$PROJECT_DIR"
 module purge; module load python/3.12 cuda/12.8.1-jesavxf cudnn/8.9.7.29-12-3s4v3zq
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 echo "Job $SLURM_JOB_ID model=$1 $(date)"
-PYTHONPATH="$PROJECT_DIR/src" .venv/bin/python src/concept_erasure_v2.py --model "$1"
+PYTHONPATH="$PROJECT_DIR/src" .venv/bin/python src/concept_erasure_v2.py --model "$1" "${@:2}"
 echo "Finished $(date) ${SECONDS}s"

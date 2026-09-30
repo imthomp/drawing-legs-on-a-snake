@@ -7,6 +7,33 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-09-29 (cont. 2) — First corrected results
+
+Queue: moved all jobs from cs QOS (priority 100, 0 free GPUs, low fairshare) to `--qos=gpu
+--partition=m9g,m13l,m13h` (priority 200; P100s idle). Avoid cs3: B200 (sm_100) unsupported by
+venv torch 2.6+cu124. v8 task 2 crashed on my over-strict label round-trip assert (NLLB maps ’ to
+<unk>); relaxed to <unk> fraction < 5%; tasks 0 and 2 resubmitted (13927906, 13927904); judges
+re-pointed to the new job ids.
+
+Results so far:
+- **Label bug confirmed as cause of opus collapse**: opus baseline n=1000 now 0.776–0.778 (all seeds;
+  buggy v3: 0.585). Fine-tuning barely moves either model (opus zero-shot 0.782).
+- Old test set inflated baseline: opus n=50 COMET 0.846 (WMT19-train sents) vs 0.782 (newstest).
+- **Activation patching invalid by construction**: self-patching baseline states into the baseline
+  run gives COMET 0.23–0.38 (baseline 0.848; radical input 0.297). Drop contribution #4.
+- **Concept erasure v2**: radical-probe subspace hurts MORE than matched-rank random at all 20
+  points (e.g. NLLB final 0.270 vs 0.629; opus in1 0.261 vs 0.503). But single-step projection
+  leaves radical info decodable (0.10–0.16 vs majority 0.056). Running shuffled-label-probe
+  subspace control (same rank, same fitting) + variance-removed: 13927910 (opus), 13927912 (NLLB).
+- **Cross-script v2**: 38–70% of Japanese/Korean-partition chars are [UNK] in mBERT/XLM-R (identical
+  vectors). Transfer Chinese→Ja-excl works above baselines (0.107 vs majority 0.046 / shuffled
+  0.035) but likely via characters also seen as (traditional) Chinese. Known-chars-only analysis:
+  13927913.
+- **Zh→Ja (NLLB, fixed)**: radicals −0.56 to −0.59 (p<1e-4); SP −0.02 to −0.03 (p<1e-4);
+  morphemes n.s. at all sizes.
+
+---
+
 ## Session — 2026-09-29 (cont.) — Corrected reruns launched
 
 | Job | What | Script |

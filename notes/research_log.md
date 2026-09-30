@@ -7,6 +7,37 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-09-29 (cont.) — Corrected reruns launched
+
+| Job | What | Script |
+|---|---|---|
+| 13927722 [0-4] | v8 main grid: 10 reps × {0,50,250,1000} × 2 models × 5 seeds, newstest test set | finetune_experiment_v8.py |
+| 13927728/29 | concept erasure v2 (per-point probes, encoder-only hooks, random control per point) opus/NLLB | concept_erasure_v2.py |
+| 13927730 | activation-patching self-patch sanity check (method as run + index-aligned) | activation_patching_sanity.py |
+| 13927750 | cross-script probe v2 (deterministic sets, majority/scrambled baselines, Chinese→Ja/Ko transfer) | probe_crossscript_v2.py |
+| 13927761 [0-4] | Zh→Ja v2, NLLB only (label/BLEU fixes, v8 reps) | finetune_experiment_zhja_v2.py |
+| 13927741-43 | LLM judges v2 (randomized A/B order, 200 items, unseen files excluded), after 13927722 | llm_eval_v2.py |
+Analysis: `src/analyze_v8.py` → results/v8_stats.csv (seed-averaged paired bootstrap, Holm).
+
+Additional problems found while fixing:
+- v3 test set = WMT19 TRAIN (News Commentary) → likely in opus-mt/NLLB training data; memorization
+  favors the raw-character baseline only. v8 uses held-out newstest (validation split), 500 sents.
+- Wubi/Cangjie mapped digits/Latin/punctuation to '<UNK>'; byte/random_index/radicals mangled
+  numbers and names. v8 transforms CJK ideographs only.
+- selective_radicals space-separated EVERY character (' '.join) → v4 "selective" = spacing artifact
+  (opus selective_radicals == selective_morphemes). v8: OOV-only (<unk>-mapped chars), no spacing.
+- opus-mt-tc-big-zh-ja HF checkpoint is broken (sepvoc model, separate_vocabs=false, no source
+  vocab): 44.5% of Chinese source tokens → <unk>; it hallucinates biblical Japanese. Dropped.
+- Old activation patching also off-by-one (layers[L] output replaced with pooled hidden_states[L]).
+- LLM judge: baseline always shown as "A" (position bias); glob also pulled in unseen-set files.
+- Cross-script probe never tested transfer (per-partition CV only); partitions = slices of Python
+  sets (non-reproducible); scrambled control 4–6% (so ~2–3× real signal, not 9–14×).
+- Drift test: at 17% probe accuracy, all-17-misassigned has p≈0.04 by chance; neighbor lists mostly
+  don't show clean semantic fields (法 → 英印俄泰巫 = country abbreviations); paper quotes 球/机 only.
+- Main-grid tokenizers OK: opus-mt-zh-en 0.10% <unk>, NLLB 2.24% on the v8 test set.
+
+---
+
 ## Session — 2026-09-29 (FULL AUDIT: multiple result-invalidating bugs found)
 
 Audited every headline claim against code + raw prediction files. Paper is NOT submission- or

@@ -34,6 +34,17 @@ all three. Position bias confirmed (Aya picks B 32% vs A 22%; Qwen A 42% vs B 29
 "Aya prefers SP" was an artifact.
 All reruns complete. Next: decide paper direction, then regenerate every macro from v8 files.
 
+**Solution headroom (2026-09-30):** <unk> characters are the real remaining problem.
+NLLB: 2.24% of newstest tokens, 208/500 sentences contain ≥1 <unk> — including COMMON chars
+(赵 昌 燕 炬 疮, and 《》). Unseen set: NLLB 11.7% of tokens (193/200 sents), opus 9.9% (186/200);
+opus newstest only 0.10% (14/500). Of <unk> chars: ~80% have an IDS decomposition; only 5–17% of
+occurrences have an in-vocab Unihan variant (variant normalization = weak baseline).
+Saunders et al. 2020-style selective decomposition (v8 selective_radicals) HURTS on the unseen set:
+−0.05 to −0.07 COMET, all sizes, both models (Holm p<.05) — pretrained models do better with <unk>
+than with radical pieces. Points to embedding-level fixes (radical-informed init of new char
+embeddings; cf. FOCUS / WECHSEL / OMP tokenizer transplantation) rather than input-level ones.
+Citation bug found: bib entry ma-etal-2023-subchar-tacl — actual authors Si, Zhang, Chen, ... (TACL 11:469–487).
+
 ---
 
 ## Session — 2026-09-29 (cont. 2) — First corrected results

@@ -24,7 +24,7 @@ import unk_embedding_init as U
 ROOT = Path(__file__).resolve().parent.parent
 CFG = U.MODELS['nllb-600M']
 EVAL_AT = [0, 250, 1000, 3000]
-BS, LR, MAX_LEN = 16, 5e-4, 128
+BS, MICRO, LR, MAX_LEN = 16, 8, 5e-4, 128
 
 
 def main(init):
@@ -99,16 +99,19 @@ def main(init):
     model.train()
     for step in range(1, steps + 1):
         b = pairs[((step - 1) * BS) % len(pairs):][:BS]
-        src = [U.encode(tok, x['zh'], newmap)[:MAX_LEN] for x in b]
-        lab = [tok(text_target=x['en'], max_length=MAX_LEN, truncation=True)['input_ids'] for x in b]
-        L, T = max(map(len, src)), max(map(len, lab))
-        ids = torch.full((len(b), L), tok.pad_token_id); att = torch.zeros((len(b), L), dtype=torch.long)
-        y = torch.full((len(b), T), -100)
-        for j, (s, l) in enumerate(zip(src, lab)):
-            ids[j, :len(s)] = torch.tensor(s); att[j, :len(s)] = 1; y[j, :len(l)] = torch.tensor(l)
-        loss = model(input_ids=ids.cuda(), attention_mask=att.cuda(), labels=y.cuda()).loss
         opt.zero_grad(set_to_none=True)
-        loss.backward()
+        # micro-batches of MICRO with gradient accumulation (logits over ~280k vocab are large)
+        for k in range(0, len(b), MICRO):
+            mb = b[k:k + MICRO]
+            src = [U.encode(tok, x['zh'], newmap)[:MAX_LEN] for x in mb]
+            lab = [tok(text_target=x['en'], max_length=MAX_LEN, truncation=True)['input_ids'] for x in mb]
+            L, T = max(map(len, src)), max(map(len, lab))
+            ids = torch.full((len(mb), L), tok.pad_token_id); att = torch.zeros((len(mb), L), dtype=torch.long)
+            y = torch.full((len(mb), T), -100)
+            for j, (s, l) in enumerate(zip(src, lab)):
+                ids[j, :len(s)] = torch.tensor(s); att[j, :len(s)] = 1; y[j, :len(l)] = torch.tensor(l)
+            loss = model(input_ids=ids.cuda(), attention_mask=att.cuda(), labels=y.cuda()).loss
+            (loss * len(mb) / len(b)).backward()
         opt.step()
         if step % 50 == 0:
             print(f"  step {step} loss {loss.item():.3f}", flush=True)

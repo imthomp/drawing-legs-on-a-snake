@@ -69,6 +69,10 @@ full newstest unchanged (±.001). Curves still rising at end of epoch.
 **Final pre-specified attempt:** K=50 per char, 3 epochs (mine 13940236 → train 13940237-40,
 results/unk_train_k50/). DECISION RULE (fixed before results): if comp_nbrs/comp_phon do not beat
 <unk> significantly (paired bootstrap p<.05) on affected sentences, stop and write the honest paper.
+K=50 mining: 163,579 pairs. First K=50 run OOM'd on P100 at step ~3,400 (logits over ~280k vocab, long
+batch); interim step-2000 results flat (unseen: all inits below <unk>, n.s.). Fixed with 2×8
+micro-batch gradient accumulation (same effective batch/data order) + expandable_segments; resubmitted
+13943870-73. Decision rule applies to the final step only.
 
 
 Citation bug found: bib entry ma-etal-2023-subchar-tacl — actual authors Si, Zhang, Chen, ... (TACL 11:469–487).

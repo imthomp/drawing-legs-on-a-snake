@@ -92,9 +92,9 @@ def main(init):
     model.lm_head.register_forward_hook(lambda mod, inp, out: out.index_fill(-1, torch.arange(start, out.shape[-1], device=out.device), -1e4))
     opt = torch.optim.Adam([W], lr=LR)
 
-    pairs = [json.loads(l) for l in open(ROOT / 'data' / 'unk_train_pairs.jsonl', encoding='utf-8')]
+    pairs = [json.loads(l) for l in open(ROOT / 'data' / DATA, encoding='utf-8')]
     random.Random(0).shuffle(pairs)
-    steps = min(max(EVAL_AT), math.ceil(len(pairs) / BS))
+    steps = min(max(EVAL_AT), math.ceil(EPOCHS * len(pairs) / BS))
     print(f"  {len(pairs)} training pairs; training {steps} steps", flush=True)
     model.train()
     for step in range(1, steps + 1):
@@ -123,7 +123,12 @@ def main(init):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--init', choices=['unk', 'random', 'mean_cjk', 'comp_nbrs', 'comp_phon'], required=True)
+    ap.add_argument('--data', default='unk_train_pairs.jsonl')
+    ap.add_argument('--epochs', type=float, default=1.0)
+    ap.add_argument('--eval_at', type=int, nargs='*', default=[0, 250, 1000, 3000])
+    ap.add_argument('--out', default='unk_train')
     a = ap.parse_args()
-    OUT = ROOT / 'results' / 'unk_train'
+    DATA, EPOCHS, EVAL_AT = a.data, a.epochs, a.eval_at
+    OUT = ROOT / 'results' / a.out
     OUT.mkdir(parents=True, exist_ok=True)
     main(a.init)

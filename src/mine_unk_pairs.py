@@ -18,7 +18,10 @@ from transformers import AutoTokenizer
 import unk_embedding_init as U
 
 ROOT = Path(__file__).resolve().parent.parent
-K, MIN_FREQ, MAX_ZH, MAX_EN = 10, 5, 150, 400
+import sys
+K = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+MIN_FREQ, MAX_ZH, MAX_EN = 5, 150, 400
+SUF = '' if K == 10 else f'_k{K}'
 
 
 def main():
@@ -55,7 +58,7 @@ def main():
 
     keep = sorted({i for ch, r in res.items() if freq[ch] >= MIN_FREQ for i in r})
     rows = d.select(keep)
-    out = ROOT / 'data' / 'unk_train_pairs.jsonl'
+    out = ROOT / 'data' / f'unk_train_pairs{SUF}.jsonl'
     with open(out, 'w', encoding='utf-8') as f:
         for tr in rows['translation']:
             f.write(json.dumps({'zh': tr['zh'], 'en': tr['en']}, ensure_ascii=False) + '\n')
@@ -65,7 +68,7 @@ def main():
                  chars_kept=sum(1 for c in freq if freq[c] >= MIN_FREQ), pairs=len(keep),
                  test_sentences_found_verbatim_in_train=in_train,
                  test_unknown_chars=len(test_new), test_unknown_chars_with_training_data=covered)
-    json.dump(stats, open(ROOT / 'data' / 'unk_train_stats.json', 'w'), indent=1)
+    json.dump(stats, open(ROOT / 'data' / f'unk_train_stats{SUF}.json', 'w'), indent=1)
     print(stats)
 
 

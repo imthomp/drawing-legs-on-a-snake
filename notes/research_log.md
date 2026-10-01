@@ -62,6 +62,14 @@ likely in opus-mt/NLLB training data). The v8 newstest sample is clean (0/500 in
 test-set unknown chars have training data. src/train_unk_embeddings.py trains only new rows (model frozen,
 new ids masked from tied output; CPU micro-test verified old rows unchanged). Jobs 13940183-87
 (unk, random, mean_cjk, comp_nbrs, comp_phon); eval at steps 0/250/1000/2806.
+**Result (1 epoch, K=10):** all inits recover to ≈<unk>; none significantly better. ΔCOMET vs <unk> on
+affected sentences — newstest(122): random −.003, mean_cjk +.006 (p=.13), comp_nbrs +.004, comp_phon
++.001; unseen(193): random +.002, mean_cjk −.003, comp_nbrs +.010 (p=.19), comp_phon +.009 (p=.18);
+full newstest unchanged (±.001). Curves still rising at end of epoch.
+**Final pre-specified attempt:** K=50 per char, 3 epochs (mine 13940236 → train 13940237-40,
+results/unk_train_k50/). DECISION RULE (fixed before results): if comp_nbrs/comp_phon do not beat
+<unk> significantly (paired bootstrap p<.05) on affected sentences, stop and write the honest paper.
+
 
 Citation bug found: bib entry ma-etal-2023-subchar-tacl — actual authors Si, Zhang, Chen, ... (TACL 11:469–487).
 

@@ -43,6 +43,18 @@ Saunders et al. 2020-style selective decomposition (v8 selective_radicals) HURTS
 −0.05 to −0.07 COMET, all sizes, both models (Holm p<.05) — pretrained models do better with <unk>
 than with radical pieces. Points to embedding-level fixes (radical-informed init of new char
 embeddings; cf. FOCUS / WECHSEL / OMP tokenizer transplantation) rather than input-level ones.
+**Prototype: embeddings for <unk> chars, zero-shot (src/unk_embedding_init.py, results/unk_init/):**
+All <unk>-mapped URO+ExtA chars added as new embedding rows (NLLB 23,865; opus 21,080), mapped in at
+the id level (verified: encoder == tokenizer; unchanged on sentences w/o <unk> chars; HF add_tokens
+inserted spurious '▁' and NLLB merges runs of unknown chars into one <unk>). Inits norm-matched;
+new ids suppressed in generation. NLLB knows only 3,719 CJK chars; opus 6,504.
+Result: NO init beats <unk>. Affected-sentence ΔCOMET vs <unk> (paired bootstrap):
+NLLB newstest(122): mean −.013 (p=.008), components −.011 (p=.04), comp_nbrs −.009 (n.s.),
+phonetic −.016 (p=.001), variant −.007 (n.s.), comp_phon −.006 (n.s.); NLLB unseen(193): all −.006
+to −.011, n.s.; opus unseen(184): all −.011 to −.020, p<.02; opus newstest (16): n.s.
+Interpretation: zero-shot, a plausible-but-wrong embedding misleads more than <unk>; embedding-space
+radical structure does not give usable meaning for unseen chars without training.
+Unseen test set contains Private Use Area chars and junk lines (untranslatable).
 Citation bug found: bib entry ma-etal-2023-subchar-tacl — actual authors Si, Zhang, Chen, ... (TACL 11:469–487).
 
 ---

@@ -1,0 +1,247 @@
+"""
+unk_embedding_init.py — Zero-shot prototype: give <unk> CJK characters their own embeddings,
+initialized from characters the model already knows, instead of decomposing the input.
+
+Strategies (all training-free):
+  unk        original model/tokenizer (unknown chars -> <unk>)
+  mean_cjk   mean embedding of all known CJK characters
+  components mean embedding of the char's known IDS components (e.g. 赵 -> 走)
+  comp_nbrs  IDF-weighted mean of known chars sharing an IDS component (rarer component = heavier)
+  phonetic   mean of known chars with the same pinyin+tone (names are often transliterated)
+  variant    embedding of an in-vocab Unihan variant (else mean_cjk)
+  comp_phon  average of comp_nbrs and phonetic
+Strategies fall back to mean_cjk for characters with no anchor; coverage is reported.
+
+Every URO/Ext-A character the tokenizer maps to <unk> is added (not only test-set characters).
+New tokens are suppressed during generation (embeddings are tied to the output layer).
+"""
+import argparse
+import json
+import math
+import pathlib
+import re
+import zipfile
+from collections import Counter, defaultdict
+
+import numpy as np
+import pandas as pd
+import torch
+from datasets import load_dataset
+from pypinyin import Style, pinyin
+from sacrebleu import corpus_bleu
+from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+MODELS = {
+    'nllb-600M': dict(id='facebook/nllb-200-distilled-600M', tok_kw=dict(src_lang='zho_Hans', tgt_lang='eng_Latn'),
+                      bos='eng_Latn'),
+    'opus-mt': dict(id='Helsinki-NLP/opus-mt-zh-en', tok_kw={}, bos=None),
+}
+STRATEGIES = ['unk', 'mean_cjk', 'components', 'comp_nbrs', 'phonetic', 'variant', 'comp_phon']
+IDS_MARK = re.compile(r'[⿰-⿻&;\[\]A-Za-z0-9^$]')
+
+
+def cjk_range():
+    return [chr(c) for c in list(range(0x4E00, 0xA000)) + list(range(0x3400, 0x4DC0))]
+
+
+def load_ids():
+    comps = {}
+    for line in open(ROOT / 'data' / 'ids.txt', encoding='utf-8'):
+        p = line.rstrip('\n').split('\t')
+        if len(p) >= 3 and len(p[1]) == 1:
+            parts = [c for c in IDS_MARK.sub('', p[2]) if c != p[1]]
+            if parts:
+                comps[p[1]] = parts
+    return comps
+
+
+def load_variants():
+    var = defaultdict(list)
+    keys = {'kSimplifiedVariant', 'kTraditionalVariant', 'kSemanticVariant', 'kZVariant',
+            'kSpecializedSemanticVariant', 'kCompatibilityVariant'}
+    with zipfile.ZipFile(ROOT / 'data' / 'Unihan.zip') as z:
+        for line in z.open('Unihan_Variants.txt'):
+            p = line.decode().strip().split('\t')
+            if len(p) == 3 and p[1] in keys:
+                var[chr(int(p[0][2:], 16))] += [chr(int(u[2:].split('<')[0], 16)) for u in p[2].split()]
+    return var
+
+
+def char_token_id(tok, vocab, ch):
+    """Id of the single vocab entry representing ch, or None if ch is unknown."""
+    if ch in vocab:
+        return vocab[ch]
+    if '▁' + ch in vocab:
+        return vocab['▁' + ch]
+    return None
+
+
+def build_inits(E, tok, new_chars):
+    vocab = tok.get_vocab()
+    known = {c: i for c in cjk_range() if (i := char_token_id(tok, vocab, c)) is not None}
+    known_ids = torch.tensor(list(known.values()))
+    mean_cjk = E[known_ids].mean(0)
+    comps, var = load_ids(), load_variants()
+    # component -> known chars containing it; component IDF over known chars
+    by_comp = defaultdict(list)
+    for c in known:
+        for p in set(comps.get(c, [])):
+            by_comp[p].append(c)
+    idf = {p: math.log(len(known) / len(v)) for p, v in by_comp.items()}
+    by_py = defaultdict(list)
+    for c in known:
+        by_py[pinyin(c, style=Style.TONE3)[0][0]].append(c)
+
+    def mean_of(chars):
+        ids = [known[c] for c in chars if c in known]
+        return E[torch.tensor(ids)].mean(0) if ids else None
+
+    inits = {s: {} for s in STRATEGIES if s != 'unk'}
+    cover = Counter()
+    for ch in new_chars:
+        cs = comps.get(ch, [])
+        v_comp = mean_of(cs)
+        nb, w = [], []
+        for p in set(cs):
+            for c in by_comp.get(p, [])[:200]:
+                nb.append(known[c]); w.append(idf.get(p, 0.0))
+        v_nbr = (E[torch.tensor(nb)] * torch.tensor(w).unsqueeze(1)).sum(0) / sum(w) if nb and sum(w) > 0 else None
+        v_phon = mean_of(by_py.get(pinyin(ch, style=Style.TONE3)[0][0], []))
+        v_var = mean_of([x for x in var.get(ch, []) if x != ch][:1])
+        for name, vec in [('components', v_comp), ('comp_nbrs', v_nbr), ('phonetic', v_phon), ('variant', v_var)]:
+            cover[name] += vec is not None
+            inits[name][ch] = vec if vec is not None else mean_cjk
+        both = [x for x in (v_nbr, v_phon) if x is not None]
+        cover['comp_phon'] += bool(both)
+        inits['comp_phon'][ch] = torch.stack(both).mean(0) if both else mean_cjk
+        inits['mean_cjk'][ch] = mean_cjk
+    # averaging shrinks norms; rescale every init to the mean norm of known CJK embeddings
+    target = E[known_ids].norm(dim=1).mean()
+    for d in inits.values():
+        for ch, vec in d.items():
+            d[ch] = vec * (target / vec.norm().clamp(min=1e-6))
+    return inits, {k: v / len(new_chars) for k, v in cover.items()}, len(known)
+
+
+def load_eval_sets():
+    v = load_dataset('wmt19', 'zh-en', split='validation')
+    news = pd.DataFrame([e['translation'] for e in v]).sample(n=500, random_state=42).reset_index(drop=True)
+    unseen = pd.read_csv(ROOT / 'data' / 'unseen_char_test.csv').rename(columns={'chinese': 'zh', 'english': 'en'})
+    return {'newstest': news[['zh', 'en']], 'unseen': unseen[['zh', 'en']]}
+
+
+def encode(tok, s, newmap):
+    """Base tokenization, with each <unk> span expanded to per-character new ids (if newmap).
+    Nothing else changes, so sentences without unknown chars are byte-identical to the original."""
+    unk = tok.unk_token_id
+    if tok.is_fast:
+        e = tok(s, return_offsets_mapping=True, truncation=True, max_length=256)
+        ids = []
+        for i, (a, b) in zip(e['input_ids'], e['offset_mapping']):
+            if i == unk and newmap and any(c in newmap for c in s[a:b]):
+                ids.extend(newmap.get(c, unk) for c in s[a:b] if not c.isspace())
+            else:
+                ids.append(i)
+        return ids
+    vocab = tok.get_vocab()                                  # Marian (slow): map unknown pieces
+    ids = []
+    for piece in tok.tokenize(s):
+        if piece in vocab or not newmap or not any(c in newmap for c in piece):
+            ids.append(vocab.get(piece, unk))
+            continue
+        core = piece.lstrip('▁')
+        if piece.startswith('▁') and '▁' in vocab and core:
+            ids.append(vocab['▁'])
+        ids.extend(newmap.get(c, unk) for c in core)
+    return ids[:255] + [tok.eos_token_id]
+
+
+def translate(model, tok, srcs, bos, newmap=None):
+    kw = dict(max_length=256, num_beams=1)
+    if bos:
+        kw['forced_bos_token_id'] = tok.convert_tokens_to_ids(bos)
+    if newmap:
+        kw['suppress_tokens'] = list(newmap.values())        # never generate the new (source) chars
+    out = []
+    for i in range(0, len(srcs), 32):
+        seqs = [encode(tok, s, newmap) for s in srcs[i:i + 32]]
+        L = max(map(len, seqs))
+        ids = torch.full((len(seqs), L), tok.pad_token_id)
+        att = torch.zeros((len(seqs), L), dtype=torch.long)
+        for j, q in enumerate(seqs):
+            ids[j, :len(q)] = torch.tensor(q); att[j, :len(q)] = 1
+        with torch.no_grad():
+            g = model.generate(input_ids=ids.to(model.device), attention_mask=att.to(model.device), **kw)
+        out.extend(tok.batch_decode(g, skip_special_tokens=True))
+    return out
+
+
+def main(model_key):
+    from comet import download_model, load_from_checkpoint
+    comet = load_from_checkpoint(download_model('Unbabel/wmt22-comet-da'))
+    cfg = MODELS[model_key]
+    sets = load_eval_sets()
+    out_dir = ROOT / 'results' / 'unk_init'
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    base_tok = AutoTokenizer.from_pretrained(cfg['id'], **cfg['tok_kw'])
+    unk = base_tok.unk_token_id
+    new_chars = [c for c in cjk_range() if unk in base_tok(c, add_special_tokens=False)['input_ids']]
+    print(f"[{model_key}] {len(new_chars)} CJK chars map to <unk>", flush=True)
+
+    tok = base_tok
+    # sanity: the encoder path must reproduce the tokenizer exactly when nothing is remapped,
+    # and sentences without unknown chars must be unchanged when remapping is on
+    newset = set(new_chars)
+    for s in sets['newstest']['zh'][:200]:
+        assert encode(tok, s, None) == tok(s, truncation=True, max_length=256)['input_ids'], s
+    nchk = 0
+    for s in sets['newstest']['zh']:
+        if not newset & set(s):
+            assert encode(tok, s, {'\x00': -1}) == encode(tok, s, None); nchk += 1
+    print(f"  ✓ encoder matches tokenizer; unchanged on {nchk} sentences without <unk> chars", flush=True)
+
+    model = AutoModelForSeq2SeqLM.from_pretrained(cfg['id']).cuda().eval()
+    E0 = model.get_input_embeddings().weight.detach().clone().cpu()
+    inits, cover, n_known = build_inits(E0, base_tok, new_chars)
+    print(f"  known CJK chars: {n_known}; anchor coverage: { {k: round(v, 3) for k, v in cover.items()} }", flush=True)
+    new_ids = list(range(E0.shape[0], E0.shape[0] + len(new_chars)))
+    newmap = dict(zip(new_chars, new_ids))
+    model.resize_token_embeddings(E0.shape[0] + len(new_chars))
+    assert model.lm_head.weight.data_ptr() == model.get_input_embeddings().weight.data_ptr()
+
+    affected = {k: [bool(newset & set(s)) for s in df['zh']] for k, df in sets.items()}
+    rows = []
+    for strat in STRATEGIES:
+        if strat == 'unk':
+            m, nm = AutoModelForSeq2SeqLM.from_pretrained(cfg['id']).cuda().eval(), None
+        else:
+            W = model.get_input_embeddings().weight
+            with torch.no_grad():
+                W[torch.tensor(new_ids)] = torch.stack([inits[strat][c] for c in new_chars]).to(W)
+            m, nm = model, newmap
+        for split, df in sets.items():
+            srcs, refs = df['zh'].tolist(), df['en'].tolist()
+            preds = translate(m, tok, srcs, cfg['bos'], nm)
+            sc = comet.predict([{'src': s, 'mt': p, 'ref': r} for s, p, r in zip(srcs, preds, refs)],
+                               batch_size=64, gpus=1, progress_bar=False).scores
+            mask = np.array(affected[split])
+            rows.append(dict(model=model_key, strategy=strat, split=split, n=len(srcs), n_affected=int(mask.sum()),
+                             comet=float(np.mean(sc)), comet_affected=float(np.mean(np.array(sc)[mask])),
+                             bleu=corpus_bleu(preds, [refs]).score))
+            json.dump({'strategy': strat, 'split': split, 'predictions': preds, 'comet_scores': list(map(float, sc)),
+                       'affected': mask.tolist()}, open(out_dir / f'{model_key}_{strat}_{split}.json', 'w'),
+                      ensure_ascii=False)
+            print(f"  {strat:10s} {split:8s} COMET={np.mean(sc):.4f} affected({mask.sum()})="
+                  f"{np.mean(np.array(sc)[mask]):.4f}", flush=True)
+        if strat == 'unk':
+            del m
+            torch.cuda.empty_cache()
+        pd.DataFrame(rows).to_csv(out_dir / f'{model_key}_summary.csv', index=False)
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--model', choices=list(MODELS), required=True)
+    main(ap.parse_args().model)

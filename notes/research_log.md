@@ -55,6 +55,14 @@ to −.011, n.s.; opus unseen(184): all −.011 to −.020, p<.02; opus newstest
 Interpretation: zero-shot, a plausible-but-wrong embedding misleads more than <unk>; embedding-space
 radical structure does not give usable meaning for unseen chars without training.
 Unseen test set contains Private Use Area chars and junk lines (untranslatable).
+**Unseen-char set provenance:** 198/198 distinct sentences appear verbatim in WMT19 TRAIN (UN-style text,
+likely in opus-mt/NLLB training data). The v8 newstest sample is clean (0/500 in train).
+**Trained-embedding experiment launched:** mined 44,886 WMT19 pairs (≤10 per char, reservoir over full
+26M corpus, chars with freq≥5: 4,971 kept; test sets excluded) → data/unk_train_pairs.jsonl; 593/860
+test-set unknown chars have training data. src/train_unk_embeddings.py trains only new rows (model frozen,
+new ids masked from tied output; CPU micro-test verified old rows unchanged). Jobs 13940183-87
+(unk, random, mean_cjk, comp_nbrs, comp_phon); eval at steps 0/250/1000/2806.
+
 Citation bug found: bib entry ma-etal-2023-subchar-tacl — actual authors Si, Zhang, Chen, ... (TACL 11:469–487).
 
 ---

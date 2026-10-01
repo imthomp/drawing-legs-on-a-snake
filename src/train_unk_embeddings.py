@@ -1,0 +1,129 @@
+"""
+train_unk_embeddings.py — Train ONLY the new embedding rows for <unk> characters (NLLB, frozen model).
+
+For each init (unk = no new embeddings; random; mean_cjk; comp_nbrs; comp_phon):
+  - add new rows for every <unk>-mapped CJK char (ids appended after the vocab), init as chosen
+  - freeze every parameter except the embedding matrix; zero gradients on all pre-existing rows
+  - mask new ids out of the (tied) output logits so training only shapes their INPUT meaning
+  - train on data/unk_train_pairs.jsonl (same data order for every init), evaluating at checkpoints
+Eval: affected sentences of the newstest sample and the unseen-char set; full newstest at the end.
+"""
+import argparse
+import json
+import math
+import random
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
+import unk_embedding_init as U
+
+ROOT = Path(__file__).resolve().parent.parent
+CFG = U.MODELS['nllb-600M']
+EVAL_AT = [0, 250, 1000, 3000]
+BS, LR, MAX_LEN = 16, 5e-4, 128
+
+
+def main(init):
+    from comet import download_model, load_from_checkpoint
+    comet = load_from_checkpoint(download_model('Unbabel/wmt22-comet-da'))
+    torch.manual_seed(0)
+    tok = AutoTokenizer.from_pretrained(CFG['id'], **CFG['tok_kw'])
+    new_chars = [c for c in U.cjk_range() if tok.unk_token_id in tok(c, add_special_tokens=False)['input_ids']]
+    newset = set(new_chars)
+    model = AutoModelForSeq2SeqLM.from_pretrained(CFG['id']).cuda()
+    E0 = model.get_input_embeddings().weight.detach().clone().cpu()
+    start = E0.shape[0]
+    newmap = dict(zip(new_chars, range(start, start + len(new_chars)))) if init != 'unk' else None
+
+    sets = U.load_eval_sets()
+    evals = {}
+    for split, df in sets.items():
+        m = [bool(newset & set(s)) for s in df['zh']]
+        evals[f'{split}_affected'] = df[m].reset_index(drop=True)
+    evals_final = {'newstest_all': sets['newstest']}
+
+    if init != 'unk':
+        inits, _, _ = U.build_inits(E0, tok, new_chars)
+        if init == 'random':
+            target = next(iter(inits['mean_cjk'].values())).norm()
+            g = torch.Generator().manual_seed(0)
+            vecs = torch.randn(len(new_chars), E0.shape[1], generator=g)
+            vecs = vecs / vecs.norm(dim=1, keepdim=True) * target
+        else:
+            vecs = torch.stack([inits[init][c] for c in new_chars])
+        model.resize_token_embeddings(start + len(new_chars))
+        W = model.get_input_embeddings().weight
+        with torch.no_grad():
+            W[start:] = vecs.to(W)
+        assert model.lm_head.weight.data_ptr() == W.data_ptr()
+
+    def evaluate(step, which):
+        model.eval()
+        out = []
+        for name, df in which.items():
+            srcs, refs = df['zh'].tolist(), df['en'].tolist()
+            preds = U.translate(model, tok, srcs, CFG['bos'], newmap)
+            sc = comet.predict([{'src': s, 'mt': p, 'ref': r} for s, p, r in zip(srcs, preds, refs)],
+                               batch_size=64, gpus=1, progress_bar=False).scores
+            out.append(dict(init=init, step=step, eval=name, n=len(srcs), comet=float(np.mean(sc))))
+            json.dump({'predictions': preds, 'comet_scores': list(map(float, sc))},
+                      open(OUT / f'{init}_{name}_step{step}.json', 'w'), ensure_ascii=False)
+            print(f"  [{init}] step {step:5d} {name:18s} COMET={np.mean(sc):.4f}", flush=True)
+        model.train()
+        return out
+
+    rows = evaluate(0, evals)
+    if init == 'unk':
+        rows += evaluate(0, evals_final)
+        pd.DataFrame(rows).to_csv(OUT / f'{init}_results.csv', index=False)
+        return
+
+    # freeze everything but the embedding matrix; only the new rows may change
+    for p in model.parameters():
+        p.requires_grad_(False)
+    W.requires_grad_(True)
+    rowmask = torch.zeros(W.shape[0], 1, device=W.device)
+    rowmask[start:] = 1
+    W.register_hook(lambda g: g * rowmask)
+    model.lm_head.register_forward_hook(lambda mod, inp, out: out.index_fill(-1, torch.arange(start, out.shape[-1], device=out.device), -1e4))
+    opt = torch.optim.Adam([W], lr=LR)
+
+    pairs = [json.loads(l) for l in open(ROOT / 'data' / 'unk_train_pairs.jsonl', encoding='utf-8')]
+    random.Random(0).shuffle(pairs)
+    steps = min(max(EVAL_AT), math.ceil(len(pairs) / BS))
+    print(f"  {len(pairs)} training pairs; training {steps} steps", flush=True)
+    model.train()
+    for step in range(1, steps + 1):
+        b = pairs[((step - 1) * BS) % len(pairs):][:BS]
+        src = [U.encode(tok, x['zh'], newmap)[:MAX_LEN] for x in b]
+        lab = [tok(text_target=x['en'], max_length=MAX_LEN, truncation=True)['input_ids'] for x in b]
+        L, T = max(map(len, src)), max(map(len, lab))
+        ids = torch.full((len(b), L), tok.pad_token_id); att = torch.zeros((len(b), L), dtype=torch.long)
+        y = torch.full((len(b), T), -100)
+        for j, (s, l) in enumerate(zip(src, lab)):
+            ids[j, :len(s)] = torch.tensor(s); att[j, :len(s)] = 1; y[j, :len(l)] = torch.tensor(l)
+        loss = model(input_ids=ids.cuda(), attention_mask=att.cuda(), labels=y.cuda()).loss
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        opt.step()
+        if step % 50 == 0:
+            print(f"  step {step} loss {loss.item():.3f}", flush=True)
+        if step in EVAL_AT or step == steps:
+            rows += evaluate(step, evals)
+            pd.DataFrame(rows).to_csv(OUT / f'{init}_results.csv', index=False)
+    assert torch.equal(W[:start].detach().cpu(), E0), "pre-existing embeddings changed!"
+    rows += evaluate(steps, evals_final)
+    pd.DataFrame(rows).to_csv(OUT / f'{init}_results.csv', index=False)
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--init', choices=['unk', 'random', 'mean_cjk', 'comp_nbrs', 'comp_phon'], required=True)
+    a = ap.parse_args()
+    OUT = ROOT / 'results' / 'unk_train'
+    OUT.mkdir(parents=True, exist_ok=True)
+    main(a.init)

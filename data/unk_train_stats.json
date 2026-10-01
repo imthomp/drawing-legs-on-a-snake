@@ -1,0 +1,9 @@
+{
+ "n_unknown_chars": 23865,
+ "chars_in_corpus": 8165,
+ "chars_kept": 4971,
+ "pairs": 44886,
+ "test_sentences_found_verbatim_in_train": 208,
+ "test_unknown_chars": 860,
+ "test_unknown_chars_with_training_data": 593
+}

@@ -20,12 +20,13 @@ import unk_embedding_init as U
 ROOT = Path(__file__).resolve().parent.parent
 import sys
 K = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+MODEL = sys.argv[2] if len(sys.argv) > 2 else 'nllb-600M'
 MIN_FREQ, MAX_ZH, MAX_EN = 5, 150, 400
-SUF = '' if K == 10 else f'_k{K}'
+SUF = ('' if K == 10 else f'_k{K}') + ('' if MODEL == 'nllb-600M' else '_' + MODEL)
 
 
 def main():
-    tok = AutoTokenizer.from_pretrained(U.MODELS['nllb-600M']['id'], src_lang='zho_Hans')
+    tok = AutoTokenizer.from_pretrained(U.MODELS[MODEL]['id'], **U.MODELS[MODEL]['tok_kw'])
     new = [c for c in U.cjk_range() if tok.unk_token_id in tok(c, add_special_tokens=False)['input_ids']]
     pat = re.compile('[' + ''.join(new) + ']')
     sets = U.load_eval_sets()

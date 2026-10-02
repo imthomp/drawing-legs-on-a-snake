@@ -7,6 +7,28 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-10-02 — Paper v2 rewrite (user delegated abstract/outline)
+
+- Experiments queued: NLLB LoRA data-matched controls (lora_unk, lora_mean_cjk; 13952058-59); opus-mt
+  trained-embedding replication (unk eval 13952054 done: 0.7395/0.5829; random/mean/comp_phon 13952055-57;
+  mined 50/char for opus's unknown set, job 13952053).
+- New scripts: coverage_stats.py, analyze_unk.py (unk + Zh→Ja stats), analyze_erasure.py (per-position
+  paired tests), provenance_check.py, generate_macros_v2.py (single SSOT writer; also emits
+  appendix_tables.tex), plot_v2_figures.py, check_hardcoded.py.
+- **Bib audit:** ~10 wrong/nonexistent entries in old custom.bib (e.g. "Shi 2015" = Sun et al. ICONIP 2014;
+  "Zhao 2019 ACL" and "Yang 2016 EMNLP" do not exist; Si et al. TACL miscredited to "Ma"; COMETINHO cited for
+  COMET-22; Li→Wu/Stratos/Xu; Üstün→Dang; Thompson→Mathewson; FLORES mash-up; Kocmi 2021 wrong authors).
+  Rebuilt custom.bib with only verified entries.
+- **Erasure claim refined:** per-position paired tests radical vs shuffled-probe: NLLB radical significantly
+  more harmful at 5/13 (≤0.072), less at 2/13; opus never more, less at 2/7; joint erasure radical less
+  harmful in both (+0.023, +0.013). Paper now says "no consistent evidence", not "exactly as much".
+- Generator bug caught: `df.eval == x` hits DataFrame.eval method → silently empty filter (11 macros missing);
+  fixed to df['eval'].
+- Installed pymupdf into .venv (not in pyproject) to render PDF pages for layout checks.
+- Paper: 10 pages incl. refs + appendix; main text ends p.6; scanner 0 literals; 2 PENDING markers.
+
+---
+
 ## Session — 2026-09-30 — Corrected results complete (except LLM judges)
 
 **v8 grid (640 runs, held-out newstest, results/v8_stats.csv, Holm over 144 comparisons):**

@@ -1,0 +1,12 @@
+{
+ "newstest": {
+  "distinct": 500,
+  "rows": 500,
+  "in_train": 0
+ },
+ "unseen": {
+  "distinct": 198,
+  "rows": 200,
+  "in_train": 198
+ }
+}

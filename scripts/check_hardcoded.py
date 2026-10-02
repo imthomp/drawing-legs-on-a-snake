@@ -1,0 +1,47 @@
+"""
+check_hardcoded.py — Flag numeric literals in latex/main.tex that are not produced by SSOT macros.
+
+Ignored: the preamble, comments, \\cite/\\ref/\\label/\\includegraphics/\\input arguments, table column
+specs, LaTeX lengths, and an explicit allowlist of identifiers (model / dataset / tool names).
+Exit code 1 if anything unexplained remains.
+"""
+import re
+import sys
+from pathlib import Path
+
+TEX = Path(__file__).resolve().parent.parent / 'latex' / 'main.tex'
+ALLOW = [
+    r'opus-mt-zh-en', r'nllb-200-distilled-600M', r'NLLB-200', r'NLLB-600M', r'600M', r'Llama-3\.1-8B',
+    r'Aya Expanse 8B', r'Qwen2\.5-32B', r'WMT19', r'WMT22', r'newstest2018', r'FLORES-101', r'UTF-8',
+    r'COMET-22', r'kJapaneseOn', r'L\$k\$', r'Zh\$\\to\$Ja', r'Zh\$\\to\$En', r'\b0\b(?= \(zero-shot\))',
+    r'(?<=Training pairs & )0', r'& 0 &', r'\\section\*?\{[^}]*\}', r'12 layers', r'6 layers', r'opus-mt (6 layers)',
+    r'XLM-R', r'mBERT', r'\b(?:one|two|three|four)\b',
+]
+STRIP = [
+    r'%.*', r'\\(?:cite[pt]?|citealt|ref|label|includegraphics|input|bibliography|setlength|usepackage)\s*(?:\[[^\]]*\])?\{[^}]*\}',
+    r'\\begin\{tabular\}\{[^}]*\}', r'\\cmidrule\([^)]*\)\{[^}]*\}', r'\\multicolumn\{\d+\}', r'\\multirow\{\d+\}',
+    r'\{\d+(?:\.\d+)?pt\}', r'\\PENDING\{[^}]*\}', r'\\[A-Za-z]+',
+]
+
+
+def main():
+    text = TEX.read_text()
+    body = text[text.index(r'\begin{document}'):]
+    flagged = []
+    for ln, line in enumerate(body.splitlines(), start=text[:text.index(r'\begin{document}')].count('\n') + 1):
+        s = line
+        for pat in ALLOW:
+            s = re.sub(pat, ' ', s)
+        for pat in STRIP:
+            s = re.sub(pat, ' ', s)
+        for m in re.finditer(r'\d[\d,.]*', s):
+            flagged.append((ln, m.group(), line.strip()[:110]))
+    pend = [ln for ln, l in enumerate(text.splitlines(), 1) if r'\PENDING{' in l and 'newcommand' not in l]
+    for ln, num, ctx in flagged:
+        print(f'  line {ln}: "{num}"  in: {ctx}')
+    print(f'{len(flagged)} unexplained numeric literal(s); {len(pend)} \\PENDING marker(s) at lines {pend}')
+    sys.exit(1 if flagged or pend else 0)
+
+
+if __name__ == '__main__':
+    main()

@@ -22,12 +22,14 @@ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 import unk_embedding_init as U
 
 ROOT = Path(__file__).resolve().parent.parent
-CFG = U.MODELS['nllb-600M']
+CFG = None  # set from --model
+LORA_LR = 5e-5
 EVAL_AT = [0, 250, 1000, 3000]
 BS, MICRO, LR, MAX_LEN = 16, 8, 5e-4, 128
 
 
-def main(init):
+def main(init, lora):
+    tag = ('lora_' if lora else '') + init
     from comet import download_model, load_from_checkpoint
     comet = load_from_checkpoint(download_model('Unbabel/wmt22-comet-da'))
     torch.manual_seed(0)
@@ -38,6 +40,7 @@ def main(init):
     E0 = model.get_input_embeddings().weight.detach().clone().cpu()
     start = E0.shape[0]
     newmap = dict(zip(new_chars, range(start, start + len(new_chars)))) if init != 'unk' else None
+    W = model.get_input_embeddings().weight
 
     sets = U.load_eval_sets()
     evals = {}
@@ -69,28 +72,39 @@ def main(init):
             preds = U.translate(model, tok, srcs, CFG['bos'], newmap)
             sc = comet.predict([{'src': s, 'mt': p, 'ref': r} for s, p, r in zip(srcs, preds, refs)],
                                batch_size=64, gpus=1, progress_bar=False).scores
-            out.append(dict(init=init, step=step, eval=name, n=len(srcs), comet=float(np.mean(sc))))
+            out.append(dict(init=tag, step=step, eval=name, n=len(srcs), comet=float(np.mean(sc))))
             json.dump({'predictions': preds, 'comet_scores': list(map(float, sc))},
-                      open(OUT / f'{init}_{name}_step{step}.json', 'w'), ensure_ascii=False)
-            print(f"  [{init}] step {step:5d} {name:18s} COMET={np.mean(sc):.4f}", flush=True)
+                      open(OUT / f'{tag}_{name}_step{step}.json', 'w'), ensure_ascii=False)
+            print(f"  [{tag}] step {step:5d} {name:18s} COMET={np.mean(sc):.4f}", flush=True)
         model.train()
         return out
 
     rows = evaluate(0, evals)
-    if init == 'unk':
+    if init == 'unk' and not lora:
         rows += evaluate(0, evals_final)
-        pd.DataFrame(rows).to_csv(OUT / f'{init}_results.csv', index=False)
+        pd.DataFrame(rows).to_csv(OUT / f'{tag}_results.csv', index=False)
         return
 
-    # freeze everything but the embedding matrix; only the new rows may change
-    for p in model.parameters():
-        p.requires_grad_(False)
-    W.requires_grad_(True)
-    rowmask = torch.zeros(W.shape[0], 1, device=W.device)
-    rowmask[start:] = 1
-    W.register_hook(lambda g: g * rowmask)
-    model.lm_head.register_forward_hook(lambda mod, inp, out: out.index_fill(-1, torch.arange(start, out.shape[-1], device=out.device), -1e4))
-    opt = torch.optim.Adam([W], lr=LR)
+    groups = []
+    if init != 'unk':
+        # only the NEW embedding rows may change; new ids masked from the tied output layer
+        rowmask = torch.zeros(W.shape[0], 1, device=W.device)
+        rowmask[start:] = 1
+        model.lm_head.register_forward_hook(lambda mod, inp, out: out.index_fill(-1, torch.arange(start, out.shape[-1], device=out.device), -1e4))
+    if lora:
+        from peft import LoraConfig, TaskType, get_peft_model
+        model = get_peft_model(model, LoraConfig(task_type=TaskType.SEQ_2_SEQ_LM, r=16, lora_alpha=32,
+                                                 lora_dropout=0.1, target_modules=['q_proj', 'v_proj']))
+    for n_, p in model.named_parameters():
+        p.requires_grad_(lora and 'lora_' in n_)
+    if lora:
+        groups.append({'params': [p for n_, p in model.named_parameters() if 'lora_' in n_], 'lr': LORA_LR})
+    if init != 'unk':
+        W.requires_grad_(True)
+        W.register_hook(lambda g: g * rowmask)
+        groups.append({'params': [W], 'lr': LR})
+    opt = torch.optim.Adam(groups)
+    print(f"  trainable tensors: {sum(len(g['params']) for g in groups)} (lora={lora}, new_rows={init != 'unk'})", flush=True)
 
     pairs = [json.loads(l) for l in open(ROOT / 'data' / DATA, encoding='utf-8')]
     random.Random(0).shuffle(pairs)
@@ -117,10 +131,10 @@ def main(init):
             print(f"  step {step} loss {loss.item():.3f}", flush=True)
         if step in EVAL_AT or step == steps:
             rows += evaluate(step, evals)
-            pd.DataFrame(rows).to_csv(OUT / f'{init}_results.csv', index=False)
+            pd.DataFrame(rows).to_csv(OUT / f'{tag}_results.csv', index=False)
     assert torch.equal(W[:start].detach().cpu(), E0), "pre-existing embeddings changed!"
     rows += evaluate(steps, evals_final)
-    pd.DataFrame(rows).to_csv(OUT / f'{init}_results.csv', index=False)
+    pd.DataFrame(rows).to_csv(OUT / f'{tag}_results.csv', index=False)
 
 
 if __name__ == '__main__':
@@ -130,8 +144,11 @@ if __name__ == '__main__':
     ap.add_argument('--epochs', type=float, default=1.0)
     ap.add_argument('--eval_at', type=int, nargs='*', default=[0, 250, 1000, 3000])
     ap.add_argument('--out', default='unk_train')
+    ap.add_argument('--model', choices=list(U.MODELS), default='nllb-600M')
+    ap.add_argument('--lora', action='store_true')
     a = ap.parse_args()
+    CFG = U.MODELS[a.model]
     DATA, EPOCHS, EVAL_AT = a.data, a.epochs, a.eval_at
     OUT = ROOT / 'results' / a.out
     OUT.mkdir(parents=True, exist_ok=True)
-    main(a.init)
+    main(a.init, a.lora)

@@ -1,0 +1,36 @@
+{
+ "nllb-600M": {
+  "cjk_range_size": 27584,
+  "unknown_cjk": 23865,
+  "known_cjk_single_token": 3719,
+  "newstest": {
+   "n_sentences": 500,
+   "unk_token_share": 0.022430736771972683,
+   "sentences_with_unk_token": 208,
+   "sentences_with_unknown_cjk": 122
+  },
+  "unseen": {
+   "n_sentences": 200,
+   "unk_token_share": 0.11693700490380989,
+   "sentences_with_unk_token": 193,
+   "sentences_with_unknown_cjk": 193
+  }
+ },
+ "opus-mt": {
+  "cjk_range_size": 27584,
+  "unknown_cjk": 21080,
+  "known_cjk_single_token": 6504,
+  "newstest": {
+   "n_sentences": 500,
+   "unk_token_share": 0.0010043762106320396,
+   "sentences_with_unk_token": 14,
+   "sentences_with_unknown_cjk": 16
+  },
+  "unseen": {
+   "n_sentences": 200,
+   "unk_token_share": 0.09874404504114336,
+   "sentences_with_unk_token": 186,
+   "sentences_with_unknown_cjk": 184
+  }
+ }
+}

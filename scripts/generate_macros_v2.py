@@ -1,0 +1,355 @@
+"""
+generate_macros_v2.py — Single writer of results/ssot.json and latex/macros.tex for paper v2.
+
+Reads ONLY the corrected result files (audit 2026-09-29 onward):
+  results/v8_stats.csv, results/zhja_v2_stats.csv, results/unk_stats.csv,
+  results/concept_erasure_v2/*_results.csv, results/probing/crossscript_probe_v2b.csv,
+  results/llm_eval/judgments_v2_*.csv, results/coverage_stats.json, data/unk_train_stats_k50*.json,
+  src/finetune_experiment_v8.py (hyperparameters, parsed with ast — not imported).
+Every value is computed here from those files; nothing is hand-typed.
+"""
+import ast
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.stats import binomtest
+
+ROOT = Path(__file__).resolve().parent.parent
+R = ROOT / 'results'
+SSOT, MACROS = {}, []
+
+MODEL = {'nllb-600M': 'Nllb', 'opus-mt': 'Opus', 'mBERT': 'Mbert', 'XLM-R-L': 'Xlmr'}
+SIZE = {0: 'Zero', 50: 'Fifty', 250: 'TwoFifty', 500: 'FiveHundred', 1000: 'Thousand'}
+REP = {'radicals': 'Rad', 'cangjie': 'Cangjie', 'wubi': 'Wubi', 'pinyin': 'Pinyin', 'byte': 'Byte',
+       'random_index': 'RandIdx', 'morphemes': 'Morph', 'sentencepiece': 'Sp', 'selective_radicals': 'SelRad'}
+CHAR_REPS = ['radicals', 'cangjie', 'wubi', 'pinyin', 'byte', 'random_index']
+PART = {'Chinese': 'Zh', 'Japanese-all': 'JaAll', 'Japanese-excl': 'JaExcl', 'Korean-all': 'KoAll',
+        'Korean-excl': 'KoExcl'}
+
+
+def add(name, raw, display, source):
+    assert re.fullmatch(r'[A-Za-z]+', name), f'bad macro name {name}'
+    assert name not in SSOT, f'duplicate macro {name}'
+    SSOT[name] = {'raw': raw if not isinstance(raw, (np.floating, np.integer)) else raw.item(),
+                  'display': display, 'source': source}
+    MACROS.append(f'\\newcommand{{\\{name}}}{{{display}}}')
+
+
+def f3(x): return f'{x:.3f}'
+def f2(x): return f'{x:.2f}'
+def f1(x): return f'{x:.1f}'
+def pct(x, d=0): return f'{100 * x:.{d}f}\\%'
+def sgn(x, fmt=f3): return ('$-$' if x < 0 else '$+$') + fmt(abs(x))
+def comma(n): return f'{int(n):,}'
+def pval(p, B=10_000):
+    return f'$p<{1/B * 10:.3g}$'.replace('0.001', '0.001') if p <= 1 / B else (f'$p={p:.3f}$' if p >= 0.001 else '$p<0.001$')
+def star(p, a=0.05): return '$^{*}$' if p < a else ''
+
+
+# ── Hyperparameters / design (parsed, not imported) ───────────────────────────
+src = (ROOT / 'src' / 'finetune_experiment_v8.py').read_text()
+consts = {}
+for node in ast.parse(src).body:
+    if isinstance(node, ast.Assign):
+        for t in node.targets:
+            if isinstance(t, ast.Name):
+                v = node.value
+                if isinstance(v, ast.Call) and getattr(v.func, 'id', None) == 'dict':
+                    consts[t.id] = {kw.arg: ast.literal_eval(kw.value) for kw in v.keywords}
+                    continue
+                try:
+                    consts[t.id] = ast.literal_eval(v)
+                except ValueError:
+                    pass
+    if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Tuple):
+        for t, v in zip(node.targets[0].elts, node.value.elts):
+            consts[t.id] = ast.literal_eval(v)
+S = 'finetune_experiment_v8.py'
+add('LoraR', consts['LORA']['r'], str(consts['LORA']['r']), S)
+add('LoraAlpha', consts['LORA']['lora_alpha'], str(consts['LORA']['lora_alpha']), S)
+add('LoraDropout', consts['LORA']['lora_dropout'], str(consts['LORA']['lora_dropout']), S)
+add('LoraLR', consts['TRAIN']['lr'], '$5\\times10^{-5}$' if consts['TRAIN']['lr'] == 5e-5 else str(consts['TRAIN']['lr']), S)
+add('LoraBatch', consts['TRAIN']['batch_size'], str(consts['TRAIN']['batch_size']), S)
+add('LoraEpochs', consts['TRAIN']['epochs'], str(consts['TRAIN']['epochs']), S)
+add('MaxLen', consts['TRAIN']['max_length'], str(consts['TRAIN']['max_length']), S)
+add('NSeeds', len(consts['ALL_SEEDS']), str(len(consts['ALL_SEEDS'])), S)
+add('SeedList', consts['ALL_SEEDS'], ', '.join(map(str, consts['ALL_SEEDS'])), S)
+add('NReps', len(consts['REPRESENTATIONS']), str(len(consts['REPRESENTATIONS'])), S)
+add('NTestSents', consts['TEST_SIZE'], str(consts['TEST_SIZE']), S)
+add('NValSents', consts['VAL_SIZE'], str(consts['VAL_SIZE']), S)
+add('NPoolSents', consts['POOL_SIZE'] - consts['VAL_SIZE'], comma(consts['POOL_SIZE'] - consts['VAL_SIZE']), S)
+sizes = consts['TRAIN_SIZES']
+add('TrainSizes', sizes, ', '.join(comma(s) for s in sizes[1:]), S)
+add('NBoot', 10_000, '10,000', 'analyze_v8.py (B)')
+add('MTMaxSizeWord', max(sizes), comma(max(sizes)), S)
+
+# ── Main MT grid ─────────────────────────────────────────────────────────────
+v8 = pd.read_csv(R / 'v8_stats.csv')
+S = 'v8_stats.csv'
+cmp_ = v8[v8.rep != 'baseline']
+add('NComparisons', len(cmp_), str(len(cmp_)), S)
+add('NSigHolm', int((cmp_.p_comet_holm < 0.05).sum()), str(int((cmp_.p_comet_holm < 0.05).sum())), S)
+add('NNegDelta', int((cmp_.d_comet < 0).sum()), str(int((cmp_.d_comet < 0).sum())), S)
+for split, sp in [('test', ''), ('unseen', 'Unseen')]:
+    t = v8[v8.split == split]
+    for m, M in MODEL.items():
+        if m not in set(t.model):
+            continue
+        for n in sizes:
+            b = t[(t.model == m) & (t.train_size == n) & (t.rep == 'baseline')].iloc[0]
+            add(f'MT{sp}{M}{SIZE[n]}Base', b.comet, f3(b.comet), S)
+            add(f'MT{sp}{M}{SIZE[n]}BaseBleu', b.corpus_bleu, f1(b.corpus_bleu), S)
+            for rep, RP in REP.items():
+                r = t[(t.model == m) & (t.train_size == n) & (t.rep == rep)].iloc[0]
+                add(f'MT{sp}{M}{SIZE[n]}{RP}', r.d_comet, sgn(r.d_comet), S)
+                add(f'MT{sp}{M}{SIZE[n]}{RP}Sig', r.p_comet_holm, star(r.p_comet_holm), S)
+    sel = t[t.rep.isin(CHAR_REPS)]
+    add(f'MT{sp}CharRepMin', -sel.d_comet.max(), f2(-sel.d_comet.max()), S)
+    add(f'MT{sp}CharRepMax', -sel.d_comet.min(), f2(-sel.d_comet.min()), S)
+    for rep, RP in [('morphemes', 'Morph'), ('sentencepiece', 'Sp'), ('radicals', 'Rad')]:
+        s_ = t[t.rep == rep]
+        add(f'MT{sp}{RP}Min', -s_.d_comet.max(), f3(-s_.d_comet.max()), S)
+        add(f'MT{sp}{RP}Max', -s_.d_comet.min(), f3(-s_.d_comet.min()), S)
+t = v8[v8.split == 'test']
+rad = t[t.rep == 'radicals'].set_index(['model', 'train_size']).d_comet
+ctrl = t[t.rep.isin(['random_index', 'byte'])].groupby(['model', 'train_size']).d_comet.min()
+add('NRadNotWorseThanCtrl', int((rad >= ctrl).sum()), str(int((rad >= ctrl).sum())), S + ' (radicals >= worst of random_index/byte)')
+add('NCells', len(rad), str(len(rad)), S)
+zs = t[(t.train_size == 0) & (t.rep == 'baseline')].set_index('model').comet
+th = t[(t.train_size == 1000) & (t.rep == 'baseline')].set_index('model').comet
+for m, M in [('nllb-600M', 'Nllb'), ('opus-mt', 'Opus')]:
+    add(f'FTGain{M}', th[m] - zs[m], sgn(th[m] - zs[m]), S + ' baseline n=1000 minus zero-shot')
+# BLEU-artifact test
+x = t[t.rep != 'baseline'].merge(t[t.rep == 'baseline'][['model', 'train_size', 'corpus_bleu', 'comet']],
+                                 on=['model', 'train_size'], suffixes=('', '_b'))
+add('NBleuCompensated', int((x.corpus_minus_sent_drop > 0).sum()), str(int((x.corpus_minus_sent_drop > 0).sum())), S)
+add('NBleuConds', len(x), str(len(x)), S)
+ms = x[x.rep.isin(['morphemes', 'sentencepiece'])].copy()
+ms['rel_bleu'] = ms.d_corpus_bleu / ms.corpus_bleu_b
+ms['rel_comet'] = ms.d_comet / ms.comet_b
+add('NBleuDropsMore', int((ms.rel_bleu < ms.rel_comet).sum()), str(int((ms.rel_bleu < ms.rel_comet).sum())), S)
+add('NMorphSpConds', len(ms), str(len(ms)), S)
+add('NBleuAboveBase', int((x.d_corpus_bleu > 0).sum()), str(int((x.d_corpus_bleu > 0).sum())), S)
+
+# ── LLM judges ───────────────────────────────────────────────────────────────
+JUDGE = {'llama8b': 'Llama', 'aya8b': 'Aya', 'qwen32b': 'Qwen'}
+for j, J in JUDGE.items():
+    d = pd.read_csv(R / 'llm_eval' / f'judgments_v2_{j}.csv')
+    S = f'llm_eval/judgments_v2_{j}.csv'
+    add(f'Judge{J}N', len(d), str(len(d)), S)
+    add(f'Judge{J}PosA', (d.winner == 'A').mean(), pct((d.winner == 'A').mean()), S)
+    add(f'Judge{J}PosB', (d.winner == 'B').mean(), pct((d.winner == 'B').mean()), S)
+    for (m, rep), g in d.groupby(['mt_model', 'rep_b']):
+        a, b, e = (g.preferred == 'baseline').sum(), (g.preferred == 'rep').sum(), (g.preferred == 'equal').sum()
+        p = binomtest(int(a), int(a + b)).pvalue
+        k = f'Judge{J}{MODEL[m]}{REP[rep]}'
+        add(k + 'Base', int(a), str(int(a)), S); add(k + 'Rep', int(b), str(int(b)), S)
+        add(k + 'Eq', int(e), str(int(e)), S); add(k + 'P', p, pval(p), S)
+add('JudgeNPerPair', 200, '200', 'llm_eval_v2.py --n_sentences')
+pos = {j: pd.read_csv(R / 'llm_eval' / f'judgments_v2_{j}.csv') for j in JUDGE}
+pa = [(d.winner == 'A').mean() for d in pos.values()]; pb = [(d.winner == 'B').mean() for d in pos.values()]
+add('JudgePosAMin', min(pa), pct(min(pa)), 'llm_eval/judgments_v2_*.csv'); add('JudgePosAMax', max(pa), pct(max(pa)), 'llm_eval/judgments_v2_*.csv')
+add('JudgePosBMin', min(pb), pct(min(pb)), 'llm_eval/judgments_v2_*.csv'); add('JudgePosBMax', max(pb), pct(max(pb)), 'llm_eval/judgments_v2_*.csv')
+
+# ── Zh→Ja ────────────────────────────────────────────────────────────────────
+zj = pd.read_csv(R / 'zhja_v2_stats.csv')
+S = 'zhja_v2_stats.csv'
+for _, r in zj.iterrows():
+    k = f'ZJ{SIZE[r.train_size]}{REP[r.rep]}'
+    add(k, r.delta, sgn(r.delta), S); add(k + 'Sig', r.p_holm, star(r.p_holm), S)
+for n in sorted(zj.train_size.unique()):
+    add(f'ZJ{SIZE[n]}Base', zj[zj.train_size == n].base_comet.iloc[0], f3(zj[zj.train_size == n].base_comet.iloc[0]), S)
+for rep, RP in [('radicals', 'Rad'), ('sentencepiece', 'Sp'), ('morphemes', 'Morph')]:
+    s_ = zj[zj.rep == rep]
+    add(f'ZJ{RP}Min', -s_.delta.max(), f3(-s_.delta.max()), S); add(f'ZJ{RP}Max', -s_.delta.min(), f3(-s_.delta.min()), S)
+rs = zj[zj.rep.isin(['radicals', 'sentencepiece'])]
+add('ZJRadSpNSig', int((rs.p_holm < 0.05).sum()), str(int((rs.p_holm < 0.05).sum())), S)
+add('ZJRadSpN', len(rs), str(len(rs)), S)
+add('ZJNSizes', zj.train_size.nunique(), str(zj.train_size.nunique()), S)
+add('ZJMorphNSig', int((zj[zj.rep == 'morphemes'].p_holm < 0.05).sum()), str(int((zj[zj.rep == 'morphemes'].p_holm < 0.05).sum())), S)
+
+# ── Probing (cross-script v2b) ───────────────────────────────────────────────
+cs = pd.read_csv(R / 'probing' / 'crossscript_probe_v2b.csv')
+S = 'probing/crossscript_probe_v2b.csv'
+for _, r in cs.iterrows():
+    k = f'CS{MODEL[r.model]}{PART[r.partition]}'
+    add(k + 'Acc', r.probe_acc, pct(r.probe_acc, 1), S); add(k + 'Maj', r.majority, pct(r.majority, 1), S)
+    add(k + 'Scr', r.scrambled_acc, pct(r.scrambled_acc, 1), S); add(k + 'Unk', r.unk_frac, pct(r.unk_frac), S)
+    add(k + 'N', r.n_chars, comma(r.n_chars), S)
+    add(k + 'KnownN', r.known_n, comma(r.known_n), S); add(k + 'KnownAcc', r.known_probe_acc, pct(r.known_probe_acc, 1), S)
+    add(k + 'KnownMaj', r.known_majority, pct(r.known_majority, 1), S); add(k + 'KnownScr', r.known_scrambled, pct(r.known_scrambled, 1), S)
+    if r.partition != 'Chinese':
+        add(k + 'TrN', r.transfer_known_n, comma(r.transfer_known_n), S)
+        add(k + 'TrAcc', r.transfer_known_acc, pct(r.transfer_known_acc, 1), S)
+        add(k + 'TrMaj', r.transfer_known_majority, pct(r.transfer_known_majority, 1), S)
+        add(k + 'TrScr', r.transfer_known_scrambled, pct(r.transfer_known_scrambled, 1), S)
+nz = cs[cs.partition != 'Chinese']
+add('CSUnkMin', nz.unk_frac.min(), pct(nz.unk_frac.min()), S); add('CSUnkMax', nz.unk_frac.max(), pct(nz.unk_frac.max()), S)
+ratio_known = cs.known_probe_acc / cs.known_majority
+add('CSKnownRatioMin', ratio_known.min(), f1(ratio_known.min()), S); add('CSKnownRatioMax', ratio_known.max(), f1(ratio_known.max()), S)
+tr = nz.transfer_known_acc / nz.transfer_known_majority
+add('CSTransferRatioMin', tr.min(), f1(tr.min()), S); add('CSTransferRatioMax', tr.max(), f1(tr.max()), S)
+add('CSTransferAccMin', nz.transfer_known_acc.min(), pct(nz.transfer_known_acc.min(), 1), S)
+add('CSTransferAccMax', nz.transfer_known_acc.max(), pct(nz.transfer_known_acc.max(), 1), S)
+
+# ── Concept erasure v2 ───────────────────────────────────────────────────────
+alld = []
+for m, M in [('opus-mt', 'Opus'), ('nllb-600M', 'Nllb')]:
+    d = pd.read_csv(R / 'concept_erasure_v2' / f'{m}_results.csv')
+    S = f'concept_erasure_v2/{m}_results.csv'
+    base = d[d.condition == 'baseline'].comet.iloc[0]
+    add(f'CE{M}Base', base, f3(base), S)
+    add(f'CE{M}Maj', d.majority.dropna().iloc[0], pct(d.majority.dropna().iloc[0], 1), S)
+    p = d[d.condition != 'baseline'].pivot_table(index='point', columns='condition', values=['comet', 'var_removed', 'probe_acc_after', 'probe_acc_before'], aggfunc='first')
+    pts = [x for x in p.index if x != 'all']
+    add(f'CE{M}NPoints', len(pts), str(len(pts)), S)
+    add(f'CE{M}Rank', int(d['rank'].dropna().iloc[0]), str(int(d['rank'].dropna().iloc[0])), S)
+    for pt in ['in1', 'final', 'all']:
+        P = {'in1': 'First', 'final': 'Final', 'all': 'All'}[pt]
+        for c, C in [('radical', 'Rad'), ('random', 'Rnd'), ('scrambled', 'Scr')]:
+            add(f'CE{M}{P}{C}', p.loc[pt, ('comet', c)], f3(p.loc[pt, ('comet', c)]), S)
+    q = p.loc[pts]
+    alld.append(q)
+    add(f'CE{M}NRadBelowRnd', int((q[('comet', 'radical')] < q[('comet', 'random')]).sum()), str(int((q[('comet', 'radical')] < q[('comet', 'random')]).sum())), S)
+    diff = (q[('comet', 'radical')] - q[('comet', 'scrambled')]).abs()
+    add(f'CE{M}MaxRadScrDiff', diff.max(), f3(diff.max()), S)
+    add(f'CE{M}MeanRadScrDiff', diff.mean(), f3(diff.mean()), S)
+    for c, C in [('radical', 'Rad'), ('random', 'Rnd'), ('scrambled', 'Scr')]:
+        v = q[('var_removed', c)]
+        add(f'CE{M}Var{C}Min', v.min(), pct(v.min()), S); add(f'CE{M}Var{C}Max', v.max(), pct(v.max()), S)
+    for c, C in [('probe_acc_before', 'ProbeBefore'), ]:
+        v = q[(c, 'radical')]
+        add(f'CE{M}{C}Min', v.min(), pct(v.min(), 1), S); add(f'CE{M}{C}Max', v.max(), pct(v.max(), 1), S)
+    v = q[('probe_acc_after', 'radical')]
+    add(f'CE{M}ProbeAfterMin', v.min(), pct(v.min(), 1), S); add(f'CE{M}ProbeAfterMax', v.max(), pct(v.max(), 1), S)
+
+pt_ = pd.read_csv(R / 'concept_erasure_v2' / 'paired_tests.csv')
+S = 'concept_erasure_v2/paired_tests.csv'
+for m, M in [('opus-mt', 'Opus'), ('nllb-600M', 'Nllb')]:
+    q = pt_[(pt_.model == m) & (pt_.control == 'scrambled') & (pt_.point != 'all')]
+    more, less = q[(q.p < 0.05) & (q.delta < 0)], q[(q.p < 0.05) & (q.delta > 0)]
+    add(f'CE{M}NRadMoreHarm', len(more), str(len(more)), S); add(f'CE{M}NRadLessHarm', len(less), str(len(less)), S)
+    add(f'CE{M}MaxRadMoreHarm', -more.delta.min() if len(more) else 0.0, f3(-more.delta.min() if len(more) else 0.0), S)
+    j = pt_[(pt_.model == m) & (pt_.control == 'scrambled') & (pt_.point == 'all')].iloc[0]
+    add(f'CE{M}AllRadMinusScr', j.delta, sgn(j.delta), S); add(f'CE{M}AllRadMinusScrP', j.p, pval(j.p), S)
+    qr = pt_[(pt_.model == m) & (pt_.control == 'random') & (pt_.point != 'all')]
+    add(f'CE{M}NRadSigBelowRnd', int(((qr.p < 0.05) & (qr.delta < 0)).sum()), str(int(((qr.p < 0.05) & (qr.delta < 0)).sum())), S)
+
+# ── Coverage / unknown characters ────────────────────────────────────────────
+cov = json.load(open(R / 'coverage_stats.json'))
+S = 'coverage_stats.json'
+for m, M in [('nllb-600M', 'Nllb'), ('opus-mt', 'Opus')]:
+    c = cov[m]
+    add(f'Cov{M}Known', c['known_cjk_single_token'], comma(c['known_cjk_single_token']), S)
+    add(f'Cov{M}Unknown', c['unknown_cjk'], comma(c['unknown_cjk']), S)
+    for split, sp in [('newstest', 'News'), ('unseen', 'Unseen')]:
+        add(f'Cov{M}{sp}Affected', c[split]['sentences_with_unknown_cjk'], str(c[split]['sentences_with_unknown_cjk']), S)
+        add(f'Cov{M}{sp}AffectedPct', c[split]['sentences_with_unknown_cjk'] / c[split]['n_sentences'],
+            pct(c[split]['sentences_with_unknown_cjk'] / c[split]['n_sentences']), S)
+        add(f'Cov{M}{sp}UnkShare', c[split]['unk_token_share'], pct(c[split]['unk_token_share'], 1), S)
+add('CovCjkRange', cov['nllb-600M']['cjk_range_size'], comma(cov['nllb-600M']['cjk_range_size']), S)
+for f, sfx in [('unk_train_stats_k50.json', 'Nllb'), ('unk_train_stats_k50_opus-mt.json', 'Opus')]:
+    fp = ROOT / 'data' / f
+    if fp.exists():
+        st = json.load(open(fp))
+        add(f'Mine{sfx}Pairs', st['pairs'], comma(st['pairs']), f'data/{f}')
+        add(f'Mine{sfx}Chars', st['chars_kept'], comma(st['chars_kept']), f'data/{f}')
+        add(f'Mine{sfx}TestCovered', st['test_unknown_chars_with_training_data'], comma(st['test_unknown_chars_with_training_data']), f'data/{f}')
+        add(f'Mine{sfx}TestChars', st['test_unknown_chars'], comma(st['test_unknown_chars']), f'data/{f}')
+add('MineK', 50, '50', 'mine_unk_pairs.py argv (K=50 run)')
+prov = json.load(open(R / 'test_provenance.json'))
+for k, K in [('newstest', 'News'), ('unseen', 'Unseen')]:
+    add(f'Prov{K}InTrain', prov[k]['in_train'], str(prov[k]['in_train']), 'test_provenance.json')
+    add(f'Prov{K}Distinct', prov[k]['distinct'], str(prov[k]['distinct']), 'test_provenance.json')
+    add(f'Prov{K}Rows', prov[k]['rows'], str(prov[k]['rows']), 'test_provenance.json')
+us = pd.read_csv(R / 'unk_stats.csv')
+S = 'unk_stats.csv'
+COND = {'mean_cjk': 'Mean', 'components': 'Comp', 'comp_nbrs': 'CompNbr', 'phonetic': 'Phon', 'variant': 'Var',
+        'comp_phon': 'CompPhon', 'random': 'Rand', 'lora_unk': 'LoraUnk', 'lora_mean_cjk': 'LoraMean'}
+EV = {'newstest_affected': 'News', 'unseen_affected': 'Unseen', 'newstest_all': 'NewsAll'}
+EXP = {'zeroshot_init': 'ZS', 'trained_k10': 'TrTen', 'trained_k50': 'Tr'}
+REF = {'unk': '', 'random': 'VsRand', 'mean_cjk': 'VsMean', 'lora_unk': 'VsLoraUnk'}
+for _, r in us.iterrows():
+    k = f'U{EXP[r.experiment]}{MODEL[r.model]}{COND[r.condition]}{EV[r.eval]}{REF[r.reference]}'
+    add(k, r.delta, sgn(r.delta), S); add(k + 'P', r.p, pval(r.p), S)
+    if r.reference == 'unk':
+        add(k + 'Comet', r.comet, f3(r.comet), S)
+for m, M in [('nllb-600M', 'Nllb'), ('opus-mt', 'Opus')]:
+    for ev, E in EV.items():
+        z = us[(us.model == m) & (us['eval'] == ev) & (us.reference == 'unk')]
+        if len(z):
+            add(f'U{M}{E}UnkComet', z.ref_comet.iloc[0], f3(z.ref_comet.iloc[0]), S)
+for ev, E in EV.items():
+    g = us[(us.experiment == 'trained_k50') & (us.model == 'nllb-600M') & (us['eval'] == ev) & (us.reference == 'unk')
+           & us.condition.isin(['random', 'mean_cjk', 'comp_nbrs', 'comp_phon'])]
+    if len(g):
+        add(f'UTrNllb{E}Min', g.delta.min(), sgn(g.delta.min()), S); add(f'UTrNllb{E}Max', g.delta.max(), sgn(g.delta.max()), S)
+        add(f'UTrNllb{E}MinAbs', abs(g.delta.min()), f3(abs(g.delta.min())), S); add(f'UTrNllb{E}MaxAbs', abs(g.delta.max()), f3(abs(g.delta.max())), S)
+zs = us[(us.experiment == 'zeroshot_init') & (us.model == 'nllb-600M') & (us['eval'] == 'newstest_affected')]
+add('UZSNllbNewsMin', zs.delta.max(), sgn(zs.delta.max()), S); add('UZSNllbNewsMax', zs.delta.min(), sgn(zs.delta.min()), S)
+zo = us[(us.experiment == 'zeroshot_init') & (us.model == 'opus-mt') & (us['eval'] == 'unseen_affected')]
+add('UZSOpusUnseenMin', zo.delta.max(), sgn(zo.delta.max()), S); add('UZSOpusUnseenMax', zo.delta.min(), sgn(zo.delta.min()), S)
+
+# ── design constants used in captions ───────────────────────────────────────
+add('AlphaLevel', 0.05, '0.05', 'analyze_v8.py / generate_macros_v2.star() significance level')
+add('CILevel', 95, '95', 'analyze_v8.py percentile CI (2.5, 97.5)')
+
+# ── appendix tables (built from macro NAMES, so they inherit the SSOT) ──────
+def grid_table(sp, caption, label):
+    cols = [(m, n) for m in ['Nllb', 'Opus'] for n in sizes]
+    head = ' & '.join(f'{comma(n)}' for _, n in cols)
+    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}',
+         r'\begin{tabular}{l' + 'r' * len(cols) + '}', r'\toprule',
+         r'& \multicolumn{%d}{c}{NLLB-600M} & \multicolumn{%d}{c}{opus-mt} \\' % (len(sizes), len(sizes)),
+         r'\cmidrule(lr){2-%d}\cmidrule(lr){%d-%d}' % (len(sizes) + 1, len(sizes) + 2, 2 * len(sizes) + 1),
+         'Training pairs & ' + head + r' \\', r'\midrule',
+         'Raw characters (COMET) & ' + ' & '.join(f'\\MT{sp}{m}{SIZE[n]}Base' for m, n in cols) + r' \\', r'\midrule']
+    names = {'morphemes': 'Morphemes', 'sentencepiece': 'SentencePiece', 'selective_radicals': 'Selective radicals',
+             'radicals': 'Radicals', 'cangjie': 'Cangjie', 'wubi': 'Wubi', 'pinyin': 'Pinyin', 'byte': 'Byte',
+             'random_index': 'Random index'}
+    for rep in ['morphemes', 'sentencepiece', 'selective_radicals', 'radicals', 'cangjie', 'wubi', 'pinyin', 'byte', 'random_index']:
+        L.append(names[rep] + ' & ' + ' & '.join(f'\\MT{sp}{m}{SIZE[n]}{REP[rep]}\\MT{sp}{m}{SIZE[n]}{REP[rep]}Sig' for m, n in cols) + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}', r'\caption{' + caption + '}', r'\label{' + label + '}', r'\end{table*}']
+    return '\n'.join(L)
+
+APP = [grid_table('', r'Full grid, held-out newstest: COMET of raw characters and $\Delta$COMET of each representation (mean of \NSeeds{} seeds; $^{*}$ Holm-corrected $p<\AlphaLevel$).', 'tab:gridnews'),
+       grid_table('Unseen', r'Full grid, rare-character set (from WMT19 training data; secondary evidence).', 'tab:gridunseen')]
+zrows = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{lrrr}', r'\toprule',
+         'Training pairs & ' + ' & '.join(comma(n) for n in sorted(zj.train_size.unique())) + r' \\', r'\midrule',
+         'Raw characters (COMET) & ' + ' & '.join(f'\\ZJ{SIZE[n]}Base' for n in sorted(zj.train_size.unique())) + r' \\']
+for rep, nm in [('morphemes', 'Morphemes'), ('sentencepiece', 'SentencePiece'), ('radicals', 'Radicals')]:
+    zrows.append(nm + ' & ' + ' & '.join(f'\\ZJ{SIZE[n]}{REP[rep]}\\ZJ{SIZE[n]}{REP[rep]}Sig' for n in sorted(zj.train_size.unique())) + r' \\')
+zrows += [r'\bottomrule', r'\end{tabular}', r'\caption{Zh$\to$Ja, NLLB-600M on FLORES-101 (mean of \NSeeds{} seeds; $^{*}$ Holm $p<\AlphaLevel$). The opus-mt Zh$\to$Ja checkpoint was excluded: its released tokenizer lacks the source vocabulary and maps a large share of Chinese input to \texttt{<unk>}.}', r'\label{tab:zhja}', r'\end{table}']
+APP.append('\n'.join(zrows))
+prow = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{llrrrrrrrrrr}', r'\toprule',
+        r'& & \multicolumn{5}{c}{all characters} & \multicolumn{3}{c}{known characters} & \multicolumn{2}{c}{transfer (known)} \\',
+        r'\cmidrule(lr){3-7}\cmidrule(lr){8-10}\cmidrule(lr){11-12}',
+        r'Enc. & Set & $n$ & \texttt{[UNK]} & acc & maj & shuf. & acc & maj & shuf. & acc & shuf. \\', r'\midrule']
+for _, r in cs.iterrows():
+    k = f'\\CS{MODEL[r.model]}{PART[r.partition]}'
+    tr = f'{k}TrAcc & {k}TrScr' if r.partition != 'Chinese' else '-- & --'
+    prow.append(f'{r.model} & {r.partition} & {k}N & {k}Unk & {k}Acc & {k}Maj & {k}Scr & {k}KnownAcc & {k}KnownMaj & {k}KnownScr & {tr} \\\\')
+prow += [r'\bottomrule', r'\end{tabular}', r'\caption{Kangxi radical probes (logistic regression, 5-fold CV) on mBERT and XLM-R-large, with majority and shuffled-label baselines. Transfer: probe trained on the Chinese set, tested on disjoint known characters of each set.}', r'\label{tab:probefull}', r'\end{table*}']
+APP.append('\n'.join(prow))
+hyp = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{ll}', r'\toprule',
+       r'LoRA rank / $\alpha$ / dropout & \LoraR{} / \LoraAlpha{} / \LoraDropout \\', r'LoRA targets & query, value projections \\',
+       r'Learning rate / batch / epochs & \LoraLR{} / \LoraBatch{} / \LoraEpochs \\', r'Max length (tokens) & \MaxLen \\',
+       r'Seeds & \SeedList \\', r'Test / validation / pool & \NTestSents{} / \NValSents{} / \NPoolSents \\',
+       r'Bootstrap resamples & \NBoot \\', r'\bottomrule', r'\end{tabular}', r'\caption{Fine-tuning and evaluation settings.}', r'\label{tab:hyper}', r'\end{table}']
+APP.append('\n'.join(hyp))
+jsrc = (ROOT / 'src' / 'llm_eval_v2.py').read_text()
+sys_prompt = re.search(r'JUDGE_SYSTEM = """(.*?)"""', jsrc, re.S).group(1)
+tmpl = re.search(r'JUDGE_TEMPLATE = """(.*?)"""', jsrc, re.S).group(1)
+import textwrap
+sys_prompt = '\n'.join(textwrap.fill(l, 46, subsequent_indent='  ') if l else '' for l in sys_prompt.split('\n'))
+APP.append(r'\paragraph{Judge prompt.} System prompt and user template, verbatim from \texttt{src/llm\_eval\_v2.py}; greedy decoding; the baseline is shown as A or B at random (seeded).' + '\n' +
+           r'\begin{footnotesize}\begin{verbatim}' + '\n' + sys_prompt + '\n\n' + tmpl + '\n' + r'\end{verbatim}\end{footnotesize}')
+(ROOT / 'latex' / 'appendix_tables.tex').write_text('% AUTO-GENERATED by scripts/generate_macros_v2.py — do not edit\n' + '\n\n'.join(APP) + '\n')
+
+# ── write ────────────────────────────────────────────────────────────────────
+json.dump(SSOT, open(R / 'ssot.json', 'w'), indent=1, ensure_ascii=False)
+(ROOT / 'latex' / 'macros.tex').write_text('% AUTO-GENERATED by scripts/generate_macros_v2.py — do not edit\n' + '\n'.join(MACROS) + '\n')
+print(f'{len(MACROS)} macros written')

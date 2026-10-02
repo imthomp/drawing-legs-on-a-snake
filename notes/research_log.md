@@ -7,6 +7,15 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-10-02 (cont.) — opus-mt replication: does NOT replicate
+
+opus-mt trained <unk> embeddings (K=50 mined: 59,503 pairs; only 227/472 test unknown chars covered; 3 epochs):
+vs <unk> — rare-char set (184): random −.010, mean −.001, comp_phon −.006 (all n.s.); newstest-affected (16):
+random −.007, mean +.012 (p=.03 uncorrected), comp_phon −.009; comp_phon vs mean −.021 (p=.003).
+Paper updated: opus paragraph + abstract hedged ("for NLLB, though not reliably for opus-mt"). Low power
+(16 affected sentences, 48% coverage). Remaining PENDING: NLLB LoRA data-matched controls (13952058-59,
+running, step ~14k-19k of 30,672 at 13:50).
+
 ## Session — 2026-10-02 — Paper v2 rewrite (user delegated abstract/outline)
 
 - Experiments queued: NLLB LoRA data-matched controls (lora_unk, lora_mean_cjk; 13952058-59); opus-mt

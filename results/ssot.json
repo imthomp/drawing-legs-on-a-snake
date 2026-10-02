@@ -3652,7 +3652,7 @@
  },
  "UZSOpusPhonNews": {
   "raw": 0.0003277510404586,
-  "display": "$+$0.000",
+  "display": "0.000",
   "source": "unk_stats.csv"
  },
  "UZSOpusPhonNewsP": {
@@ -4042,7 +4042,7 @@
  },
  "UTrTenNllbCompNbrNewsAllVsMean": {
   "raw": -0.0004232189655303,
-  "display": "$-$0.000",
+  "display": "0.000",
   "source": "unk_stats.csv"
  },
  "UTrTenNllbCompNbrNewsAllVsMeanP": {
@@ -4052,7 +4052,7 @@
  },
  "UTrTenNllbCompPhonNewsAll": {
   "raw": 0.0002200274467468,
-  "display": "$+$0.000",
+  "display": "0.000",
   "source": "unk_stats.csv"
  },
  "UTrTenNllbCompPhonNewsAllP": {
@@ -4185,6 +4185,56 @@
   "display": "$p=0.818$",
   "source": "unk_stats.csv"
  },
+ "UTrNllbLoraUnkNews": {
+  "raw": -0.0014043093704786,
+  "display": "$-$0.001",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraUnkNewsP": {
+  "raw": 0.7912,
+  "display": "$p=0.791$",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraUnkNewsComet": {
+  "raw": 0.7575731487547765,
+  "display": "0.758",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanNews": {
+  "raw": 0.0151536848212851,
+  "display": "$+$0.015",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanNewsP": {
+  "raw": 0.0016,
+  "display": "$p=0.002$",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanNewsComet": {
+  "raw": 0.7741311429465403,
+  "display": "0.774",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanNewsVsLoraUnk": {
+  "raw": 0.0165579941917638,
+  "display": "$+$0.017",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanNewsVsLoraUnkP": {
+  "raw": 0.0001,
+  "display": "$p<0.001$",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanNewsVsMean": {
+  "raw": 0.0036124074068225,
+  "display": "$+$0.004",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanNewsVsMeanP": {
+  "raw": 0.3094,
+  "display": "$p=0.309$",
+  "source": "unk_stats.csv"
+ },
  "UTrNllbRandUnseen": {
   "raw": 0.0065207332372665,
   "display": "$+$0.007",
@@ -4277,12 +4327,62 @@
  },
  "UTrNllbCompPhonUnseenVsMean": {
   "raw": 0.0002854028668428,
-  "display": "$+$0.000",
+  "display": "0.000",
   "source": "unk_stats.csv"
  },
  "UTrNllbCompPhonUnseenVsMeanP": {
   "raw": 0.9868,
   "display": "$p=0.987$",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraUnkUnseen": {
+  "raw": 0.0210298669616175,
+  "display": "$+$0.021",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraUnkUnseenP": {
+  "raw": 0.0012,
+  "display": "$p=0.001$",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraUnkUnseenComet": {
+  "raw": 0.5764522153324414,
+  "display": "0.576",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanUnseen": {
+  "raw": 0.0021587287514938,
+  "display": "$+$0.002",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanUnseenP": {
+  "raw": 0.78,
+  "display": "$p=0.780$",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanUnseenComet": {
+  "raw": 0.5575810771223177,
+  "display": "0.558",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanUnseenVsLoraUnk": {
+  "raw": -0.0188711382101236,
+  "display": "$-$0.019",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanUnseenVsLoraUnkP": {
+  "raw": 0.0106,
+  "display": "$p=0.011$",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanUnseenVsMean": {
+  "raw": -0.02067337343421,
+  "display": "$-$0.021",
+  "source": "unk_stats.csv"
+ },
+ "UTrNllbLoraMeanUnseenVsMeanP": {
+  "raw": 0.0134,
+  "display": "$p=0.013$",
   "source": "unk_stats.csv"
  },
  "UTrNllbRandNewsAll": {
@@ -4367,7 +4467,7 @@
  },
  "UTrNllbCompPhonNewsAllVsRand": {
   "raw": -0.0002038577795028,
-  "display": "$-$0.000",
+  "display": "0.000",
   "source": "unk_stats.csv"
  },
  "UTrNllbCompPhonNewsAllVsRandP": {
@@ -4377,12 +4477,207 @@
  },
  "UTrNllbCompPhonNewsAllVsMean": {
   "raw": -0.0002600760459899,
-  "display": "$-$0.000",
+  "display": "0.000",
   "source": "unk_stats.csv"
  },
  "UTrNllbCompPhonNewsAllVsMeanP": {
   "raw": 0.8192,
   "display": "$p=0.819$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusRandNews": {
+  "raw": -0.0067433528602123,
+  "display": "$-$0.007",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusRandNewsP": {
+  "raw": 0.308,
+  "display": "$p=0.308$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusRandNewsComet": {
+  "raw": 0.7328061200678349,
+  "display": "0.733",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusMeanNews": {
+  "raw": 0.0117464587092399,
+  "display": "$+$0.012",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusMeanNewsP": {
+  "raw": 0.0302,
+  "display": "$p=0.030$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusMeanNewsComet": {
+  "raw": 0.7512959316372871,
+  "display": "0.751",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNews": {
+  "raw": -0.0092761293053627,
+  "display": "$-$0.009",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsP": {
+  "raw": 0.3866,
+  "display": "$p=0.387$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsComet": {
+  "raw": 0.7302733436226845,
+  "display": "0.730",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsVsRand": {
+  "raw": -0.0025327764451503,
+  "display": "$-$0.003",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsVsRandP": {
+  "raw": 0.713,
+  "display": "$p=0.713$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsVsMean": {
+  "raw": -0.0210225880146026,
+  "display": "$-$0.021",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsVsMeanP": {
+  "raw": 0.0028,
+  "display": "$p=0.003$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusRandUnseen": {
+  "raw": -0.0104175491825394,
+  "display": "$-$0.010",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusRandUnseenP": {
+  "raw": 0.2456,
+  "display": "$p=0.246$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusRandUnseenComet": {
+  "raw": 0.5724680937178757,
+  "display": "0.572",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusMeanUnseen": {
+  "raw": -0.0010774261925531,
+  "display": "$-$0.001",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusMeanUnseenP": {
+  "raw": 0.886,
+  "display": "$p=0.886$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusMeanUnseenComet": {
+  "raw": 0.581808216707862,
+  "display": "0.582",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonUnseen": {
+  "raw": -0.005830252300138,
+  "display": "$-$0.006",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonUnseenP": {
+  "raw": 0.3952,
+  "display": "$p=0.395$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonUnseenComet": {
+  "raw": 0.577055390600277,
+  "display": "0.577",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonUnseenVsRand": {
+  "raw": 0.0045872968824013,
+  "display": "$+$0.005",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonUnseenVsRandP": {
+  "raw": 0.5524,
+  "display": "$p=0.552$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonUnseenVsMean": {
+  "raw": -0.0047528261075849,
+  "display": "$-$0.005",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonUnseenVsMeanP": {
+  "raw": 0.4864,
+  "display": "$p=0.486$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusRandNewsAll": {
+  "raw": -0.0002157717943191,
+  "display": "0.000",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusRandNewsAllP": {
+  "raw": 0.3238,
+  "display": "$p=0.324$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusRandNewsAllComet": {
+  "raw": 0.7815535998940468,
+  "display": "0.782",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusMeanNewsAll": {
+  "raw": 0.0003759014606475,
+  "display": "0.000",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusMeanNewsAllP": {
+  "raw": 0.0426,
+  "display": "$p=0.043$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusMeanNewsAllComet": {
+  "raw": 0.7821452731490135,
+  "display": "0.782",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsAll": {
+  "raw": -0.0002968380451202,
+  "display": "0.000",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsAllP": {
+  "raw": 0.4034,
+  "display": "$p=0.403$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsAllComet": {
+  "raw": 0.7814725336432456,
+  "display": "0.781",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsAllVsRand": {
+  "raw": -8.106625080108643e-05,
+  "display": "0.000",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsAllVsRandP": {
+  "raw": 0.712,
+  "display": "$p=0.712$",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsAllVsMean": {
+  "raw": -0.0006727395057678,
+  "display": "$-$0.001",
+  "source": "unk_stats.csv"
+ },
+ "UTrOpusCompPhonNewsAllVsMeanP": {
+  "raw": 0.0062,
+  "display": "$p=0.006$",
   "source": "unk_stats.csv"
  },
  "UNllbNewsUnkComet": {
@@ -4408,6 +4703,11 @@
  "UOpusUnseenUnkComet": {
   "raw": 0.5828856487313042,
   "display": "0.583",
+  "source": "unk_stats.csv"
+ },
+ "UOpusNewsAllUnkComet": {
+  "raw": 0.7817693716883659,
+  "display": "0.782",
   "source": "unk_stats.csv"
  },
  "UTrNllbNewsMin": {

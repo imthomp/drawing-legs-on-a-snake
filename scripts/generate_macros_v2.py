@@ -42,7 +42,9 @@ def f3(x): return f'{x:.3f}'
 def f2(x): return f'{x:.2f}'
 def f1(x): return f'{x:.1f}'
 def pct(x, d=0): return f'{100 * x:.{d}f}\\%'
-def sgn(x, fmt=f3): return ('$-$' if x < 0 else '$+$') + fmt(abs(x))
+def sgn(x, fmt=f3):
+    t = fmt(abs(x))
+    return ('' if float(t) == 0 else ('$-$' if x < 0 else '$+$')) + t
 def comma(n): return f'{int(n):,}'
 def pval(p, B=10_000):
     return f'$p<{1/B * 10:.3g}$'.replace('0.001', '0.001') if p <= 1 / B else (f'$p={p:.3f}$' if p >= 0.001 else '$p<0.001$')

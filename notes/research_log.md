@@ -73,6 +73,15 @@ K=50 mining: 163,579 pairs. First K=50 run OOM'd on P100 at step ~3,400 (logits 
 batch); interim step-2000 results flat (unseen: all inits below <unk>, n.s.). Fixed with 2×8
 micro-batch gradient accumulation (same effective batch/data order) + expandable_segments; resubmitted
 13943870-73. Decision rule applies to the final step only.
+**FINAL (K=50, 3 epochs, 30,672 steps; results/unk_train_k50/):** decision rule MET. ΔCOMET vs <unk>:
+newstest-affected(122): comp_nbrs +.014 (p=.0002), comp_phon +.011 (p=.013), mean_cjk +.012 (p=.002),
+random +.011 (p=.009); unseen-affected(193): comp_nbrs +.019 (p=.023), comp_phon +.023 (p=.001),
+mean_cjk +.023 (p=.009), random +.007 (n.s.); full newstest: all +.003 (p<.02) — consistent with gains
+confined to affected sentences (0.014×122/500≈0.0034). Survives Holm over the 4 pre-specified tests.
+BUT radical inits ≈ mean_cjk (all |Δ|≤.004, n.s.); comp_phon > random on unseen only (+.017, p=.047
+uncorrected). => The fix that works is VOCABULARY EXTENSION with trained embeddings for <unk> chars
+(model frozen); radical-informed initialization adds nothing over a mean init.
+
 
 
 Citation bug found: bib entry ma-etal-2023-subchar-tacl — actual authors Si, Zhang, Chen, ... (TACL 11:469–487).

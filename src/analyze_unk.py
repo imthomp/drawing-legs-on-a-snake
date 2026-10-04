@@ -70,8 +70,9 @@ def unk_rows():
                             key=lambda f: int(re.search(r'step(\d+)', f).group(1)))
                 if fs:
                     add(exp, m, cond, 'unk', ev, load(fs[-1]), u)
-                    if cond in ('comp_nbrs', 'comp_phon', 'lora_mean_cjk'):
-                        for ref in (['random', 'mean_cjk'] if cond != 'lora_mean_cjk' else ['lora_unk', 'mean_cjk']):
+                    if cond in ('comp_nbrs', 'comp_phon', 'lora_mean_cjk', 'mean_cjk'):
+                        refs = {'lora_mean_cjk': ['lora_unk', 'mean_cjk'], 'mean_cjk': ['lora_unk']}.get(cond, ['random', 'mean_cjk'])
+                        for ref in refs:
                             gs = sorted(glob.glob(str(R / d_ / f'{ref}_{ev}_step*.json')),
                                         key=lambda f: int(re.search(r'step(\d+)', f).group(1)))
                             if gs:

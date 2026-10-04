@@ -205,7 +205,7 @@ Enc. & Set & \texttt{[UNK]} & acc & maj & acc & maj \\
 
 Without training, no initialization beats \texttt{<unk>}; most are slightly worse (e.g., \UZSNllbNewsMin{} to \UZSNllbNewsMax{} COMET on affected newstest sentences for NLLB). We then train only the new rows, with the rest of the model frozen, on \MineNllbPairs{} WMT19 pairs mined to contain these characters (at most \MineK{} per character; test sentences excluded), covering \MineNllbTestCovered{} of the \MineNllbTestChars{} unknown characters in our test sets. Figure~\ref{fig:unk} and Table~\ref{tab:unk} show the results. After training, the new embeddings improve COMET on affected newstest sentences by \UTrNllbNewsMinAbs--\UTrNllbNewsMaxAbs{} depending on the initialization, on affected rare-character sentences by \UTrNllbUnseenMinAbs--\UTrNllbUnseenMaxAbs, and on the full newstest set by \UTrNllbNewsAllMaxAbs{} (Table~\ref{tab:unk}). Initialization matters little: the structure-based initializations do not differ significantly from the mean initialization (e.g., component neighbours vs.\ mean: \UTrNllbCompNbrNewsVsMean, \UTrNllbCompNbrNewsVsMeanP{} on affected newstest), and beat random initialization only on the rare-character set (\UTrNllbCompPhonUnseenVsRand, \UTrNllbCompPhonUnseenVsRandP, uncorrected).
 
-\PENDING{data-matched comparison with LoRA fine-tuning on the same mined pairs, with and without new embeddings (jobs 13952058--59).}
+\paragraph{The gain comes from the embeddings, not the data.} A reader may ask whether ordinary fine-tuning on the same mined pairs would do as well. LoRA fine-tuning on those pairs with unknown characters left as \texttt{<unk>} (same data order, \LoraLR{} learning rate, same number of steps) does not improve the affected sentences (\UTrNllbLoraUnkNews, \UTrNllbLoraUnkNewsP{} on affected newstest; \UTrNllbLoraUnkUnseen, \UTrNllbLoraUnkUnseenP{} on the rare-character set). Training only the new embeddings beats it on affected newstest sentences (\UTrNllbMeanNewsVsLoraUnk, \UTrNllbMeanNewsVsLoraUnkP). Combining LoRA with the new embeddings gives the largest gains: \UTrNllbLoraMeanNews{} (\UTrNllbLoraMeanNewsP) on affected newstest sentences, \UTrNllbLoraMeanUnseen{} (\UTrNllbLoraMeanUnseenP) on the rare-character set, and \UTrNllbLoraMeanNewsAll{} (\UTrNllbLoraMeanNewsAllP) on the full newstest set, significantly better than LoRA alone in all three (\UTrNllbLoraMeanNewsVsLoraUnk, \UTrNllbLoraMeanUnseenVsLoraUnk, \UTrNllbLoraMeanNewsAllVsLoraUnk; all \UTrNllbLoraMeanNewsAllVsLoraUnkP). The mined data helps only once the model has somewhere to put what it learns about these characters.
 \paragraph{opus-mt does not replicate.} The same procedure on opus-mt (\MineOpusPairs{} mined pairs, covering only \MineOpusTestCovered{} of the \MineOpusTestChars{} unknown characters in our test sets) gives no reliable gain. On the rare-character set, no initialization beats \texttt{<unk>} (random \UTrOpusRandUnseen, mean \UTrOpusMeanUnseen, component+pronunciation \UTrOpusCompPhonUnseen; all $p>\AlphaLevel$). On the \CovOpusNewsAffected{} affected newstest sentences, only the mean initialization improves (\UTrOpusMeanNews, \UTrOpusMeanNewsP, uncorrected); the component+pronunciation initialization is significantly worse than the mean (\UTrOpusCompPhonNewsVsMean, \UTrOpusCompPhonNewsVsMeanP). With few affected sentences and half the unknown characters lacking training data, this test has little power, but it does not support the method beyond NLLB.
 
 \begin{figure*}[t]
@@ -230,11 +230,14 @@ mean & \UTrNllbMeanNews & \UTrNllbMeanUnseen & \UTrNllbMeanNewsAll \\
 comp.\ neighbours & \UTrNllbCompNbrNews & \UTrNllbCompNbrUnseen & \UTrNllbCompNbrNewsAll \\
 comp.+pronun. & \UTrNllbCompPhonNews & \UTrNllbCompPhonUnseen & \UTrNllbCompPhonNewsAll \\
 \midrule
+LoRA, \texttt{<unk>} kept & \UTrNllbLoraUnkNews & \UTrNllbLoraUnkUnseen & \UTrNllbLoraUnkNewsAll \\
+LoRA + mean init & \UTrNllbLoraMeanNews & \UTrNllbLoraMeanUnseen & \UTrNllbLoraMeanNewsAll \\
+\midrule
 $p$ (comp.\ nbrs.) & \UTrNllbCompNbrNewsP & \UTrNllbCompNbrUnseenP & \UTrNllbCompNbrNewsAllP \\
 $p$ (comp.+pron.) & \UTrNllbCompPhonNewsP & \UTrNllbCompPhonUnseenP & \UTrNllbCompPhonNewsAllP \\
 \bottomrule
 \end{tabular}}
-\caption{NLLB: $\Delta$COMET of trained new embeddings vs.\ \texttt{<unk>} (paired bootstrap). news-aff./rare-aff.: sentences containing an unknown character (\CovNllbNewsAffected{} and \CovNllbUnseenAffected); news-all: all \NTestSents.}
+\caption{NLLB: $\Delta$COMET vs.\ the unmodified model (\texttt{<unk>}; paired bootstrap). Upper block: only the new embedding rows trained. Lower block: LoRA on the same mined pairs, without and with new embeddings. news-aff./rare-aff.: sentences containing an unknown character (\CovNllbNewsAffected{} and \CovNllbUnseenAffected); news-all: all \NTestSents.}
 \label{tab:unk}
 \end{table}
 

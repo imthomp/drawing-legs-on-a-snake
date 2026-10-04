@@ -7,6 +7,14 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-10-04 — Data-matched LoRA control: embeddings are the active ingredient
+
+NLLB, same 163,579 mined pairs, 3 epochs. vs <unk>: LoRA with <unk> kept: news-aff +.001 (p=.84), rare +.007
+(n.s.), all +.003 (n.s.). LoRA + new embeddings (mean init): news-aff +.017 (p=.002), rare +.037 (p<.001),
+all +.011 (p<.001); beats LoRA-only on all three (p<.001). Embedding-only (mean) beats LoRA-only on
+news-aff (+.010, p=.034). Added to paper §6 + Table 4 lower block. All PENDING markers resolved;
+scanner 0 literals; 10 pages.
+
 ## Session — 2026-10-02 (cont.) — opus-mt replication: does NOT replicate
 
 opus-mt trained <unk> embeddings (K=50 mined: 59,503 pairs; only 227/472 test unknown chars covered; 3 epochs):

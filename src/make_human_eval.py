@@ -61,6 +61,8 @@ def make(a_file, b_file, a_name, b_name, n, seed):
         df = df[[bool(new & set(z)) for z in df['zh']]].reset_index(drop=True)
         assert len(df) == len(A['predictions']), (len(df), len(A['predictions']))
         srcs, refs = df['zh'].tolist(), df['en'].tolist()
+        global UNKNOWN
+        UNKNOWN = new
     rng = random.Random(seed)
     pick = sorted(rng.sample(range(len(srcs)), min(n, len(srcs))))
     items, key = [], []
@@ -73,6 +75,25 @@ def make(a_file, b_file, a_name, b_name, n, seed):
                         translation_2=b_name if a_first else a_name,
                         identical=A['predictions'][i].strip() == B['predictions'][i].strip()))
     OUT.mkdir(exist_ok=True)
+    clean = lambda t: ' '.join(str(t).split())          # mteval TSV: no tabs/newlines
+    # mteval (byu-matrix-lab/mteval) rank batches: header "source<TAB>sysA<TAB>sysB"; the app shows the first
+    # column in a box, shuffles translation order per evaluator, hides headers, and exports results keyed by
+    # the first column -> prefix [#id] so keys are unique and joinable.
+    a_preds = {k['id']: A['predictions'][k['src_index']] for k in key}
+    b_preds = {k['id']: B['predictions'][k['src_index']] for k in key}
+    with open(OUT / 'mteval_english_reference.tsv', 'w', encoding='utf-8') as f:
+        f.write(f'source\t{a_name}\t{b_name}\n')
+        for k in key:
+            f.write(f"[#{k['id']}] {clean(refs[k['src_index']])}\t{clean(a_preds[k['id']])}\t{clean(b_preds[k['id']])}\n")
+    unknown = UNKNOWN or set()
+    mark = lambda z: ''.join(f'【{c}】' if c in unknown else c for c in z)
+    sub = sorted(random.Random(seed + 1).sample([k['id'] for k in key], min(N_CHECK, len(key))))
+    with open(OUT / 'mteval_chinese_check.tsv', 'w', encoding='utf-8') as f:
+        f.write(f'source\t{a_name}\t{b_name}\n')
+        for i in sub:
+            k = key[i - 1]
+            f.write(f"[#{i}] {clean(mark(srcs[k['src_index']]))} ‖ Reference: {clean(refs[k['src_index']])}"
+                    f"\t{clean(a_preds[i])}\t{clean(b_preds[i])}\n")
     pd.DataFrame(items).to_csv(OUT / 'items.csv', index=False)
     pd.DataFrame(key).to_csv(OUT / 'key.csv', index=False)
     (OUT / 'INSTRUCTIONS.md').write_text(INSTRUCTIONS)
@@ -80,16 +101,34 @@ def make(a_file, b_file, a_name, b_name, n, seed):
           f' → {OUT}/items.csv; key in {OUT}/key.csv')
 
 
+def read_scores(f, key, a_name, b_name):
+    """Return (ids, score_a, score_b) from an mteval results.tsv export or a filled items.csv."""
+    if f.endswith('.tsv'):
+        d = pd.read_csv(f, sep='\t', quoting=3, dtype=str)
+        ids = d['source'].str.extract(r'^\[#(\d+)\]')[0].astype(int)
+        assert ids.is_unique, f'{f}: duplicate item ids'
+        return ids.values, d[a_name].astype(int).values, d[b_name].astype(int).values
+    d = pd.read_csv(f).set_index('id')
+    s1, s2 = d.score_1.astype(int), d.score_2.astype(int)
+    t1 = key.loc[d.index, 'translation_1'].values
+    return d.index.values, np.where(t1 == a_name, s1, s2), np.where(t1 == a_name, s2, s1)
+
+
 def score(files, a_name, b_name):
     key = pd.read_csv(OUT / 'key.csv').set_index('id')
-    per, cats = {}, {}
+    per, cats, common = {}, {}, None
+    loaded = {}
     for f in files:
-        d = pd.read_csv(f).set_index('id').loc[key.index]
-        s1, s2 = d.score_1.astype(int), d.score_2.astype(int)
-        assert s1.isin([1, 2]).all() and s2.isin([1, 2]).all(), f'{f}: scores must be 1 or 2'
-        sa = np.where(key.translation_1 == a_name, s1, s2)
-        sb = np.where(key.translation_1 == a_name, s2, s1)
+        ids, sa, sb = read_scores(f, key, a_name, b_name)
+        assert set(np.unique(sa)) <= {1, 2} and set(np.unique(sb)) <= {1, 2}, f'{f}: scores must be 1 or 2'
+        loaded[f] = pd.DataFrame({'a': sa, 'b': sb}, index=ids)
+        common = set(ids) if common is None else common & set(ids)
+    common = sorted(common)
+    for f in files:
+        d = loaded[f].loc[common]
+        sa, sb = d.a.values, d.b.values
         name = Path(f).stem.replace('annotator_', '')
+        assert name not in per, f'duplicate evaluator name {name}: rename result files to <evaluator>.tsv'
         wins_a, wins_b, ties = int((sa < sb).sum()), int((sb < sa).sum()), int((sa == sb).sum())
         per[name] = dict(rank_a=float(sa.mean()), rank_b=float(sb.mean()), wins_a=wins_a, wins_b=wins_b, ties=ties,
                          sign_p=float(binomtest(wins_a, wins_a + wins_b).pvalue) if wins_a + wins_b else 1.0)
@@ -108,7 +147,7 @@ def score(files, a_name, b_name):
     avg = {k: float(np.mean([p[k] for p in per.values()])) for k in ['rank_a', 'rank_b', 'wins_a', 'wins_b', 'ties']}
     res = dict(system_a=a_name, system_b=b_name, n_items=int(C.shape[1]), n_raters=int(C.shape[0]),
                average=avg, per_rater=per, fleiss_kappa=kappa, krippendorff_alpha_ordinal=alpha, disagreement=kinds)
-    json.dump(res, open(OUT / 'results.json', 'w'), indent=1)
+    json.dump(res, open(OUT / f'results{TAG}.json', 'w'), indent=1)
     print(json.dumps(res, indent=1))
 
 
@@ -119,6 +158,8 @@ if __name__ == '__main__':
     ap.add_argument('--n', type=int, default=200); ap.add_argument('--seed', type=int, default=7)
     ap.add_argument('--score', nargs='*')
     ap.add_argument('--model', default='nllb-3.3B'); ap.add_argument('--eval', default='heldout')
+    ap.add_argument('--n_check', type=int, default=50)
+    ap.add_argument('--tag', default='')
     x = ap.parse_args()
-    MODEL, EVAL = x.model, x.eval
+    MODEL, EVAL, N_CHECK, UNKNOWN, TAG = x.model, x.eval, x.n_check, None, x.tag
     score(x.score, x.a_name, x.b_name) if x.score else make(x.a, x.b, x.a_name, x.b_name, x.n, x.seed)

@@ -437,7 +437,7 @@ zrows = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{lrrr}', r'\
          'Raw characters (COMET) & ' + ' & '.join(f'\\ZJ{SIZE[n]}Base' for n in sorted(zj.train_size.unique())) + r' \\']
 for rep, nm in [('morphemes', 'Morphemes'), ('sentencepiece', 'SentencePiece'), ('radicals', 'Radicals')]:
     zrows.append(nm + ' & ' + ' & '.join(f'\\ZJ{SIZE[n]}{REP[rep]}\\ZJ{SIZE[n]}{REP[rep]}Sig' for n in sorted(zj.train_size.unique())) + r' \\')
-zrows += [r'\bottomrule', r'\end{tabular}', r'\caption{Zh$\to$Ja, NLLB-600M on FLORES-101 (mean of \NSeeds{} seeds; $^{*}$ Holm $p<\AlphaLevel$). The opus-mt Zh$\to$Ja checkpoint was excluded: its released tokenizer lacks the source vocabulary and maps a large share of Chinese input to \texttt{<unk>}.}', r'\label{tab:zhja}', r'\end{table}']
+zrows += [r'\bottomrule', r'\end{tabular}', r'\caption{Zh$\to$Ja, NLLB-600M on FLORES+ (mean of \NSeeds{} seeds; $^{*}$ Holm $p<\AlphaLevel$). The opus-mt Zh$\to$Ja checkpoint was excluded: its released tokenizer lacks the source vocabulary and maps a large share of Chinese input to \texttt{<unk>}.}', r'\label{tab:zhja}', r'\end{table}']
 APP.append('\n'.join(zrows))
 prow = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{llrrrrrrrrrr}', r'\toprule',
         r'& & \multicolumn{5}{c}{all characters} & \multicolumn{3}{c}{known characters} & \multicolumn{2}{c}{transfer (known)} \\',

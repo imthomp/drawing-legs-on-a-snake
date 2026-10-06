@@ -1,0 +1,35 @@
+{
+ "nllb-600M": {
+  "oov_chars": 23865,
+  "no_decomposition": 138,
+  "distinct_components": 3453,
+  "components_unk": 1792,
+  "chars_with_any_unk_component": 14190,
+  "chars_all_components_unk": 3157,
+  "heldout_occurrences": 3399,
+  "heldout_share_any_unk": 0.6334215945866432,
+  "heldout_share_all_unk": 0.13033245072080024
+ },
+ "opus-mt": {
+  "oov_chars": 21080,
+  "no_decomposition": 125,
+  "distinct_components": 3358,
+  "components_unk": 1339,
+  "chars_with_any_unk_component": 10206,
+  "chars_all_components_unk": 1602,
+  "heldout_occurrences": 291,
+  "heldout_share_any_unk": 0.5807560137457045,
+  "heldout_share_all_unk": 0.07216494845360824
+ },
+ "m2m100-1.2B": {
+  "oov_chars": 22640,
+  "no_decomposition": 128,
+  "distinct_components": 3404,
+  "components_unk": 1488,
+  "chars_with_any_unk_component": 12354,
+  "chars_all_components_unk": 2339,
+  "heldout_occurrences": 639,
+  "heldout_share_any_unk": 0.45539906103286387,
+  "heldout_share_all_unk": 0.09076682316118936
+ }
+}

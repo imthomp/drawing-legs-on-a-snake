@@ -111,11 +111,11 @@ for split, sp in [('test', '')]:  # rare-character 'unseen' set dropped (audit B
                 r = t[(t.model == m) & (t.train_size == n) & (t.rep == rep)].iloc[0]
                 add(f'MT{sp}{M}{SIZE[n]}{RP}', r.d_comet, sgn(r.d_comet), S)
                 add(f'MT{sp}{M}{SIZE[n]}{RP}Sig', r.p_comet_holm, star(r.p_comet_holm), S)
-    sel = t[t.rep.isin(CHAR_REPS)]
+    sel = t[t.rep.isin(CHAR_REPS) & (t.train_size > 0)]  # 'after fine-tuning': exclude zero-shot (size 0)
     add(f'MT{sp}CharRepMin', -sel.d_comet.max(), f2(-sel.d_comet.max()), S)
     add(f'MT{sp}CharRepMax', -sel.d_comet.min(), f2(-sel.d_comet.min()), S)
     for rep, RP in [('morphemes', 'Morph'), ('sentencepiece', 'Sp'), ('radicals', 'Rad')]:
-        s_ = t[t.rep == rep]
+        s_ = t[(t.rep == rep) & (t.train_size > 0)]
         add(f'MT{sp}{RP}Min', -s_.d_comet.max(), f3(-s_.d_comet.max()), S)
         add(f'MT{sp}{RP}Max', -s_.d_comet.min(), f3(-s_.d_comet.min()), S)
 t = v8[v8.split == 'test']
@@ -125,9 +125,12 @@ for m, M in [('nllb-600M', 'Nllb'), ('opus-mt', 'Opus')]:  # inference/training-
     add(f'SelRad{M}NNeg', int((sr.d_comet < 0).sum()), str(int((sr.d_comet < 0).sum())), S)
     add(f'SelRad{M}NSig', int((sr.p_comet_holm < 0.05).sum()), str(int((sr.p_comet_holm < 0.05).sum())), S)
     add(f'SelRad{M}N', len(sr), str(len(sr)), S)
-rad = t[t.rep == 'radicals'].set_index(['model', 'train_size']).d_comet
-ctrl = t[t.rep.isin(['random_index', 'byte'])].groupby(['model', 'train_size']).d_comet.min()
-add('NRadNotWorseThanCtrl', int((rad >= ctrl).sum()), str(int((rad >= ctrl).sum())), S + ' (radicals >= worst of random_index/byte)')
+ft = t[t.train_size > 0]  # fine-tuned cells only
+rad = ft[ft.rep == 'radicals'].set_index(['model', 'train_size']).d_comet
+ctrl = ft[ft.rep.isin(['random_index', 'byte'])].groupby(['model', 'train_size']).d_comet.min()
+cmax = ft[ft.rep.isin(['random_index', 'byte'])].groupby(['model', 'train_size']).d_comet.max()
+add('NRadBelowBothCtrl', int((rad < ctrl).sum()), str(int((rad < ctrl).sum())), S + ' (fine-tuned cells: radicals < both byte and random_index)')
+add('NRadAboveBothCtrl', int((rad > cmax).sum()), str(int((rad > cmax).sum())), S + ' (fine-tuned cells: radicals > both byte and random_index)')
 add('NCells', len(rad), str(len(rad)), S)
 zs = t[(t.train_size == 0) & (t.rep == 'baseline')].set_index('model').comet
 th = t[(t.train_size == 1000) & (t.rep == 'baseline')].set_index('model').comet
@@ -329,7 +332,7 @@ add('LLMMaxUnk', max(lt[k]['cjk_unk'] for k in lt if k != 'nllb_unknown_occurren
 
 # ── v3: unknown-character fix across models, held-out set ───────────────────
 M4 = {'nllb-600M': 'Nllb', 'nllb-3.3B': 'NllbBig', 'opus-mt': 'Opus', 'm2m100-1.2B': 'Mtm'}
-C5 = {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'lora_comp_nbrs': 'LoraRad'}
+C5 = {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'lora_comp_nbrs': 'LoraRad', 'selrad': 'SelRad'}
 def pend(name, what):
     add(name, None, r'\PENDING{' + what + '}', 'PENDING')
 v3 = pd.read_csv(R / 'unk_v3_stats.csv')
@@ -344,7 +347,8 @@ for m, M in M4.items():
         else:
             pend(f'V{M}{E}N', m); pend(f'V{M}{E}UnkComet', m)
         for (c, ref) in [('lora_unk', 'unk'), ('mean_cjk', 'unk'), ('lora_mean_cjk', 'unk'), ('lora_comp_nbrs', 'unk'),
-                         ('lora_mean_cjk', 'lora_unk'), ('mean_cjk', 'lora_unk'), ('lora_comp_nbrs', 'lora_mean_cjk')]:
+                         ('lora_mean_cjk', 'lora_unk'), ('mean_cjk', 'lora_unk'), ('lora_comp_nbrs', 'lora_mean_cjk')]\
+                        + ([('selrad', 'unk'), ('mean_cjk', 'selrad')] if ev == 'heldout_affected' else []):
             k = f'V{M}{E}{C5[c]}' + ('' if ref == 'unk' else 'Vs' + C5[ref])
             r = q[(q.cond == c) & (q.ref == ref)]
             if len(r):
@@ -373,6 +377,13 @@ for m, M in M4.items():
         add(f'NR{M}RadVsEmbP', r.p_vs_lora_mean_cjk.iloc[0], pval(r.p_vs_lora_mean_cjk.iloc[0]), S)
     else:
         pend(f'NR{M}RadVsEmb', m); pend(f'NR{M}RadVsEmbP', m)
+for m, M in M4.items():  # head-to-head: new embeddings (frozen model) vs inference-only decomposition
+    r = nr[(nr.model == m) & (nr.cond == 'mean_cjk')]
+    if len(r) and 'd_vs_selrad' in r and pd.notna(r.d_vs_selrad.iloc[0]):
+        add(f'NR{M}EmbVsSelRad', r.d_vs_selrad.iloc[0], sgn(r.d_vs_selrad.iloc[0] * 100, f1) + r'\,pt', S)
+        add(f'NR{M}EmbVsSelRadP', r.p_vs_selrad.iloc[0], pval(r.p_vs_selrad.iloc[0]), S)
+    else:
+        pend(f'NR{M}EmbVsSelRad', m); pend(f'NR{M}EmbVsSelRadP', m)
 full = nr[nr.cond.isin(['lora_mean_cjk', 'unk'])].pivot_table(index='model', columns='cond', values='rate').dropna()
 add('NRModelsDone', len(full), str(len(full)), S)
 for m, M in M4.items():
@@ -390,6 +401,13 @@ fp = ROOT / 'data' / 'unk_train_stats_k50_m2m100-1.2B.json'
 if fp.exists():
     st = json.load(open(fp)); add('MineMtmPairs', st['pairs'], comma(st['pairs']), f'data/{fp.name}')
 
+svc = json.load(open(R / 'selective_vocab_check.json'))  # selective_vocab_check.py
+for m, M in [('nllb-600M', 'Nllb'), ('opus-mt', 'Opus'), ('m2m100-1.2B', 'Mtm')]:
+    v = svc[m]; S_ = 'selective_vocab_check.json'
+    add(f'SV{M}CompUnk', v['components_unk'], comma(v['components_unk']), S_)
+    add(f'SV{M}Comp', v['distinct_components'], comma(v['distinct_components']), S_)
+    add(f'SV{M}HeldAnyUnk', v['heldout_share_any_unk'], pct(v['heldout_share_any_unk']), S_)
+    add(f'SV{M}HeldAllUnk', v['heldout_share_all_unk'], pct(v['heldout_share_all_unk']), S_)
 ne = json.load(open(R / 'name_examples.json'))
 add('NEFixOnly', ne['targets_fix_only'], str(ne['targets_fix_only']), 'name_examples.json')
 add('NEUntouchedOnly', ne['targets_untouched_only'], str(ne['targets_untouched_only']), 'name_examples.json')
@@ -423,6 +441,11 @@ for d_, key, col in [(zq, 'Qwen', 'comet'), (zn, 'NllbBig', 'comet')]:
     add(f'ZS{key}CharNoPyMin', -chp.max(), f2(-chp.max()), S); add(f'ZS{key}CharNoPyMax', -chp.min(), f2(-chp.min()), S)
     add(f'ZS{key}NWorse', int((d_[d_.rep != 'baseline'][col] < b).sum()), str(int((d_[d_.rep != 'baseline'][col] < b).sum())), S)
     add(f'ZS{key}NReps', int((d_.rep != 'baseline').sum()), str(int((d_.rep != 'baseline').sum())), S)
+zst = pd.read_csv(R / 'zs_stats.csv')  # analyze_zs_sig.py: paired bootstrap, Holm within model
+for m, key in [('qwen2.5-7b', 'Qwen'), ('nllb-3.3B', 'NllbBig')]:
+    for _, r in zst[zst.model == m].iterrows():
+        add(f'ZS{key}{REP[r.rep]}Sig', r.p_holm, star(r.p_holm), 'zs_stats.csv')
+        assert abs(SSOT[f'ZS{key}{REP[r.rep]}']['raw'] - r.d_comet) < 1e-6, (key, r.rep)
 
 # ── design constants used in captions ───────────────────────────────────────
 add('AlphaLevel', 0.05, '0.05', 'analyze_v8.py / generate_macros_v2.star() significance level')

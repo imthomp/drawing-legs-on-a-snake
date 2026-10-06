@@ -926,8 +926,8 @@
   "source": "v8_stats.csv"
  },
  "MTCharRepMax": {
-  "raw": 0.5297823862433434,
-  "display": "0.53",
+  "raw": 0.5208387296795846,
+  "display": "0.52",
   "source": "v8_stats.csv"
  },
  "MTMorphMin": {
@@ -936,8 +936,8 @@
   "source": "v8_stats.csv"
  },
  "MTMorphMax": {
-  "raw": 0.0200631666183471,
-  "display": "0.020",
+  "raw": 0.0145655982494354,
+  "display": "0.015",
   "source": "v8_stats.csv"
  },
  "MTSpMin": {
@@ -946,8 +946,8 @@
   "source": "v8_stats.csv"
  },
  "MTSpMax": {
-  "raw": 0.0545782207250595,
-  "display": "0.055",
+  "raw": 0.0485381951212883,
+  "display": "0.049",
   "source": "v8_stats.csv"
  },
  "MTRadMin": {
@@ -956,8 +956,8 @@
   "source": "v8_stats.csv"
  },
  "MTRadMax": {
-  "raw": 0.5055132249593735,
-  "display": "0.506",
+  "raw": 0.5009017983078956,
+  "display": "0.501",
   "source": "v8_stats.csv"
  },
  "SelRadNllbMin": {
@@ -1010,14 +1010,19 @@
   "display": "4",
   "source": "v8_stats.csv"
  },
- "NRadNotWorseThanCtrl": {
+ "NRadBelowBothCtrl": {
   "raw": 4,
   "display": "4",
-  "source": "v8_stats.csv (radicals >= worst of random_index/byte)"
+  "source": "v8_stats.csv (fine-tuned cells: radicals < both byte and random_index)"
+ },
+ "NRadAboveBothCtrl": {
+  "raw": 1,
+  "display": "1",
+  "source": "v8_stats.csv (fine-tuned cells: radicals > both byte and random_index)"
  },
  "NCells": {
-  "raw": 8,
-  "display": "8",
+  "raw": 6,
+  "display": "6",
   "source": "v8_stats.csv"
  },
  "FTGainNllb": {
@@ -4485,6 +4490,36 @@
   "display": "",
   "source": "unk_v3_stats.csv"
  },
+ "VNllbHeldSelRad": {
+  "raw": -0.033042174778575,
+  "display": "$-$0.033",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldSelRadP": {
+  "raw": 0.0001,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldSelRadSig": {
+  "raw": 0.0001,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldEmbVsSelRad": {
+  "raw": 0.0493338448905396,
+  "display": "$+$0.049",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldEmbVsSelRadP": {
+  "raw": 0.0001,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldEmbVsSelRadSig": {
+  "raw": 0.0001,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
+ },
  "VNllbNewsAllN": {
   "raw": 500,
   "display": "500",
@@ -4715,6 +4750,36 @@
   "display": "",
   "source": "unk_v3_stats.csv"
  },
+ "VNllbBigHeldSelRad": {
+  "raw": null,
+  "display": "\\PENDING{nllb-3.3B}",
+  "source": "PENDING"
+ },
+ "VNllbBigHeldSelRadP": {
+  "raw": null,
+  "display": "\\PENDING{nllb-3.3B}",
+  "source": "PENDING"
+ },
+ "VNllbBigHeldSelRadSig": {
+  "raw": null,
+  "display": "",
+  "source": "PENDING"
+ },
+ "VNllbBigHeldEmbVsSelRad": {
+  "raw": null,
+  "display": "\\PENDING{nllb-3.3B}",
+  "source": "PENDING"
+ },
+ "VNllbBigHeldEmbVsSelRadP": {
+  "raw": null,
+  "display": "\\PENDING{nllb-3.3B}",
+  "source": "PENDING"
+ },
+ "VNllbBigHeldEmbVsSelRadSig": {
+  "raw": null,
+  "display": "",
+  "source": "PENDING"
+ },
  "VNllbBigNewsAllN": {
   "raw": 500,
   "display": "500",
@@ -4943,6 +5008,36 @@
  "VOpusHeldLoraRadVsLoraEmbSig": {
   "raw": 0.9044,
   "display": "",
+  "source": "unk_v3_stats.csv"
+ },
+ "VOpusHeldSelRad": {
+  "raw": -0.0488296077314731,
+  "display": "$-$0.049",
+  "source": "unk_v3_stats.csv"
+ },
+ "VOpusHeldSelRadP": {
+  "raw": 0.0001,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VOpusHeldSelRadSig": {
+  "raw": 0.0001,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VOpusHeldEmbVsSelRad": {
+  "raw": 0.0521143285837848,
+  "display": "$+$0.052",
+  "source": "unk_v3_stats.csv"
+ },
+ "VOpusHeldEmbVsSelRadP": {
+  "raw": 0.0001,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VOpusHeldEmbVsSelRadSig": {
+  "raw": 0.0001,
+  "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusNewsAllN": {
@@ -5175,6 +5270,36 @@
   "display": "",
   "source": "PENDING"
  },
+ "VMtmHeldSelRad": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "VMtmHeldSelRadP": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "VMtmHeldSelRadSig": {
+  "raw": null,
+  "display": "",
+  "source": "PENDING"
+ },
+ "VMtmHeldEmbVsSelRad": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "VMtmHeldEmbVsSelRadP": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "VMtmHeldEmbVsSelRadSig": {
+  "raw": null,
+  "display": "",
+  "source": "PENDING"
+ },
  "VMtmNewsAllN": {
   "raw": null,
   "display": "\\PENDING{m2m100-1.2B}",
@@ -5345,6 +5470,16 @@
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
+ "NRNllbSelRad": {
+  "raw": 0.0823373173970783,
+  "display": "8\\%",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbSelRadP": {
+  "raw": 0.0006,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
  "NRNllbRadVsEmb": {
   "raw": 0.0039840637450199,
   "display": "$+$0.4\\,pt",
@@ -5409,6 +5544,11 @@
   "raw": 0.0001,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
+ },
+ "NRNllbBigSelRad": {
+  "raw": null,
+  "display": "\\PENDING{nllb-3.3B}",
+  "source": "PENDING"
  },
  "NRNllbBigRadVsEmb": {
   "raw": -0.0199203187250996,
@@ -5475,6 +5615,16 @@
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
+ "NROpusSelRad": {
+  "raw": 0.0515463917525773,
+  "display": "5\\%",
+  "source": "name_recovery.csv"
+ },
+ "NROpusSelRadP": {
+  "raw": 0.7494,
+  "display": "$p=0.749$",
+  "source": "name_recovery.csv"
+ },
  "NROpusRadVsEmb": {
   "raw": -0.0309278350515463,
   "display": "$-$3.1\\,pt",
@@ -5520,12 +5670,57 @@
   "display": "\\PENDING{m2m100-1.2B}",
   "source": "PENDING"
  },
+ "NRMtmSelRad": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
  "NRMtmRadVsEmb": {
   "raw": null,
   "display": "\\PENDING{m2m100-1.2B}",
   "source": "PENDING"
  },
  "NRMtmRadVsEmbP": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "NRNllbEmbVsSelRad": {
+  "raw": 0.3691899070385126,
+  "display": "$+$36.9\\,pt",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbEmbVsSelRadP": {
+  "raw": 0.0001,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigEmbVsSelRad": {
+  "raw": null,
+  "display": "\\PENDING{nllb-3.3B}",
+  "source": "PENDING"
+ },
+ "NRNllbBigEmbVsSelRadP": {
+  "raw": null,
+  "display": "\\PENDING{nllb-3.3B}",
+  "source": "PENDING"
+ },
+ "NROpusEmbVsSelRad": {
+  "raw": 0.2989690721649484,
+  "display": "$+$29.9\\,pt",
+  "source": "name_recovery.csv"
+ },
+ "NROpusEmbVsSelRadP": {
+  "raw": 0.0001,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
+ "NRMtmEmbVsSelRad": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "NRMtmEmbVsSelRadP": {
   "raw": null,
   "display": "\\PENDING{m2m100-1.2B}",
   "source": "PENDING"
@@ -5639,6 +5834,66 @@
   "raw": 108630,
   "display": "108,630",
   "source": "data/unk_train_stats_k50_m2m100-1.2B.json"
+ },
+ "SVNllbCompUnk": {
+  "raw": 1792,
+  "display": "1,792",
+  "source": "selective_vocab_check.json"
+ },
+ "SVNllbComp": {
+  "raw": 3453,
+  "display": "3,453",
+  "source": "selective_vocab_check.json"
+ },
+ "SVNllbHeldAnyUnk": {
+  "raw": 0.6334215945866432,
+  "display": "63\\%",
+  "source": "selective_vocab_check.json"
+ },
+ "SVNllbHeldAllUnk": {
+  "raw": 0.13033245072080024,
+  "display": "13\\%",
+  "source": "selective_vocab_check.json"
+ },
+ "SVOpusCompUnk": {
+  "raw": 1339,
+  "display": "1,339",
+  "source": "selective_vocab_check.json"
+ },
+ "SVOpusComp": {
+  "raw": 3358,
+  "display": "3,358",
+  "source": "selective_vocab_check.json"
+ },
+ "SVOpusHeldAnyUnk": {
+  "raw": 0.5807560137457045,
+  "display": "58\\%",
+  "source": "selective_vocab_check.json"
+ },
+ "SVOpusHeldAllUnk": {
+  "raw": 0.07216494845360824,
+  "display": "7\\%",
+  "source": "selective_vocab_check.json"
+ },
+ "SVMtmCompUnk": {
+  "raw": 1488,
+  "display": "1,488",
+  "source": "selective_vocab_check.json"
+ },
+ "SVMtmComp": {
+  "raw": 3404,
+  "display": "3,404",
+  "source": "selective_vocab_check.json"
+ },
+ "SVMtmHeldAnyUnk": {
+  "raw": 0.45539906103286387,
+  "display": "46\\%",
+  "source": "selective_vocab_check.json"
+ },
+ "SVMtmHeldAllUnk": {
+  "raw": 0.09076682316118936,
+  "display": "9\\%",
+  "source": "selective_vocab_check.json"
  },
  "NEFixOnly": {
   "raw": 279,
@@ -5819,6 +6074,91 @@
   "raw": 9,
   "display": "9",
   "source": "v8_results_s42_nllb33.csv"
+ },
+ "ZSQwenByteSig": {
+  "raw": 0.0008,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSQwenCangjieSig": {
+  "raw": 0.0008,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSQwenMorphSig": {
+  "raw": 0.0012,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSQwenPinyinSig": {
+  "raw": 0.0008,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSQwenRadSig": {
+  "raw": 0.0008,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSQwenRandIdxSig": {
+  "raw": 0.0008,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSQwenSpSig": {
+  "raw": 0.0008,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSQwenWubiSig": {
+  "raw": 0.0008,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSNllbBigByteSig": {
+  "raw": 0.0009,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSNllbBigCangjieSig": {
+  "raw": 0.0009,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSNllbBigMorphSig": {
+  "raw": 0.0009,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSNllbBigPinyinSig": {
+  "raw": 0.0009,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSNllbBigRadSig": {
+  "raw": 0.0009,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSNllbBigRandIdxSig": {
+  "raw": 0.0009,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSNllbBigSelRadSig": {
+  "raw": 0.001,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSNllbBigSpSig": {
+  "raw": 0.0009,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
+ },
+ "ZSNllbBigWubiSig": {
+  "raw": 0.0009,
+  "display": "$^{*}$",
+  "source": "zs_stats.csv"
  },
  "AlphaLevel": {
   "raw": 0.05,

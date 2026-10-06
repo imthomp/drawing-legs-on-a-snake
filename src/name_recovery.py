@@ -23,7 +23,7 @@ import unk_embedding_init as U
 
 ROOT = Path(__file__).resolve().parent.parent
 R = ROOT / 'results' / 'unk_v3'
-CONDS = ['unk', 'lora_unk', 'mean_cjk', 'lora_mean_cjk', 'lora_comp_nbrs']
+CONDS = ['unk', 'lora_unk', 'mean_cjk', 'lora_mean_cjk', 'lora_comp_nbrs', 'selrad']  # selrad: selective_heldout.py
 
 
 def final(model, cond):
@@ -85,7 +85,7 @@ def main():
         for c in preds:
             row = dict(model=m, cond=c, n_sentences=len(idx), n_targets=int(tot.sum()),
                        recovered=int(hits[c].sum()), rate=float(hits[c].sum() / tot.sum()))
-            for ref in ['unk', 'lora_unk', 'lora_mean_cjk']:
+            for ref in ['unk', 'lora_unk', 'lora_mean_cjk', 'selrad']:
                 if ref in preds and ref != c:
                     d = (hits[c] - hits[ref])
                     bm = d[bi].sum(1) / tot[bi].sum(1)

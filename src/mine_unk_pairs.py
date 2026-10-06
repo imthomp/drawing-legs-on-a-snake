@@ -43,7 +43,7 @@ def main():
             if zh.strip() in test_zh:
                 in_train += 1
             elif len(zh) <= MAX_ZH and len(en) <= MAX_EN and en.strip():
-                for ch in set(pat.findall(zh)):
+                for ch in sorted(set(pat.findall(zh))):  # sorted: hash-seed-independent reservoir order
                     freq[ch] += 1
                     seen[ch] += 1
                     r = res[ch]

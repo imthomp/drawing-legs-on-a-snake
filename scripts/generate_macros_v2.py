@@ -192,10 +192,11 @@ nz = cs[cs.partition != 'Chinese']
 add('CSUnkMin', nz.unk_frac.min(), pct(nz.unk_frac.min()), S); add('CSUnkMax', nz.unk_frac.max(), pct(nz.unk_frac.max()), S)
 ratio_known = cs.known_probe_acc / cs.known_majority
 add('CSKnownRatioMin', ratio_known.min(), f1(ratio_known.min()), S); add('CSKnownRatioMax', ratio_known.max(), f1(ratio_known.max()), S)
-tr = nz.transfer_known_acc / nz.transfer_known_majority
+ex = nz[nz.partition.str.endswith('excl')]   # text: 'outside the Chinese frequency list' = excl partitions only
+tr = ex.transfer_known_acc / ex.transfer_known_majority
 add('CSTransferRatioMin', tr.min(), f1(tr.min()), S); add('CSTransferRatioMax', tr.max(), f1(tr.max()), S)
-add('CSTransferAccMin', nz.transfer_known_acc.min(), pct(nz.transfer_known_acc.min(), 1), S)
-add('CSTransferAccMax', nz.transfer_known_acc.max(), pct(nz.transfer_known_acc.max(), 1), S)
+add('CSTransferAccMin', ex.transfer_known_acc.min(), pct(ex.transfer_known_acc.min(), 1), S)
+add('CSTransferAccMax', ex.transfer_known_acc.max(), pct(ex.transfer_known_acc.max(), 1), S)
 
 # ── Concept erasure v2 ───────────────────────────────────────────────────────
 alld = []

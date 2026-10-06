@@ -306,11 +306,13 @@ if __name__ == '__main__':
     ap.add_argument('--reps', nargs='*')
     ap.add_argument('--sizes', type=int, nargs='*')
     ap.add_argument('--tag', default='')
+    ap.add_argument('--max_len', type=int, default=None)
     a = ap.parse_args()
     task = int(os.environ.get('SLURM_ARRAY_TASK_ID', -1))
     if a.models: MODELS = a.models
     if a.reps: REPRESENTATIONS = a.reps
     if a.sizes: TRAIN_SIZES = a.sizes
+    if a.max_len: TRAIN['max_length'] = a.max_len
     a.seeds = a.seeds or ([ALL_SEEDS[task]] if task >= 0 else ALL_SEEDS)
     a.suffix = f"_s{a.seeds[0]}" if len(a.seeds) == 1 else ''
     run(a)

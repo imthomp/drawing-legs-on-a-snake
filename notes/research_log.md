@@ -7,6 +7,30 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-10-06 — Independent audit (subagent) + fixes
+
+Full report: notes/audit_2026-10-06.md. Independent recomputation from raw files CONFIRMED: main grid (all baseline
+& ΔCOMET at sizes 0/1000; 144/144 wins; ranges), BLEU stats, judge counts + `preferred` derivation, coverage counts,
+unk_v3 contrasts (NLLB-3.3B held-out lora_mean vs lora_unk +.0085 p<1e-4; lora_comp_nbrs vs lora_mean −.0007 n.s.),
+erasure counts; no held-out/newstest leakage into mined pairs; old embedding rows unchanged; bib entries real.
+Holm 139 vs 140 (one borderline cell, NLLB-600M selective n=1000, p_holm .055).
+FIXED: cross-script transfer range now excl partitions only (was all four; text says excl) → 18.0–20.8%, 4.2–5.5×.
+FIXED: mine_unk_pairs iterated a set (hash-seed order) → sorted(); saved v3 mining files unchanged (not bit-reproducible).
+AUDITOR ERROR: said 600M v3 mean/lora_mean/lora_comp were cancelled — they are running (partial outputs).
+DECISIONS for rewrite:
+- Drop the "rare-character set" entirely: ~half mojibake (e.g. 鐖辨瞰灏间簹), 44 PUA rows, all in WMT19 train,
+  7 near-duplicates of mined pairs. Held-out WMT20/21+FLORES replaces it.
+- Data-vs-embeddings claim must be model-specific: NLLB-600M lora_unk +.0059 on held-out (p=.004); claim =
+  "embeddings add significantly beyond LoRA on the same data", not "the data does nothing".
+- Truncation at 128 tokens hits 18–83% of char-replacing inputs → measuring with zero-shot max_len 512 (13999350);
+  disclose.
+- Llama judge: picks a winner on 44/72 identical pairs; 20 unparsed; 169 distinct sentences per "200" (pooled
+  seeds) → report judges with these caveats or drop to appendix; fix "three judges agree" (NLLB morphemes n.s.).
+- "Linguistic motivation does not help" → precise: radicals ≤ worst control in 4/8 cells; pinyin better zero-shot.
+- Don't report non-significant values inside "improves by X–Y" ranges.
+- Selective radicals skip CJK Ext-A (finetune_experiment_v8.py:102) → disclose (minor).
+- Opus 16-sentence result: sign-flip p=.062 → don't report as significant.
+
 ## Session — 2026-10-05 (cont.) — Lab-standard human eval; zero-shot grids on newer models
 
 **Human eval rebuilt to lab protocol** (user's CharLOTTE paper): 200 random held-out affected sentences; evaluators see

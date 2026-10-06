@@ -28,14 +28,20 @@ EVAL_AT = [0, 250, 1000, 3000]
 BS, MICRO, LR, MAX_LEN = 16, 8, 5e-4, 128
 
 
-def main(init, lora):
-    tag = ('lora_' if lora else '') + init
+def main(init, lora, decomp=None):
+    tag = ('lora_' if lora else '') + ('selrad' + ('known' if decomp == 'known' else '') if decomp else init)
     from comet import download_model, load_from_checkpoint
     comet = load_from_checkpoint(download_model('Unbabel/wmt22-comet-da'))
     torch.manual_seed(0)
     tok = AutoTokenizer.from_pretrained(CFG['id'], **CFG['tok_kw'])
     new_chars = [c for c in U.cjk_range() if tok.unk_token_id in tok(c, add_special_tokens=False)['input_ids']]
     newset = set(new_chars)
+    assert not decomp or init == 'unk', '--decompose replaces <unk> chars; no new rows'
+    if decomp:  # Saunders-style: <unk>-mapped chars -> components, in training and evaluation sources
+        from selective_heldout import decompose
+        D = lambda x: decompose(x, newset, decomp == 'known')
+    else:
+        D = lambda x: x
     model = AutoModelForSeq2SeqLM.from_pretrained(CFG['id']).cuda()
     E0 = model.get_input_embeddings().weight.detach().clone().cpu()
     start = E0.shape[0]
@@ -70,7 +76,7 @@ def main(init, lora):
         for name, df in which.items():
             srcs, refs = df['zh'].tolist(), df['en'].tolist()
             with torch.autocast('cuda', dtype=torch.bfloat16, enabled=BF16):
-                preds = U.translate(model, tok, srcs, CFG['bos'], newmap)
+                preds = U.translate(model, tok, [D(x) for x in srcs], CFG['bos'], newmap)
             sc = comet.predict([{'src': s, 'mt': p, 'ref': r} for s, p, r in zip(srcs, preds, refs)],
                                batch_size=64, gpus=1, progress_bar=False).scores
             out.append(dict(init=tag, step=step, eval=name, n=len(srcs), comet=float(np.mean(sc))))
@@ -118,7 +124,7 @@ def main(init, lora):
         # micro-batches of MICRO with gradient accumulation (logits over ~280k vocab are large)
         for k in range(0, len(b), MICRO):
             mb = b[k:k + MICRO]
-            src = [U.encode(tok, x['zh'], newmap)[:MAX_LEN] for x in mb]
+            src = [U.encode(tok, D(x['zh']), newmap)[:MAX_LEN] for x in mb]
             lab = [tok(text_target=x['en'], max_length=MAX_LEN, truncation=True)['input_ids'] for x in mb]
             L, T = max(map(len, src)), max(map(len, lab))
             ids = torch.full((len(mb), L), tok.pad_token_id); att = torch.zeros((len(mb), L), dtype=torch.long)
@@ -150,10 +156,11 @@ if __name__ == '__main__':
     ap.add_argument('--lora', action='store_true')
     ap.add_argument('--bf16', action='store_true')
     ap.add_argument('--micro', type=int, default=8)
+    ap.add_argument('--decompose', choices=['all', 'known'], default=None)
     a = ap.parse_args()
     CFG = U.MODELS[a.model]
     BF16, MICRO = a.bf16, a.micro
     DATA, EPOCHS, EVAL_AT = a.data, a.epochs, a.eval_at
     OUT = ROOT / 'results' / a.out
     OUT.mkdir(parents=True, exist_ok=True)
-    main(a.init, a.lora)
+    main(a.init, a.lora, a.decompose)

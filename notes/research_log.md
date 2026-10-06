@@ -1910,3 +1910,31 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   Coverage (§4) → Decomposition Is Not the Fix (§5: as init / selective / as input) → Structure Is Already There (§6).
   Explicit "no claim about from-scratch training" in intro + Limitations. Still ≤4 pages body; 0 literals.
 - Pending: M2M v3 jobs (~step 14.5k/20.4k at 12:00), human eval.
+
+## 2026-10-06 (afternoon, round 2) — second external review
+- Bib: "and 1 others" = `and others` in author fields (ACL .bst truncates itself). NLLB, Llama 3, Aya Expanse now
+  full author lists (copied from needle refs.bib, which was rebuilt from arXiv). Renders "and 20 others" (standard).
+- **BUG: \NRadNotWorseThanCtrl was inverted relative to the prose** (macro = radicals >= worst control; prose said
+  "no better than the worse"); the 4/8 coincided. Replaced by NRadBelowBothCtrl / NRadAboveBothCtrl over fine-tuned
+  cells only: radicals worse than both byte+random in 4/6, better than both in 1/6.
+- "after fine-tuning" ranges (MTCharRep, Morph, Sp) now exclude size 0: char-rep 0.33–0.52 (was 0.53 from a zero-shot cell).
+- Zero-shot significance: src/analyze_zs_sig.py (paired bootstrap, Holm within model) → all 17 comparisons p_holm<.05.
+  Table 3 now has Selective radicals row (Qwen n/a: no <unk>).
+- **Saunders-style head-to-head on held-out pool** (src/selective_heldout.py, inference-only, untouched model):
+  NLLB-600M ΔCOMET −0.033, names 12%→8%; opus −0.049, 4%→5% (n.s.); M2M done; 3.3B queued. New embeddings (frozen)
+  beat it by ~+0.05 COMET and +30–37 pt names.
+- src/selective_vocab_check.py: for NLLB, 1,792/3,453 components used by selective decomposition are themselves <unk>;
+  63% of unknown-char occurrences in held-out have ≥1 unknown component, 13% all-unknown.
+- Contribution (1) names the three finished models until M2M lands. Abstract: "not reliably better than random".
+
+## 2026-10-06 (afternoon, round 3) — third external review
+- Inference-only selective decomposition, all 4 models (held-out affected): ΔCOMET 3.3B −0.032, 600M −0.033,
+  opus −0.049, M2M −0.018 (all p<1e-4); names 3.3B 16%→10%, 600M 12%→8% (both p<.001), opus/M2M n.s.
+- Known-components-only variant (selective_heldout.py --known_only): also hurts (3.3B −0.026, 600M −0.023,
+  opus −0.044, M2M −0.019); names not better than full decomposition.
+- Trained, matched comparison: train_unk_embeddings.py --decompose all (LoRA on same mined data, <unk> chars
+  decomposed in train + eval) → tag lora_selrad. Running: 600M (cs2 H100, 14005627), 3.3B (cs2 H100, 14005640),
+  opus (m9g). Wired into analyze_unk_v3 / name_recovery / macros; paragraph uses neutral wording until results.
+- Text: abstract erasure "about as much as"; contribution (2) rewritten; decomposition table single-column on p3;
+  examples table → appendix. Body ends p4.
+- Queue lesson: when m13h/m13l full, qos=cs (cs2 H100 / cs A100) often has free GPUs (memory saved).

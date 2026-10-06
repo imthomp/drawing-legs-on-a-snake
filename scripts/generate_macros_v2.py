@@ -332,7 +332,7 @@ add('LLMMaxUnk', max(lt[k]['cjk_unk'] for k in lt if k != 'nllb_unknown_occurren
 
 # ── v3: unknown-character fix across models, held-out set ───────────────────
 M4 = {'nllb-600M': 'Nllb', 'nllb-3.3B': 'NllbBig', 'opus-mt': 'Opus', 'm2m100-1.2B': 'Mtm'}
-C5 = {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'lora_comp_nbrs': 'LoraRad', 'selrad': 'SelRad'}
+C5 = {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'lora_comp_nbrs': 'LoraRad', 'selrad': 'SelRad', 'selradknown': 'SelRadKnown', 'lora_selrad': 'LoraSelRad'}
 def pend(name, what):
     add(name, None, r'\PENDING{' + what + '}', 'PENDING')
 v3 = pd.read_csv(R / 'unk_v3_stats.csv')
@@ -348,7 +348,8 @@ for m, M in M4.items():
             pend(f'V{M}{E}N', m); pend(f'V{M}{E}UnkComet', m)
         for (c, ref) in [('lora_unk', 'unk'), ('mean_cjk', 'unk'), ('lora_mean_cjk', 'unk'), ('lora_comp_nbrs', 'unk'),
                          ('lora_mean_cjk', 'lora_unk'), ('mean_cjk', 'lora_unk'), ('lora_comp_nbrs', 'lora_mean_cjk')]\
-                        + ([('selrad', 'unk'), ('mean_cjk', 'selrad')] if ev == 'heldout_affected' else []):
+                        + ([('selrad', 'unk'), ('mean_cjk', 'selrad'), ('selradknown', 'unk'), ('lora_selrad', 'unk'),
+                            ('lora_mean_cjk', 'lora_selrad'), ('lora_selrad', 'lora_unk')] if ev == 'heldout_affected' else []):
             k = f'V{M}{E}{C5[c]}' + ('' if ref == 'unk' else 'Vs' + C5[ref])
             r = q[(q.cond == c) & (q.ref == ref)]
             if len(r):
@@ -384,6 +385,13 @@ for m, M in M4.items():  # head-to-head: new embeddings (frozen model) vs infere
         add(f'NR{M}EmbVsSelRadP', r.p_vs_selrad.iloc[0], pval(r.p_vs_selrad.iloc[0]), S)
     else:
         pend(f'NR{M}EmbVsSelRad', m); pend(f'NR{M}EmbVsSelRadP', m)
+for m, M in M4.items():  # trained head-to-head: LoRA + new embeddings vs LoRA on decomposed inputs (same mined data)
+    r = nr[(nr.model == m) & (nr.cond == 'lora_mean_cjk')]
+    if len(r) and 'd_vs_lora_selrad' in r and pd.notna(r.d_vs_lora_selrad.iloc[0]):
+        add(f'NR{M}LoraEmbVsLoraSelRad', r.d_vs_lora_selrad.iloc[0], sgn(r.d_vs_lora_selrad.iloc[0] * 100, f1) + r'\,pt', S)
+        add(f'NR{M}LoraEmbVsLoraSelRadP', r.p_vs_lora_selrad.iloc[0], pval(r.p_vs_lora_selrad.iloc[0]), S)
+    else:
+        pend(f'NR{M}LoraEmbVsLoraSelRad', m); pend(f'NR{M}LoraEmbVsLoraSelRadP', m)
 full = nr[nr.cond.isin(['lora_mean_cjk', 'unk'])].pivot_table(index='model', columns='cond', values='rate').dropna()
 add('NRModelsDone', len(full), str(len(full)), S)
 for m, M in M4.items():

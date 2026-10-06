@@ -50,6 +50,8 @@ MODEL_CONFIGS = {
     'opus-mt':   {'model_id': 'Helsinki-NLP/opus-mt-zh-en', 'family': 'marian'},
     'nllb-600M': {'model_id': 'facebook/nllb-200-distilled-600M', 'family': 'nllb',
                   'src_lang': 'zho_Hans', 'tgt_lang': 'eng_Latn'},
+    'nllb-3.3B': {'model_id': 'facebook/nllb-200-3.3B', 'family': 'nllb',
+                  'src_lang': 'zho_Hans', 'tgt_lang': 'eng_Latn'},
 }
 LORA = dict(r=16, lora_alpha=32, lora_dropout=0.1, target_modules=['q_proj', 'v_proj'])
 TRAIN = dict(lr=5e-5, batch_size=4, epochs=5, max_length=128)
@@ -160,7 +162,7 @@ def check_labels(tok, model_key, tgt):
     ids = tok(text_target=tgt)['input_ids']
     toks = tok.convert_ids_to_tokens(ids)
     print(f"  label check: {toks[:12]}")
-    if model_key == 'nllb-600M':
+    if model_key.startswith('nllb'):
         assert toks[0] == 'eng_Latn', toks
     else:
         # target SPM yields whole-word pieces; source SPM fragments English into short pieces
@@ -207,7 +209,7 @@ def fine_tune(train_df, val_df, rep, model_key, out_dir, seed):
 
 def translate(model, tok, srcs, model_key):
     kw = {'max_length': TRAIN['max_length'], 'num_beams': 1}
-    if model_key == 'nllb-600M':
+    if model_key.startswith('nllb'):
         kw['forced_bos_token_id'] = tok.convert_tokens_to_ids('eng_Latn')
     model.eval()
     out = []
@@ -287,7 +289,7 @@ def run(args):
                         np.savez(st, states=encoder_states(model, tok, apply_rep(
                             test['chinese'].tolist(), rep, model_key, tok)),
                             sources=np.array(test['chinese'].tolist(), dtype=object))
-                    pd.DataFrame(rows).to_csv(f"results/v8_results{args.suffix}.csv", index=False)
+                    pd.DataFrame(rows).to_csv(f"results/v8_results{args.suffix}{args.tag}.csv", index=False)
                     del model, tok
                     torch.cuda.empty_cache()
                     shutil.rmtree(out_dir, ignore_errors=True)
@@ -303,6 +305,7 @@ if __name__ == '__main__':
     ap.add_argument('--models', nargs='*')
     ap.add_argument('--reps', nargs='*')
     ap.add_argument('--sizes', type=int, nargs='*')
+    ap.add_argument('--tag', default='')
     a = ap.parse_args()
     task = int(os.environ.get('SLURM_ARRAY_TASK_ID', -1))
     if a.models: MODELS = a.models

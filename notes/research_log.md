@@ -7,6 +7,26 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-10-05 — Broadening the fix (reviewer-risk items), 4-page plan
+
+**LLM tokenizers (src/llm_tokenizer_coverage.py):** no LLM tokenizer maps CJK to <unk>. Of the 184 NLLB-unknown
+char occurrences in newstest: Qwen2.5 0 split, Gemma 0, Aya 44 byte-split, Llama-3.1 152, Mistral 184 (all CJK
+byte-level). → fix not applicable to LLMs; becomes a scope statement. LLM fix experiment NOT run.
+**Other closed-vocab MT models have the gap:** NLLB-200 600M/1.3B/3.3B (3,719 known CJK; 122/500 newstest
+affected), M2M-100-1.2B (4,944; 24/500), mBART-50 (7,689; 3/500), MADLAD-400-3B (7,524; 5/500; untied emb.).
+**New held-out eval pool** (U.load_heldout): WMT20 + WMT21 zh-en (sacrebleu; had to extract tgz manually after a
+lock race) + FLORES+ dev/devtest = 5,957 sents; 2 found in WMT19 train → excluded (data/heldout_in_wmt19_train.txt).
+Affected: NLLB 1,914; M2M 459; opus 226. Replaces the rare-char set (WMT19-train provenance) as secondary test.
+**Code:** unk_embedding_init: nllb-3.3B, m2m100-1.2B configs; slow-tokenizer encode now preserves leading special
+tokens (M2M __zh__) — verified 0/800 mismatches m2m & opus. train_unk_embeddings: --bf16, --micro, skip step-0
+eval for trained runs. finetune_experiment_v8: nllb-3.3B + --tag (avoids overwriting v8_results_s42.csv).
+**Jobs:** re-mine K=50 excluding held-out (nllb 13996289, m2m 13996290, opus 13996291; old files renamed _v1);
+fix v3 = 4 models × {unk, lora_unk, mean_cjk, lora_mean_cjk, lora_comp_nbrs} (13996320-40, results/unk_v3/);
+zero-shot decomposition grid on NLLB-3.3B (13996297, results/predictions_v8_nllb33) and Qwen2.5-7B prompted
+(13996301, src/llm_decomp_zeroshot.py). Human-eval packet generator: src/make_human_eval.py (60 items, NLLB-3.3B
+lora_only vs lora+emb; 2 L2 + 1 L1 annotators per user).
+**Framing (user goals):** thesis "structure isn't the bottleneck; coverage is"; target 4-page short paper.
+
 ## Session — 2026-10-04 — Data-matched LoRA control: embeddings are the active ingredient
 
 NLLB, same 163,579 mined pairs, 3 epochs. vs <unk>: LoRA with <unk> kept: news-aff +.001 (p=.84), rare +.007

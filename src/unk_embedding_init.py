@@ -36,6 +36,9 @@ MODELS = {
     'nllb-600M': dict(id='facebook/nllb-200-distilled-600M', tok_kw=dict(src_lang='zho_Hans', tgt_lang='eng_Latn'),
                       bos='eng_Latn'),
     'opus-mt': dict(id='Helsinki-NLP/opus-mt-zh-en', tok_kw={}, bos=None),
+    'nllb-3.3B': dict(id='facebook/nllb-200-3.3B', tok_kw=dict(src_lang='zho_Hans', tgt_lang='eng_Latn'),
+                      bos='eng_Latn'),
+    'm2m100-1.2B': dict(id='facebook/m2m100_1.2B', tok_kw=dict(src_lang='zh', tgt_lang='en'), bos='__en__'),
 }
 STRATEGIES = ['unk', 'mean_cjk', 'components', 'comp_nbrs', 'phonetic', 'variant', 'comp_phon']
 IDS_MARK = re.compile(r'[⿰-⿻&;\[\]A-Za-z0-9^$]')
@@ -128,7 +131,27 @@ def load_eval_sets():
     v = load_dataset('wmt19', 'zh-en', split='validation')
     news = pd.DataFrame([e['translation'] for e in v]).sample(n=500, random_state=42).reset_index(drop=True)
     unseen = pd.read_csv(ROOT / 'data' / 'unseen_char_test.csv').rename(columns={'chinese': 'zh', 'english': 'en'})
-    return {'newstest': news[['zh', 'en']], 'unseen': unseen[['zh', 'en']]}
+    return {'newstest': news[['zh', 'en']], 'unseen': unseen[['zh', 'en']], 'heldout': load_heldout()}
+
+
+def load_heldout():
+    """WMT20 + WMT21 news test (sacrebleu) + FLORES+ dev/devtest; drop sentences found in WMT19 train
+    (list computed by src/provenance_check.py) and exact duplicates."""
+    zh, en, src = [], [], []
+    for t in ['wmt20', 'wmt21']:
+        a = [l.rstrip('\n') for l in open(ROOT / 'data' / f'{t}.zh-en.zh', encoding='utf-8')]
+        b = [l.rstrip('\n') for l in open(ROOT / 'data' / f'{t}.zh-en.en', encoding='utf-8')]
+        zh += a; en += b; src += [t] * len(a)
+    for sp in ['dev', 'devtest']:
+        a = load_dataset('openlanguagedata/flores_plus', 'cmn_Hans', split=sp)['text']
+        b = load_dataset('openlanguagedata/flores_plus', 'eng_Latn', split=sp)['text']
+        zh += a; en += b; src += [f'flores_{sp}'] * len(a)
+    df = pd.DataFrame({'zh': zh, 'en': en, 'source': src}).drop_duplicates('zh').reset_index(drop=True)
+    excl = ROOT / 'data' / 'heldout_in_wmt19_train.txt'
+    if excl.exists():
+        bad = {l.rstrip('\n') for l in open(excl, encoding='utf-8')}
+        df = df[~df.zh.str.strip().isin(bad)].reset_index(drop=True)
+    return df
 
 
 def encode(tok, s, newmap):
@@ -144,7 +167,12 @@ def encode(tok, s, newmap):
             else:
                 ids.append(i)
         return ids
-    vocab = tok.get_vocab()                                  # Marian (slow): map unknown pieces
+    vocab = tok.get_vocab()                                  # slow tokenizers: map unknown pieces
+    full = tok(s, truncation=True, max_length=256)['input_ids']
+    special = set(tok.all_special_ids)
+    pre = []
+    while len(pre) < len(full) and full[len(pre)] in special and full[len(pre)] != tok.eos_token_id:
+        pre.append(full[len(pre)])                           # e.g. M2M-100 source-language token
     ids = []
     for piece in tok.tokenize(s):
         if piece in vocab or not newmap or not any(c in newmap for c in piece):
@@ -154,7 +182,7 @@ def encode(tok, s, newmap):
         if piece.startswith('▁') and '▁' in vocab and core:
             ids.append(vocab['▁'])
         ids.extend(newmap.get(c, unk) for c in core)
-    return ids[:255] + [tok.eos_token_id]
+    return pre + ids[:255 - len(pre)] + [tok.eos_token_id]
 
 
 def translate(model, tok, srcs, bos, newmap=None):

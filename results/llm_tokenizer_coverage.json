@@ -1,0 +1,28 @@
+{
+ "nllb_unknown_occurrences_newstest": 184,
+ "Qwen2.5": {
+  "cjk_single_token": 8609,
+  "cjk_unk": 0,
+  "nllb_unknown_occ_split": 0
+ },
+ "Llama-3.1": {
+  "cjk_single_token": 2314,
+  "cjk_unk": 0,
+  "nllb_unknown_occ_split": 152
+ },
+ "Aya-Expanse": {
+  "cjk_single_token": 4419,
+  "cjk_unk": 0,
+  "nllb_unknown_occ_split": 44
+ },
+ "Gemma": {
+  "cjk_single_token": 9801,
+  "cjk_unk": 0,
+  "nllb_unknown_occ_split": 0
+ },
+ "Mistral": {
+  "cjk_single_token": 0,
+  "cjk_unk": 0,
+  "nllb_unknown_occ_split": 184
+ }
+}

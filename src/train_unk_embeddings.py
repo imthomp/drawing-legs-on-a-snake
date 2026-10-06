@@ -69,7 +69,8 @@ def main(init, lora):
         out = []
         for name, df in which.items():
             srcs, refs = df['zh'].tolist(), df['en'].tolist()
-            preds = U.translate(model, tok, srcs, CFG['bos'], newmap)
+            with torch.autocast('cuda', dtype=torch.bfloat16, enabled=BF16):
+                preds = U.translate(model, tok, srcs, CFG['bos'], newmap)
             sc = comet.predict([{'src': s, 'mt': p, 'ref': r} for s, p, r in zip(srcs, preds, refs)],
                                batch_size=64, gpus=1, progress_bar=False).scores
             out.append(dict(init=tag, step=step, eval=name, n=len(srcs), comet=float(np.mean(sc))))
@@ -79,7 +80,7 @@ def main(init, lora):
         model.train()
         return out
 
-    rows = evaluate(0, evals)
+    rows = evaluate(0, evals) if (init == 'unk' and not lora) or 0 in EVAL_AT else []
     if init == 'unk' and not lora:
         rows += evaluate(0, evals_final)
         pd.DataFrame(rows).to_csv(OUT / f'{tag}_results.csv', index=False)
@@ -124,7 +125,8 @@ def main(init, lora):
             y = torch.full((len(mb), T), -100)
             for j, (s, l) in enumerate(zip(src, lab)):
                 ids[j, :len(s)] = torch.tensor(s); att[j, :len(s)] = 1; y[j, :len(l)] = torch.tensor(l)
-            loss = model(input_ids=ids.cuda(), attention_mask=att.cuda(), labels=y.cuda()).loss
+            with torch.autocast('cuda', dtype=torch.bfloat16, enabled=BF16):
+                loss = model(input_ids=ids.cuda(), attention_mask=att.cuda(), labels=y.cuda()).loss
             (loss * len(mb) / len(b)).backward()
         opt.step()
         if step % 50 == 0:
@@ -146,8 +148,11 @@ if __name__ == '__main__':
     ap.add_argument('--out', default='unk_train')
     ap.add_argument('--model', choices=list(U.MODELS), default='nllb-600M')
     ap.add_argument('--lora', action='store_true')
+    ap.add_argument('--bf16', action='store_true')
+    ap.add_argument('--micro', type=int, default=8)
     a = ap.parse_args()
     CFG = U.MODELS[a.model]
+    BF16, MICRO = a.bf16, a.micro
     DATA, EPOCHS, EVAL_AT = a.data, a.epochs, a.eval_at
     OUT = ROOT / 'results' / a.out
     OUT.mkdir(parents=True, exist_ok=True)

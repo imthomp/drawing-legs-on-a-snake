@@ -295,6 +295,14 @@ add('UZSNllbNewsMin', zs.delta.max(), sgn(zs.delta.max()), S); add('UZSNllbNewsM
 zo = us[(us.experiment == 'zeroshot_init') & (us.model == 'opus-mt') & (us['eval'] == 'unseen_affected')]
 add('UZSOpusUnseenMin', zo.delta.max(), sgn(zo.delta.max()), S); add('UZSOpusUnseenMax', zo.delta.min(), sgn(zo.delta.min()), S)
 
+lt = json.load(open(R / 'llm_tokenizer_coverage.json'))
+S = 'llm_tokenizer_coverage.json'
+add('LLMNllbUnkOcc', lt['nllb_unknown_occurrences_newstest'], str(lt['nllb_unknown_occurrences_newstest']), S)
+for k, K in [('Qwen2.5', 'Qwen'), ('Llama-3.1', 'Llama'), ('Aya-Expanse', 'Aya'), ('Gemma', 'Gemma'), ('Mistral', 'Mistral')]:
+    add(f'LLM{K}Split', lt[k]['nllb_unknown_occ_split'], str(lt[k]['nllb_unknown_occ_split']), S)
+    add(f'LLM{K}Unk', lt[k]['cjk_unk'], str(lt[k]['cjk_unk']), S)
+add('LLMMaxUnk', max(lt[k]['cjk_unk'] for k in lt if k != 'nllb_unknown_occurrences_newstest'), str(max(lt[k]['cjk_unk'] for k in lt if k != 'nllb_unknown_occurrences_newstest')), S)
+
 # ── design constants used in captions ───────────────────────────────────────
 add('AlphaLevel', 0.05, '0.05', 'analyze_v8.py / generate_macros_v2.star() significance level')
 add('CILevel', 95, '95', 'analyze_v8.py percentile CI (2.5, 97.5)')

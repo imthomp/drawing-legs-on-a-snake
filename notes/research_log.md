@@ -7,6 +7,21 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-10-05 (cont.) — Lab-standard human eval; zero-shot grids on newer models
+
+**Human eval rebuilt to lab protocol** (user's CharLOTTE paper): 200 random held-out affected sentences; evaluators see
+source + reference + two translations (side randomized), score 1 = better / 2 = worse, ties allowed; rank metric
+(mean, 1–2, lower better), wins/ties averaged over evaluators + per-evaluator table; Fleiss' κ (3 cats) and
+Krippendorff's α (ordinal, domain [0,1,2]); Unanimous/Soft/Hard-w-tie/Hard counts. src/make_human_eval.py
+(make + score; self-tested on synthetic data; end-to-end on opus outputs). Installed statsmodels + krippendorff
+into .venv. Annotators: 2 L2 + 1 L1 Chinese (user). Pair: NLLB-3.3B lora_mean_cjk vs lora_unk (pending runs).
+Cite: Fleiss 1971, Krippendorff 2013, Landis & Koch 1977 (verify before adding).
+**Zero-shot decomposition on newer models:** NLLB-3.3B (raw 0.810): morph −.009, SP −.017, radicals −.515,
+cangjie −.474, wubi −.464, pinyin −.462, byte −.535, rand_idx −.486, selective −.004. Qwen2.5-7B-Instruct prompted
+(raw 0.826): morph −.006, SP −.015, radicals −.398, cangjie −.529, wubi −.455, pinyin −.187, byte −.366,
+rand_idx −.565. Finding 1 replicates on both.
+**NLLB-3.3B fix jobs** were cancelled by Slurm (by 0) before starting; resubmitted 13996661-65 (m13h, 23h).
+
 ## Session — 2026-10-05 — Broadening the fix (reviewer-risk items), 4-page plan
 
 **LLM tokenizers (src/llm_tokenizer_coverage.py):** no LLM tokenizer maps CJK to <unk>. Of the 184 NLLB-unknown

@@ -6190,6 +6190,21 @@
   "display": "7",
   "source": "name_examples.json"
  },
+ "TruncShiftMin": {
+  "raw": -0.030094952374696837,
+  "display": "$-$0.030",
+  "source": "predictions_v8_len512 vs predictions_v8 (zero-shot)"
+ },
+ "TruncShiftMax": {
+  "raw": 0.0008723903298378244,
+  "display": "$+$0.001",
+  "source": "predictions_v8_len512 vs predictions_v8 (zero-shot)"
+ },
+ "TruncLongLen": {
+  "raw": 512,
+  "display": "512",
+  "source": "finetune_experiment_v8.py --max_len (truncation check run)"
+ },
  "ZSQwenBase": {
   "raw": 0.8261341542005539,
   "display": "0.826",

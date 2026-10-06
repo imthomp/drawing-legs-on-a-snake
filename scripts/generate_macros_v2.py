@@ -370,6 +370,18 @@ ne = json.load(open(R / 'name_examples.json'))
 add('NEFixOnly', ne['targets_fix_only'], str(ne['targets_fix_only']), 'name_examples.json')
 add('NEUntouchedOnly', ne['targets_untouched_only'], str(ne['targets_untouched_only']), 'name_examples.json')
 
+import glob as _g
+def _zs(d):
+    out = {}
+    for f in _g.glob(str(R / d / '*_0_s42_preds.json')):
+        j = json.load(open(f)); out[(j['model'], j['rep'])] = float(np.mean(j['comet_scores']))
+    return out
+_o, _n = _zs('predictions_v8'), _zs('predictions_v8_len512')
+shifts = [(_n[k] - _n[(k[0], 'baseline')]) - (_o[k] - _o[(k[0], 'baseline')]) for k in _n if k[1] != 'baseline' and k in _o]
+S = 'predictions_v8_len512 vs predictions_v8 (zero-shot)'
+add('TruncShiftMin', min(shifts), sgn(min(shifts)), S); add('TruncShiftMax', max(shifts), sgn(max(shifts)), S)
+add('TruncLongLen', 512, '512', 'finetune_experiment_v8.py --max_len (truncation check run)')
+
 # ── zero-shot decomposition on newer models ─────────────────────────────────
 zq = pd.read_csv(R / 'llm_zs_results_qwen2.5-7b.csv')
 zn = pd.read_csv(R / 'v8_results_s42_nllb33.csv'); zn = zn[zn.split == 'test']

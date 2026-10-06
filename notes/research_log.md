@@ -7,6 +7,24 @@ improve neural MT quality when fine-tuning on limited data (50–1000 examples)?
 
 ---
 
+## Session — 2026-10-06 (cont.) — 4-page rewrite; name recovery; truncation check
+
+**Name recovery** (src/name_recovery.py; targets = capitalized reference words fully segmentable into pinyin syllables,
+one equal to an unknown char's reading; strict version after "an"⊂"Japan" false positives): untouched → LoRA-only →
+emb-only → LoRA+emb: NLLB-3.3B 16→16→47→53% (753 targets); NLLB-600M 12→11→45→48%; opus 4→2→35→35% (97 targets);
+all emb conditions p<1e-4 vs untouched; radical init vs mean: −2.0pt (p=.21), +0.4pt (p=.82), −3.1pt (p=.43).
+Seeded-random examples (src/name_examples.py): 279 targets recovered only with fix vs 7 only without.
+**NLLB-600M v3 complete:** held-out affected (1,914): LoRA-only +.006 (p=.002), emb-only +.016, LoRA+emb +.022, vs LoRA-only
++.016 (p<1e-4); radical vs mean init +.0024 (p=.051). Reported as "at most marginal".
+**Truncation check** (zero-shot max_len 512): ΔCOMET shifts −0.030 to +0.001 → truncation does not favor raw chars
+(deficits slightly larger with full input). Footnote in paper.
+**Paper:** main.tex rewritten to 4-page short format (long version archived as main_long.tex). Thesis: coverage not
+structure. Sections: intro (3-step argument), related work, setup, decomposition hurts (Table 1: opus/NLLB-600M LoRA +
+NLLB-3.3B/Qwen zero-shot), structure present not missing (probe/transfer/erasure w/ shuffled control), coverage is the
+bottleneck (gap; fix; Table 2 name recovery + COMET across 4 models; examples table; radical-init null), human eval
+PENDING. Rare-char set removed. Main text ~3 pages + examples table; 0 literals. PENDING: M2M column (jobs running,
+~step 7.7k/20.4k at 06:50), human eval.
+
 ## Session — 2026-10-06 — Independent audit (subagent) + fixes
 
 Full report: notes/audit_2026-10-06.md. Independent recomputation from raw files CONFIRMED: main grid (all baseline

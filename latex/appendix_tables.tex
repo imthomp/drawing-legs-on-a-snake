@@ -21,35 +21,32 @@ Byte & \MTNllbZeroByte\MTNllbZeroByteSig & \MTNllbFiftyByte\MTNllbFiftyByteSig &
 Random index & \MTNllbZeroRandIdx\MTNllbZeroRandIdxSig & \MTNllbFiftyRandIdx\MTNllbFiftyRandIdxSig & \MTNllbTwoFiftyRandIdx\MTNllbTwoFiftyRandIdxSig & \MTNllbThousandRandIdx\MTNllbThousandRandIdxSig & \MTOpusZeroRandIdx\MTOpusZeroRandIdxSig & \MTOpusFiftyRandIdx\MTOpusFiftyRandIdxSig & \MTOpusTwoFiftyRandIdx\MTOpusTwoFiftyRandIdxSig & \MTOpusThousandRandIdx\MTOpusThousandRandIdxSig \\
 \bottomrule
 \end{tabular}
-\caption{Full grid, held-out newstest: COMET of raw characters and $\Delta$COMET of each representation (mean of \NSeeds{} seeds; $^{*}$ Holm-corrected $p<\AlphaLevel$).}
+\caption{Full grid, held-out newstest: COMET of raw characters and $\Delta$COMET of each representation (mean of \NSeeds{} seeds; $^{*}$ Holm-corrected $p<\AlphaLevel$). Inputs are truncated at \MaxLen{} source tokens.}
 \label{tab:gridnews}
 \end{table*}
 
-\begin{table*}[t]
+\begin{table}[h]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrrrrrr}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrrr}
 \toprule
-& \multicolumn{4}{c}{NLLB-600M} & \multicolumn{4}{c}{opus-mt} \\
-\cmidrule(lr){2-5}\cmidrule(lr){6-9}
-Training pairs & 0 & 50 & 250 & 1,000 & 0 & 50 & 250 & 1,000 \\
+& & \multicolumn{2}{c}{vs.\ SentencePiece} & \multicolumn{2}{c}{vs.\ morphemes} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Judge & MT & base:alt & $p$ & base:alt & $p$ \\
 \midrule
-Raw characters (COMET) & \MTUnseenNllbZeroBase & \MTUnseenNllbFiftyBase & \MTUnseenNllbTwoFiftyBase & \MTUnseenNllbThousandBase & \MTUnseenOpusZeroBase & \MTUnseenOpusFiftyBase & \MTUnseenOpusTwoFiftyBase & \MTUnseenOpusThousandBase \\
-\midrule
-Morphemes & \MTUnseenNllbZeroMorph\MTUnseenNllbZeroMorphSig & \MTUnseenNllbFiftyMorph\MTUnseenNllbFiftyMorphSig & \MTUnseenNllbTwoFiftyMorph\MTUnseenNllbTwoFiftyMorphSig & \MTUnseenNllbThousandMorph\MTUnseenNllbThousandMorphSig & \MTUnseenOpusZeroMorph\MTUnseenOpusZeroMorphSig & \MTUnseenOpusFiftyMorph\MTUnseenOpusFiftyMorphSig & \MTUnseenOpusTwoFiftyMorph\MTUnseenOpusTwoFiftyMorphSig & \MTUnseenOpusThousandMorph\MTUnseenOpusThousandMorphSig \\
-SentencePiece & \MTUnseenNllbZeroSp\MTUnseenNllbZeroSpSig & \MTUnseenNllbFiftySp\MTUnseenNllbFiftySpSig & \MTUnseenNllbTwoFiftySp\MTUnseenNllbTwoFiftySpSig & \MTUnseenNllbThousandSp\MTUnseenNllbThousandSpSig & \MTUnseenOpusZeroSp\MTUnseenOpusZeroSpSig & \MTUnseenOpusFiftySp\MTUnseenOpusFiftySpSig & \MTUnseenOpusTwoFiftySp\MTUnseenOpusTwoFiftySpSig & \MTUnseenOpusThousandSp\MTUnseenOpusThousandSpSig \\
-Selective radicals & \MTUnseenNllbZeroSelRad\MTUnseenNllbZeroSelRadSig & \MTUnseenNllbFiftySelRad\MTUnseenNllbFiftySelRadSig & \MTUnseenNllbTwoFiftySelRad\MTUnseenNllbTwoFiftySelRadSig & \MTUnseenNllbThousandSelRad\MTUnseenNllbThousandSelRadSig & \MTUnseenOpusZeroSelRad\MTUnseenOpusZeroSelRadSig & \MTUnseenOpusFiftySelRad\MTUnseenOpusFiftySelRadSig & \MTUnseenOpusTwoFiftySelRad\MTUnseenOpusTwoFiftySelRadSig & \MTUnseenOpusThousandSelRad\MTUnseenOpusThousandSelRadSig \\
-Radicals & \MTUnseenNllbZeroRad\MTUnseenNllbZeroRadSig & \MTUnseenNllbFiftyRad\MTUnseenNllbFiftyRadSig & \MTUnseenNllbTwoFiftyRad\MTUnseenNllbTwoFiftyRadSig & \MTUnseenNllbThousandRad\MTUnseenNllbThousandRadSig & \MTUnseenOpusZeroRad\MTUnseenOpusZeroRadSig & \MTUnseenOpusFiftyRad\MTUnseenOpusFiftyRadSig & \MTUnseenOpusTwoFiftyRad\MTUnseenOpusTwoFiftyRadSig & \MTUnseenOpusThousandRad\MTUnseenOpusThousandRadSig \\
-Cangjie & \MTUnseenNllbZeroCangjie\MTUnseenNllbZeroCangjieSig & \MTUnseenNllbFiftyCangjie\MTUnseenNllbFiftyCangjieSig & \MTUnseenNllbTwoFiftyCangjie\MTUnseenNllbTwoFiftyCangjieSig & \MTUnseenNllbThousandCangjie\MTUnseenNllbThousandCangjieSig & \MTUnseenOpusZeroCangjie\MTUnseenOpusZeroCangjieSig & \MTUnseenOpusFiftyCangjie\MTUnseenOpusFiftyCangjieSig & \MTUnseenOpusTwoFiftyCangjie\MTUnseenOpusTwoFiftyCangjieSig & \MTUnseenOpusThousandCangjie\MTUnseenOpusThousandCangjieSig \\
-Wubi & \MTUnseenNllbZeroWubi\MTUnseenNllbZeroWubiSig & \MTUnseenNllbFiftyWubi\MTUnseenNllbFiftyWubiSig & \MTUnseenNllbTwoFiftyWubi\MTUnseenNllbTwoFiftyWubiSig & \MTUnseenNllbThousandWubi\MTUnseenNllbThousandWubiSig & \MTUnseenOpusZeroWubi\MTUnseenOpusZeroWubiSig & \MTUnseenOpusFiftyWubi\MTUnseenOpusFiftyWubiSig & \MTUnseenOpusTwoFiftyWubi\MTUnseenOpusTwoFiftyWubiSig & \MTUnseenOpusThousandWubi\MTUnseenOpusThousandWubiSig \\
-Pinyin & \MTUnseenNllbZeroPinyin\MTUnseenNllbZeroPinyinSig & \MTUnseenNllbFiftyPinyin\MTUnseenNllbFiftyPinyinSig & \MTUnseenNllbTwoFiftyPinyin\MTUnseenNllbTwoFiftyPinyinSig & \MTUnseenNllbThousandPinyin\MTUnseenNllbThousandPinyinSig & \MTUnseenOpusZeroPinyin\MTUnseenOpusZeroPinyinSig & \MTUnseenOpusFiftyPinyin\MTUnseenOpusFiftyPinyinSig & \MTUnseenOpusTwoFiftyPinyin\MTUnseenOpusTwoFiftyPinyinSig & \MTUnseenOpusThousandPinyin\MTUnseenOpusThousandPinyinSig \\
-Byte & \MTUnseenNllbZeroByte\MTUnseenNllbZeroByteSig & \MTUnseenNllbFiftyByte\MTUnseenNllbFiftyByteSig & \MTUnseenNllbTwoFiftyByte\MTUnseenNllbTwoFiftyByteSig & \MTUnseenNllbThousandByte\MTUnseenNllbThousandByteSig & \MTUnseenOpusZeroByte\MTUnseenOpusZeroByteSig & \MTUnseenOpusFiftyByte\MTUnseenOpusFiftyByteSig & \MTUnseenOpusTwoFiftyByte\MTUnseenOpusTwoFiftyByteSig & \MTUnseenOpusThousandByte\MTUnseenOpusThousandByteSig \\
-Random index & \MTUnseenNllbZeroRandIdx\MTUnseenNllbZeroRandIdxSig & \MTUnseenNllbFiftyRandIdx\MTUnseenNllbFiftyRandIdxSig & \MTUnseenNllbTwoFiftyRandIdx\MTUnseenNllbTwoFiftyRandIdxSig & \MTUnseenNllbThousandRandIdx\MTUnseenNllbThousandRandIdxSig & \MTUnseenOpusZeroRandIdx\MTUnseenOpusZeroRandIdxSig & \MTUnseenOpusFiftyRandIdx\MTUnseenOpusFiftyRandIdxSig & \MTUnseenOpusTwoFiftyRandIdx\MTUnseenOpusTwoFiftyRandIdxSig & \MTUnseenOpusThousandRandIdx\MTUnseenOpusThousandRandIdxSig \\
+Llama & NLLB & \JudgeLlamaNllbSpBase:\JudgeLlamaNllbSpRep & \JudgeLlamaNllbSpP & \JudgeLlamaNllbMorphBase:\JudgeLlamaNllbMorphRep & \JudgeLlamaNllbMorphP \\
+Llama & opus & \JudgeLlamaOpusSpBase:\JudgeLlamaOpusSpRep & \JudgeLlamaOpusSpP & \JudgeLlamaOpusMorphBase:\JudgeLlamaOpusMorphRep & \JudgeLlamaOpusMorphP \\
+Aya & NLLB & \JudgeAyaNllbSpBase:\JudgeAyaNllbSpRep & \JudgeAyaNllbSpP & \JudgeAyaNllbMorphBase:\JudgeAyaNllbMorphRep & \JudgeAyaNllbMorphP \\
+Aya & opus & \JudgeAyaOpusSpBase:\JudgeAyaOpusSpRep & \JudgeAyaOpusSpP & \JudgeAyaOpusMorphBase:\JudgeAyaOpusMorphRep & \JudgeAyaOpusMorphP \\
+Qwen & NLLB & \JudgeQwenNllbSpBase:\JudgeQwenNllbSpRep & \JudgeQwenNllbSpP & \JudgeQwenNllbMorphBase:\JudgeQwenNllbMorphRep & \JudgeQwenNllbMorphP \\
+Qwen & opus & \JudgeQwenOpusSpBase:\JudgeQwenOpusSpRep & \JudgeQwenOpusSpP & \JudgeQwenOpusMorphBase:\JudgeQwenOpusMorphRep & \JudgeQwenOpusMorphP \\
 \bottomrule
 \end{tabular}
-\caption{Full grid, rare-character set (from WMT19 training data; secondary evidence).}
-\label{tab:gridunseen}
-\end{table*}
+\caption{Pairwise LLM judgments at \MTMaxSizeWord{} training pairs (wins baseline:alternative; ties and unparsed responses omitted; two-sided sign test). Translation order randomized. Caveats: items pool seeds (fewer distinct sentences than items); Llama-3.1-8B often picks a winner between identical translations.}
+\label{tab:judges}
+\end{table}
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/v2_erasure.pdf}\caption{Newstest COMET when one encoder hidden state is projected onto the nullspace of a probe fit at that state: radical probe, probe fit to shuffled radical labels, or a random subspace of equal rank.}\label{fig:erasure}\end{figure*}
 
 \begin{table}[h]
 \centering\small

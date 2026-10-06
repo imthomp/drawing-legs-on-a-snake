@@ -304,6 +304,90 @@ for k, K in [('Qwen2.5', 'Qwen'), ('Llama-3.1', 'Llama'), ('Aya-Expanse', 'Aya')
     add(f'LLM{K}Unk', lt[k]['cjk_unk'], str(lt[k]['cjk_unk']), S)
 add('LLMMaxUnk', max(lt[k]['cjk_unk'] for k in lt if k != 'nllb_unknown_occurrences_newstest'), str(max(lt[k]['cjk_unk'] for k in lt if k != 'nllb_unknown_occurrences_newstest')), S)
 
+# ── v3: unknown-character fix across models, held-out set ───────────────────
+M4 = {'nllb-600M': 'Nllb', 'nllb-3.3B': 'NllbBig', 'opus-mt': 'Opus', 'm2m100-1.2B': 'Mtm'}
+C5 = {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'lora_comp_nbrs': 'LoraRad'}
+def pend(name, what):
+    add(name, None, r'\PENDING{' + what + '}', 'PENDING')
+v3 = pd.read_csv(R / 'unk_v3_stats.csv')
+S = 'unk_v3_stats.csv'
+for m, M in M4.items():
+    for ev, E in [('heldout_affected', 'Held'), ('newstest_all', 'NewsAll')]:
+        q = v3[(v3.model == m) & (v3['eval'] == ev)]
+        u = q[q.ref == 'unk']
+        if len(u):
+            add(f'V{M}{E}N', int(u.n.iloc[0]), comma(u.n.iloc[0]), S)
+            add(f'V{M}{E}UnkComet', u.ref_comet.iloc[0], f3(u.ref_comet.iloc[0]), S)
+        else:
+            pend(f'V{M}{E}N', m); pend(f'V{M}{E}UnkComet', m)
+        for (c, ref) in [('lora_unk', 'unk'), ('mean_cjk', 'unk'), ('lora_mean_cjk', 'unk'), ('lora_comp_nbrs', 'unk'),
+                         ('lora_mean_cjk', 'lora_unk'), ('mean_cjk', 'lora_unk'), ('lora_comp_nbrs', 'lora_mean_cjk')]:
+            k = f'V{M}{E}{C5[c]}' + ('' if ref == 'unk' else 'Vs' + C5[ref])
+            r = q[(q.cond == c) & (q.ref == ref)]
+            if len(r):
+                add(k, r.delta.iloc[0], sgn(r.delta.iloc[0]), S); add(k + 'P', r.p.iloc[0], pval(r.p.iloc[0]), S)
+                add(k + 'Sig', r.p.iloc[0], star(r.p.iloc[0]), S)
+            else:
+                pend(k, m); pend(k + 'P', m); add(k + 'Sig', None, '', 'PENDING')
+nr = pd.read_csv(R / 'name_recovery.csv')
+S = 'name_recovery.csv'
+for m, M in M4.items():
+    q = nr[nr.model == m]
+    if len(q):
+        add(f'NR{M}Targets', int(q.n_targets.iloc[0]), comma(q.n_targets.iloc[0]), S)
+        add(f'NR{M}Sents', int(q.n_sentences.iloc[0]), comma(q.n_sentences.iloc[0]), S)
+    for c, C in C5.items():
+        r = q[q.cond == c]
+        if len(r):
+            add(f'NR{M}{C}', r.rate.iloc[0], pct(r.rate.iloc[0]), S)
+            if c != 'unk' and pd.notna(r.get('p_vs_unk', pd.Series([np.nan])).iloc[0]):
+                add(f'NR{M}{C}P', r.p_vs_unk.iloc[0], pval(r.p_vs_unk.iloc[0]), S)
+        else:
+            pend(f'NR{M}{C}', m)
+    r = q[q.cond == 'lora_comp_nbrs']
+    if len(r):
+        add(f'NR{M}RadVsEmb', r.d_vs_lora_mean_cjk.iloc[0], sgn(r.d_vs_lora_mean_cjk.iloc[0] * 100, f1) + r'\,pt', S)
+        add(f'NR{M}RadVsEmbP', r.p_vs_lora_mean_cjk.iloc[0], pval(r.p_vs_lora_mean_cjk.iloc[0]), S)
+    else:
+        pend(f'NR{M}RadVsEmb', m); pend(f'NR{M}RadVsEmbP', m)
+full = nr[nr.cond.isin(['lora_mean_cjk', 'unk'])].pivot_table(index='model', columns='cond', values='rate').dropna()
+add('NRModelsDone', len(full), str(len(full)), S)
+for m, M in M4.items():
+    if m in cov:
+        h = cov[m].get('heldout')
+        if h:
+            add(f'Cov{M}HeldAffected', h['sentences_with_unknown_cjk'], comma(h['sentences_with_unknown_cjk']), 'coverage_stats.json')
+            add(f'Cov{M}HeldN', h['n_sentences'], comma(h['n_sentences']), 'coverage_stats.json')
+            add(f'Cov{M}HeldAffectedPct', h['sentences_with_unknown_cjk'] / h['n_sentences'], pct(h['sentences_with_unknown_cjk'] / h['n_sentences']), 'coverage_stats.json')
+        if M not in ('Nllb', 'Opus'):
+            add(f'Cov{M}Known', cov[m]['known_cjk_single_token'], comma(cov[m]['known_cjk_single_token']), 'coverage_stats.json')
+            add(f'Cov{M}NewsAffected', cov[m]['newstest']['sentences_with_unknown_cjk'], str(cov[m]['newstest']['sentences_with_unknown_cjk']), 'coverage_stats.json')
+fp = ROOT / 'data' / 'unk_train_stats_k50_m2m100-1.2B.json'
+if fp.exists():
+    st = json.load(open(fp)); add('MineMtmPairs', st['pairs'], comma(st['pairs']), f'data/{fp.name}')
+
+ne = json.load(open(R / 'name_examples.json'))
+add('NEFixOnly', ne['targets_fix_only'], str(ne['targets_fix_only']), 'name_examples.json')
+add('NEUntouchedOnly', ne['targets_untouched_only'], str(ne['targets_untouched_only']), 'name_examples.json')
+
+# ── zero-shot decomposition on newer models ─────────────────────────────────
+zq = pd.read_csv(R / 'llm_zs_results_qwen2.5-7b.csv')
+zn = pd.read_csv(R / 'v8_results_s42_nllb33.csv'); zn = zn[zn.split == 'test']
+for d_, key, col in [(zq, 'Qwen', 'comet'), (zn, 'NllbBig', 'comet')]:
+    S = 'llm_zs_results_qwen2.5-7b.csv' if key == 'Qwen' else 'v8_results_s42_nllb33.csv'
+    b = d_[d_.rep == 'baseline'][col].iloc[0]
+    add(f'ZS{key}Base', b, f3(b), S)
+    for rep, RP in REP.items():
+        r = d_[d_.rep == rep]
+        if len(r):
+            add(f'ZS{key}{RP}', r[col].iloc[0] - b, sgn(r[col].iloc[0] - b), S)
+    ch = d_[d_.rep.isin(CHAR_REPS)][col] - b
+    add(f'ZS{key}CharMin', -ch.max(), f2(-ch.max()), S); add(f'ZS{key}CharMax', -ch.min(), f2(-ch.min()), S)
+    chp = d_[d_.rep.isin([r for r in CHAR_REPS if r != 'pinyin'])][col] - b
+    add(f'ZS{key}CharNoPyMin', -chp.max(), f2(-chp.max()), S); add(f'ZS{key}CharNoPyMax', -chp.min(), f2(-chp.min()), S)
+    add(f'ZS{key}NWorse', int((d_[d_.rep != 'baseline'][col] < b).sum()), str(int((d_[d_.rep != 'baseline'][col] < b).sum())), S)
+    add(f'ZS{key}NReps', int((d_.rep != 'baseline').sum()), str(int((d_.rep != 'baseline').sum())), S)
+
 # ── design constants used in captions ───────────────────────────────────────
 add('AlphaLevel', 0.05, '0.05', 'analyze_v8.py / generate_macros_v2.star() significance level')
 add('CILevel', 95, '95', 'analyze_v8.py percentile CI (2.5, 97.5)')
@@ -326,8 +410,16 @@ def grid_table(sp, caption, label):
     L += [r'\bottomrule', r'\end{tabular}', r'\caption{' + caption + '}', r'\label{' + label + '}', r'\end{table*}']
     return '\n'.join(L)
 
-APP = [grid_table('', r'Full grid, held-out newstest: COMET of raw characters and $\Delta$COMET of each representation (mean of \NSeeds{} seeds; $^{*}$ Holm-corrected $p<\AlphaLevel$).', 'tab:gridnews'),
-       grid_table('Unseen', r'Full grid, rare-character set (from WMT19 training data; secondary evidence).', 'tab:gridunseen')]
+APP = [grid_table('', r'Full grid, held-out newstest: COMET of raw characters and $\Delta$COMET of each representation (mean of \NSeeds{} seeds; $^{*}$ Holm-corrected $p<\AlphaLevel$). Inputs are truncated at \MaxLen{} source tokens.', 'tab:gridnews')]
+jt = [r'\begin{table}[h]', r'\centering\small', r'\setlength{\tabcolsep}{2.5pt}', r'\begin{tabular}{llrrrr}', r'\toprule',
+      r'& & \multicolumn{2}{c}{vs.\ SentencePiece} & \multicolumn{2}{c}{vs.\ morphemes} \\', r'\cmidrule(lr){3-4}\cmidrule(lr){5-6}',
+      r'Judge & MT & base:alt & $p$ & base:alt & $p$ \\', r'\midrule']
+for J in ['Llama', 'Aya', 'Qwen']:
+    for M, ml in [('Nllb', 'NLLB'), ('Opus', 'opus')]:
+        jt.append(f'{J} & {ml} & \\Judge{J}{M}SpBase:\\Judge{J}{M}SpRep & \\Judge{J}{M}SpP & \\Judge{J}{M}MorphBase:\\Judge{J}{M}MorphRep & \\Judge{J}{M}MorphP \\\\')
+jt += [r'\bottomrule', r'\end{tabular}', r'\caption{Pairwise LLM judgments at \MTMaxSizeWord{} training pairs (wins baseline:alternative; ties and unparsed responses omitted; two-sided sign test). Translation order randomized. Caveats: items pool seeds (fewer distinct sentences than items); Llama-3.1-8B often picks a winner between identical translations.}', r'\label{tab:judges}', r'\end{table}']
+APP.append('\n'.join(jt))
+APP.append(r'\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/v2_erasure.pdf}\caption{Newstest COMET when one encoder hidden state is projected onto the nullspace of a probe fit at that state: radical probe, probe fit to shuffled radical labels, or a random subspace of equal rank.}\label{fig:erasure}\end{figure*}')
 zrows = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{lrrr}', r'\toprule',
          'Training pairs & ' + ' & '.join(comma(n) for n in sorted(zj.train_size.unique())) + r' \\', r'\midrule',
          'Raw characters (COMET) & ' + ' & '.join(f'\\ZJ{SIZE[n]}Base' for n in sorted(zj.train_size.unique())) + r' \\']

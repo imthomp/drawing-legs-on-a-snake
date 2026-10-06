@@ -16,6 +16,8 @@ ALLOW = [
     r'COMET-22', r'kJapaneseOn', r'L\$k\$', r'Zh\$\\to\$Ja', r'Zh\$\\to\$En', r'\b0\b(?= \(zero-shot\))',
     r'(?<=Training pairs & )0', r'& 0 &', r'\\section\*?\{[^}]*\}', r'12 layers', r'6 layers', r'opus-mt (6 layers)',
     r'XLM-R', r'mBERT', r'\b(?:one|two|three|four)\b',
+    r'NLLB-3\.3B', r'NLLB-200', r'Qwen2\.5-7B(?:-Instruct)?', r'M2M-100(?: 1\.2B)?', r'M2M-1\.2B', r'WMT20/21', r'WMT20', r'WMT21',
+    r'\((?:1|2|3)\)~', r'\\PENDING\{.*\}',
 ]
 STRIP = [
     r'%.*', r'\\(?:cite[pt]?|citealt|ref|label|includegraphics|input|bibliography|setlength|usepackage)\s*(?:\[[^\]]*\])?\{[^}]*\}',

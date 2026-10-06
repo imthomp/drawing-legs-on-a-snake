@@ -28,8 +28,8 @@
 }
 \newcommand{\PENDING}[1]{\textcolor{red}{\textbf{[PENDING: #1]}}}
 
-\title{Drawing Legs on a Snake: Sub-Character Decomposition Hurts\\
-Pretrained Chinese MT---Give Unknown Characters Embeddings Instead}
+\title{Drawing Legs on a Snake: Chinese MT Needs Character Coverage,\\
+Not Character Decomposition}
 
 \author{
   Isaac Thompson \\
@@ -43,221 +43,121 @@ Pretrained Chinese MT---Give Unknown Characters Embeddings Instead}
 \maketitle
 
 \begin{abstract}
-Decomposing Chinese characters into radicals, strokes, or input-method codes is a recurring proposal for low-resource Chinese machine translation. We revisit it for pretrained translation models (opus-mt and NLLB-200) under LoRA fine-tuning, on a held-out newstest sample, with \NSeeds{} seeds and paired bootstrap tests. Raw characters beat every alternative: radical, Cangjie, Wubi, pinyin, byte, and random-index encodings lose \MTCharRepMin--\MTCharRepMax{} COMET from zero-shot through \MTMaxSizeWord{} training pairs, linguistically motivated decompositions do no better than non-linguistic controls, and morpheme and SentencePiece segmentation lose \MTMorphMin--\MTSpMax. Three LLM judges with randomized presentation order agree. Pretrained encoders do linearly encode Kangxi radical membership, and a probe trained on Chinese characters transfers to disjoint Japanese and Korean characters; but concept erasure gives no consistent evidence that this structure is used: a probe trained on shuffled labels, erased the same way, hurts translation about as much, with small differences in both directions. The problem sub-character methods target is real but narrower: NLLB has dedicated embeddings for only \CovNllbKnown{} CJK characters, so \CovNllbNewsAffectedPct{} of our newstest sentences contain a character it cannot read. Decomposing only those characters lowers COMET; giving them their own embeddings, trained on mined parallel data with the model frozen, raises it on the affected sentences for NLLB, though not reliably for opus-mt, whose tokenizer covers more characters. Radical-informed initialization of those embeddings is no better than a mean initialization. Keep characters whole, and add the ones the model cannot see.
+Sub-character decomposition (radicals, strokes, input-method codes) is a recurring proposal for Chinese MT. We show it is the wrong fix for a real problem. Character-replacing encodings cost fine-tuned MT models \MTCharRepMin--\MTCharRepMax{} COMET and also hurt NLLB-3.3B and an LLM zero-shot, and linguistically motivated decompositions are not reliably better than random token indices. Radical structure is already encoded in pretrained embeddings, but erasing it hurts translation about as much as erasing a matched control subspace, so structure is not what the model lacks. What it lacks is coverage: NLLB-200 has embeddings for only \CovNllbKnown{} CJK characters and maps the rest to \texttt{<unk>}. Adding trained embeddings for those characters, with the model frozen, raises the share of correctly translated names containing them from \NRNllbBigUnk{} to \NRNllbBigEmb{} on held-out data (NLLB-3.3B), while fine-tuning on the same data without new embeddings leaves it at \NRNllbBigLoraUnk. Initializing the new embeddings from radical structure does not help.
 \end{abstract}
 
-%% ============================================================
 \section{Introduction}
-\label{sec:intro}
 
-A Chinese character often carries visible structure: the water radical 氵 appears in 河 ``river'', 湖 ``lake'', and 海 ``sea''. A long line of work has tried to expose this structure to translation models by replacing characters with their radicals, strokes, or input-method codes \citep{sun-etal-2014-radical,zhang-komachi-2018-neural,zhang-etal-2019-wubi,han-etal-2021-chinese}, typically with models trained from scratch and evaluated with BLEU. The question changes for pretrained models. A pretrained encoder already has an embedding for each character it knows, and decomposition replaces those embeddings with token sequences the model has never seen in that role.
+Chinese characters often carry visible structure: 河 ``river'', 湖 ``lake'', and 海 ``sea'' share the water radical 氵. A long line of work feeds this structure to translation models by replacing characters with radicals, strokes, or input-method codes \citep{sun-etal-2014-radical,zhang-komachi-2018-neural,zhang-etal-2019-wubi,han-etal-2021-chinese}. Chinese has an idiom for such additions: 画蛇添足, ``drawing legs on a snake''. For pretrained MT models we find decomposition to be exactly that, and we locate the problem it was meant to solve.
 
-Chinese has an idiom for unnecessary additions that spoil a finished piece: 画蛇添足, ``drawing legs on a snake''. We argue that for pretrained MT models, sub-character decomposition is the legs. Our findings:
+Our argument has three steps. (1)~Decomposition hurts pretrained models generically: radicals are not reliably better than random token indices (\S\ref{sec:decomp}). (2)~Radical structure is already in the embeddings, and erasure gives no consistent evidence that it is what the model relies on (\S\ref{sec:probe}). So supplying more structure should not help. (3)~The real bottleneck is coverage: NLLB-200 cannot represent most CJK characters at all. Giving those characters trained embeddings fixes much of the damage, and initializing them from radical structure adds nothing (\S\ref{sec:unk}).
 
-\begin{enumerate}
-\item \textbf{Decomposition hurts, generically.} Across \NReps{} input representations, two pretrained models, four training sizes, and \NSeeds{} seeds on held-out newstest, raw characters are best in every condition (\S\ref{sec:decomp}). Character-replacing encodings lose \MTCharRepMin--\MTCharRepMax{} COMET whether or not they are linguistically motivated: radicals fare no better than random token indices or UTF-8 bytes. Three LLM judges and a Zh$\to$Ja replication agree.
-\item \textbf{Radical structure is encoded, but erasure cannot show it is used.} Linear probes recover Kangxi radical membership from frozen encoders well above majority and shuffled-label baselines, and transfer to disjoint Japanese and Korean characters (\S\ref{sec:probe}). Removing the probe's subspace damages translation more than a matched-rank random subspace, but about as much as the subspace of a probe trained on shuffled labels, with differences in both directions. Without that control, concept erasure would have supported a causal claim that does not hold up.
-\item \textbf{The real gap is unknown characters, and the fix is embeddings, not decomposition.} NLLB has dedicated embeddings for only \CovNllbKnown{} of \CovCjkRange{} CJK characters. Decomposing only the characters it maps to \texttt{<unk>} \citep{saunders-etal-2020-inference} lowers COMET in our setting; adding new embeddings for them and training only those rows on mined data improves the affected sentences (\S\ref{sec:unk}). How the new rows are initialized matters little.
-\end{enumerate}
-
-%% ============================================================
 \section{Related Work}
-\label{sec:related}
 
-\paragraph{Sub-character Chinese MT.} Radical- and component-aware representations were first explored for character embeddings \citep{sun-etal-2014-radical} and then for MT, as decomposed input \citep{zhang-komachi-2018-neural}, Wubi codes \citep{zhang-etal-2019-wubi}, and decompositions of varying depth \citep{han-etal-2021-chinese,han-etal-2025-empirical}, mostly with models trained from scratch. \citet{saunders-etal-2020-inference} found that full decomposition harms unseen-character translation and proposed decomposing only unseen characters at inference time. \citet{si-etal-2023-sub} build sub-character tokenization into pretraining itself; our setting is the more common one of adapting a model pretrained on characters and subwords. Radical-level modeling also helps where pretraining data is thin, such as Classical Chinese \citep{xiang-liu-2025-exploiting}, and large models show partial knowledge of radicals when prompted \citep{wu-etal-2025-impact}. \citet{cherry-etal-2018-revisiting} noted that many gains from character-level modeling disappear under fair baselines.
+Sub-character inputs for Chinese MT include radicals and components \citep{zhang-komachi-2018-neural,han-etal-2021-chinese,han-etal-2025-empirical} and input-method codes \citep{zhang-etal-2019-wubi}, mostly with models trained from scratch; \citet{si-etal-2023-sub} build sub-character tokenization into pretraining. Closest to us, \citet{saunders-etal-2020-inference} decompose only unseen characters at inference time; with pretrained models we find this lowers quality (\S\ref{sec:unk}). Probe results need control baselines \citep{hewitt-liang-2019-designing}, and concept erasure \citep{ravfogel-etal-2020-null,elazar-etal-2021-amnesic} needs control subspaces, as we show. Adding vocabulary to pretrained models usually initializes new embeddings from existing ones \citep{minixhofer-etal-2022-wechsel,dobler-de-melo-2023-focus,goddard-fernandesneto-2025-omp,minixhofer-etal-2024-zero}; we test whether character structure helps that initialization.
 
-\paragraph{Evaluation.} Neural metrics such as COMET \citep{rei-etal-2022-comet} correlate better with human judgments than BLEU \citep{freitag-etal-2022-results,kocmi-etal-2021-ship}. We report COMET as the primary metric, with corpus BLEU \citep{papineni-etal-2002-bleu,post-2018-call} and chrF \citep{popovic-2015-chrf} as secondary metrics.
-
-\paragraph{Probing and erasure.} Probe accuracy must be read against baselines such as control tasks \citep{hewitt-liang-2019-designing}. Concept erasure removes a probe's subspace and measures the behavioral effect \citep{ravfogel-etal-2020-null,elazar-etal-2021-amnesic}. We show that the choice of control subspace decides the conclusion.
-
-\paragraph{Shared vocabularies and new tokens.} Multilingual encoders share one vocabulary across languages \citep{devlin-etal-2019-bert,conneau-etal-2020-unsupervised}, and transfer cross-lingually even with little or no lexical overlap \citep{pires-etal-2019-multilingual,wu-dredze-2019-beto,k-etal-2020-cross}. Adding tokens to a pretrained model requires initializing their embeddings; prior methods build them from existing embeddings \citep{minixhofer-etal-2022-wechsel,dobler-de-melo-2023-focus,goddard-fernandesneto-2025-omp} or learn a hypernetwork \citep{minixhofer-etal-2024-zero}. We test character-structure-based initializations against these simpler baselines.
-
-%% ============================================================
-\section{Experimental Setup}
+\section{Setup}
 \label{sec:setup}
 
-\paragraph{Models and fine-tuning.} We fine-tune \texttt{opus-mt-zh-en} \citep{tiedemann-thottingal-2020-opus} and \texttt{nllb-200-distilled-600M} \citep{nllb-2022} with LoRA \citep{hu-etal-2022-lora} (rank \LoraR, $\alpha=\LoraAlpha$, dropout \LoraDropout, query and value projections; learning rate \LoraLR, batch size \LoraBatch, \LoraEpochs{} epochs, early stopping on validation loss) on \TrainSizes{} WMT19 Zh$\to$En pairs, sampled from a pool of \NPoolSents{} training pairs with \NSeeds{} seeds (\SeedList); training size zero denotes the pretrained model. Targets are tokenized with the target-side tokenizer and padding is excluded from the loss.
+\paragraph{Models.} opus-mt-zh-en \citep{tiedemann-thottingal-2020-opus}, NLLB-200 600M and NLLB-3.3B \citep{nllb-2022}, M2M-100 1.2B, and Qwen2.5-7B-Instruct \citep{qwen-2024-qwen25} (prompted, zero-shot). Fine-tuning uses LoRA \citep{hu-etal-2022-lora} (rank \LoraR, query/value projections) on \TrainSizes{} WMT19 Zh$\to$En pairs with \NSeeds{} seeds.
 
-\paragraph{Test data.} The primary test set is a random sample of \NTestSents{} sentences from the WMT19 Zh--En development set (newstest2018), none of which occurs in the WMT19 training data (\ProvNewsInTrain{} of \ProvNewsDistinct). A secondary rare-character set of \ProvUnseenRows{} sentences, each containing characters that are rare in WMT19, comes from the WMT19 training data itself (\ProvUnseenInTrain{} of its \ProvUnseenDistinct{} distinct sentences occur there) and contains some private-use code points; we report it as secondary evidence only.
+\paragraph{Data.} The main test set is \NTestSents{} sentences of newstest2018, none of which occurs in WMT19 training data. For the coverage experiments we pool WMT20, WMT21, and FLORES+ dev/devtest \citep{goyal-etal-2022-flores} (\CovNllbBigHeldN{} sentences after removing the \ProvNewsInTrain{} found in WMT19 training data) and evaluate on sentences containing a character the model cannot represent.
 
-\paragraph{Representations.} Raw characters (baseline); jieba morpheme segmentation; a Chinese SentencePiece segmentation; and six character-replacing encodings applied to CJK ideographs only (other text is left intact): first-level IDS radical components, Cangjie codes, Wubi codes, pinyin, UTF-8 bytes, and a hash-based random index that carries no linguistic information. A tenth, \emph{selective radicals}, decomposes only characters the model's tokenizer maps to \texttt{<unk>} \citep{saunders-etal-2020-inference}.
+\paragraph{Metrics.} COMET-22 \citep{rei-etal-2022-comet} with paired bootstrap tests over sentences ($B=\NBoot$; seed-averaged; Holm-corrected over the \NComparisons{} grid comparisons).
 
-\paragraph{Statistics.} For each condition we average sentence-level COMET over seeds and run a paired bootstrap over sentences against the baseline at the same training size ($B=\NBoot$, two-sided), with Holm correction over all \NComparisons{} comparisons.
-
-%% ============================================================
-\section{Decomposition Hurts Pretrained MT}
+\section{Decomposition Hurts}
 \label{sec:decomp}
 
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2.6pt}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lrrrr}
 \toprule
-& \multicolumn{2}{c}{NLLB-600M} & \multicolumn{2}{c}{opus-mt} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Training pairs & 0 & \MTMaxSizeWord & 0 & \MTMaxSizeWord \\
+& opus-mt & NLLB-600M & NLLB-3.3B & Qwen2.5-7B \\
+& \multicolumn{2}{c}{LoRA, \MTMaxSizeWord{} pairs} & \multicolumn{2}{c}{zero-shot} \\
 \midrule
-Raw characters (COMET) & \MTNllbZeroBase & \MTNllbThousandBase & \MTOpusZeroBase & \MTOpusThousandBase \\
+Raw chars (COMET) & \MTOpusThousandBase & \MTNllbThousandBase & \ZSNllbBigBase & \ZSQwenBase \\
 \midrule
-Morphemes      & \MTNllbZeroMorph\MTNllbZeroMorphSig & \MTNllbThousandMorph\MTNllbThousandMorphSig & \MTOpusZeroMorph\MTOpusZeroMorphSig & \MTOpusThousandMorph\MTOpusThousandMorphSig \\
-SentencePiece  & \MTNllbZeroSp\MTNllbZeroSpSig & \MTNllbThousandSp\MTNllbThousandSpSig & \MTOpusZeroSp\MTOpusZeroSpSig & \MTOpusThousandSp\MTOpusThousandSpSig \\
-Selective rad. & \MTNllbZeroSelRad\MTNllbZeroSelRadSig & \MTNllbThousandSelRad\MTNllbThousandSelRadSig & \MTOpusZeroSelRad\MTOpusZeroSelRadSig & \MTOpusThousandSelRad\MTOpusThousandSelRadSig \\
+Morphemes & \MTOpusThousandMorph\MTOpusThousandMorphSig & \MTNllbThousandMorph\MTNllbThousandMorphSig & \ZSNllbBigMorph & \ZSQwenMorph \\
+SentencePiece & \MTOpusThousandSp\MTOpusThousandSpSig & \MTNllbThousandSp\MTNllbThousandSpSig & \ZSNllbBigSp & \ZSQwenSp \\
 \midrule
-Radicals       & \MTNllbZeroRad\MTNllbZeroRadSig & \MTNllbThousandRad\MTNllbThousandRadSig & \MTOpusZeroRad\MTOpusZeroRadSig & \MTOpusThousandRad\MTOpusThousandRadSig \\
-Cangjie        & \MTNllbZeroCangjie\MTNllbZeroCangjieSig & \MTNllbThousandCangjie\MTNllbThousandCangjieSig & \MTOpusZeroCangjie\MTOpusZeroCangjieSig & \MTOpusThousandCangjie\MTOpusThousandCangjieSig \\
-Wubi           & \MTNllbZeroWubi\MTNllbZeroWubiSig & \MTNllbThousandWubi\MTNllbThousandWubiSig & \MTOpusZeroWubi\MTOpusZeroWubiSig & \MTOpusThousandWubi\MTOpusThousandWubiSig \\
-Pinyin         & \MTNllbZeroPinyin\MTNllbZeroPinyinSig & \MTNllbThousandPinyin\MTNllbThousandPinyinSig & \MTOpusZeroPinyin\MTOpusZeroPinyinSig & \MTOpusThousandPinyin\MTOpusThousandPinyinSig \\
-Byte           & \MTNllbZeroByte\MTNllbZeroByteSig & \MTNllbThousandByte\MTNllbThousandByteSig & \MTOpusZeroByte\MTOpusZeroByteSig & \MTOpusThousandByte\MTOpusThousandByteSig \\
-Random index   & \MTNllbZeroRandIdx\MTNllbZeroRandIdxSig & \MTNllbThousandRandIdx\MTNllbThousandRandIdxSig & \MTOpusZeroRandIdx\MTOpusZeroRandIdxSig & \MTOpusThousandRandIdx\MTOpusThousandRandIdxSig \\
+Radicals & \MTOpusThousandRad\MTOpusThousandRadSig & \MTNllbThousandRad\MTNllbThousandRadSig & \ZSNllbBigRad & \ZSQwenRad \\
+Cangjie & \MTOpusThousandCangjie\MTOpusThousandCangjieSig & \MTNllbThousandCangjie\MTNllbThousandCangjieSig & \ZSNllbBigCangjie & \ZSQwenCangjie \\
+Wubi & \MTOpusThousandWubi\MTOpusThousandWubiSig & \MTNllbThousandWubi\MTNllbThousandWubiSig & \ZSNllbBigWubi & \ZSQwenWubi \\
+Pinyin & \MTOpusThousandPinyin\MTOpusThousandPinyinSig & \MTNllbThousandPinyin\MTNllbThousandPinyinSig & \ZSNllbBigPinyin & \ZSQwenPinyin \\
+\midrule
+Byte & \MTOpusThousandByte\MTOpusThousandByteSig & \MTNllbThousandByte\MTNllbThousandByteSig & \ZSNllbBigByte & \ZSQwenByte \\
+Random index & \MTOpusThousandRandIdx\MTOpusThousandRandIdxSig & \MTNllbThousandRandIdx\MTNllbThousandRandIdxSig & \ZSNllbBigRandIdx & \ZSQwenRandIdx \\
 \bottomrule
 \end{tabular}}
-\caption{COMET of raw characters and $\Delta$COMET of each representation relative to it on held-out newstest (mean of \NSeeds{} seeds; zero-shot is deterministic). $^{*}$: Holm-corrected paired bootstrap $p<\AlphaLevel$. All sizes and the rare-character set are in Appendix~\ref{app:grid}.}
-\label{tab:main}
+\caption{$\Delta$COMET vs.\ raw characters on held-out newstest ($^{*}$Holm $p<\AlphaLevel$; fine-tuned columns average \NSeeds{} seeds). Byte and random index carry no linguistic information. Full grid (all sizes) in Appendix~\ref{app:grid}.}
+\label{tab:decomp}
 \end{table}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/v2_decomp.pdf}
-\caption{$\Delta$COMET relative to raw characters by training size (newstest, \NSeeds{} seeds, \CILevel\% bootstrap CI shaded). Top: character-replacing encodings, linguistic (radicals, Cangjie, Wubi, pinyin) and non-linguistic (byte, random index). Bottom: segmentations and selective decomposition (note the different scale).}
-\label{fig:decomp}
-\end{figure*}
+Raw characters beat all alternatives in \NNegDelta{} of \NComparisons{} fine-tuned comparisons (\NSigHolm{} significant after Holm correction) and in \ZSNllbBigNWorse{} of \ZSNllbBigNReps{} zero-shot comparisons on NLLB-3.3B and \ZSQwenNWorse{} of \ZSQwenNReps{} on Qwen2.5-7B (Table~\ref{tab:decomp}). Character-replacing encodings cost \MTCharRepMin--\MTCharRepMax{} COMET after fine-tuning and \ZSNllbBigCharMin--\ZSNllbBigCharMax{} on NLLB-3.3B; on Qwen they cost \ZSQwenCharNoPyMin--\ZSQwenCharNoPyMax, except pinyin (\ZSQwenPinyin), which the LLM has presumably seen in pretraining. Linguistic decompositions are not reliably better than non-linguistic controls: radicals are no better than the worse of byte and random index in \NRadNotWorseThanCtrl{} of \NCells{} fine-tuned cells. Segmentations cost less (morphemes \MTMorphMin--\MTMorphMax, SentencePiece \MTSpMin--\MTSpMax) but never help. Corpus BLEU ranks systems the same way, a Zh$\to$Ja replication with NLLB agrees, and LLM judges with randomized presentation order prefer raw characters over SentencePiece for both models (Appendix~\ref{app:grid}).\footnote{\PENDING{truncation check: decomposed inputs longer than \MaxLen{} source tokens were truncated; zero-shot rerun at 512 tokens (job 13999350).}}
 
-Table~\ref{tab:main} and Figure~\ref{fig:decomp} summarize the grid. Raw characters have the higher COMET in \NNegDelta{} of \NComparisons{} comparisons (both test sets, all sizes); \NSigHolm{} differences survive Holm correction. Encodings that replace each character lose \MTCharRepMin--\MTCharRepMax{} COMET. Linguistic motivation does not help: radical decomposition is no better than the worst of the two non-linguistic controls (byte, random index) in \NRadNotWorseThanCtrl{} of \NCells{} model--size cells, and all six encodings converge to a similar deficit as training grows. Morpheme segmentation costs \MTMorphMin--\MTMorphMax{} and SentencePiece \MTSpMin--\MTSpMax. Fine-tuning on up to \MTMaxSizeWord{} pairs narrows the gaps but closes none of them, and barely moves the baseline itself (\FTGainNllb{} for NLLB, \FTGainOpus{} for opus-mt between zero-shot and \MTMaxSizeWord{} pairs).
-
-\paragraph{BLEU agrees.} Earlier work motivated decomposition with BLEU gains. Here, corpus BLEU ranks the representations like COMET: only \NBleuAboveBase{} of \NBleuConds{} newstest conditions has higher corpus BLEU than the baseline, and for morphemes and SentencePiece the relative BLEU loss exceeds the relative COMET loss in \NBleuDropsMore{} of \NMorphSpConds{} conditions. We find no systematic length artifact that would make BLEU flatter decomposed outputs.
-
-\paragraph{LLM judges agree.} Three LLM judges (Llama-3.1-8B, Aya Expanse 8B, Qwen2.5-32B; \citealt{dubey-etal-2024-llama,dang-etal-2024-aya,qwen-2024-qwen25}) compared baseline and alternative translations for \JudgeNPerPair{} sentences per pair at \MTMaxSizeWord{} training pairs, with the two translations in randomized order (Table~\ref{tab:judges}). All three prefer the baseline over SentencePiece for both models, and over morphemes for opus-mt; none shows a significant preference between baseline and morphemes for NLLB. Randomizing order matters: depending on the judge, position A is chosen in \JudgePosAMin--\JudgePosAMax{} and position B in \JudgePosBMin--\JudgePosBMax{} of cases.
-
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{llrrrr}
-\toprule
-& & \multicolumn{2}{c}{vs.\ SentencePiece} & \multicolumn{2}{c}{vs.\ morphemes} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Judge & MT & base:alt & $p$ & base:alt & $p$ \\
-\midrule
-\multirow{2}{*}{Llama} & NLLB & \JudgeLlamaNllbSpBase:\JudgeLlamaNllbSpRep & \JudgeLlamaNllbSpP & \JudgeLlamaNllbMorphBase:\JudgeLlamaNllbMorphRep & \JudgeLlamaNllbMorphP \\
- & opus & \JudgeLlamaOpusSpBase:\JudgeLlamaOpusSpRep & \JudgeLlamaOpusSpP & \JudgeLlamaOpusMorphBase:\JudgeLlamaOpusMorphRep & \JudgeLlamaOpusMorphP \\
-\multirow{2}{*}{Aya} & NLLB & \JudgeAyaNllbSpBase:\JudgeAyaNllbSpRep & \JudgeAyaNllbSpP & \JudgeAyaNllbMorphBase:\JudgeAyaNllbMorphRep & \JudgeAyaNllbMorphP \\
- & opus & \JudgeAyaOpusSpBase:\JudgeAyaOpusSpRep & \JudgeAyaOpusSpP & \JudgeAyaOpusMorphBase:\JudgeAyaOpusMorphRep & \JudgeAyaOpusMorphP \\
-\multirow{2}{*}{Qwen} & NLLB & \JudgeQwenNllbSpBase:\JudgeQwenNllbSpRep & \JudgeQwenNllbSpP & \JudgeQwenNllbMorphBase:\JudgeQwenNllbMorphRep & \JudgeQwenNllbMorphP \\
- & opus & \JudgeQwenOpusSpBase:\JudgeQwenOpusSpRep & \JudgeQwenOpusSpP & \JudgeQwenOpusMorphBase:\JudgeQwenOpusMorphRep & \JudgeQwenOpusMorphP \\
-\bottomrule
-\end{tabular}}
-\caption{Pairwise LLM judgments (wins for baseline : alternative; ties omitted; two-sided sign test).}
-\label{tab:judges}
-\end{table}
-
-\paragraph{Zh$\to$Ja.} Fine-tuning NLLB on FLORES-101 Zh$\to$Ja \citep{goyal-etal-2022-flores} replicates the pattern: radicals lose \ZJRadMin--\ZJRadMax{} COMET and SentencePiece \ZJSpMin--\ZJSpMax{} (\ZJRadSpNSig{} of \ZJRadSpN{} differences significant after Holm correction), while morphemes differ significantly from the baseline at \ZJMorphNSig{} of \ZJNSizes{} training sizes (Appendix~\ref{app:zhja}).
-
-%% ============================================================
-\section{What the Encoder Knows}
+\section{Structure Is Present, Not Missing}
 \label{sec:probe}
 
-\paragraph{Radical membership is linearly decodable.} A logistic-regression probe on frozen MT encoder states of isolated characters predicts the Kangxi radical of held-out characters at \CEOpusProbeBeforeMin--\CEOpusProbeBeforeMax{} accuracy for opus-mt and \CENllbProbeBeforeMin--\CENllbProbeBeforeMax{} for NLLB across layers, against a majority baseline of \CEOpusMaj. For the multilingual encoders mBERT and XLM-R, accuracy on characters the tokenizer knows is \CSKnownRatioMin--\CSKnownRatioMax{} times the majority baseline (Table~\ref{tab:crossscript}).
+A linear probe on frozen encoder states recovers the Kangxi radical of held-out characters well above the majority baseline (\CEOpusProbeBeforeMin--\CEOpusProbeBeforeMax{} vs.\ \CEOpusMaj{} for opus-mt), and a probe trained on Chinese characters transfers to disjoint Japanese and Korean characters in mBERT and XLM-R (\CSTransferAccMin--\CSTransferAccMax, \CSTransferRatioMin--\CSTransferRatioMax{} times the majority baseline; Appendix~\ref{app:probe}).
 
-\paragraph{It transfers across character sets.} A probe trained on frequent Chinese characters predicts the radicals of disjoint Japanese (kJapaneseOn) and Korean (kKorean) characters outside the Chinese frequency list at \CSTransferAccMin--\CSTransferAccMax{} accuracy, \CSTransferRatioMin--\CSTransferRatioMax{} times the majority baseline and well above a probe trained on shuffled labels. Two caveats limit the interpretation. First, \CSUnkMin--\CSUnkMax{} of the Japanese- and Korean-partition characters are \texttt{[UNK]} to these tokenizers, so we restrict the analysis to known characters. Second, the known characters may have been learned from Chinese text (e.g., traditional forms), so the transfer shows that radical structure is shared across character sets, not that Japanese or Korean co-occurrence produced it.
+Is this structure what translation depends on? Projecting out the probe's subspace \citep{ravfogel-etal-2020-null} at any encoder layer hurts COMET more than a random subspace of equal rank at every position in both models. But a subspace fit identically to \emph{shuffled} radical labels hurts about as much: per-layer differences go both ways (NLLB: radical subspace significantly more harmful at \CENllbNRadMoreHarm{} of \CENllbNPoints{} positions, less at \CENllbNRadLessHarm; opus-mt: more at \CEOpusNRadMoreHarm, less at \CEOpusNRadLessHarm), and erasing all layers at once the radical subspace is \emph{less} harmful in both models. Fitted probe directions carry much more variance than random ones, which explains the damage without appeal to radicals. Without the shuffled-label control, erasure would have suggested a causal role that this control does not support.
 
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{llrrrrr}
-\toprule
-& & & \multicolumn{2}{c}{in-set probe} & \multicolumn{2}{c}{Zh$\to$set transfer} \\
-\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Enc. & Set & \texttt{[UNK]} & acc & maj & acc & maj \\
-\midrule
-\multirow{3}{*}{mBERT} & Zh & \CSMbertZhUnk & \CSMbertZhKnownAcc & \CSMbertZhKnownMaj & -- & -- \\
-& Ja-excl & \CSMbertJaExclUnk & \CSMbertJaExclKnownAcc & \CSMbertJaExclKnownMaj & \CSMbertJaExclTrAcc & \CSMbertJaExclTrMaj \\
-& Ko-excl & \CSMbertKoExclUnk & \CSMbertKoExclKnownAcc & \CSMbertKoExclKnownMaj & \CSMbertKoExclTrAcc & \CSMbertKoExclTrMaj \\
-\midrule
-\multirow{3}{*}{XLM-R} & Zh & \CSXlmrZhUnk & \CSXlmrZhKnownAcc & \CSXlmrZhKnownMaj & -- & -- \\
-& Ja-excl & \CSXlmrJaExclUnk & \CSXlmrJaExclKnownAcc & \CSXlmrJaExclKnownMaj & \CSXlmrJaExclTrAcc & \CSXlmrJaExclTrMaj \\
-& Ko-excl & \CSXlmrKoExclUnk & \CSXlmrKoExclKnownAcc & \CSXlmrKoExclKnownMaj & \CSXlmrKoExclTrAcc & \CSXlmrKoExclTrMaj \\
-\bottomrule
-\end{tabular}}
-\caption{Kangxi radical probes on known (non-\texttt{[UNK]}) characters. ``excl'': characters outside the Chinese WMT19 frequency list. Shuffled-label probes and the all-character partitions are in Appendix~\ref{app:probe}.}
-\label{tab:crossscript}
-\end{table}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/v2_erasure.pdf}
-\caption{Translation quality (newstest COMET) when one encoder hidden state is projected onto the nullspace of a probe's weights. Probes are fit separately at each hidden state, on that state. The radical-probe subspace hurts more than a matched-rank random subspace, but about as much as the subspace of a probe trained on shuffled labels, with small differences in both directions.}
-\label{fig:erasure}
-\end{figure*}
-
-\paragraph{Erasure does not show that it is used.} We fit a probe at every encoder hidden state, project translation-time states at that position onto the nullspace of the probe's weight row space \citep{ravfogel-etal-2020-null} (rank \CEOpusRank{} for opus-mt, \CENllbRank{} for NLLB), and measure newstest COMET. Two controls receive identical treatment: a random subspace of the same rank, and the row space of a probe trained on \emph{shuffled} radical labels with the same procedure. Figure~\ref{fig:erasure} shows the result. Removing the radical-probe subspace hurts significantly more than removing a random subspace at \CEOpusNRadSigBelowRnd{} of \CEOpusNPoints{} opus-mt positions and \CENllbNRadSigBelowRnd{} of \CENllbNPoints{} NLLB positions (paired bootstrap, $p<\AlphaLevel$). Read alone, that would suggest radical structure is causally used. But the shuffled-label subspace hurts about as much. Per-position paired tests find the radical subspace significantly more harmful at \CENllbNRadMoreHarm{} of \CENllbNPoints{} NLLB positions (by up to \CENllbMaxRadMoreHarm{} COMET) and at \CEOpusNRadMoreHarm{} opus-mt positions, and significantly less harmful at \CENllbNRadLessHarm{} NLLB and \CEOpusNRadLessHarm{} opus-mt positions. Erasing all positions jointly, it is less harmful than the shuffled-label subspace in both models (\CEOpusAllRadMinusScr{} and \CENllbAllRadMinusScr{} COMET, both \CENllbAllRadMinusScrP). The mean absolute gap between the two curves is \CEOpusMeanRadScrDiff{} (opus-mt) and \CENllbMeanRadScrDiff{} (NLLB). Fitted probe subspaces carry far more variance than random ones (\CENllbVarRadMin--\CENllbVarRadMax{} vs.\ \CENllbVarRndMin--\CENllbVarRndMax{} of character-state variance for NLLB), so the damage reflects removing high-variance directions, not radical information. The projection also leaves radical membership decodable above majority (\CENllbProbeAfterMin--\CENllbProbeAfterMax{} for NLLB), as single-step nullspace projection often does. With only a random-subspace control, concept erasure would have supported a causal claim that the shuffled-label control does not.
-
-%% ============================================================
-\section{Unknown Characters: the Real Gap}
+\section{Coverage Is the Bottleneck}
 \label{sec:unk}
 
-\paragraph{Coverage.} NLLB's tokenizer has a dedicated token for only \CovNllbKnown{} of the \CovCjkRange{} characters in the CJK Unified Ideographs and Extension A blocks; opus-mt has \CovOpusKnown. The rest map to \texttt{<unk>}. This affects ordinary text: \CovNllbNewsAffected{} of our \NTestSents{} newstest sentences (\CovNllbNewsAffectedPct) contain a character NLLB cannot read, including common surnames such as 赵. For opus-mt the figure is \CovOpusNewsAffected{} sentences. On the rare-character set, \CovNllbUnseenUnkShare{} (NLLB) and \CovOpusUnseenUnkShare{} (opus-mt) of source tokens are \texttt{<unk>}.
+\paragraph{The gap.} NLLB-200 (all sizes) has a dedicated token for only \CovNllbKnown{} of \CovCjkRange{} CJK characters; M2M-100 has \CovMtmKnown{} and opus-mt \CovOpusKnown. The rest become \texttt{<unk>}, losing all information. This affects ordinary text: \CovNllbNewsAffectedPct{} of our newstest sentences contain such a character for NLLB (\CovNllbBigHeldAffected{} sentences in the held-out pool). LLM tokenizers do not have this gap: none of the five we checked maps any CJK character to \texttt{<unk>} (they fall back to bytes).
 
-\paragraph{Decomposing unknown characters hurts.} Selective decomposition \citep{saunders-etal-2020-inference} replaces only these characters with their components. On the rare-character set, where it applies most often, it lowers COMET at every training size (e.g., \MTUnseenNllbThousandSelRad{} for NLLB and \MTUnseenOpusThousandSelRad{} for opus-mt at \MTMaxSizeWord{} pairs; Appendix~\ref{app:grid}). The pretrained model does better with \texttt{<unk>} than with component tokens it never learned to read as parts of a character.
-
-\paragraph{New embeddings help once trained.} We instead add one embedding row per unknown character (\CovNllbUnknown{} rows for NLLB) and map each \texttt{<unk>} span in the input to the new ids, leaving all other tokens unchanged. Sentences without unknown characters are therefore translated exactly as before. The new ids are masked out of the tied output layer. We compare four initializations: random (norm-matched), the mean of known character embeddings, an IDF-weighted mean of known characters sharing an IDS component, and the average of the latter with the mean of known homophones. All initializations are rescaled to the average norm of known character embeddings.
-
-Without training, no initialization beats \texttt{<unk>}; most are slightly worse (e.g., \UZSNllbNewsMin{} to \UZSNllbNewsMax{} COMET on affected newstest sentences for NLLB). We then train only the new rows, with the rest of the model frozen, on \MineNllbPairs{} WMT19 pairs mined to contain these characters (at most \MineK{} per character; test sentences excluded), covering \MineNllbTestCovered{} of the \MineNllbTestChars{} unknown characters in our test sets. Figure~\ref{fig:unk} and Table~\ref{tab:unk} show the results. After training, the new embeddings improve COMET on affected newstest sentences by \UTrNllbNewsMinAbs--\UTrNllbNewsMaxAbs{} depending on the initialization, on affected rare-character sentences by \UTrNllbUnseenMinAbs--\UTrNllbUnseenMaxAbs, and on the full newstest set by \UTrNllbNewsAllMaxAbs{} (Table~\ref{tab:unk}). Initialization matters little: the structure-based initializations do not differ significantly from the mean initialization (e.g., component neighbours vs.\ mean: \UTrNllbCompNbrNewsVsMean, \UTrNllbCompNbrNewsVsMeanP{} on affected newstest), and beat random initialization only on the rare-character set (\UTrNllbCompPhonUnseenVsRand, \UTrNllbCompPhonUnseenVsRandP, uncorrected).
-
-\paragraph{The gain comes from the embeddings, not the data.} A reader may ask whether ordinary fine-tuning on the same mined pairs would do as well. LoRA fine-tuning on those pairs with unknown characters left as \texttt{<unk>} (same data order, \LoraLR{} learning rate, same number of steps) does not improve the affected sentences (\UTrNllbLoraUnkNews, \UTrNllbLoraUnkNewsP{} on affected newstest; \UTrNllbLoraUnkUnseen, \UTrNllbLoraUnkUnseenP{} on the rare-character set). Training only the new embeddings beats it on affected newstest sentences (\UTrNllbMeanNewsVsLoraUnk, \UTrNllbMeanNewsVsLoraUnkP). Combining LoRA with the new embeddings gives the largest gains: \UTrNllbLoraMeanNews{} (\UTrNllbLoraMeanNewsP) on affected newstest sentences, \UTrNllbLoraMeanUnseen{} (\UTrNllbLoraMeanUnseenP) on the rare-character set, and \UTrNllbLoraMeanNewsAll{} (\UTrNllbLoraMeanNewsAllP) on the full newstest set, significantly better than LoRA alone in all three (\UTrNllbLoraMeanNewsVsLoraUnk, \UTrNllbLoraMeanUnseenVsLoraUnk, \UTrNllbLoraMeanNewsAllVsLoraUnk; all \UTrNllbLoraMeanNewsAllVsLoraUnkP). The mined data helps only once the model has somewhere to put what it learns about these characters.
-\paragraph{opus-mt does not replicate.} The same procedure on opus-mt (\MineOpusPairs{} mined pairs, covering only \MineOpusTestCovered{} of the \MineOpusTestChars{} unknown characters in our test sets) gives no reliable gain. On the rare-character set, no initialization beats \texttt{<unk>} (random \UTrOpusRandUnseen, mean \UTrOpusMeanUnseen, component+pronunciation \UTrOpusCompPhonUnseen; all $p>\AlphaLevel$). On the \CovOpusNewsAffected{} affected newstest sentences, only the mean initialization improves (\UTrOpusMeanNews, \UTrOpusMeanNewsP, uncorrected); the component+pronunciation initialization is significantly worse than the mean (\UTrOpusCompPhonNewsVsMean, \UTrOpusCompPhonNewsVsMeanP). With few affected sentences and half the unknown characters lacking training data, this test has little power, but it does not support the method beyond NLLB.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/v2_unk.pdf}
-\caption{COMET of NLLB on sentences containing at least one unknown character, as new embedding rows for those characters are trained (model frozen). Dashed: the unmodified model, which sees \texttt{<unk>}.}
-\label{fig:unk}
-\end{figure*}
+\paragraph{The fix.} We add one embedding row per unknown character and route each \texttt{<unk>} span to the new rows; other tokens are untouched, and the new ids are masked from the output. We train the new rows on WMT19 pairs mined to contain these characters (at most \MineK{} per character; \MineNllbPairs{} pairs for NLLB; evaluation sentences excluded), with the model frozen or together with LoRA. The control is LoRA on the same mined data with \texttt{<unk>} kept.
 
 \begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lrrr}
+\begin{tabular}{lrrrr}
 \toprule
-Init.\ (trained) & news-aff. & rare-aff. & news-all \\
+& NLLB-3.3B & NLLB-600M & opus-mt & M2M-1.2B \\
 \midrule
-\texttt{<unk>} (COMET) & \UNllbNewsUnkComet & \UNllbUnseenUnkComet & \UNllbNewsAllUnkComet \\
+\multicolumn{5}{l}{\textit{Names containing an unknown character translated correctly}} \\
+untouched model & \NRNllbBigUnk & \NRNllbUnk & \NROpusUnk & \NRMtmUnk \\
+LoRA, \texttt{<unk>} kept & \NRNllbBigLoraUnk & \NRNllbLoraUnk & \NROpusLoraUnk & \NRMtmLoraUnk \\
+new embeddings only & \NRNllbBigEmb & \NRNllbEmb & \NROpusEmb & \NRMtmEmb \\
+LoRA + new emb. & \textbf{\NRNllbBigLoraEmb} & \textbf{\NRNllbLoraEmb} & \textbf{\NROpusLoraEmb} & \NRMtmLoraEmb \\
 \midrule
-random & \UTrNllbRandNews & \UTrNllbRandUnseen & \UTrNllbRandNewsAll \\
-mean & \UTrNllbMeanNews & \UTrNllbMeanUnseen & \UTrNllbMeanNewsAll \\
-comp.\ neighbours & \UTrNllbCompNbrNews & \UTrNllbCompNbrUnseen & \UTrNllbCompNbrNewsAll \\
-comp.+pronun. & \UTrNllbCompPhonNews & \UTrNllbCompPhonUnseen & \UTrNllbCompPhonNewsAll \\
+\multicolumn{5}{l}{\textit{$\Delta$COMET on affected held-out sentences, vs.\ untouched}} \\
+LoRA, \texttt{<unk>} kept & \VNllbBigHeldLoraUnk\VNllbBigHeldLoraUnkSig & \VNllbHeldLoraUnk\VNllbHeldLoraUnkSig & \VOpusHeldLoraUnk\VOpusHeldLoraUnkSig & \VMtmHeldLoraUnk\VMtmHeldLoraUnkSig \\
+new embeddings only & \VNllbBigHeldEmb\VNllbBigHeldEmbSig & \VNllbHeldEmb\VNllbHeldEmbSig & \VOpusHeldEmb\VOpusHeldEmbSig & \VMtmHeldEmb\VMtmHeldEmbSig \\
+LoRA + new emb. & \VNllbBigHeldLoraEmb\VNllbBigHeldLoraEmbSig & \VNllbHeldLoraEmb\VNllbHeldLoraEmbSig & \VOpusHeldLoraEmb\VOpusHeldLoraEmbSig & \VMtmHeldLoraEmb\VMtmHeldLoraEmbSig \\
 \midrule
-LoRA, \texttt{<unk>} kept & \UTrNllbLoraUnkNews & \UTrNllbLoraUnkUnseen & \UTrNllbLoraUnkNewsAll \\
-LoRA + mean init & \UTrNllbLoraMeanNews & \UTrNllbLoraMeanUnseen & \UTrNllbLoraMeanNewsAll \\
-\midrule
-$p$ (comp.\ nbrs.) & \UTrNllbCompNbrNewsP & \UTrNllbCompNbrUnseenP & \UTrNllbCompNbrNewsAllP \\
-$p$ (comp.+pron.) & \UTrNllbCompPhonNewsP & \UTrNllbCompPhonUnseenP & \UTrNllbCompPhonNewsAllP \\
+Affected sentences & \VNllbBigHeldN & \VNllbHeldN & \VOpusHeldN & \VMtmHeldN \\
 \bottomrule
 \end{tabular}}
-\caption{NLLB: $\Delta$COMET vs.\ the unmodified model (\texttt{<unk>}; paired bootstrap). Upper block: only the new embedding rows trained. Lower block: LoRA on the same mined pairs, without and with new embeddings. news-aff./rare-aff.: sentences containing an unknown character (\CovNllbNewsAffected{} and \CovNllbUnseenAffected); news-all: all \NTestSents.}
+\caption{The coverage fix on held-out WMT20/21 + FLORES+ sentences that contain a character the model maps to \texttt{<unk>}. Name recovery: reference words that are romanizations containing the unknown character's pinyin, reproduced exactly (\NRNllbBigTargets{} targets for NLLB). $^{*}$paired bootstrap $p<\AlphaLevel$.}
 \label{tab:unk}
 \end{table}
 
-%% ============================================================
-\section{Discussion}
-\label{sec:discussion}
+\paragraph{Results.} Table~\ref{tab:unk}. Without new embeddings, fine-tuning on the mined data barely changes how names with unknown characters are translated (NLLB-3.3B: \NRNllbBigUnk{} $\to$ \NRNllbBigLoraUnk). With trained embeddings, recovery rises to \NRNllbBigLoraEmb{} (\NRNllbBigLoraEmbP), and COMET on affected sentences improves significantly beyond LoRA alone in both NLLB models (\VNllbBigHeldLoraEmbVsLoraUnk, \VNllbBigHeldLoraEmbVsLoraUnkP{}; \VNllbHeldLoraEmbVsLoraUnk, \VNllbHeldLoraEmbVsLoraUnkP). On opus-mt, which covers more characters, the name-recovery gain is just as clear (\NROpusUnk{} $\to$ \NROpusLoraEmb) though COMET changes little. On name targets where the two systems disagree, \NEFixOnly{} are recovered only with the new embeddings and \NEUntouchedOnly{} only without (examples in Table~\ref{tab:examples}). Errors are often wrong but plausible names: for 赣南 (southern Jiangxi; 赣 is unknown to NLLB), the unmodified NLLB-3.3B writes ``Yunnan'', a different province; with trained embeddings it writes ``Gannan'' or ``southern Jiangxi''.
 
-For a pretrained Chinese MT model, the advice is simple: feed it raw characters. Every decomposition we tested replaces representations the model has learned with sequences it has not, and the cost does not depend on whether the decomposition is linguistically meaningful. The structure decomposition aims to expose is, to a measurable degree, already present in the embeddings, but our erasure results caution against reading that presence as use. Where decomposition was meant to help, with characters the model cannot represent, the effective remedy works on embeddings rather than inputs: give those characters their own embeddings and train them.
+\input{examples_table}
 
-%% ============================================================
+\paragraph{Structure does not help here either.} Initializing the new embeddings from known characters that share a component (an IDF-weighted mean) instead of the mean of all characters changes name recovery by \NRNllbBigRadVsEmb{} (\NRNllbBigRadVsEmbP) for NLLB-3.3B and \NRNllbRadVsEmb{} (\NRNllbRadVsEmbP) for NLLB-600M, and COMET by \VNllbBigHeldLoraRadVsLoraEmb{} (\VNllbBigHeldLoraRadVsLoraEmbP) and \VNllbHeldLoraRadVsLoraEmb{} (\VNllbHeldLoraRadVsLoraEmbP). What matters is that the character has a slot to learn into, not where the slot starts.
+
+\paragraph{Human evaluation.} \PENDING{rank evaluation (lab protocol): \(\geq\)4 native English speakers, 200 held-out items, reference-based; 1 native Chinese speaker, 50-item source-aware subset; Fleiss' \(\kappa\), Krippendorff's \(\alpha\).}
+
+\section{Conclusion}
+
+Decomposing characters removes representations a pretrained model already has, and the structure it would expose is already encoded. The real gap is characters the model cannot represent at all; give them embeddings, and train them. Keep the snake whole, and give it the scales it is missing.
+
 \section*{Limitations}
 
-We study two pretrained MT models and LoRA fine-tuning on at most \MTMaxSizeWord{} pairs; training from scratch or full fine-tuning on large corpora may behave differently. COMET and LLM judges stand in for human evaluation. The rare-character set comes from the WMT19 training data and may overlap the models' pretraining data; our primary conclusions rest on the held-out newstest sample. Probes are trained on isolated characters, which is out of distribution for the encoders. Single-step nullspace projection does not remove all linearly decodable radical information, so our erasure results bound what this method can show rather than proving that radical structure is unused. The embedding experiments use one mined dataset and one training schedule.
+We study four pretrained MT models and one LLM, LoRA fine-tuning on at most \MTMaxSizeWord{} pairs, and Zh$\to$En (plus Zh$\to$Ja for NLLB). The coverage fix applies only to models with closed vocabularies. Name recovery is an automatic proxy restricted to romanized names; COMET and LLM judges stand in for human judgments until the human evaluation is complete. Probes are trained on isolated characters, and single-step nullspace projection leaves some radical information decodable, so the erasure results limit what this method shows rather than proving radical structure unused.
 
 \bibliography{custom}
 
 \appendix
-
-\section{Additional Results and Settings}
-\label{app:grid}\label{app:zhja}\label{app:probe}\label{app:hyper}
+\section{Additional Results}
+\label{app:grid}\label{app:probe}
 \input{appendix_tables}
 
 \end{document}

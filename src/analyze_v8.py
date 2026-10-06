@@ -78,6 +78,8 @@ def main():
             _, _, row['p_sent_bleu'] = boot(db)
         rows.append(row)
     df = pd.DataFrame(rows)
+    # The 'unseen' (rare-character) set is dropped: corrupted rows, all in WMT19 train (notes/audit_2026-10-06.md B1).
+    df = df[df.split == 'test'].reset_index(drop=True)
     m = df['p_comet'].notna()
     df.loc[m, 'p_comet_holm'] = holm(df.loc[m, 'p_comet'].values)
     df.loc[m, 'p_sent_bleu_holm'] = holm(df.loc[m, 'p_sent_bleu'].values)

@@ -93,9 +93,12 @@ v8 = pd.read_csv(R / 'v8_stats.csv')
 S = 'v8_stats.csv'
 cmp_ = v8[v8.rep != 'baseline']
 add('NComparisons', len(cmp_), str(len(cmp_)), S)
+add('NGridReps', cmp_.rep.nunique(), str(cmp_.rep.nunique()), S)
+add('NGridSizes', cmp_.train_size.nunique(), str(cmp_.train_size.nunique()), S)
+add('NGridModels', cmp_.model.nunique(), str(cmp_.model.nunique()), S)
 add('NSigHolm', int((cmp_.p_comet_holm < 0.05).sum()), str(int((cmp_.p_comet_holm < 0.05).sum())), S)
 add('NNegDelta', int((cmp_.d_comet < 0).sum()), str(int((cmp_.d_comet < 0).sum())), S)
-for split, sp in [('test', ''), ('unseen', 'Unseen')]:
+for split, sp in [('test', '')]:  # rare-character 'unseen' set dropped (audit B1)
     t = v8[v8.split == split]
     for m, M in MODEL.items():
         if m not in set(t.model):
@@ -116,6 +119,12 @@ for split, sp in [('test', ''), ('unseen', 'Unseen')]:
         add(f'MT{sp}{RP}Min', -s_.d_comet.max(), f3(-s_.d_comet.max()), S)
         add(f'MT{sp}{RP}Max', -s_.d_comet.min(), f3(-s_.d_comet.min()), S)
 t = v8[v8.split == 'test']
+for m, M in [('nllb-600M', 'Nllb'), ('opus-mt', 'Opus')]:  # inference/training-time decomposition of unknown chars only
+    sr = t[(t.model == m) & (t.rep == 'selective_radicals')]
+    add(f'SelRad{M}Min', -sr.d_comet.max(), f3(-sr.d_comet.max()), S); add(f'SelRad{M}Max', -sr.d_comet.min(), f3(-sr.d_comet.min()), S)
+    add(f'SelRad{M}NNeg', int((sr.d_comet < 0).sum()), str(int((sr.d_comet < 0).sum())), S)
+    add(f'SelRad{M}NSig', int((sr.p_comet_holm < 0.05).sum()), str(int((sr.p_comet_holm < 0.05).sum())), S)
+    add(f'SelRad{M}N', len(sr), str(len(sr)), S)
 rad = t[t.rep == 'radicals'].set_index(['model', 'train_size']).d_comet
 ctrl = t[t.rep.isin(['random_index', 'byte'])].groupby(['model', 'train_size']).d_comet.min()
 add('NRadNotWorseThanCtrl', int((rad >= ctrl).sum()), str(int((rad >= ctrl).sum())), S + ' (radicals >= worst of random_index/byte)')
@@ -200,6 +209,9 @@ add('CSTransferAccMax', ex.transfer_known_acc.max(), pct(ex.transfer_known_acc.m
 
 # ── Concept erasure v2 ───────────────────────────────────────────────────────
 alld = []
+NUMW = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
+PTW = {**{f'in{i}': f'In{NUMW[i]}' for i in range(1, 13)}, 'final': 'Final'}
+CEPTS = {}
 for m, M in [('opus-mt', 'Opus'), ('nllb-600M', 'Nllb')]:
     d = pd.read_csv(R / 'concept_erasure_v2' / f'{m}_results.csv')
     S = f'concept_erasure_v2/{m}_results.csv'
@@ -226,9 +238,18 @@ for m, M in [('opus-mt', 'Opus'), ('nllb-600M', 'Nllb')]:
     for c, C in [('probe_acc_before', 'ProbeBefore'), ]:
         v = q[(c, 'radical')]
         add(f'CE{M}{C}Min', v.min(), pct(v.min(), 1), S); add(f'CE{M}{C}Max', v.max(), pct(v.max(), 1), S)
+    for pt in pts:  # per-position probe accuracy (appendix table tab:probemt)
+        PN = PTW[pt]
+        add(f'CE{M}{PN}ProbeBefore', q.loc[pt, ('probe_acc_before', 'radical')], pct(q.loc[pt, ('probe_acc_before', 'radical')], 1), S)
+        add(f'CE{M}{PN}ProbeAfter', q.loc[pt, ('probe_acc_after', 'radical')], pct(q.loc[pt, ('probe_acc_after', 'radical')], 1), S)
+    CEPTS[m] = pts
     v = q[('probe_acc_after', 'radical')]
     add(f'CE{M}ProbeAfterMin', v.min(), pct(v.min(), 1), S); add(f'CE{M}ProbeAfterMax', v.max(), pct(v.max(), 1), S)
 
+rat = pd.concat([q[('probe_acc_before', 'radical')] / pd.read_csv(R / 'concept_erasure_v2' / f'{m}_results.csv').majority.dropna().iloc[0]
+                 for m, q in zip(['opus-mt', 'nllb-600M'], alld)])
+add('CEProbeRatioMin', rat.min(), f'{rat.min():.1f}', 'concept_erasure_v2 probe_acc_before / majority')
+add('CEProbeRatioMax', rat.max(), f'{rat.max():.1f}', 'concept_erasure_v2 probe_acc_before / majority')
 pt_ = pd.read_csv(R / 'concept_erasure_v2' / 'paired_tests.csv')
 S = 'concept_erasure_v2/paired_tests.csv'
 for m, M in [('opus-mt', 'Opus'), ('nllb-600M', 'Nllb')]:
@@ -268,6 +289,8 @@ for k, K in [('newstest', 'News'), ('unseen', 'Unseen')]:
     add(f'Prov{K}InTrain', prov[k]['in_train'], str(prov[k]['in_train']), 'test_provenance.json')
     add(f'Prov{K}Distinct', prov[k]['distinct'], str(prov[k]['distinct']), 'test_provenance.json')
     add(f'Prov{K}Rows', prov[k]['rows'], str(prov[k]['rows']), 'test_provenance.json')
+hx = [l for l in (ROOT / 'data' / 'heldout_in_wmt19_train.txt').read_text().splitlines() if l.strip()]
+add('HeldInTrain', len(hx), str(len(hx)), 'data/heldout_in_wmt19_train.txt (heldout_exclusions.py)')
 us = pd.read_csv(R / 'unk_stats.csv')
 S = 'unk_stats.csv'
 COND = {'mean_cjk': 'Mean', 'components': 'Comp', 'comp_nbrs': 'CompNbr', 'phonetic': 'Phon', 'variant': 'Var',
@@ -359,6 +382,7 @@ for m, M in M4.items():
             add(f'Cov{M}HeldAffected', h['sentences_with_unknown_cjk'], comma(h['sentences_with_unknown_cjk']), 'coverage_stats.json')
             add(f'Cov{M}HeldN', h['n_sentences'], comma(h['n_sentences']), 'coverage_stats.json')
             add(f'Cov{M}HeldAffectedPct', h['sentences_with_unknown_cjk'] / h['n_sentences'], pct(h['sentences_with_unknown_cjk'] / h['n_sentences']), 'coverage_stats.json')
+            add(f'Cov{M}HeldUnkCharShare', h['unknown_char_share_affected'], pct(h['unknown_char_share_affected'], 1), 'coverage_stats.json (affected sentences)')
         if M not in ('Nllb', 'Opus'):
             add(f'Cov{M}Known', cov[m]['known_cjk_single_token'], comma(cov[m]['known_cjk_single_token']), 'coverage_stats.json')
             add(f'Cov{M}NewsAffected', cov[m]['newstest']['sentences_with_unknown_cjk'], str(cov[m]['newstest']['sentences_with_unknown_cjk']), 'coverage_stats.json')
@@ -449,6 +473,19 @@ for _, r in cs.iterrows():
     prow.append(f'{r.model} & {r.partition} & {k}N & {k}Unk & {k}Acc & {k}Maj & {k}Scr & {k}KnownAcc & {k}KnownMaj & {k}KnownScr & {tr} \\\\')
 prow += [r'\bottomrule', r'\end{tabular}', r'\caption{Kangxi radical probes (logistic regression, 5-fold CV) on mBERT and XLM-R-large, with majority and shuffled-label baselines. Transfer: probe trained on the Chinese set, tested on disjoint known characters of each set.}', r'\label{tab:probefull}', r'\end{table*}']
 APP.append('\n'.join(prow))
+order = [f'in{i}' for i in range(1, 13)] + ['final']
+pm = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{lrrrr}', r'\toprule',
+      r'& \multicolumn{2}{c}{opus-mt} & \multicolumn{2}{c}{NLLB-600M} \\', r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
+      r'Input to & before & after & before & after \\', r'\midrule']
+for pt in order:
+    if not any(pt in v for v in CEPTS.values()):
+        continue
+    lab = 'enc.\\ output' if pt == 'final' else f'layer {pt[2:]}'
+    cells = [f'\\CE{M}{PTW[pt]}ProbeBefore & \\CE{M}{PTW[pt]}ProbeAfter' if pt in CEPTS[m] else '-- & --'
+             for m, M in [('opus-mt', 'Opus'), ('nllb-600M', 'Nllb')]]
+    pm.append(lab + ' & ' + ' & '.join(cells) + r' \\')
+pm += [r'\bottomrule', r'\end{tabular}', r'\caption{Kangxi radical probes on MT encoder states (held-out characters), before and after projecting out the probe subspace at that position. Majority baseline: \CEOpusMaj{} (opus-mt), \CENllbMaj{} (NLLB).}', r'\label{tab:probemt}', r'\end{table}']
+APP.append('\n'.join(pm))
 hyp = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{ll}', r'\toprule',
        r'LoRA rank / $\alpha$ / dropout & \LoraR{} / \LoraAlpha{} / \LoraDropout \\', r'LoRA targets & query, value projections \\',
        r'Learning rate / batch / epochs & \LoraLR{} / \LoraBatch{} / \LoraEpochs \\', r'Max length (tokens) & \MaxLen \\',

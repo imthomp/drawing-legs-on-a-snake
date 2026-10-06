@@ -91,6 +91,33 @@ XLM-R-L & Korean-excl & \CSXlmrKoExclN & \CSXlmrKoExclUnk & \CSXlmrKoExclAcc & \
 
 \begin{table}[h]
 \centering\small
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{opus-mt} & \multicolumn{2}{c}{NLLB-600M} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Input to & before & after & before & after \\
+\midrule
+layer 1 & \CEOpusInOneProbeBefore & \CEOpusInOneProbeAfter & \CENllbInOneProbeBefore & \CENllbInOneProbeAfter \\
+layer 2 & \CEOpusInTwoProbeBefore & \CEOpusInTwoProbeAfter & \CENllbInTwoProbeBefore & \CENllbInTwoProbeAfter \\
+layer 3 & \CEOpusInThreeProbeBefore & \CEOpusInThreeProbeAfter & \CENllbInThreeProbeBefore & \CENllbInThreeProbeAfter \\
+layer 4 & \CEOpusInFourProbeBefore & \CEOpusInFourProbeAfter & \CENllbInFourProbeBefore & \CENllbInFourProbeAfter \\
+layer 5 & \CEOpusInFiveProbeBefore & \CEOpusInFiveProbeAfter & \CENllbInFiveProbeBefore & \CENllbInFiveProbeAfter \\
+layer 6 & \CEOpusInSixProbeBefore & \CEOpusInSixProbeAfter & \CENllbInSixProbeBefore & \CENllbInSixProbeAfter \\
+layer 7 & -- & -- & \CENllbInSevenProbeBefore & \CENllbInSevenProbeAfter \\
+layer 8 & -- & -- & \CENllbInEightProbeBefore & \CENllbInEightProbeAfter \\
+layer 9 & -- & -- & \CENllbInNineProbeBefore & \CENllbInNineProbeAfter \\
+layer 10 & -- & -- & \CENllbInTenProbeBefore & \CENllbInTenProbeAfter \\
+layer 11 & -- & -- & \CENllbInElevenProbeBefore & \CENllbInElevenProbeAfter \\
+layer 12 & -- & -- & \CENllbInTwelveProbeBefore & \CENllbInTwelveProbeAfter \\
+enc.\ output & \CEOpusFinalProbeBefore & \CEOpusFinalProbeAfter & \CENllbFinalProbeBefore & \CENllbFinalProbeAfter \\
+\bottomrule
+\end{tabular}
+\caption{Kangxi radical probes on MT encoder states (held-out characters), before and after projecting out the probe subspace at that position. Majority baseline: \CEOpusMaj{} (opus-mt), \CENllbMaj{} (NLLB).}
+\label{tab:probemt}
+\end{table}
+
+\begin{table}[h]
+\centering\small
 \begin{tabular}{ll}
 \toprule
 LoRA rank / $\alpha$ / dropout & \LoraR{} / \LoraAlpha{} / \LoraDropout \\

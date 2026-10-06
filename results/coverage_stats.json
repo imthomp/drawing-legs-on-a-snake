@@ -7,19 +7,22 @@
    "n_sentences": 500,
    "unk_token_share": 0.022430736771972683,
    "sentences_with_unk_token": 208,
-   "sentences_with_unknown_cjk": 122
+   "sentences_with_unknown_cjk": 122,
+   "unknown_char_share_affected": 0.028962694789863058
   },
   "unseen": {
    "n_sentences": 200,
    "unk_token_share": 0.11693700490380989,
    "sentences_with_unk_token": 193,
-   "sentences_with_unknown_cjk": 193
+   "sentences_with_unknown_cjk": 193,
+   "unknown_char_share_affected": 0.15706232383338553
   },
   "heldout": {
    "n_sentences": 5955,
    "unk_token_share": 0.026866133524439305,
    "sentences_with_unk_token": 2746,
-   "sentences_with_unknown_cjk": 1914
+   "sentences_with_unknown_cjk": 1914,
+   "unknown_char_share_affected": 0.03224398804724185
   }
  },
  "opus-mt": {
@@ -30,19 +33,22 @@
    "n_sentences": 500,
    "unk_token_share": 0.0010043762106320396,
    "sentences_with_unk_token": 14,
-   "sentences_with_unknown_cjk": 16
+   "sentences_with_unknown_cjk": 16,
+   "unknown_char_share_affected": 0.018743109151047408
   },
   "unseen": {
    "n_sentences": 200,
    "unk_token_share": 0.09874404504114336,
    "sentences_with_unk_token": 186,
-   "sentences_with_unknown_cjk": 184
+   "sentences_with_unknown_cjk": 184,
+   "unknown_char_share_affected": 0.10460590334090172
   },
   "heldout": {
    "n_sentences": 5955,
    "unk_token_share": 0.0008848252470137148,
    "sentences_with_unk_token": 163,
-   "sentences_with_unknown_cjk": 226
+   "sentences_with_unknown_cjk": 226,
+   "unknown_char_share_affected": 0.021271929824561404
   }
  },
  "nllb-3.3B": {
@@ -53,19 +59,22 @@
    "n_sentences": 500,
    "unk_token_share": 0.022430736771972683,
    "sentences_with_unk_token": 208,
-   "sentences_with_unknown_cjk": 122
+   "sentences_with_unknown_cjk": 122,
+   "unknown_char_share_affected": 0.028962694789863058
   },
   "unseen": {
    "n_sentences": 200,
    "unk_token_share": 0.11693700490380989,
    "sentences_with_unk_token": 193,
-   "sentences_with_unknown_cjk": 193
+   "sentences_with_unknown_cjk": 193,
+   "unknown_char_share_affected": 0.15706232383338553
   },
   "heldout": {
    "n_sentences": 5955,
    "unk_token_share": 0.026866133524439305,
    "sentences_with_unk_token": 2746,
-   "sentences_with_unknown_cjk": 1914
+   "sentences_with_unknown_cjk": 1914,
+   "unknown_char_share_affected": 0.03224398804724185
   }
  },
  "m2m100-1.2B": {
@@ -76,19 +85,22 @@
    "n_sentences": 500,
    "unk_token_share": 0.0012696946961389738,
    "sentences_with_unk_token": 18,
-   "sentences_with_unknown_cjk": 24
+   "sentences_with_unknown_cjk": 24,
+   "unknown_char_share_affected": 0.02534562211981567
   },
   "unseen": {
    "n_sentences": 200,
    "unk_token_share": 0.09916454776607338,
    "sentences_with_unk_token": 195,
-   "sentences_with_unknown_cjk": 196
+   "sentences_with_unknown_cjk": 196,
+   "unknown_char_share_affected": 0.13191622381994372
   },
   "heldout": {
    "n_sentences": 5955,
    "unk_token_share": 0.0019683802743168254,
    "sentences_with_unk_token": 367,
-   "sentences_with_unknown_cjk": 459
+   "sentences_with_unknown_cjk": 459,
+   "unknown_char_share_affected": 0.023353556026606243
   }
  }
 }

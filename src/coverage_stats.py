@@ -31,6 +31,10 @@ def main():
                 unk_token_share=sum(i == unk for q in ids for i in q) / tot,
                 sentences_with_unk_token=sum(any(i == unk for i in q) for q in ids),
                 sentences_with_unknown_cjk=sum(bool(unknown & set(s)) for s in df['zh']),
+                # share of characters (non-space) that are unknown CJK, within sentences containing one
+                unknown_char_share_affected=(lambda A: sum(c in unknown for s in A for c in s)
+                                             / max(1, sum(not c.isspace() for s in A for c in s)))(
+                    [s for s in df['zh'] if unknown & set(s)]),
             )
         out[mk] = r
         print(mk, r, flush=True)

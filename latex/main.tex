@@ -28,8 +28,8 @@
 }
 \newcommand{\PENDING}[1]{\textcolor{red}{\textbf{[PENDING: #1]}}}
 
-\title{Drawing Legs on a Snake: Chinese MT Needs Character Coverage,\\
-Not Character Decomposition}
+\title{Drawing Legs on a Snake: Pretrained Chinese MT Needs\\
+Character Coverage, Not Character Decomposition}
 
 \author{
   Isaac Thompson \\
@@ -43,70 +43,34 @@ Not Character Decomposition}
 \maketitle
 
 \begin{abstract}
-Sub-character decomposition (radicals, strokes, input-method codes) is a recurring proposal for Chinese MT. We show it is the wrong fix for a real problem. Character-replacing encodings cost fine-tuned MT models \MTCharRepMin--\MTCharRepMax{} COMET and also hurt NLLB-3.3B and an LLM zero-shot, and linguistically motivated decompositions are not reliably better than random token indices. Radical structure is already encoded in pretrained embeddings, but erasing it hurts translation about as much as erasing a matched control subspace, so structure is not what the model lacks. What it lacks is coverage: NLLB-200 has embeddings for only \CovNllbKnown{} CJK characters and maps the rest to \texttt{<unk>}. Adding trained embeddings for those characters, with the model frozen, raises the share of correctly translated names containing them from \NRNllbBigUnk{} to \NRNllbBigEmb{} on held-out data (NLLB-3.3B), while fine-tuning on the same data without new embeddings leaves it at \NRNllbBigLoraUnk. Initializing the new embeddings from radical structure does not help.
+Pretrained MT models have a blind spot in Chinese: NLLB-200 has embeddings for only \CovNllbKnown{} CJK characters and maps the rest to \texttt{<unk>}, which affects \CovNllbBigHeldAffectedPct{} of sentences in recent WMT and FLORES+ test sets. We close this gap by adding trained embeddings for the missing characters. With the model frozen, this raises the share of correctly translated names containing such characters from \NRNllbBigUnk{} to \NRNllbBigEmb{} on held-out data (NLLB-3.3B), whereas fine-tuning on the same data without new embeddings leaves it at \NRNllbBigLoraUnk; the gain holds for NLLB-600M and opus-mt. Sub-character decomposition (radicals, input-method codes), the field's recurring answer to character-level problems, does not substitute for coverage in pretrained models. Initializing the new embeddings from radical structure does not help. Replacing characters with decompositions costs \MTCharRepMin--\MTCharRepMax{} COMET after fine-tuning, hurts NLLB-3.3B and an LLM zero-shot, and is no better than random token indices. Radical identity is linearly decodable from MT encoders, but erasing it hurts no more than erasing a matched control subspace.
 \end{abstract}
 
 \section{Introduction}
 
-Chinese characters often carry visible structure: 河 ``river'', 湖 ``lake'', and 海 ``sea'' share the water radical 氵. A long line of work feeds this structure to translation models by replacing characters with radicals, strokes, or input-method codes \citep{sun-etal-2014-radical,zhang-komachi-2018-neural,zhang-etal-2019-wubi,han-etal-2021-chinese}. Chinese has an idiom for this kind of effort: 画蛇添足 (\emph{huà shé tiān zú}), ``drawing legs on a snake.'' In the fable, several men compete to draw a snake, with a jug of wine for whoever finishes first. The fastest finishes early and, with time to spare, starts adding legs. Before he is done, another man finishes and takes the wine, pointing out that snakes have no legs: the extra work did not improve the drawing; it ruined a finished one. We argue that sub-character decomposition does the same to pretrained MT models. A pretrained model already has a working representation for each character it knows, and that representation already encodes radical structure. Breaking the character into radicals or codes adds nothing the model lacks and destroys what it has. The problem decomposition was meant to solve, characters the model cannot represent, is real, but it calls for a different fix.
+A multilingual MT model can only translate a character it can represent. NLLB-200 \citep{nllb-2022} has a token for \CovNllbKnown{} of the \CovCjkRange{} CJK characters; the rest, including characters in ordinary place and person names, become \texttt{<unk>} and lose all information. Chinese MT research has long sought to help models with rare or unseen characters through \emph{sub-character decomposition}: replacing characters with radicals, strokes, or input-method codes, motivated by visible structure such as the water radical 氵 shared by 河 ``river'', 湖 ``lake'', and 海 ``sea'' \citep{sun-etal-2014-radical,zhang-komachi-2018-neural,zhang-etal-2019-wubi,han-etal-2021-chinese}. That work largely trained models from scratch. We ask what fixes the problem for the pretrained models used today.
 
-Our argument has three steps. (1)~Decomposition hurts pretrained models generically: radicals are not reliably better than random token indices (\S\ref{sec:decomp}). (2)~Radical structure is already in the embeddings, and erasure gives no consistent evidence that it is what the model relies on (\S\ref{sec:probe}). So supplying more structure should not help. (3)~The real bottleneck is coverage: NLLB-200 cannot represent most CJK characters at all. Giving those characters trained embeddings fixes much of the damage, and initializing them from radical structure adds nothing (\S\ref{sec:unk}).
+Chinese has an idiom for the answer we find: 画蛇添足 (\emph{huà shé tiān zú}), ``drawing legs on a snake.'' In the fable, several men race to draw a snake, with a jug of wine for the first to finish. The fastest finishes early and, with time to spare, adds legs. Another man finishes and takes the wine, pointing out that snakes have no legs: the extra work did not improve the drawing; it ruined a finished one. For a pretrained model, decomposition is the legs. The model already has a working representation for every character it knows, and radical identity is already decodable from it; replacing that representation with radicals or codes adds nothing the model lacks and destroys what it has. What the drawing is genuinely missing is the characters the model cannot represent at all.
+
+We make three contributions. (1)~A simple coverage fix: trained embeddings for \texttt{<unk>}-mapped characters, which recover names that fine-tuning alone does not, on four pretrained MT models (\S\ref{sec:unk}). (2)~A negative result for decomposition in pretrained models: initializing the fix from radical structure does not help, and replacing or selectively decomposing characters lowers quality, no better than a random-index control (\S\ref{sec:decomp}). (3)~An explanation: radical structure is already decodable from MT encoders, and erasure with a shuffled-label control gives no evidence that translation depends on it (\S\ref{sec:probe}). We do not claim decomposition fails for models trained from scratch.
 
 \section{Related Work}
 
-Sub-character inputs for Chinese MT include radicals and components \citep{zhang-komachi-2018-neural,han-etal-2021-chinese,han-etal-2025-empirical} and input-method codes \citep{zhang-etal-2019-wubi}, mostly with models trained from scratch; \citet{si-etal-2023-sub} build sub-character tokenization into pretraining. Closest to us, \citet{saunders-etal-2020-inference} decompose only unseen characters at inference time; with pretrained models we find this lowers quality (\S\ref{sec:unk}). Probe results need control baselines \citep{hewitt-liang-2019-designing}, and concept erasure \citep{ravfogel-etal-2020-null,elazar-etal-2021-amnesic} needs control subspaces, as we show. Adding vocabulary to pretrained models usually initializes new embeddings from existing ones \citep{minixhofer-etal-2022-wechsel,dobler-de-melo-2023-focus,goddard-fernandesneto-2025-omp,minixhofer-etal-2024-zero}; we test whether character structure helps that initialization.
+Sub-character inputs for Chinese MT include radicals and components \citep{zhang-komachi-2018-neural,han-etal-2021-chinese,han-etal-2025-empirical} and input-method codes \citep{zhang-etal-2019-wubi}, mostly with models trained from scratch; \citet{si-etal-2023-sub} build sub-character tokenization into pretraining. Closest to us, \citet{saunders-etal-2020-inference} decompose only unseen characters at inference time; with pretrained models we find this lowers quality (\S\ref{sec:decomp}). Adding vocabulary to pretrained models usually initializes new embeddings from existing ones \citep{minixhofer-etal-2022-wechsel,dobler-de-melo-2023-focus,goddard-fernandesneto-2025-omp,minixhofer-etal-2024-zero}; we test whether character structure helps that initialization. Probe results need control baselines \citep{hewitt-liang-2019-designing}, and concept erasure \citep{ravfogel-etal-2020-null,elazar-etal-2021-amnesic} needs control subspaces, as we show.
 
 \section{Setup}
 \label{sec:setup}
 
-\paragraph{Models.} opus-mt-zh-en \citep{tiedemann-thottingal-2020-opus}, NLLB-200 600M and NLLB-3.3B \citep{nllb-2022}, M2M-100 1.2B, and Qwen2.5-7B-Instruct \citep{qwen-2024-qwen25} (prompted, zero-shot). Fine-tuning uses LoRA \citep{hu-etal-2022-lora} (rank \LoraR, query/value projections) on \TrainSizes{} WMT19 Zh$\to$En pairs with \NSeeds{} seeds.
+\paragraph{Models.} opus-mt-zh-en \citep{tiedemann-thottingal-2020-opus}, NLLB-600M and NLLB-3.3B \citep{nllb-2022}, M2M-100 1.2B, and Qwen2.5-7B-Instruct \citep{qwen-2024-qwen25} (prompted, zero-shot). Fine-tuning uses LoRA \citep{hu-etal-2022-lora} (rank \LoraR, query/value projections) with \NSeeds{} seeds.
 
-\paragraph{Data.} The main test set is \NTestSents{} sentences of newstest2018, none of which occurs in WMT19 training data. For the coverage experiments we pool WMT20, WMT21, and FLORES+ dev/devtest \citep{goyal-etal-2022-flores} (\CovNllbBigHeldN{} sentences after removing the \ProvNewsInTrain{} found in WMT19 training data) and evaluate on sentences containing a character the model cannot represent.
+\paragraph{Data.} For the coverage experiments we pool WMT20, WMT21, and FLORES+ dev/devtest \citep{goyal-etal-2022-flores} (\CovNllbBigHeldN{} sentences after removing the \HeldInTrain{} found in WMT19 training data) and evaluate on sentences containing a character the model cannot represent. The decomposition grid fine-tunes on \TrainSizes{} WMT19 Zh$\to$En pairs and tests on \NTestSents{} sentences of newstest2018, none of which occurs in WMT19 training data.
 
-\paragraph{Metrics.} COMET-22 \citep{rei-etal-2022-comet} with paired bootstrap tests over sentences ($B=\NBoot$; seed-averaged; Holm-corrected over the \NComparisons{} grid comparisons).
-
-\section{Decomposition Hurts}
-\label{sec:decomp}
-
-\begin{table*}[t]
-\centering\small
-\setlength{\tabcolsep}{8pt}
-\begin{tabular}{lrrrr}
-\toprule
-& opus-mt & NLLB-600M & NLLB-3.3B & Qwen2.5-7B \\
-& \multicolumn{2}{c}{LoRA, \MTMaxSizeWord{} pairs} & \multicolumn{2}{c}{zero-shot} \\
-\midrule
-Raw chars (COMET) & \MTOpusThousandBase & \MTNllbThousandBase & \ZSNllbBigBase & \ZSQwenBase \\
-\midrule
-Morphemes & \MTOpusThousandMorph\MTOpusThousandMorphSig & \MTNllbThousandMorph\MTNllbThousandMorphSig & \ZSNllbBigMorph & \ZSQwenMorph \\
-SentencePiece & \MTOpusThousandSp\MTOpusThousandSpSig & \MTNllbThousandSp\MTNllbThousandSpSig & \ZSNllbBigSp & \ZSQwenSp \\
-\midrule
-Radicals & \MTOpusThousandRad\MTOpusThousandRadSig & \MTNllbThousandRad\MTNllbThousandRadSig & \ZSNllbBigRad & \ZSQwenRad \\
-Cangjie & \MTOpusThousandCangjie\MTOpusThousandCangjieSig & \MTNllbThousandCangjie\MTNllbThousandCangjieSig & \ZSNllbBigCangjie & \ZSQwenCangjie \\
-Wubi & \MTOpusThousandWubi\MTOpusThousandWubiSig & \MTNllbThousandWubi\MTNllbThousandWubiSig & \ZSNllbBigWubi & \ZSQwenWubi \\
-Pinyin & \MTOpusThousandPinyin\MTOpusThousandPinyinSig & \MTNllbThousandPinyin\MTNllbThousandPinyinSig & \ZSNllbBigPinyin & \ZSQwenPinyin \\
-\midrule
-Byte & \MTOpusThousandByte\MTOpusThousandByteSig & \MTNllbThousandByte\MTNllbThousandByteSig & \ZSNllbBigByte & \ZSQwenByte \\
-Random index & \MTOpusThousandRandIdx\MTOpusThousandRandIdxSig & \MTNllbThousandRandIdx\MTNllbThousandRandIdxSig & \ZSNllbBigRandIdx & \ZSQwenRandIdx \\
-\bottomrule
-\end{tabular}
-\caption{$\Delta$COMET vs.\ raw characters on held-out newstest ($^{*}$Holm $p<\AlphaLevel$; fine-tuned columns average \NSeeds{} seeds). Byte and random index carry no linguistic information. Full grid (all sizes) in Appendix~\ref{app:grid}.}
-\label{tab:decomp}
-\end{table*}
-
-Raw characters beat all alternatives in \NNegDelta{} of \NComparisons{} fine-tuned comparisons (\NSigHolm{} significant after Holm correction) and in \ZSNllbBigNWorse{} of \ZSNllbBigNReps{} zero-shot comparisons on NLLB-3.3B and \ZSQwenNWorse{} of \ZSQwenNReps{} on Qwen2.5-7B (Table~\ref{tab:decomp}). Character-replacing encodings cost \MTCharRepMin--\MTCharRepMax{} COMET after fine-tuning and \ZSNllbBigCharMin--\ZSNllbBigCharMax{} on NLLB-3.3B; on Qwen they cost \ZSQwenCharNoPyMin--\ZSQwenCharNoPyMax, except pinyin (\ZSQwenPinyin), which the LLM has presumably seen in pretraining. Linguistic decompositions are not reliably better than non-linguistic controls: radicals are no better than the worse of byte and random index in \NRadNotWorseThanCtrl{} of \NCells{} fine-tuned cells. Segmentations cost less (morphemes \MTMorphMin--\MTMorphMax, SentencePiece \MTSpMin--\MTSpMax) but never help. Corpus BLEU ranks systems the same way, a Zh$\to$Ja replication with NLLB agrees, and LLM judges with randomized presentation order prefer raw characters over SentencePiece for both models (Appendix~\ref{app:grid}).\footnote{Inputs are truncated at \MaxLen{} source tokens, which cuts many byte and radical inputs. Re-running zero-shot with \TruncLongLen{} tokens changes each representation's $\Delta$COMET by \TruncShiftMin{} to \TruncShiftMax, i.e.\ truncation does not favor raw characters.}
-
-\section{Structure Is Present, Not Missing}
-\label{sec:probe}
-
-A linear probe on frozen encoder states recovers the Kangxi radical of held-out characters well above the majority baseline (\CEOpusProbeBeforeMin--\CEOpusProbeBeforeMax{} vs.\ \CEOpusMaj{} for opus-mt), and a probe trained on Chinese characters transfers to disjoint Japanese and Korean characters in mBERT and XLM-R (\CSTransferAccMin--\CSTransferAccMax, \CSTransferRatioMin--\CSTransferRatioMax{} times the majority baseline; Appendix~\ref{app:probe}).
-
-Is this structure what translation depends on? Projecting out the probe's subspace \citep{ravfogel-etal-2020-null} at any encoder layer hurts COMET more than a random subspace of equal rank at every position in both models. But a subspace fit identically to \emph{shuffled} radical labels hurts about as much: per-layer differences go both ways (NLLB: radical subspace significantly more harmful at \CENllbNRadMoreHarm{} of \CENllbNPoints{} positions, less at \CENllbNRadLessHarm; opus-mt: more at \CEOpusNRadMoreHarm, less at \CEOpusNRadLessHarm), and erasing all layers at once the radical subspace is \emph{less} harmful in both models. Fitted probe directions carry much more variance than random ones, which explains the damage without appeal to radicals. Without the shuffled-label control, erasure would have suggested a causal role that this control does not support.
+\paragraph{Metrics.} COMET-22 \citep{rei-etal-2022-comet} with paired bootstrap tests over seed-averaged sentence scores ($B=\NBoot$); grid comparisons are Holm-corrected over all \NComparisons.
 
 \section{Coverage Is the Bottleneck}
 \label{sec:unk}
 
-\paragraph{The gap.} NLLB-200 (all sizes) has a dedicated token for only \CovNllbKnown{} of \CovCjkRange{} CJK characters; M2M-100 has \CovMtmKnown{} and opus-mt \CovOpusKnown. The rest become \texttt{<unk>}, losing all information. This affects ordinary text: \CovNllbNewsAffectedPct{} of our newstest sentences contain such a character for NLLB (\CovNllbBigHeldAffected{} sentences in the held-out pool). LLM tokenizers do not have this gap: none of the five we checked maps any CJK character to \texttt{<unk>} (they fall back to bytes).
+\paragraph{The gap.} NLLB-200 (all sizes) has a dedicated token for only \CovNllbKnown{} of \CovCjkRange{} CJK characters; M2M-100 has \CovMtmKnown{} and opus-mt \CovOpusKnown. The rest become \texttt{<unk>}. This affects ordinary text: \CovNllbBigHeldAffected{} sentences (\CovNllbBigHeldAffectedPct) of our held-out pool contain such a character for NLLB, though within those sentences they are only \CovNllbBigHeldUnkCharShare{} of characters. LLM tokenizers do not have this gap: none of the five we checked maps any CJK character to \texttt{<unk>} (they fall back to bytes).
 
 \paragraph{The fix.} We add one embedding row per unknown character and route each \texttt{<unk>} span to the new rows; other tokens are untouched, and the new ids are masked from the output. We train the new rows on WMT19 pairs mined to contain these characters (at most \MineK{} per character; \MineNllbPairs{} pairs for NLLB; evaluation sentences excluded), with the model frozen or together with LoRA. The control is LoRA on the same mined data with \texttt{<unk>} kept.
 
@@ -135,21 +99,63 @@ Affected sentences & \VNllbBigHeldN & \VNllbHeldN & \VOpusHeldN & \VMtmHeldN \\
 \label{tab:unk}
 \end{table*}
 
-\paragraph{Results.} Table~\ref{tab:unk}. Without new embeddings, fine-tuning on the mined data barely changes how names with unknown characters are translated (NLLB-3.3B: \NRNllbBigUnk{} $\to$ \NRNllbBigLoraUnk). With trained embeddings, recovery rises to \NRNllbBigLoraEmb{} (\NRNllbBigLoraEmbP), and COMET on affected sentences improves significantly beyond LoRA alone in both NLLB models (\VNllbBigHeldLoraEmbVsLoraUnk, \VNllbBigHeldLoraEmbVsLoraUnkP{}; \VNllbHeldLoraEmbVsLoraUnk, \VNllbHeldLoraEmbVsLoraUnkP). On opus-mt, which covers more characters, the name-recovery gain is just as clear (\NROpusUnk{} $\to$ \NROpusLoraEmb) though COMET changes little. On name targets where the two systems disagree, \NEFixOnly{} are recovered only with the new embeddings and \NEUntouchedOnly{} only without (examples in Table~\ref{tab:examples}). Errors are often wrong but plausible names: for 赣南 (southern Jiangxi; 赣 is unknown to NLLB), the unmodified NLLB-3.3B writes ``Yunnan'', a different province; with trained embeddings it writes ``Gannan'' or ``southern Jiangxi''.
+\paragraph{Results.} Table~\ref{tab:unk}. Without new embeddings, fine-tuning on the mined data barely changes how names with unknown characters are translated (NLLB-3.3B: \NRNllbBigUnk{} $\to$ \NRNllbBigLoraUnk). With trained embeddings, recovery rises to \NRNllbBigLoraEmb{} (\NRNllbBigLoraEmbP), and COMET on affected sentences improves significantly beyond LoRA alone in both NLLB models (\VNllbBigHeldLoraEmbVsLoraUnk, \VNllbBigHeldLoraEmbVsLoraUnkP{}; \VNllbHeldLoraEmbVsLoraUnk, \VNllbHeldLoraEmbVsLoraUnkP). The COMET gains are small because the repaired characters are a small share of each sentence, and sentence-level metrics dilute errors on a single name; name recovery isolates them. On opus-mt, which covers more characters, the name-recovery gain is just as clear (\NROpusUnk{} $\to$ \NROpusLoraEmb) though COMET changes little. On name targets where the two systems disagree, \NEFixOnly{} are recovered only with the new embeddings and \NEUntouchedOnly{} only without (examples in Table~\ref{tab:examples}). Errors are often wrong but plausible names: for 赣南 (southern Jiangxi; 赣 is unknown to NLLB), the unmodified NLLB-3.3B writes ``Yunnan'', a different province; with trained embeddings it writes ``Gannan'' or ``southern Jiangxi''.
 
 \input{examples_table}
 
-\paragraph{Structure does not help here either.} Initializing the new embeddings from known characters that share a component (an IDF-weighted mean) instead of the mean of all characters changes name recovery by \NRNllbBigRadVsEmb{} (\NRNllbBigRadVsEmbP) for NLLB-3.3B and \NRNllbRadVsEmb{} (\NRNllbRadVsEmbP) for NLLB-600M, and COMET by \VNllbBigHeldLoraRadVsLoraEmb{} (\VNllbBigHeldLoraRadVsLoraEmbP) and \VNllbHeldLoraRadVsLoraEmb{} (\VNllbHeldLoraRadVsLoraEmbP). What matters is that the character has a slot to learn into, not where the slot starts.
-
 \paragraph{Human evaluation.} \PENDING{rank evaluation (lab protocol): \(\geq\)4 native English speakers, 200 held-out items, reference-based; 1 native Chinese speaker, 50-item source-aware subset; Fleiss' \(\kappa\), Krippendorff's \(\alpha\).}
+
+\section{Decomposition Is Not the Fix}
+\label{sec:decomp}
+
+If radical structure helps a model with characters it handles poorly, it should help in at least one of three places. It helps significantly in none.
+
+\paragraph{As initialization for the fix.} Initializing the new embeddings from known characters that share a component (an IDF-weighted mean) instead of the mean of all characters changes name recovery by \NRNllbBigRadVsEmb{} (\NRNllbBigRadVsEmbP) for NLLB-3.3B and \NRNllbRadVsEmb{} (\NRNllbRadVsEmbP) for NLLB-600M, and COMET by \VNllbBigHeldLoraRadVsLoraEmb{} (\VNllbBigHeldLoraRadVsLoraEmbP) and \VNllbHeldLoraRadVsLoraEmb{} (\VNllbHeldLoraRadVsLoraEmbP). What matters is that the character has a slot to learn into, not where the slot starts.
+
+\paragraph{For unknown characters only.} Following \citet{saunders-etal-2020-inference}, we replace only the characters NLLB maps to \texttt{<unk>} with their radicals. This lowers COMET in all \SelRadNllbN{} NLLB-600M settings, from inference-only (zero-shot) to \MTMaxSizeWord{} fine-tuning pairs (\SelRadNllbMin--\SelRadNllbMax; \SelRadNllbNSig{} of \SelRadNllbN{} significant; Appendix Table~\ref{tab:gridnews}).
+
+\paragraph{As the input representation.} Replacing all characters is what most prior work proposed (from scratch). For pretrained models, raw characters beat every alternative in \NNegDelta{} of \NComparisons{} grid comparisons (\NGridModels{} models, \NGridReps{} representations, \NGridSizes{} training sizes including zero-shot; \NSigHolm{} significant after Holm correction) and in \ZSNllbBigNWorse{} of \ZSNllbBigNReps{} zero-shot comparisons on NLLB-3.3B and \ZSQwenNWorse{} of \ZSQwenNReps{} on Qwen2.5-7B (Table~\ref{tab:decomp}). Character-replacing encodings cost \MTCharRepMin--\MTCharRepMax{} COMET after fine-tuning and \ZSNllbBigCharMin--\ZSNllbBigCharMax{} on NLLB-3.3B; on Qwen they cost \ZSQwenCharNoPyMin--\ZSQwenCharNoPyMax, except pinyin (\ZSQwenPinyin), which the LLM has presumably seen in pretraining. Some loss is expected whenever a pretrained model's input changes; the question is whether linguistic structure softens it. It does not: radicals are no better than the worse of byte and random index, which carry no linguistic information, in \NRadNotWorseThanCtrl{} of \NCells{} fine-tuned cells. Segmentations cost less (morphemes \MTMorphMin--\MTMorphMax, SentencePiece \MTSpMin--\MTSpMax) but never help. Corpus BLEU ranks systems the same way, a Zh$\to$Ja replication with NLLB agrees, and LLM judges with randomized presentation order prefer raw characters over SentencePiece for both models (Appendix~\ref{app:grid}).\footnote{Inputs are truncated at \MaxLen{} source tokens, which cuts many byte and radical inputs. Re-running zero-shot with \TruncLongLen{} tokens changes each representation's $\Delta$COMET by \TruncShiftMin{} to \TruncShiftMax, i.e.\ truncation does not favor raw characters.}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lrrrr}
+\toprule
+& opus-mt & NLLB-600M & NLLB-3.3B & Qwen2.5-7B \\
+& \multicolumn{2}{c}{LoRA, \MTMaxSizeWord{} pairs} & \multicolumn{2}{c}{zero-shot} \\
+\midrule
+Raw chars (COMET) & \MTOpusThousandBase & \MTNllbThousandBase & \ZSNllbBigBase & \ZSQwenBase \\
+\midrule
+Morphemes & \MTOpusThousandMorph\MTOpusThousandMorphSig & \MTNllbThousandMorph\MTNllbThousandMorphSig & \ZSNllbBigMorph & \ZSQwenMorph \\
+SentencePiece & \MTOpusThousandSp\MTOpusThousandSpSig & \MTNllbThousandSp\MTNllbThousandSpSig & \ZSNllbBigSp & \ZSQwenSp \\
+\midrule
+Radicals & \MTOpusThousandRad\MTOpusThousandRadSig & \MTNllbThousandRad\MTNllbThousandRadSig & \ZSNllbBigRad & \ZSQwenRad \\
+Cangjie & \MTOpusThousandCangjie\MTOpusThousandCangjieSig & \MTNllbThousandCangjie\MTNllbThousandCangjieSig & \ZSNllbBigCangjie & \ZSQwenCangjie \\
+Wubi & \MTOpusThousandWubi\MTOpusThousandWubiSig & \MTNllbThousandWubi\MTNllbThousandWubiSig & \ZSNllbBigWubi & \ZSQwenWubi \\
+Pinyin & \MTOpusThousandPinyin\MTOpusThousandPinyinSig & \MTNllbThousandPinyin\MTNllbThousandPinyinSig & \ZSNllbBigPinyin & \ZSQwenPinyin \\
+\midrule
+Byte & \MTOpusThousandByte\MTOpusThousandByteSig & \MTNllbThousandByte\MTNllbThousandByteSig & \ZSNllbBigByte & \ZSQwenByte \\
+Random index & \MTOpusThousandRandIdx\MTOpusThousandRandIdxSig & \MTNllbThousandRandIdx\MTNllbThousandRandIdxSig & \ZSNllbBigRandIdx & \ZSQwenRandIdx \\
+\bottomrule
+\end{tabular}
+\caption{$\Delta$COMET vs.\ raw characters on held-out newstest ($^{*}$Holm $p<\AlphaLevel$; fine-tuned columns average \NSeeds{} seeds). Byte and random index carry no linguistic information. Full grid (all sizes) in Appendix Table~\ref{tab:gridnews}.}
+\label{tab:decomp}
+\end{table*}
+
+\section{Structure Is Already There}
+\label{sec:probe}
+
+Why does supplying structure not help? One reason is that the model has some of it already. A linear probe on frozen encoder states recovers the Kangxi radical of held-out characters at \CEOpusProbeBeforeMin--\CEOpusProbeBeforeMax{} (opus-mt) and \CENllbProbeBeforeMin--\CENllbProbeBeforeMax{} (NLLB-600M) accuracy, \CEProbeRatioMin--\CEProbeRatioMax{} times the \CENllbMaj{} majority baseline (Appendix Table~\ref{tab:probemt}); a probe trained on Chinese characters also transfers to disjoint Japanese and Korean characters in mBERT and XLM-R (\CSTransferAccMin--\CSTransferAccMax, \CSTransferRatioMin--\CSTransferRatioMax{} times majority; Table~\ref{tab:probefull}). The signal is modest, so we claim only that radical identity is decodable, not that it is fully encoded.
+
+Does translation rely on it? Projecting out the probe subspace \citep{ravfogel-etal-2020-null} at any encoder layer hurts COMET more than a random subspace of equal rank. But a subspace fit to \emph{shuffled} radical labels hurts about as much (NLLB: radical subspace significantly more harmful at \CENllbNRadMoreHarm{} of \CENllbNPoints{} positions, less at \CENllbNRadLessHarm; opus-mt: more at \CEOpusNRadMoreHarm, less at \CEOpusNRadLessHarm; erasing all layers at once, the radical subspace is \emph{less} harmful in both models). Fitted directions carry more variance than random ones, which explains the damage without appeal to radicals. Erasure is therefore inconclusive about a causal role; without the shuffled-label control it would have suggested one.
 
 \section{Conclusion}
 
-Sub-character decomposition is drawing legs on a snake. Like the extra legs in the fable, radicals and input codes add something the drawing did not need: the pretrained model already encodes radical structure, and replacing its character representations with decomposed tokens spoils translations that were already good. The real gap lies elsewhere, in the characters these models cannot represent at all, and it closes when those characters get embeddings of their own, without any structure supplied. Leave the snake as it is; fill in the parts that are genuinely missing.
+For pretrained MT models, sub-character decomposition is drawing legs on a snake. Like the extra legs in the fable, radicals and input codes add something the drawing did not need: replacing a pretrained model's character representations with decomposed tokens spoils translations that were already good, and adding radical structure to the fix does not improve it. The real gap lies elsewhere, in the characters these models cannot represent at all, and it closes when those characters get embeddings of their own. Leave the snake as it is; fill in the parts that are genuinely missing.
 
 \section*{Limitations}
 
-We study four pretrained MT models and one LLM, LoRA fine-tuning on at most \MTMaxSizeWord{} pairs, and Zh$\to$En (plus Zh$\to$Ja for NLLB). The coverage fix applies only to models with closed vocabularies. Name recovery is an automatic proxy restricted to romanized names; COMET and LLM judges stand in for human judgments until the human evaluation is complete. Probes are trained on isolated characters, and single-step nullspace projection leaves some radical information decodable, so the erasure results limit what this method shows rather than proving radical structure unused.
+We study pretrained models only; we do not test decomposition when training from scratch, where prior work reports gains. Fine-tuning uses LoRA with at most \MTMaxSizeWord{} pairs for the decomposition grid, and we cover Zh$\to$En (plus Zh$\to$Ja for NLLB). The coverage fix applies only to models with closed vocabularies. Its COMET gains are small; name recovery is an automatic proxy restricted to romanized names, and COMET and LLM judges stand in for human judgments until the human evaluation is complete. Probes are trained on isolated characters, and single-step nullspace projection leaves some radical information decodable, so the erasure results limit what this method shows rather than proving radical structure unused.
 
 \bibliography{custom}
 

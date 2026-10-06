@@ -1889,3 +1889,24 @@ Key finding: embedding layer is critical — removing radical subspace there is 
 2. Author read-through for flow and voice across all revised sections
 3. When EACL 2027 CFP is out: verify exact page limit (currently 14 pages)
 4. Overleaf upload: verify CJK fonts, figure rendering, table spacing
+
+## 2026-10-06 (afternoon) — external review response, restructure
+
+Review (Claude web, ~2.5–3 as-is) → actions:
+- **BUG: "144 comparisons" included the corrupted rare-char "unseen" set** (audit B1 said drop it; v8 grid still
+  counted it and Holm ran over both splits). analyze_v8.py now keeps split=='test' only. New: 72 comparisons,
+  72/72 negative, 69 Holm-significant (was 144/144, 139). Generator no longer emits MTUnseen* macros.
+- **BUG: Data paragraph said "removing the \ProvNewsInTrain (=0) found in WMT19"** — wrong macro; new \HeldInTrain=2
+  from data/heldout_in_wmt19_train.txt.
+- Dangling §-ref: Saunders-style selective decomposition now has its own paragraph in §5 with SelRad* macros
+  (NLLB-600M: −0.005 to −0.009, 4/4 significant incl. zero-shot/inference-only).
+- New appendix table tab:probemt (per-layer probe acc before/after erasure, opus + NLLB). Probe acc 2.6–3.5× majority
+  (CEProbeRatio*); §6 now claims "decodable", not "encodes".
+- coverage_stats.py: new unknown_char_share_affected (NLLB 3.2% of chars in affected held-out sentences) — explains
+  small COMET deltas.
+- Bib audit: all 20 cited entries verified (arXiv API / ACL Anthology / Crossref), incl. Han et al. 2025 = arXiv
+  2512.15556. Could not reproduce any "bib bug" in the current build.
+- **Restructure** (main_pre_restructure.tex kept): title scoped to "Pretrained Chinese MT"; order now
+  Coverage (§4) → Decomposition Is Not the Fix (§5: as init / selective / as input) → Structure Is Already There (§6).
+  Explicit "no claim about from-scratch training" in intro + Limitations. Still ≤4 pages body; 0 literals.
+- Pending: M2M v3 jobs (~step 14.5k/20.4k at 12:00), human eval.

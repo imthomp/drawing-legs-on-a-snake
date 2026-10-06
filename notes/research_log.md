@@ -1938,3 +1938,13 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - Text: abstract erasure "about as much as"; contribution (2) rewritten; decomposition table single-column on p3;
   examples table → appendix. Body ends p4.
 - Queue lesson: when m13h/m13l full, qos=cs (cs2 H100 / cs A100) often has free GPUs (memory saved).
+
+## 2026-10-06 — significance audit
+- Holm added everywhere it was missing: Table-1 family (analyze_unk_v3 p_holm over all held-out contrasts, all
+  models), name recovery (p_holm_vs_* over all contrasts), erasure (within model x control across positions).
+  Headline results all survive. Lost significance (none claimed in paper): opus mean_cjk vs lora_unk, several
+  opus/600M name-recovery side contrasts, 600M radical-init COMET (p .051 -> .455). Erasure vs shuffled: NLLB more
+  harmful 5->4 positions, less 2; opus less 2->1. Radical vs random still significant at 13/13 and 7/7.
+- Probe stats: binomial test vs majority + Wilson CI (n=600 held-out chars, 20% of N_CHARS=3000): all p<.001,
+  min lower bound 12.1% (MT); cross-script transfer all p<.001, min lower bound 15.3%.
+- Setup paragraph states all correction families. Note: Holm family for Table 1 grows when M2M + lora_selrad land.

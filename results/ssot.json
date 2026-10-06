@@ -2175,6 +2175,16 @@
   "display": "20.8\\%",
   "source": "probing/crossscript_probe_v2b.csv"
  },
+ "CSTransferPMax": {
+  "raw": 5.8021352399146835e-27,
+  "display": "$p<0.001$",
+  "source": "probing/crossscript_probe_v2b.csv (binomial vs majority, max over excl partitions)"
+ },
+ "CSTransferCILoMin": {
+  "raw": 0.1533104354224339,
+  "display": "15.3\\%",
+  "source": "probing/crossscript_probe_v2b.csv (Wilson 95% lower bound, min)"
+ },
  "CEOpusBase": {
   "raw": 0.7817693716883659,
   "display": "0.782",
@@ -2645,14 +2655,29 @@
   "display": "3.5",
   "source": "concept_erasure_v2 probe_acc_before / majority"
  },
+ "CEProbeNTest": {
+  "raw": 600,
+  "display": "600",
+  "source": "concept_erasure_v2.py (N_CHARS x test_size)"
+ },
+ "CEProbePMax": {
+  "raw": 4.450881025216632e-16,
+  "display": "$p<0.001$",
+  "source": "concept_erasure_v2 (binomial vs majority, max over positions/models)"
+ },
+ "CEProbeCILoMin": {
+  "raw": 0.12060802259334436,
+  "display": "12.1\\%",
+  "source": "concept_erasure_v2 (Wilson 95% lower bound, min)"
+ },
  "CEOpusNRadMoreHarm": {
   "raw": 0,
   "display": "0",
   "source": "concept_erasure_v2/paired_tests.csv"
  },
  "CEOpusNRadLessHarm": {
-  "raw": 2,
-  "display": "2",
+  "raw": 1,
+  "display": "1",
   "source": "concept_erasure_v2/paired_tests.csv"
  },
  "CEOpusMaxRadMoreHarm": {
@@ -2666,7 +2691,7 @@
   "source": "concept_erasure_v2/paired_tests.csv"
  },
  "CEOpusAllRadMinusScrP": {
-  "raw": 0.0001,
+  "raw": 0.0008,
   "display": "$p<0.001$",
   "source": "concept_erasure_v2/paired_tests.csv"
  },
@@ -2676,8 +2701,8 @@
   "source": "concept_erasure_v2/paired_tests.csv"
  },
  "CENllbNRadMoreHarm": {
-  "raw": 5,
-  "display": "5",
+  "raw": 4,
+  "display": "4",
   "source": "concept_erasure_v2/paired_tests.csv"
  },
  "CENllbNRadLessHarm": {
@@ -2696,8 +2721,8 @@
   "source": "concept_erasure_v2/paired_tests.csv"
  },
  "CENllbAllRadMinusScrP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0014,
+  "display": "$p=0.001$",
   "source": "concept_erasure_v2/paired_tests.csv"
  },
  "CENllbNRadSigBelowRnd": {
@@ -4391,12 +4416,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraUnkP": {
-  "raw": 0.0018,
-  "display": "$p=0.002$",
+  "raw": 0.0197999999999999,
+  "display": "$p=0.020$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraUnkSig": {
-  "raw": 0.0018,
+  "raw": 0.0197999999999999,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4406,12 +4431,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4421,12 +4446,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4436,12 +4461,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraRadSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4451,12 +4476,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraUnkP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraUnkSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4466,12 +4491,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbVsLoraUnkP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbVsLoraUnkSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4481,12 +4506,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraRadVsLoraEmbP": {
-  "raw": 0.0506,
-  "display": "$p=0.051$",
+  "raw": 0.4553999999999999,
+  "display": "$p=0.455$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraRadVsLoraEmbSig": {
-  "raw": 0.0506,
+  "raw": 0.4553999999999999,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -4496,12 +4521,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelRadSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4511,12 +4536,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbVsSelRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbVsSelRadSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4526,12 +4551,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelRadKnownP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelRadKnownSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4711,12 +4736,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraUnkP": {
-  "raw": 0.8704,
-  "display": "$p=0.870$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraUnkSig": {
-  "raw": 0.8704,
+  "raw": 1.0,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -4726,12 +4751,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4741,12 +4766,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4756,12 +4781,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraRadSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4771,12 +4796,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsLoraUnkP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsLoraUnkSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4786,12 +4811,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbVsLoraUnkP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbVsLoraUnkSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4801,12 +4826,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraRadVsLoraEmbP": {
-  "raw": 0.462,
-  "display": "$p=0.462$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraRadVsLoraEmbSig": {
-  "raw": 0.462,
+  "raw": 1.0,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -4816,12 +4841,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelRadSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4831,12 +4856,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbVsSelRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbVsSelRadSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4846,12 +4871,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelRadKnownP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelRadKnownSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5031,12 +5056,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraUnkP": {
-  "raw": 0.1122,
-  "display": "$p=0.112$",
+  "raw": 0.7854,
+  "display": "$p=0.785$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraUnkSig": {
-  "raw": 0.1122,
+  "raw": 0.7854,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -5046,12 +5071,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldEmbP": {
-  "raw": 0.2064,
-  "display": "$p=0.206$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldEmbSig": {
-  "raw": 0.2064,
+  "raw": 1.0,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -5061,12 +5086,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbP": {
-  "raw": 0.803,
-  "display": "$p=0.803$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbSig": {
-  "raw": 0.803,
+  "raw": 1.0,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -5076,12 +5101,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraRadP": {
-  "raw": 0.7276,
-  "display": "$p=0.728$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraRadSig": {
-  "raw": 0.7276,
+  "raw": 1.0,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -5091,12 +5116,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraUnkP": {
-  "raw": 0.0892,
-  "display": "$p=0.089$",
+  "raw": 0.7136,
+  "display": "$p=0.714$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraUnkSig": {
-  "raw": 0.0892,
+  "raw": 0.7136,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -5106,13 +5131,13 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldEmbVsLoraUnkP": {
-  "raw": 0.019,
-  "display": "$p=0.019$",
+  "raw": 0.19,
+  "display": "$p=0.190$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldEmbVsLoraUnkSig": {
-  "raw": 0.019,
-  "display": "$^{*}$",
+  "raw": 0.19,
+  "display": "",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraRadVsLoraEmb": {
@@ -5121,12 +5146,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraRadVsLoraEmbP": {
-  "raw": 0.9044,
-  "display": "$p=0.904$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraRadVsLoraEmbSig": {
-  "raw": 0.9044,
+  "raw": 1.0,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -5136,12 +5161,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelRadSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5151,12 +5176,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldEmbVsSelRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldEmbVsSelRadSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5166,59 +5191,59 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelRadKnownP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelRadKnownSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRad": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": -0.022010532364381,
+  "display": "$-$0.022",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0035,
+  "display": "$p=0.004$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 0.0035,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraSelRad": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0230206318397437,
+  "display": "$+$0.023",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraSelRadP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0035,
+  "display": "$p=0.004$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraSelRadSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 0.0035,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadVsLoraUnk": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": -0.0162887379395223,
+  "display": "$-$0.016",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadVsLoraUnkP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0048,
+  "display": "$p=0.005$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadVsLoraUnkSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 0.0048,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusNewsAllN": {
   "raw": 500,
@@ -5456,12 +5481,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelRadSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5486,12 +5511,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelRadKnownP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0035,
+  "display": "$p=0.004$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelRadKnownSig": {
-  "raw": 0.0001,
+  "raw": 0.0035,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5676,8 +5701,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraUnkP": {
-  "raw": 0.3864,
-  "display": "$p=0.386$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NRNllbEmb": {
@@ -5686,8 +5711,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbEmbP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NRNllbLoraEmb": {
@@ -5696,8 +5721,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraEmbP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NRNllbLoraRad": {
@@ -5706,8 +5731,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NRNllbSelRad": {
@@ -5716,8 +5741,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadP": {
-  "raw": 0.0006,
-  "display": "$p<0.001$",
+  "raw": 0.0221999999999999,
+  "display": "$p=0.022$",
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadKnown": {
@@ -5726,8 +5751,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadKnownP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NRNllbLoraSelRad": {
@@ -5741,8 +5766,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbRadVsEmbP": {
-  "raw": 0.8148,
-  "display": "$p=0.815$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigTargets": {
@@ -5766,8 +5791,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraUnkP": {
-  "raw": 0.8432,
-  "display": "$p=0.843$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigEmb": {
@@ -5776,8 +5801,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigEmbP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmb": {
@@ -5786,8 +5811,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraRad": {
@@ -5796,8 +5821,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelRad": {
@@ -5806,8 +5831,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelRadKnown": {
@@ -5816,8 +5841,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelRadKnownP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraSelRad": {
@@ -5831,8 +5856,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigRadVsEmbP": {
-  "raw": 0.205,
-  "display": "$p=0.205$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NROpusTargets": {
@@ -5856,8 +5881,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraUnkP": {
-  "raw": 0.2668,
-  "display": "$p=0.267$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NROpusEmb": {
@@ -5866,8 +5891,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusEmbP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NROpusLoraEmb": {
@@ -5876,8 +5901,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraEmbP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NROpusLoraRad": {
@@ -5886,8 +5911,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NROpusSelRad": {
@@ -5896,8 +5921,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusSelRadP": {
-  "raw": 0.7494,
-  "display": "$p=0.749$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NROpusSelRadKnown": {
@@ -5906,14 +5931,19 @@
   "source": "name_recovery.csv"
  },
  "NROpusSelRadKnownP": {
-  "raw": 0.2656,
-  "display": "$p=0.266$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NROpusLoraSelRad": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0721649484536082,
+  "display": "7\\%",
+  "source": "name_recovery.csv"
+ },
+ "NROpusLoraSelRadP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "name_recovery.csv"
  },
  "NROpusRadVsEmb": {
   "raw": -0.0309278350515463,
@@ -5921,8 +5951,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusRadVsEmbP": {
-  "raw": 0.4324,
-  "display": "$p=0.432$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NRMtmTargets": {
@@ -5966,8 +5996,8 @@
   "source": "name_recovery.csv"
  },
  "NRMtmSelRadP": {
-  "raw": 0.1054,
-  "display": "$p=0.105$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NRMtmSelRadKnown": {
@@ -5976,8 +6006,8 @@
   "source": "name_recovery.csv"
  },
  "NRMtmSelRadKnownP": {
-  "raw": 0.315,
-  "display": "$p=0.315$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NRMtmLoraSelRad": {
@@ -6001,8 +6031,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbEmbVsSelRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigEmbVsSelRad": {
@@ -6011,8 +6041,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigEmbVsSelRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NROpusEmbVsSelRad": {
@@ -6021,8 +6051,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusEmbVsSelRadP": {
-  "raw": 0.0001,
-  "display": "$p<0.001$",
+  "raw": 0.0087,
+  "display": "$p=0.009$",
   "source": "name_recovery.csv"
  },
  "NRMtmEmbVsSelRad": {
@@ -6056,14 +6086,14 @@
   "source": "PENDING"
  },
  "NROpusLoraEmbVsLoraSelRad": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.2783505154639175,
+  "display": "$+$27.8\\,pt",
+  "source": "name_recovery.csv"
  },
  "NROpusLoraEmbVsLoraSelRadP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0087,
+  "display": "$p=0.009$",
+  "source": "name_recovery.csv"
  },
  "NRMtmLoraEmbVsLoraSelRad": {
   "raw": null,

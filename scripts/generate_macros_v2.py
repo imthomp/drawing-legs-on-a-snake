@@ -209,6 +209,14 @@ tr = ex.transfer_known_acc / ex.transfer_known_majority
 add('CSTransferRatioMin', tr.min(), f1(tr.min()), S); add('CSTransferRatioMax', tr.max(), f1(tr.max()), S)
 add('CSTransferAccMin', ex.transfer_known_acc.min(), pct(ex.transfer_known_acc.min(), 1), S)
 add('CSTransferAccMax', ex.transfer_known_acc.max(), pct(ex.transfer_known_acc.max(), 1), S)
+from scipy.stats import binomtest  # one-sided binomial test vs the majority rate; Wilson 95% CI
+from statsmodels.stats.proportion import proportion_confint
+def _binom(acc, n, maj):
+    k = int(round(acc * n))
+    return binomtest(k, n, maj, alternative='greater').pvalue, proportion_confint(k, n, method='wilson')[0]
+_t = [_binom(r.transfer_known_acc, int(r.transfer_known_n), r.transfer_known_majority) for _, r in ex.iterrows()]
+add('CSTransferPMax', max(p for p, _ in _t), pval(max(p for p, _ in _t)), S + ' (binomial vs majority, max over excl partitions)')
+add('CSTransferCILoMin', min(l for _, l in _t), pct(min(l for _, l in _t), 1), S + ' (Wilson 95% lower bound, min)')
 
 # ── Concept erasure v2 ───────────────────────────────────────────────────────
 alld = []
@@ -253,17 +261,25 @@ rat = pd.concat([q[('probe_acc_before', 'radical')] / pd.read_csv(R / 'concept_e
                  for m, q in zip(['opus-mt', 'nllb-600M'], alld)])
 add('CEProbeRatioMin', rat.min(), f'{rat.min():.1f}', 'concept_erasure_v2 probe_acc_before / majority')
 add('CEProbeRatioMax', rat.max(), f'{rat.max():.1f}', 'concept_erasure_v2 probe_acc_before / majority')
+_ce = (ROOT / 'src' / 'concept_erasure_v2.py').read_text()
+_nchars = int(re.search(r'N_CHARS, N_TEST = (\d+)', _ce).group(1))
+_ntest = int(round(_nchars * float(re.search(r'test_size=([\d.]+)', _ce).group(1))))
+add('CEProbeNTest', _ntest, comma(_ntest), 'concept_erasure_v2.py (N_CHARS x test_size)')
+_maj = pd.read_csv(R / 'concept_erasure_v2' / 'nllb-600M_results.csv').majority.dropna().iloc[0]
+_pr = [_binom(a, _ntest, _maj) for q in alld for a in q[('probe_acc_before', 'radical')]]
+add('CEProbePMax', max(p for p, _ in _pr), pval(max(p for p, _ in _pr)), 'concept_erasure_v2 (binomial vs majority, max over positions/models)')
+add('CEProbeCILoMin', min(l for _, l in _pr), pct(min(l for _, l in _pr), 1), 'concept_erasure_v2 (Wilson 95% lower bound, min)')
 pt_ = pd.read_csv(R / 'concept_erasure_v2' / 'paired_tests.csv')
 S = 'concept_erasure_v2/paired_tests.csv'
 for m, M in [('opus-mt', 'Opus'), ('nllb-600M', 'Nllb')]:
     q = pt_[(pt_.model == m) & (pt_.control == 'scrambled') & (pt_.point != 'all')]
-    more, less = q[(q.p < 0.05) & (q.delta < 0)], q[(q.p < 0.05) & (q.delta > 0)]
+    more, less = q[(q.p_holm < 0.05) & (q.delta < 0)], q[(q.p_holm < 0.05) & (q.delta > 0)]  # Holm across positions
     add(f'CE{M}NRadMoreHarm', len(more), str(len(more)), S); add(f'CE{M}NRadLessHarm', len(less), str(len(less)), S)
     add(f'CE{M}MaxRadMoreHarm', -more.delta.min() if len(more) else 0.0, f3(-more.delta.min() if len(more) else 0.0), S)
     j = pt_[(pt_.model == m) & (pt_.control == 'scrambled') & (pt_.point == 'all')].iloc[0]
-    add(f'CE{M}AllRadMinusScr', j.delta, sgn(j.delta), S); add(f'CE{M}AllRadMinusScrP', j.p, pval(j.p), S)
+    add(f'CE{M}AllRadMinusScr', j.delta, sgn(j.delta), S); add(f'CE{M}AllRadMinusScrP', j.p_holm, pval(j.p_holm), S)
     qr = pt_[(pt_.model == m) & (pt_.control == 'random') & (pt_.point != 'all')]
-    add(f'CE{M}NRadSigBelowRnd', int(((qr.p < 0.05) & (qr.delta < 0)).sum()), str(int(((qr.p < 0.05) & (qr.delta < 0)).sum())), S)
+    add(f'CE{M}NRadSigBelowRnd', int(((qr.p_holm < 0.05) & (qr.delta < 0)).sum()), str(int(((qr.p_holm < 0.05) & (qr.delta < 0)).sum())), S)
 
 # ── Coverage / unknown characters ────────────────────────────────────────────
 cov = json.load(open(R / 'coverage_stats.json'))
@@ -353,8 +369,9 @@ for m, M in M4.items():
             k = f'V{M}{E}{C5[c]}' + ('' if ref == 'unk' else 'Vs' + C5[ref])
             r = q[(q.cond == c) & (q.ref == ref)]
             if len(r):
-                add(k, r.delta.iloc[0], sgn(r.delta.iloc[0]), S); add(k + 'P', r.p.iloc[0], pval(r.p.iloc[0]), S)
-                add(k + 'Sig', r.p.iloc[0], star(r.p.iloc[0]), S)
+                add(k, r.delta.iloc[0], sgn(r.delta.iloc[0]), S)
+                pp = r.p_holm.iloc[0] if pd.notna(r.p_holm.iloc[0]) else r.p.iloc[0]  # Holm over held-out family
+                add(k + 'P', pp, pval(pp), S); add(k + 'Sig', pp, star(pp), S)
             else:
                 pend(k, m); pend(k + 'P', m); add(k + 'Sig', None, '', 'PENDING')
 nr = pd.read_csv(R / 'name_recovery.csv')
@@ -369,27 +386,27 @@ for m, M in M4.items():
         if len(r):
             add(f'NR{M}{C}', r.rate.iloc[0], pct(r.rate.iloc[0]), S)
             if c != 'unk' and pd.notna(r.get('p_vs_unk', pd.Series([np.nan])).iloc[0]):
-                add(f'NR{M}{C}P', r.p_vs_unk.iloc[0], pval(r.p_vs_unk.iloc[0]), S)
+                add(f'NR{M}{C}P', r.p_holm_vs_unk.iloc[0], pval(r.p_holm_vs_unk.iloc[0]), S)
         else:
             pend(f'NR{M}{C}', m)
     r = q[q.cond == 'lora_comp_nbrs']
     if len(r):
         add(f'NR{M}RadVsEmb', r.d_vs_lora_mean_cjk.iloc[0], sgn(r.d_vs_lora_mean_cjk.iloc[0] * 100, f1) + r'\,pt', S)
-        add(f'NR{M}RadVsEmbP', r.p_vs_lora_mean_cjk.iloc[0], pval(r.p_vs_lora_mean_cjk.iloc[0]), S)
+        add(f'NR{M}RadVsEmbP', r.p_holm_vs_lora_mean_cjk.iloc[0], pval(r.p_holm_vs_lora_mean_cjk.iloc[0]), S)
     else:
         pend(f'NR{M}RadVsEmb', m); pend(f'NR{M}RadVsEmbP', m)
 for m, M in M4.items():  # head-to-head: new embeddings (frozen model) vs inference-only decomposition
     r = nr[(nr.model == m) & (nr.cond == 'mean_cjk')]
     if len(r) and 'd_vs_selrad' in r and pd.notna(r.d_vs_selrad.iloc[0]):
         add(f'NR{M}EmbVsSelRad', r.d_vs_selrad.iloc[0], sgn(r.d_vs_selrad.iloc[0] * 100, f1) + r'\,pt', S)
-        add(f'NR{M}EmbVsSelRadP', r.p_vs_selrad.iloc[0], pval(r.p_vs_selrad.iloc[0]), S)
+        add(f'NR{M}EmbVsSelRadP', r.p_holm_vs_selrad.iloc[0], pval(r.p_holm_vs_selrad.iloc[0]), S)
     else:
         pend(f'NR{M}EmbVsSelRad', m); pend(f'NR{M}EmbVsSelRadP', m)
 for m, M in M4.items():  # trained head-to-head: LoRA + new embeddings vs LoRA on decomposed inputs (same mined data)
     r = nr[(nr.model == m) & (nr.cond == 'lora_mean_cjk')]
     if len(r) and 'd_vs_lora_selrad' in r and pd.notna(r.d_vs_lora_selrad.iloc[0]):
         add(f'NR{M}LoraEmbVsLoraSelRad', r.d_vs_lora_selrad.iloc[0], sgn(r.d_vs_lora_selrad.iloc[0] * 100, f1) + r'\,pt', S)
-        add(f'NR{M}LoraEmbVsLoraSelRadP', r.p_vs_lora_selrad.iloc[0], pval(r.p_vs_lora_selrad.iloc[0]), S)
+        add(f'NR{M}LoraEmbVsLoraSelRadP', r.p_holm_vs_lora_selrad.iloc[0], pval(r.p_holm_vs_lora_selrad.iloc[0]), S)
     else:
         pend(f'NR{M}LoraEmbVsLoraSelRad', m); pend(f'NR{M}LoraEmbVsLoraSelRadP', m)
 full = nr[nr.cond.isin(['lora_mean_cjk', 'unk'])].pivot_table(index='model', columns='cond', values='rate').dropna()

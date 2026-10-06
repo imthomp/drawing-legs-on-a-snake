@@ -1,4 +1,4 @@
-"""analyze_erasure.py — Paired bootstrap of radical-probe vs shuffled-probe (and vs random) erasure, per position.
+"""analyze_erasure.py — Paired bootstrap of radical-probe vs shuffled-probe (and vs random) erasure, per position (Holm within model x control).
 Output: results/concept_erasure_v2/paired_tests.csv  (delta = COMET(radical) - COMET(control); negative = radical more harmful)"""
 import glob
 import json
@@ -20,5 +20,9 @@ for m in ['opus-mt', 'nllb-600M']:
             pv = max(2 * min((bm >= 0).mean(), (bm <= 0).mean()), 1e-4)
             rows.append(dict(model=m, point=p, control=ctrl, delta=float(d.mean()), p=pv))
 df = pd.DataFrame(rows)
+from analyze_v8 import holm  # Holm within (model, control) over all erasure positions
+df['p_holm'] = np.nan
+for _, g in df.groupby(['model', 'control']):
+    df.loc[g.index, 'p_holm'] = holm(g.p.values)
 df.to_csv(R / 'paired_tests.csv', index=False)
 print(df.round(4).to_string(index=False))

@@ -65,7 +65,7 @@ Sub-character inputs for Chinese MT include radicals and components \citep{zhang
 
 \paragraph{Data.} For the coverage experiments we pool WMT20, WMT21, and FLORES+ dev/devtest \citep{goyal-etal-2022-flores} (\CovNllbBigHeldN{} sentences after removing the \HeldInTrain{} found in WMT19 training data) and evaluate on sentences containing a character the model cannot represent. The decomposition grid fine-tunes on \TrainSizes{} WMT19 Zh$\to$En pairs and tests on \NTestSents{} sentences of newstest2018, none of which occurs in WMT19 training data.
 
-\paragraph{Metrics.} COMET-22 \citep{rei-etal-2022-comet} with paired bootstrap tests over seed-averaged sentence scores ($B=\NBoot$); grid comparisons are Holm-corrected over all \NComparisons.
+\paragraph{Metrics.} COMET-22 \citep{rei-etal-2022-comet} with paired bootstrap tests over seed-averaged sentence scores ($B=\NBoot$); grid comparisons are Holm-corrected over all \NComparisons. All other families are Holm-corrected too: coverage-fix contrasts (COMET and name recovery separately, all models), zero-shot comparisons within each model, and erasure tests across positions within each model.
 
 \section{Coverage Is the Bottleneck}
 \label{sec:unk}
@@ -99,7 +99,7 @@ LoRA + new emb. & \VNllbBigHeldLoraEmb\VNllbBigHeldLoraEmbSig & \VNllbHeldLoraEm
 Affected sentences & \VNllbBigHeldN & \VNllbHeldN & \VOpusHeldN & \VMtmHeldN \\
 \bottomrule
 \end{tabular}
-\caption{The coverage fix on held-out WMT20/21 + FLORES+ sentences that contain a character the model maps to \texttt{<unk>}. Unknown chars $\to$ radicals: each \texttt{<unk>}-mapped character replaced by its components, at inference only \citep{saunders-etal-2020-inference} or also in LoRA training on the mined data. Name recovery: reference words that are romanizations containing the unknown character's pinyin, reproduced exactly (\NRNllbBigTargets{} targets for NLLB). $^{*}$paired bootstrap $p<\AlphaLevel$.}
+\caption{The coverage fix on held-out WMT20/21 + FLORES+ sentences that contain a character the model maps to \texttt{<unk>}. Unknown chars $\to$ radicals: each \texttt{<unk>}-mapped character replaced by its components, at inference only \citep{saunders-etal-2020-inference} or also in LoRA training on the mined data. Name recovery: reference words that are romanizations containing the unknown character's pinyin, reproduced exactly (\NRNllbBigTargets{} targets for NLLB). $^{*}$paired bootstrap, Holm-corrected $p<\AlphaLevel$.}
 \label{tab:unk}
 \end{table*}
 
@@ -152,7 +152,7 @@ Selective rad. & \MTOpusThousandSelRad\MTOpusThousandSelRadSig & \MTNllbThousand
 \section{Structure Is Already There}
 \label{sec:probe}
 
-Why does supplying structure not help? One reason is that the model has some of it already. A linear probe on frozen encoder states recovers the Kangxi radical of held-out characters at \CEOpusProbeBeforeMin--\CEOpusProbeBeforeMax{} (opus-mt) and \CENllbProbeBeforeMin--\CENllbProbeBeforeMax{} (NLLB-600M) accuracy, \CEProbeRatioMin--\CEProbeRatioMax{} times the \CENllbMaj{} majority baseline (Appendix Table~\ref{tab:probemt}); a probe trained on Chinese characters also transfers to disjoint Japanese and Korean characters in mBERT and XLM-R (\CSTransferAccMin--\CSTransferAccMax, \CSTransferRatioMin--\CSTransferRatioMax{} times majority; Table~\ref{tab:probefull}). The signal is modest, so we claim only that radical identity is decodable, not that it is fully encoded.
+Why does supplying structure not help? One reason is that the model has some of it already. A linear probe on frozen encoder states recovers the Kangxi radical of held-out characters at \CEOpusProbeBeforeMin--\CEOpusProbeBeforeMax{} (opus-mt) and \CENllbProbeBeforeMin--\CENllbProbeBeforeMax{} (NLLB-600M) accuracy, \CEProbeRatioMin--\CEProbeRatioMax{} times the \CENllbMaj{} majority baseline (binomial test, all \CEProbePMax; lowest \CILevel\% lower bound \CEProbeCILoMin{} on \CEProbeNTest{} held-out characters; Appendix Table~\ref{tab:probemt}); a probe trained on Chinese characters also transfers to disjoint Japanese and Korean characters in mBERT and XLM-R (\CSTransferAccMin--\CSTransferAccMax, \CSTransferRatioMin--\CSTransferRatioMax{} times majority, all \CSTransferPMax; Table~\ref{tab:probefull}). The signal is modest, so we claim only that radical identity is decodable, not that it is fully encoded.
 
 Does translation rely on it? Projecting out the probe subspace \citep{ravfogel-etal-2020-null} at any encoder layer hurts COMET more than a random subspace of equal rank. But a subspace fit to \emph{shuffled} radical labels hurts about as much (NLLB: radical subspace significantly more harmful at \CENllbNRadMoreHarm{} of \CENllbNPoints{} positions, less at \CENllbNRadLessHarm; opus-mt: more at \CEOpusNRadMoreHarm, less at \CEOpusNRadLessHarm; erasing all layers at once, the radical subspace is \emph{less} harmful in both models). Fitted directions carry more variance than random ones, which explains the damage without appeal to radicals. Erasure is therefore inconclusive about a causal role; without the shuffled-label control it would have suggested one.
 

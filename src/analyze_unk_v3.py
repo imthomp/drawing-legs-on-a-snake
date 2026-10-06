@@ -41,6 +41,10 @@ for mdir in sorted(p for p in R.iterdir() if p.is_dir()):
             rows.append(dict(model=m, eval=ev, cond=a, ref=b, n=len(d), comet=float(x.mean()), ref_comet=float(y.mean()),
                              delta=float(d.mean()), lo=float(np.percentile(bm, 2.5)), hi=float(np.percentile(bm, 97.5)), p=p))
 df = pd.DataFrame(rows)
+from analyze_v8 import holm  # Holm over the Table-1 family: every held-out contrast, all models
+df['p_holm'] = np.nan
+h = df['eval'] == 'heldout_affected'
+df.loc[h, 'p_holm'] = holm(df.loc[h, 'p'].values)
 df.to_csv(R.parent / 'unk_v3_stats.csv', index=False)
 pd.set_option('display.width', 220)
 print(df.round(4).to_string(index=False))

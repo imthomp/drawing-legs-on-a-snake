@@ -94,6 +94,12 @@ def main():
             rows.append(row)
         print(m, {c: f"{hits[c].sum()}/{tot.sum()}" for c in preds}, flush=True)
     out = pd.DataFrame(rows)
+    from analyze_v8 import holm  # Holm over every name-recovery contrast (all models, refs)
+    pc = [c for c in out.columns if c.startswith('p_vs_')]
+    flat = [(i, c) for c in pc for i in out.index if pd.notna(out.at[i, c])]
+    adj = holm(np.array([out.at[i, c] for i, c in flat]))
+    for (i, c), a in zip(flat, adj):
+        out.at[i, c.replace('p_vs_', 'p_holm_vs_')] = a
     out.to_csv(ROOT / 'results' / 'name_recovery.csv', index=False)
     pd.set_option('display.width', 220)
     print(out.round(4).to_string(index=False))

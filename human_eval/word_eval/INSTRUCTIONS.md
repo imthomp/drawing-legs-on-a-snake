@@ -15,3 +15,5 @@ For rows with a `dictionary_target`, also say whether that English word/phrase i
 in this sentence (yes/no). Leave it blank for name rows.
 
 Please don't look up which system is which. About 100 rows; roughly 1–1.5 hours.
+
+(If you are the second annotator: please label rows 1–30 only.)

@@ -2061,3 +2061,4 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   selpinyin (A100), compemb (V100 msg, qos standby, fp32); postprocess_unk.sh dependency jobs queued.
 - Lesson: M2M runs should have been queued at 20:30 with the others (slow = start first). M2M is CPU-bound
   (slow-tokenizer encode), so GPU type barely matters; V100 via qos=standby was idle.
+- Related-work candidates verified (Anthology .bib / arXiv API / author page) and added to custom.bib (uncited): Sennrich16, Luong15, Gulcehre16, ChineseBERT, Glyce, ByT5, CANINE, Salesky21, Artetxe20, Garcia21, Kumar22, LEACE, Chinese-LLaMA (Cui23), byte-level BPE (Wang19 arXiv), Hewitt21 blog.

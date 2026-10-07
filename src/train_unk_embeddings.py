@@ -152,7 +152,7 @@ def main(init, lora, decomp=None):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--init', choices=['unk', 'random', 'mean_cjk', 'comp_nbrs', 'comp_phon'], required=True)
+    ap.add_argument('--init', choices=['unk', 'random', 'mean_cjk', 'comp_nbrs', 'comp_phon', 'pinyin_str'], required=True)
     ap.add_argument('--data', default='unk_train_pairs.jsonl')
     ap.add_argument('--epochs', type=float, default=1.0)
     ap.add_argument('--eval_at', type=int, nargs='*', default=[0, 250, 1000, 3000])

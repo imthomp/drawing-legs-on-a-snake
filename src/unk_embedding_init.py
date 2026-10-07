@@ -40,7 +40,7 @@ MODELS = {
                       bos='eng_Latn'),
     'm2m100-1.2B': dict(id='facebook/m2m100_1.2B', tok_kw=dict(src_lang='zh', tgt_lang='en'), bos='__en__'),
 }
-STRATEGIES = ['unk', 'mean_cjk', 'components', 'comp_nbrs', 'phonetic', 'variant', 'comp_phon']
+STRATEGIES = ['unk', 'mean_cjk', 'components', 'comp_nbrs', 'phonetic', 'variant', 'comp_phon', 'pinyin_str']
 IDS_MARK = re.compile(r'[⿰-⿻&;\[\]A-Za-z0-9^$]')
 
 
@@ -115,6 +115,11 @@ def build_inits(E, tok, new_chars):
         for name, vec in [('components', v_comp), ('comp_nbrs', v_nbr), ('phonetic', v_phon), ('variant', v_var)]:
             cover[name] += vec is not None
             inits[name][ch] = vec if vec is not None else mean_cjk
+        # pinyin_str: the model's own embedding of the char's toneless pinyin (default reading), mean over subword ids
+        py_ids = [i for i in tok(pinyin(ch, style=Style.NORMAL)[0][0], add_special_tokens=False)['input_ids'] if i != tok.unk_token_id]
+        v_pystr = E[torch.tensor(py_ids)].mean(0) if py_ids else None
+        cover['pinyin_str'] += v_pystr is not None
+        inits['pinyin_str'][ch] = v_pystr if v_pystr is not None else mean_cjk
         both = [x for x in (v_nbr, v_phon) if x is not None]
         cover['comp_phon'] += bool(both)
         inits['comp_phon'][ch] = torch.stack(both).mean(0) if both else mean_cjk

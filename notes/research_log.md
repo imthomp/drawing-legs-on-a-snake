@@ -2042,3 +2042,22 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   Limitations: Qwen may have seen WMT20/21/FLORES+. Contingency agreed: report NLLB comp-emb numbers to reviewer
   before rewording if they come close to character embeddings.
 - Pinyin MetricX cost 0.91–1.41 (all Holm sig; SelPinyinMetricX*), close to inference-radicals 0.75–1.92; abstract 'at a cost in COMET and MetricX'; §5 'while the fix lowers neither' (generator asserts fix deltas >= 0 for both metrics).
+
+## 2026-10-07 (morning) — NLLB arms in; reviewer contingency; names vs content words
+- NLLB comp-emb (LoRA, 1,792 component rows): names 33%/25% (3.3B/600M) vs 53%/48% char emb (+19/+23 pt, p<.001);
+  vs LoRA alone +17/+14 pt (p<.001; opus +12 pt, Holm .052). COMET: 3.3B ties char emb (−0.000 n.s.); 600M char +0.007*.
+  => decomposition HELPS once it has trainable rows (confound confirmed), stays ~20 pt behind on names.
+- NLLB LoRA+pinyin: names 54%/42% vs fix 53%/48% (n.s.); fix COMET +0.004 (Holm .021) / +0.011*. Ties on names.
+- Unseen names (n=120): pinyin+LoRA 25%/14% vs fix 19%/8% (+5.8 pt, p=.12 / .049 uncorr.); comp emb 12%/3% (fix
+  ahead p=.018/.011); Qwen 48%. Weak evidence pinyin generalizes better on names.
+- **Names vs content words** (src/content_words.py, CC-CEDICT longest non-name entry, gloss must be in reference,
+  stopword glosses dropped): 1,080 NLLB items. Fix 71%/68% vs pinyin+LoRA 46%/34% (+25/+33 pt, p<.001), comp emb
+  58%/45%, untouched 49%/40%, Qwen 83%. opus: fix 81% vs pinyin+LoRA 25%. COMET split: name-only sentences fix ≈
+  pinyin+LoRA; other sentences fix ahead (3.3B .788 vs .782, 600M .766 vs .752, opus .733 vs .701).
+  => pinyin = names, embeddings = content words. 50-item hand-check sample: results/content_words_sample50.csv (blank
+  judge columns; needs a human).
+- New runs: pinyin_str init (model's embedding of toneless pinyin, mean over subwords) LoRA on 600M/3.3B (K=50);
+  K=5 mining (m9) -> NLLB-600M LoRA {unk, mean, comp_nbrs, pinyin_str} into results/unk_v3_k5/. M2M: selrad (H100),
+  selpinyin (A100), compemb (V100 msg, qos standby, fp32); postprocess_unk.sh dependency jobs queued.
+- Lesson: M2M runs should have been queued at 20:30 with the others (slow = start first). M2M is CPU-bound
+  (slow-tokenizer encode), so GPU type barely matters; V100 via qos=standby was idle.

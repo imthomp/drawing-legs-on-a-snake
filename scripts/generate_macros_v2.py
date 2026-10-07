@@ -421,6 +421,20 @@ for m, M in M4.items():  # trained head-to-head: LoRA + new embeddings vs LoRA o
         add(f'NR{M}LoraEmbVsLoraSelRadP', r.p_holm_vs_lora_selrad.iloc[0], pval(r.p_holm_vs_lora_selrad.iloc[0]), S)
     else:
         pend(f'NR{M}LoraEmbVsLoraSelRad', m); pend(f'NR{M}LoraEmbVsLoraSelRadP', m)
+for m, M in M4.items():  # raw (uncorrected) p for the initialization contrast, reported with 'n.s. after correction'
+    r = nr[(nr.model == m) & (nr.cond == 'lora_comp_nbrs')]
+    if len(r) and pd.notna(r.p_vs_lora_mean_cjk.iloc[0]):
+        add(f'NR{M}RadVsEmbPRaw', r.p_vs_lora_mean_cjk.iloc[0], pval(r.p_vs_lora_mean_cjk.iloc[0]), S + ' (uncorrected)')
+    r = nr[(nr.model == m) & (nr.cond == 'lora_selrad')]  # trained decomposition vs LoRA alone, name recovery
+    if len(r) and pd.notna(r.get('d_vs_lora_unk', pd.Series([np.nan])).iloc[0]):
+        add(f'NR{M}LoraSelRadVsLoraUnk', r.d_vs_lora_unk.iloc[0], sgn(r.d_vs_lora_unk.iloc[0] * 100, f1) + r'\,pt', S)
+        add(f'NR{M}LoraSelRadVsLoraUnkP', r.p_holm_vs_lora_unk.iloc[0], pval(r.p_holm_vs_lora_unk.iloc[0]), S)
+        add(f'NR{M}LoraSelRadVsLoraUnkPRaw', r.p_vs_lora_unk.iloc[0], pval(r.p_vs_lora_unk.iloc[0]), S + ' (uncorrected)')
+    else:
+        pend(f'NR{M}LoraSelRadVsLoraUnk', m); pend(f'NR{M}LoraSelRadVsLoraUnkP', m); pend(f'NR{M}LoraSelRadVsLoraUnkPRaw', m)
+    q = v3[(v3.model == m) & (v3['eval'] == 'heldout_affected') & (v3.cond == 'lora_comp_nbrs') & (v3.ref == 'lora_mean_cjk')]
+    if len(q):
+        add(f'V{M}HeldLoraRadVsLoraEmbPRaw', q.p.iloc[0], pval(q.p.iloc[0]), 'unk_v3_stats.csv (uncorrected)')
 full = nr[nr.cond.isin(['lora_mean_cjk', 'unk'])].pivot_table(index='model', columns='cond', values='rate').dropna()
 add('NRModelsDone', len(full), str(len(full)), S)
 for m, M in M4.items():

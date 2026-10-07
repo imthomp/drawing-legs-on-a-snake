@@ -1961,3 +1961,16 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - Citations: AmanaMT (Thompson 2026, WMT) + MetricX-24 (Juraska et al. 2024) in Metrics. Mapudungun paper STAGED
   (commented out) until corrected arXiv v2 is posted.
 - Needle paper: not cited (anonymous, under review; topic not relevant).
+
+## 2026-10-06 (night) — fourth external review
+- BUG (mine): staging the Mapudungun sentence as a %-comment at the end of a source line also commented out the
+  rest of that line, deleting the Related Work sentence citing Hewitt & Liang, Ravfogel, Elazar. Restored on its own
+  line. Lesson: staged %-comments go on their own lines; diff the PDF's bbl after any comment edit.
+- Hewitt & Liang now also cited at the shuffled-label control in §6.
+- Init paragraph: raw p-values (NR*RadVsEmbPRaw, V*HeldLoraRadVsLoraEmbPRaw) + "none significant after correction"
+  (NLLB-600M COMET raw p=.047, favours radical init by +0.002; n.s. corrected).
+- opus trained decomposition names reported: 7% vs 2% LoRA alone (raw p=.013, Holm .630) vs 35% new emb.
+- M2M sentence now uses the vs-LoRA-alone COMET delta (+0.004, n.s.), not vs untouched.
+- Metrics paragraph rewritten: states SE-based normal-approx. p for coverage experiments, percentile elsewhere; BLEU
+  justification cut to one clause.
+- Body ends exactly at bottom of p4: human-eval paragraph will need a trim elsewhere.

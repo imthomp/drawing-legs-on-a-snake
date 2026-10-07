@@ -2375,6 +2375,11 @@
   "display": "16.2\\%",
   "source": "concept_erasure_v2/opus-mt_results.csv"
  },
+ "CEOpusNLayers": {
+  "raw": 6,
+  "display": "6",
+  "source": "concept_erasure_v2/opus-mt_results.csv"
+ },
  "CEOpusProbeAfterMin": {
   "raw": 0.105,
   "display": "10.5\\%",
@@ -2633,6 +2638,11 @@
  "CENllbInNineProbeAfter": {
   "raw": 0.1566666666666666,
   "display": "15.7\\%",
+  "source": "concept_erasure_v2/nllb-600M_results.csv"
+ },
+ "CENllbNLayers": {
+  "raw": 12,
+  "display": "12",
   "source": "concept_erasure_v2/nllb-600M_results.csv"
  },
  "CENllbProbeAfterMin": {

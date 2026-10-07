@@ -112,7 +112,7 @@ layer 12 & -- & -- & \CENllbInTwelveProbeBefore & \CENllbInTwelveProbeAfter \\
 enc.\ output & \CEOpusFinalProbeBefore & \CEOpusFinalProbeAfter & \CENllbFinalProbeBefore & \CENllbFinalProbeAfter \\
 \bottomrule
 \end{tabular}
-\caption{Kangxi radical probes on MT encoder states (held-out characters), before and after projecting out the probe subspace at that position. Majority baseline: \CEOpusMaj{} (opus-mt), \CENllbMaj{} (NLLB).}
+\caption{Kangxi radical probes on MT encoder states (held-out characters), before and after projecting out the probe subspace at that position. Dashes: opus-mt has only \CEOpusNLayers{} encoder layers. Majority baseline: \CEOpusMaj{} (opus-mt), \CENllbMaj{} (NLLB).}
 \label{tab:probemt}
 \end{table}
 
@@ -126,14 +126,32 @@ Learning rate / batch / epochs & \LoraLR{} / \LoraBatch{} / \LoraEpochs \\
 Max length (tokens) & \MaxLen \\
 Seeds & \SeedList \\
 Test / validation / pool & \NTestSents{} / \NValSents{} / \NPoolSents \\
-Bootstrap resamples & \NBoot \\
-Bootstrap $p$-values & \parbox[t]{0.62\columnwidth}{\raggedright coverage experiments: two-sided, from the bootstrap standard error (normal approximation), so not floored at the bootstrap resolution; elsewhere: percentile} \\
-Holm families & \parbox[t]{0.62\columnwidth}{\raggedright the \NComparisons{} grid comparisons; zero-shot comparisons within each model; coverage-fix contrasts (COMET, MetricX-24, name recovery separately, all models); erasure tests across positions within each model} \\
-Probe test split & \parbox[t]{0.62\columnwidth}{\raggedright \CEProbeNTest{} held-out characters; lowest Wilson \CILevel\% lower bound \CEProbeCILoMin} \\
 \bottomrule
 \end{tabular}
-\caption{Fine-tuning, evaluation, and statistical-testing settings.}
+\caption{Fine-tuning and evaluation settings.}
 \label{tab:hyper}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.52\columnwidth}}
+\toprule
+Bootstrap resamples & \NBoot \\
+\midrule
+$p$-values (coverage) & two-sided, from the bootstrap standard error (normal approximation), so not floored at the bootstrap resolution \\
+\midrule
+$p$-values (other) & percentile bootstrap \\
+\midrule
+Holm family 1 & the \NComparisons{} decomposition-grid comparisons \\
+Holm family 2 & zero-shot comparisons, within each model \\
+Holm family 3 & coverage-fix contrasts, all models; COMET, MetricX-24, and name recovery separately \\
+Holm family 4 & erasure tests across positions, within each model \\
+\midrule
+Probe test split & \CEProbeNTest{} held-out characters; lowest Wilson \CILevel\% lower bound \CEProbeCILoMin \\
+\bottomrule
+\end{tabular}
+\caption{Statistical testing.}
+\label{tab:stats}
 \end{table}
 
 \paragraph{Judge prompt.} System prompt and user template, verbatim from \texttt{src/llm\_eval\_v2.py}; greedy decoding; the baseline is shown as A or B at random (seeded).

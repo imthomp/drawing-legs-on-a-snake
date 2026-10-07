@@ -1986,3 +1986,15 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   1. Human eval lands → rewrite Limitations "until the human evaluation is complete"; replace §4 PENDING paragraph.
   2. M2M lora_selrad lands (~11:30 Oct 7) → confirm "no better than LoRA alone" (abstract, §5) holds for all 4
      models (opus is worse than LoRA alone on COMET; if M2M is *better* than LoRA alone, reword).
+
+## 2026-10-06 (night) — prose/table pass (user comments + reviewer triage)
+- Prose rewritten throughout: semicolons in body 36 -> 0 (2 left inside the human-eval PENDING text); abstract
+  tightened. <unk> defined at first use ("the placeholder for input outside the vocabulary"); Kangxi radical
+  defined ("the dictionary radical under which each character is traditionally indexed"); "rescue" and the two
+  ambiguous "it"s (§5 input-representation paragraph) rewritten.
+- Tables 1 and 2 now generated (latex/table_unk.tex, table_decomp.tex) from macro names. Bold only in Table 1's
+  name-recovery block, chosen from SSOT raw values (ties bolded: opus 35%/35%). Other tables unbolded by design
+  (deltas/controls are not leaderboards).
+- Table 1 MetricX header: "error reduction ... (positive = fewer errors)"; caption explains negation.
+- Table 8 caption: "opus-mt has only \CEOpusNLayers{} encoder layers" (macro from data).
+- Settings table split: tab:hyper (training/eval) + tab:stats (testing, rules between groups); Metrics -> tab:stats.

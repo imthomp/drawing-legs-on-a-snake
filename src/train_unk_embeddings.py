@@ -29,17 +29,22 @@ BS, MICRO, LR, MAX_LEN = 16, 8, 5e-4, 128
 
 
 def main(init, lora, decomp=None):
-    tag = ('lora_' if lora else '') + ('selrad' + ('known' if decomp == 'known' else '') if decomp else init)
+    tag = ('lora_' if lora else '') + ({'all': 'selrad', 'known': 'selradknown', 'pinyin': 'selpinyin'}[decomp] if decomp and init == 'unk'
+                                      else 'compemb' if decomp else init)
     from comet import download_model, load_from_checkpoint
     comet = load_from_checkpoint(download_model('Unbabel/wmt22-comet-da'))
     torch.manual_seed(0)
     tok = AutoTokenizer.from_pretrained(CFG['id'], **CFG['tok_kw'])
     new_chars = [c for c in U.cjk_range() if tok.unk_token_id in tok(c, add_special_tokens=False)['input_ids']]
     newset = set(new_chars)
-    assert not decomp or init == 'unk', '--decompose replaces <unk> chars; no new rows'
-    if decomp:  # Saunders-style: <unk>-mapped chars -> components, in training and evaluation sources
-        from selective_heldout import decompose
-        D = lambda x: decompose(x, newset, decomp == 'known')
+    assert not decomp or init == 'unk' or decomp == 'all', 'new rows with decomposition = rows for unknown components'
+    if decomp:  # Saunders-style: <unk>-mapped chars -> components (or pinyin), in training and evaluation sources
+        from selective_heldout import decompose, to_pinyin, unknown_components
+        oov = newset
+        D = (lambda x: to_pinyin(x, oov)) if decomp == 'pinyin' else (lambda x: decompose(x, oov, decomp == 'known'))
+        if init != 'unk':  # component-embedding arm: new rows go to the UNKNOWN COMPONENTS, not the unknown chars
+            new_chars = unknown_components(oov, lambda c: tok.unk_token_id in tok(c, add_special_tokens=False)['input_ids'])
+            print(f'  component-embedding arm: {len(new_chars)} new rows for unknown components', flush=True)
     else:
         D = lambda x: x
     model = AutoModelForSeq2SeqLM.from_pretrained(CFG['id']).cuda()
@@ -156,7 +161,7 @@ if __name__ == '__main__':
     ap.add_argument('--lora', action='store_true')
     ap.add_argument('--bf16', action='store_true')
     ap.add_argument('--micro', type=int, default=8)
-    ap.add_argument('--decompose', choices=['all', 'known'], default=None)
+    ap.add_argument('--decompose', choices=['all', 'known', 'pinyin'], default=None)
     a = ap.parse_args()
     CFG = U.MODELS[a.model]
     BF16, MICRO = a.bf16, a.micro

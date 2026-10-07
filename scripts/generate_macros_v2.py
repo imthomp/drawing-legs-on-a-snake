@@ -349,7 +349,8 @@ add('LLMMaxUnk', max(lt[k]['cjk_unk'] for k in lt if k != 'nllb_unknown_occurren
 
 # ── v3: unknown-character fix across models, held-out set ───────────────────
 M4 = {'nllb-600M': 'Nllb', 'nllb-3.3B': 'NllbBig', 'opus-mt': 'Opus', 'm2m100-1.2B': 'Mtm'}
-C5 = {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'lora_comp_nbrs': 'LoraRad', 'selrad': 'SelRad', 'selradknown': 'SelRadKnown', 'lora_selrad': 'LoraSelRad'}
+C5 = {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'lora_comp_nbrs': 'LoraRad', 'selrad': 'SelRad', 'selradknown': 'SelRadKnown', 'lora_selrad': 'LoraSelRad', 'selpinyin': 'SelPinyin',
+      'lora_selpinyin': 'LoraSelPinyin', 'lora_compemb': 'LoraCompEmb', 'qwen': 'Qwen'}
 def pend(name, what):
     add(name, None, r'\PENDING{' + what + '}', 'PENDING')
 v3 = pd.read_csv(R / 'unk_v3_stats.csv')
@@ -366,7 +367,9 @@ for m, M in M4.items():
         for (c, ref) in [('lora_unk', 'unk'), ('mean_cjk', 'unk'), ('lora_mean_cjk', 'unk'), ('lora_comp_nbrs', 'unk'),
                          ('lora_mean_cjk', 'lora_unk'), ('mean_cjk', 'lora_unk'), ('lora_comp_nbrs', 'lora_mean_cjk')]\
                         + ([('selrad', 'unk'), ('mean_cjk', 'selrad'), ('selradknown', 'unk'), ('lora_selrad', 'unk'),
-                            ('lora_mean_cjk', 'lora_selrad'), ('lora_selrad', 'lora_unk')] if ev == 'heldout_affected' else []):
+                            ('lora_mean_cjk', 'lora_selrad'), ('lora_selrad', 'lora_unk'), ('selpinyin', 'unk'), ('lora_selpinyin', 'unk'),
+                            ('lora_mean_cjk', 'lora_selpinyin'), ('lora_compemb', 'unk'), ('lora_mean_cjk', 'lora_compemb')]
+                           + ([('qwen', 'unk'), ('lora_mean_cjk', 'qwen')] if m == 'nllb-3.3B' else []) if ev == 'heldout_affected' else []):
             k = f'V{M}{E}{C5[c]}' + ('' if ref == 'unk' else 'Vs' + C5[ref])
             r = q[(q.cond == c) & (q.ref == ref)]
             if len(r):
@@ -378,7 +381,9 @@ for m, M in M4.items():
 wx = pd.read_csv(R / 'unk_v3_metricx_stats.csv')  # MetricX-24, sign flipped (positive = better); Holm within MetricX family
 for m, M in M4.items():
     for (c, ref) in [('lora_unk', 'unk'), ('mean_cjk', 'unk'), ('lora_mean_cjk', 'unk'), ('selrad', 'unk'), ('lora_selrad', 'unk'),
-                     ('lora_mean_cjk', 'lora_unk'), ('lora_mean_cjk', 'lora_selrad'), ('lora_selrad', 'lora_unk')]:
+                     ('lora_mean_cjk', 'lora_unk'), ('lora_mean_cjk', 'lora_selrad'), ('lora_selrad', 'lora_unk'),
+                     ('selpinyin', 'unk'), ('lora_selpinyin', 'unk'), ('lora_mean_cjk', 'lora_selpinyin'), ('lora_compemb', 'unk'),
+                     ('lora_mean_cjk', 'lora_compemb')] + ([('qwen', 'unk'), ('lora_mean_cjk', 'qwen')] if m == 'nllb-3.3B' else []):
         k = f'W{M}{C5[c]}' + ('' if ref == 'unk' else 'Vs' + C5[ref])
         r = wx[(wx.model == m) & (wx.cond == c) & (wx.ref == ref)]
         if len(r):
@@ -436,6 +441,31 @@ for m, M in M4.items():  # raw (uncorrected) p for the initialization contrast, 
     q = v3[(v3.model == m) & (v3['eval'] == 'heldout_affected') & (v3.cond == 'lora_comp_nbrs') & (v3.ref == 'lora_mean_cjk')]
     if len(q):
         add(f'V{M}HeldLoraRadVsLoraEmbPRaw', q.p.iloc[0], pval(q.p.iloc[0]), 'unk_v3_stats.csv (uncorrected)')
+for m, M in M4.items():  # LoRA + new emb. vs the new comparison arms (name recovery, Holm p)
+    r = nr[(nr.model == m) & (nr.cond == 'lora_mean_cjk')]
+    for ref, RF in [('lora_selpinyin', 'LoraSelPinyin'), ('lora_compemb', 'LoraCompEmb'), ('qwen', 'Qwen'), ('selpinyin', 'SelPinyin')]:
+        c = f'p_holm_vs_{ref}'
+        if len(r) and c in r and pd.notna(r[c].iloc[0]):
+            add(f'NR{M}LoraEmbVs{RF}', r[f'd_vs_{ref}'].iloc[0], sgn(r[f'd_vs_{ref}'].iloc[0] * 100, f1) + r'\,pt', S)
+            add(f'NR{M}LoraEmbVs{RF}P', r[c].iloc[0], pval(r[c].iloc[0]), S)
+        else:
+            pend(f'NR{M}LoraEmbVs{RF}', m); pend(f'NR{M}LoraEmbVs{RF}P', m)
+su = pd.read_csv(R / 'name_seen_unseen.csv')  # name_seen_unseen.py
+for m, M in M4.items():
+    q = su[su.model == m]
+    sn, un = q[(q.subset == 'seen') & (q.cond == 'unk')], q[(q.subset == 'unseen') & (q.cond == 'unk')]
+    tot = int(sn.n_targets.iloc[0] + un.n_targets.iloc[0])
+    add(f'NS{M}SeenShare', sn.n_targets.iloc[0] / tot, pct(sn.n_targets.iloc[0] / tot), 'name_seen_unseen.csv')
+    add(f'NS{M}UnseenN', int(un.n_targets.iloc[0]), str(int(un.n_targets.iloc[0])), 'name_seen_unseen.csv')
+    for sub, SB in [('seen', 'Seen'), ('unseen', 'Unseen')]:
+        for c, C in [('unk', 'Unk'), ('lora_unk', 'LoraUnk'), ('mean_cjk', 'Emb'), ('lora_mean_cjk', 'LoraEmb')]:
+            x = q[(q.subset == sub) & (q.cond == c)]
+            if len(x):
+                add(f'NS{M}{SB}{C}', x.rate.iloc[0], pct(x.rate.iloc[0]), 'name_seen_unseen.csv')
+                if c != 'unk':
+                    add(f'NS{M}{SB}{C}P', x.p_vs_unk.iloc[0], pval(x.p_vs_unk.iloc[0]), 'name_seen_unseen.csv (uncorrected)')
+            else:
+                pend(f'NS{M}{SB}{C}', m)
 full = nr[nr.cond.isin(['lora_mean_cjk', 'unk'])].pivot_table(index='model', columns='cond', values='rate').dropna()
 add('NRModelsDone', len(full), str(len(full)), S)
 for m, M in M4.items():
@@ -527,21 +557,23 @@ def cell(name, bold, sig=True):
 
 # ── Table 1 (main text): the coverage fix, bold = best in column within block ─
 T1M = [('NllbBig', 'NLLB-3.3B'), ('Nllb', 'NLLB-600M'), ('Opus', 'opus-mt'), ('Mtm', 'M2M-1.2B')]
-T1R = [('untouched model', 'Unk'), ('unknown chars $\\to$ radicals', 'SelRad'), ('LoRA, \\texttt{<unk>} kept', 'LoraUnk'),
-       ('LoRA, unk.\\ $\\to$ radicals', 'LoraSelRad'), ('new embeddings only', 'Emb'), ('LoRA + new emb.', 'LoraEmb')]
+T1R = [(r'untouched model', 'Unk'), (r'unknown chars $\to$ radicals', 'SelRad'), (r'unknown chars $\to$ pinyin', 'SelPinyin'),
+       (r'LoRA, \texttt{<unk>} kept', 'LoraUnk'), (r'LoRA, unk.\ $\to$ radicals', 'LoraSelRad'), (r'LoRA, unk.\ $\to$ pinyin', 'LoraSelPinyin'),
+       (r'LoRA, unk.\ $\to$ radicals + comp.\ emb.', 'LoraCompEmb'), (r'new embeddings only', 'Emb'), (r'LoRA + new emb.', 'LoraEmb')]
 t1 = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{8pt}', r'\begin{tabular}{lrrrr}', r'\toprule',
       '& ' + ' & '.join(n for _, n in T1M) + r' \\']
 blocks = [(r'\textit{Names containing an unknown character translated correctly}', lambda M, C: f'NR{M}{C}', T1R, False, True),
-          (r'\textit{$\Delta$COMET on affected held-out sentences, vs.\ untouched}', lambda M, C: f'V{M}Held{C}', T1R[1:], True, False),
+          (r'\textit{$\Delta$COMET on affected held-out sentences, vs.\ untouched}', lambda M, C: f'V{M}Held{C}', [r for r in T1R[1:] if r[1] != 'SelPinyin'], True, False),
           (r'\textit{$\Delta$MetricX-24 error reduction on the same sentences, vs.\ untouched (positive = fewer errors)}',
-           lambda M, C: f'W{M}{C}', T1R[1:], True, False)]
+           lambda M, C: f'W{M}{C}', [r for r in T1R[1:] if r[1] != 'SelPinyin'], True, False)]
 for title, nm, rows, sig, bold in blocks:  # bold only where the block is a ranking (name recovery)
     t1 += [r'\midrule', r'\multicolumn{5}{l}{' + title + r'} \\']
     bests = {M: best_set([nm(M, C) for _, C in rows]) if bold else set() for M, _ in T1M}
     for lab, C in rows:
         t1.append(lab + ' & ' + ' & '.join(cell(nm(M, C), nm(M, C) in bests[M], sig) for M, _ in T1M) + r' \\')
-t1 += [r'\midrule', 'Affected sentences & ' + ' & '.join(f'\\V{M}HeldN' for M, _ in T1M) + r' \\', r'\bottomrule', r'\end{tabular}',
-       r'\caption{The coverage fix on held-out WMT20/21 + FLORES+ sentences that contain a character the model maps to \texttt{<unk>}. '
+t1 += [r'\bottomrule', r'\end{tabular}',
+       r'\caption{The coverage fix on held-out WMT20/21 + FLORES+ sentences that contain a character the model maps to \texttt{<unk>} ('
+       + ', '.join(f'\\V{M}HeldN' for M, _ in T1M) + r' sentences, in column order). '
        r'Unknown chars $\to$ radicals: each \texttt{<unk>}-mapped character is replaced by its components, at inference only \citep{saunders-etal-2020-inference} or also in LoRA training on the mined data. '
        r'Name recovery counts reference words that romanize the unknown character and are reproduced exactly (\NRNllbBigTargets{} targets for NLLB). '
        r'MetricX-24 is an error score (lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model. Differences are computed before rounding. '
@@ -606,15 +638,15 @@ for rep, nm in [('morphemes', 'Morphemes'), ('sentencepiece', 'SentencePiece'), 
     zrows.append(nm + ' & ' + ' & '.join(f'\\ZJ{SIZE[n]}{REP[rep]}\\ZJ{SIZE[n]}{REP[rep]}Sig' for n in sorted(zj.train_size.unique())) + r' \\')
 zrows += [r'\bottomrule', r'\end{tabular}', r'\caption{Zh$\to$Ja, NLLB-600M on FLORES+ (mean of \NSeeds{} seeds; $^{*}$ Holm $p<\AlphaLevel$). The opus-mt Zh$\to$Ja checkpoint was excluded: its released tokenizer lacks the source vocabulary and maps a large share of Chinese input to \texttt{<unk>}.}', r'\label{tab:zhja}', r'\end{table}']
 APP.append('\n'.join(zrows))
-prow = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{llrrrrrrrrrr}', r'\toprule',
-        r'& & \multicolumn{5}{c}{all characters} & \multicolumn{3}{c}{known characters} & \multicolumn{2}{c}{transfer (known)} \\',
-        r'\cmidrule(lr){3-7}\cmidrule(lr){8-10}\cmidrule(lr){11-12}',
-        r'Enc. & Set & $n$ & \texttt{[UNK]} & acc & maj & shuf. & acc & maj & shuf. & acc & shuf. \\', r'\midrule']
+prow = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{llrrrrrrrrrrr}', r'\toprule',
+        r'& & \multicolumn{5}{c}{all characters} & \multicolumn{3}{c}{known characters} & \multicolumn{3}{c}{transfer (known)} \\',
+        r'\cmidrule(lr){3-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}',
+        r'Enc. & Set & $n$ & \texttt{[UNK]} & acc & maj & shuf. & acc & maj & shuf. & acc & maj & shuf. \\', r'\midrule']
 for _, r in cs.iterrows():
     k = f'\\CS{MODEL[r.model]}{PART[r.partition]}'
-    tr = f'{k}TrAcc & {k}TrScr' if r.partition != 'Chinese' else '-- & --'
+    tr = f'{k}TrAcc & {k}TrMaj & {k}TrScr' if r.partition != 'Chinese' else '-- & -- & --'
     prow.append(f'{r.model} & {r.partition} & {k}N & {k}Unk & {k}Acc & {k}Maj & {k}Scr & {k}KnownAcc & {k}KnownMaj & {k}KnownScr & {tr} \\\\')
-prow += [r'\bottomrule', r'\end{tabular}', r'\caption{Kangxi radical probes (logistic regression, 5-fold CV) on mBERT and XLM-R-large, with majority and shuffled-label baselines. Transfer: probe trained on the Chinese set, tested on disjoint known characters of each set.}', r'\label{tab:probefull}', r'\end{table*}']
+prow += [r'\bottomrule', r'\end{tabular}', r'\caption{Kangxi radical probes (logistic regression, 5-fold CV) on mBERT and XLM-R-large, with majority and shuffled-label baselines. Transfer: probe trained on the Chinese set, tested on known characters of each set. -all: all Japanese/Korean characters in the frequency list; -excl: only those not in the Chinese set (disjoint). \texttt{[UNK]}: share of characters the encoder maps to \texttt{[UNK]}.}', r'\label{tab:probefull}', r'\end{table*}']
 APP.append('\n'.join(prow))
 order = [f'in{i}' for i in range(1, 13)] + ['final']
 pm = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{lrrrr}', r'\toprule',

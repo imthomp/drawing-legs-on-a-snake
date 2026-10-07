@@ -9,8 +9,11 @@
 \multicolumn{5}{l}{\textit{Names containing an unknown character translated correctly}} \\
 untouched model & \NRNllbBigUnk & \NRNllbUnk & \NROpusUnk & \NRMtmUnk \\
 unknown chars $\to$ radicals & \NRNllbBigSelRad & \NRNllbSelRad & \NROpusSelRad & \NRMtmSelRad \\
+unknown chars $\to$ pinyin & \NRNllbBigSelPinyin & \NRNllbSelPinyin & \NROpusSelPinyin & \NRMtmSelPinyin \\
 LoRA, \texttt{<unk>} kept & \NRNllbBigLoraUnk & \NRNllbLoraUnk & \NROpusLoraUnk & \NRMtmLoraUnk \\
 LoRA, unk.\ $\to$ radicals & \NRNllbBigLoraSelRad & \NRNllbLoraSelRad & \NROpusLoraSelRad & \NRMtmLoraSelRad \\
+LoRA, unk.\ $\to$ pinyin & \NRNllbBigLoraSelPinyin & \NRNllbLoraSelPinyin & \NROpusLoraSelPinyin & \NRMtmLoraSelPinyin \\
+LoRA, unk.\ $\to$ radicals + comp.\ emb. & \NRNllbBigLoraCompEmb & \NRNllbLoraCompEmb & \NROpusLoraCompEmb & \NRMtmLoraCompEmb \\
 new embeddings only & \NRNllbBigEmb & \NRNllbEmb & \textbf{\NROpusEmb} & \NRMtmEmb \\
 LoRA + new emb. & \textbf{\NRNllbBigLoraEmb} & \textbf{\NRNllbLoraEmb} & \textbf{\NROpusLoraEmb} & \textbf{\NRMtmLoraEmb} \\
 \midrule
@@ -18,6 +21,8 @@ LoRA + new emb. & \textbf{\NRNllbBigLoraEmb} & \textbf{\NRNllbLoraEmb} & \textbf
 unknown chars $\to$ radicals & \VNllbBigHeldSelRad\VNllbBigHeldSelRadSig & \VNllbHeldSelRad\VNllbHeldSelRadSig & \VOpusHeldSelRad\VOpusHeldSelRadSig & \VMtmHeldSelRad\VMtmHeldSelRadSig \\
 LoRA, \texttt{<unk>} kept & \VNllbBigHeldLoraUnk\VNllbBigHeldLoraUnkSig & \VNllbHeldLoraUnk\VNllbHeldLoraUnkSig & \VOpusHeldLoraUnk\VOpusHeldLoraUnkSig & \VMtmHeldLoraUnk\VMtmHeldLoraUnkSig \\
 LoRA, unk.\ $\to$ radicals & \VNllbBigHeldLoraSelRad\VNllbBigHeldLoraSelRadSig & \VNllbHeldLoraSelRad\VNllbHeldLoraSelRadSig & \VOpusHeldLoraSelRad\VOpusHeldLoraSelRadSig & \VMtmHeldLoraSelRad\VMtmHeldLoraSelRadSig \\
+LoRA, unk.\ $\to$ pinyin & \VNllbBigHeldLoraSelPinyin\VNllbBigHeldLoraSelPinyinSig & \VNllbHeldLoraSelPinyin\VNllbHeldLoraSelPinyinSig & \VOpusHeldLoraSelPinyin\VOpusHeldLoraSelPinyinSig & \VMtmHeldLoraSelPinyin\VMtmHeldLoraSelPinyinSig \\
+LoRA, unk.\ $\to$ radicals + comp.\ emb. & \VNllbBigHeldLoraCompEmb\VNllbBigHeldLoraCompEmbSig & \VNllbHeldLoraCompEmb\VNllbHeldLoraCompEmbSig & \VOpusHeldLoraCompEmb\VOpusHeldLoraCompEmbSig & \VMtmHeldLoraCompEmb\VMtmHeldLoraCompEmbSig \\
 new embeddings only & \VNllbBigHeldEmb\VNllbBigHeldEmbSig & \VNllbHeldEmb\VNllbHeldEmbSig & \VOpusHeldEmb\VOpusHeldEmbSig & \VMtmHeldEmb\VMtmHeldEmbSig \\
 LoRA + new emb. & \VNllbBigHeldLoraEmb\VNllbBigHeldLoraEmbSig & \VNllbHeldLoraEmb\VNllbHeldLoraEmbSig & \VOpusHeldLoraEmb\VOpusHeldLoraEmbSig & \VMtmHeldLoraEmb\VMtmHeldLoraEmbSig \\
 \midrule
@@ -25,12 +30,12 @@ LoRA + new emb. & \VNllbBigHeldLoraEmb\VNllbBigHeldLoraEmbSig & \VNllbHeldLoraEm
 unknown chars $\to$ radicals & \WNllbBigSelRad\WNllbBigSelRadSig & \WNllbSelRad\WNllbSelRadSig & \WOpusSelRad\WOpusSelRadSig & \WMtmSelRad\WMtmSelRadSig \\
 LoRA, \texttt{<unk>} kept & \WNllbBigLoraUnk\WNllbBigLoraUnkSig & \WNllbLoraUnk\WNllbLoraUnkSig & \WOpusLoraUnk\WOpusLoraUnkSig & \WMtmLoraUnk\WMtmLoraUnkSig \\
 LoRA, unk.\ $\to$ radicals & \WNllbBigLoraSelRad\WNllbBigLoraSelRadSig & \WNllbLoraSelRad\WNllbLoraSelRadSig & \WOpusLoraSelRad\WOpusLoraSelRadSig & \WMtmLoraSelRad\WMtmLoraSelRadSig \\
+LoRA, unk.\ $\to$ pinyin & \WNllbBigLoraSelPinyin\WNllbBigLoraSelPinyinSig & \WNllbLoraSelPinyin\WNllbLoraSelPinyinSig & \WOpusLoraSelPinyin\WOpusLoraSelPinyinSig & \WMtmLoraSelPinyin\WMtmLoraSelPinyinSig \\
+LoRA, unk.\ $\to$ radicals + comp.\ emb. & \WNllbBigLoraCompEmb\WNllbBigLoraCompEmbSig & \WNllbLoraCompEmb\WNllbLoraCompEmbSig & \WOpusLoraCompEmb\WOpusLoraCompEmbSig & \WMtmLoraCompEmb\WMtmLoraCompEmbSig \\
 new embeddings only & \WNllbBigEmb\WNllbBigEmbSig & \WNllbEmb\WNllbEmbSig & \WOpusEmb\WOpusEmbSig & \WMtmEmb\WMtmEmbSig \\
 LoRA + new emb. & \WNllbBigLoraEmb\WNllbBigLoraEmbSig & \WNllbLoraEmb\WNllbLoraEmbSig & \WOpusLoraEmb\WOpusLoraEmbSig & \WMtmLoraEmb\WMtmLoraEmbSig \\
-\midrule
-Affected sentences & \VNllbBigHeldN & \VNllbHeldN & \VOpusHeldN & \VMtmHeldN \\
 \bottomrule
 \end{tabular}
-\caption{The coverage fix on held-out WMT20/21 + FLORES+ sentences that contain a character the model maps to \texttt{<unk>}. Unknown chars $\to$ radicals: each \texttt{<unk>}-mapped character is replaced by its components, at inference only \citep{saunders-etal-2020-inference} or also in LoRA training on the mined data. Name recovery counts reference words that romanize the unknown character and are reproduced exactly (\NRNllbBigTargets{} targets for NLLB). MetricX-24 is an error score (lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model. Differences are computed before rounding. $^{*}$paired bootstrap, Holm-corrected within each metric, $p<\AlphaLevel$.}
+\caption{The coverage fix on held-out WMT20/21 + FLORES+ sentences that contain a character the model maps to \texttt{<unk>} (\VNllbBigHeldN, \VNllbHeldN, \VOpusHeldN, \VMtmHeldN sentences, in column order). Unknown chars $\to$ radicals: each \texttt{<unk>}-mapped character is replaced by its components, at inference only \citep{saunders-etal-2020-inference} or also in LoRA training on the mined data. Name recovery counts reference words that romanize the unknown character and are reproduced exactly (\NRNllbBigTargets{} targets for NLLB). MetricX-24 is an error score (lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model. Differences are computed before rounding. $^{*}$paired bootstrap, Holm-corrected within each metric, $p<\AlphaLevel$.}
 \label{tab:unk}
 \end{table*}

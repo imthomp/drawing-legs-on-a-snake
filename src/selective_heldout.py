@@ -22,6 +22,23 @@ ENC = LinguisticEncoder(ids_path=str(DATA / 'ids.txt'), wubi_path=str(DATA / 'wu
                         cangjie_path=str(DATA / 'cangjie.txt'))
 
 
+def to_pinyin(s, oov):
+    """Replace each char in oov by its toneless pinyin syllable (pypinyin default reading), space-separated."""
+    from pypinyin import Style, pinyin
+    return ''.join((' ' + pinyin(c, style=Style.NORMAL)[0][0] + ' ') if c in oov else c for c in s)
+
+
+def unknown_components(oov, isunk):
+    """Depth-1 components of oov chars that are themselves unknown to the model (what selective decomposition
+    feeds the model as <unk>); chars without a decomposition are excluded (they stay <unk>)."""
+    out = set()
+    for c in oov:
+        u = ENC.to_radicals(c).split() or [c]
+        if u != [c]:
+            out |= {x for x in u if isunk(x)}
+    return sorted(out)
+
+
 def decompose(s, oov, known_only=False):
     """Replace each char in oov by its depth-1 components. known_only: drop components that are themselves in oov
     (a char with no known component stays as is, i.e. <unk>)."""
@@ -38,6 +55,7 @@ def main():
     ap.add_argument('--model', required=True)
     ap.add_argument('--bf16', action='store_true')
     ap.add_argument('--known_only', action='store_true')
+    ap.add_argument('--pinyin', action='store_true', help='substitute pinyin instead of components')
     a = ap.parse_args()
     cfg = U.MODELS[a.model]
     from comet import download_model, load_from_checkpoint
@@ -48,14 +66,14 @@ def main():
     h = h[[bool(oov & set(s)) for s in h['zh']]].reset_index(drop=True)
     model = AutoModelForSeq2SeqLM.from_pretrained(cfg['id']).cuda().eval()
     srcs, refs = h['zh'].tolist(), h['en'].tolist()
-    dec = [decompose(s, oov, a.known_only) for s in srcs]
+    dec = [to_pinyin(s, oov) if a.pinyin else decompose(s, oov, a.known_only) for s in srcs]
     with torch.autocast('cuda', dtype=torch.bfloat16, enabled=a.bf16):
         preds = U.translate(model, tok, dec, cfg['bos'])
     sc = comet.predict([{'src': s, 'mt': p, 'ref': r} for s, p, r in zip(srcs, preds, refs)],
                        batch_size=64, gpus=1, progress_bar=False).scores
     out = ROOT / 'results' / 'unk_v3' / a.model
     json.dump({'predictions': preds, 'comet_scores': list(map(float, sc)), 'decomposed_sources': dec},
-              open(out / f"selrad{'known' if a.known_only else ''}_heldout_affected_step0.json", 'w'), ensure_ascii=False)
+              open(out / ('selpinyin' if a.pinyin else f"selrad{'known' if a.known_only else ''}") + '_heldout_affected_step0.json', 'w'), ensure_ascii=False)
     print(a.model, len(srcs), 'COMET', np.mean(sc), '| ex:', dec[0][:80], '->', preds[0][:80])
 
 

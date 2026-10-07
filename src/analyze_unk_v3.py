@@ -15,7 +15,9 @@ R = Path(__file__).resolve().parent.parent / 'results' / 'unk_v3'
 CONTRASTS = [('lora_unk', 'unk'), ('mean_cjk', 'unk'), ('lora_mean_cjk', 'unk'), ('lora_comp_nbrs', 'unk'),
              ('lora_mean_cjk', 'lora_unk'), ('mean_cjk', 'lora_unk'), ('lora_comp_nbrs', 'lora_mean_cjk'),
              ('selrad', 'unk'), ('mean_cjk', 'selrad'), ('selradknown', 'unk'), ('lora_selrad', 'unk'),
-             ('lora_mean_cjk', 'lora_selrad'), ('lora_selrad', 'lora_unk')]  # Saunders-style inference-only decomposition (selective_heldout.py)
+             ('lora_mean_cjk', 'lora_selrad'), ('lora_selrad', 'lora_unk'),
+             ('selpinyin', 'unk'), ('lora_selpinyin', 'unk'), ('lora_mean_cjk', 'lora_selpinyin'), ('mean_cjk', 'selpinyin'),
+             ('lora_compemb', 'unk'), ('lora_mean_cjk', 'lora_compemb'), ('qwen', 'unk'), ('lora_mean_cjk', 'qwen')]  # Saunders-style inference-only decomposition (selective_heldout.py)
 
 
 def final(model, cond, ev):

@@ -1,0 +1,1497 @@
+
+===== PAGE 1 =====
+Drawing Legs on a Snake: Pretrained Chinese MT Needs
+Character Coverage, Not Character Decomposition
+Anonymous ACL submission
+Abstract
+001
+Pretrained MT models have a blind spot in
+002
+Chinese. NLLB-200 has embeddings for only
+003
+3,719 CJK characters and maps the rest to
+004
+the unknown-word token <unk>, which af-
+005
+fects 32% of sentences in recent WMT and
+006
+FLORES+ test sets.
+Adding trained embed-
+007
+dings for the missing characters closes much
+008
+of this gap. With the model frozen, the share
+009
+of correctly translated names containing such
+010
+characters rises from 16% to 47% on held-out
+011
+data (NLLB-3.3B), while fine-tuning on the
+012
+same data without new embeddings leaves it
+013
+at 16%. The gain holds for all four MT mod-
+014
+els we test. Sub-character decomposition, the
+015
+field’s recurring answer to character-level prob-
+016
+lems, is no substitute. Initializing the new em-
+017
+beddings from radical structure does not help.
+018
+Decomposing only the missing characters low-
+019
+ers COMET at inference and is no better than
+020
+LoRA alone after fine-tuning. Replacing all
+021
+characters with radicals or input codes costs
+022
+0.33–0.52 COMET, hurts NLLB-3.3B and an
+023
+LLM zero-shot, and is not reliably better than
+024
+random token indices. Radical identity is de-
+025
+codable from MT encoders, but erasing it hurts
+026
+about as much as erasing a matched control
+027
+subspace.
+028
+1
+Introduction
+029
+A multilingual MT model can only translate a char-
+030
+acter it can represent. NLLB-200 (NLLB Team
+031
+et al., 2022) has a token for 3,719 of the 27,584
+032
+CJK characters. The rest, including characters in
+033
+ordinary place and person names, are mapped to
+034
+<unk>, the placeholder for input outside the vo-
+035
+cabulary, and lose all information. Chinese MT
+036
+research has long tried to help models with rare or
+037
+unseen characters through sub-character decompo-
+038
+sition, replacing characters with radicals, strokes,
+039
+or input-method codes. The motivation is visible
+040
+structure, such as the water radical 氵shared by 河
+041
+“river”, 湖“lake”, and 海“sea” (Sun et al., 2014;
+042
+Zhang and Komachi, 2018; Zhang et al., 2019; Han
+043
+et al., 2021).
+That work mostly trained models
+044
+from scratch. We ask what fixes the problem for
+045
+the pretrained models used today.
+046
+Chinese has an idiom for what we find: 画蛇添
+047
+足(huà shé tiān zú), “drawing legs on a snake.” In
+048
+the fable, the first man to finish drawing a snake
+049
+adds legs and loses the prize, because snakes have
+050
+no legs. The extra work spoiled a finished draw-
+051
+ing. For a pretrained model, decomposition is the
+052
+legs. The model already has a working representa-
+053
+tion for each character it knows, and radical iden-
+054
+tity is partly decodable from it. Replacing that rep-
+055
+resentation adds nothing the model lacks. What is
+056
+genuinely missing is the characters it cannot repre-
+057
+sent at all.
+058
+We make three contributions. (1) A simple cov-
+059
+erage fix. Trained embeddings for <unk>-mapped
+060
+characters recover names that fine-tuning alone
+061
+does not, in four pretrained MT models (§4). (2) A
+062
+negative result for decomposition in pretrained
+063
+models. Initializing the fix from radical structure
+064
+does not help, decomposing only the missing char-
+065
+acters lowers quality, and replacing all characters
+066
+costs much more without being reliably better than
+067
+a random-index control (§5). (3) An explanation.
+068
+Radical structure is already decodable from MT en-
+069
+coders, and erasure with a shuffled-label control
+070
+gives no evidence that translation depends on it
+071
+(§6). We make no claim about models trained from
+072
+scratch.1
+073
+2
+Related Work
+074
+Sub-character inputs for Chinese MT include radi-
+075
+cals and components (Zhang and Komachi, 2018;
+076
+Han et al., 2021, 2025) and input-method codes
+077
+(Zhang et al., 2019), mostly in models trained from
+078
+1We release code, the mined training pairs, the trained em-
+beddings, all system outputs, and the human judgments at
+[PENDING: anonymized repository URL].
+1
+
+===== PAGE 2 =====
+scratch, and Si et al. (2023) build sub-character tok-
+079
+enization into pretraining. Closest to us, Saunders
+080
+et al. (2020) decompose only unseen characters at
+081
+inference time. With pretrained models, we find
+082
+that this lowers quality (§5).
+Vocabulary exten-
+083
+sion for pretrained models usually initializes new
+084
+embeddings from existing ones (Minixhofer et al.,
+085
+2022; Dobler and de Melo, 2023; Goddard and Fer-
+086
+nandes Neto, 2025; Minixhofer et al., 2024), and
+087
+we test whether character structure helps that ini-
+088
+tialization.
+Probe results need control baselines
+089
+(Hewitt and Liang, 2019), and, as we show, con-
+090
+cept erasure (Ravfogel et al., 2020; Elazar et al.,
+091
+2021) needs control subspaces.
+092
+3
+Setup
+093
+Models.
+opus-mt-zh-en (Tiedemann and Thot-
+094
+tingal, 2020),
+NLLB-600M and NLLB-3.3B
+095
+(NLLB Team et al., 2022), M2M-100 1.2B, and
+096
+Qwen2.5-7B-Instruct (Qwen Team, 2024), which
+097
+we prompt zero-shot. Fine-tuning uses LoRA (Hu
+098
+et al., 2022) (rank 16, query and value projections)
+099
+with 5 seeds.
+100
+Data.
+For the coverage experiments we pool
+101
+WMT20, WMT21, and FLORES+ dev/devtest
+102
+(Goyal et al., 2022), which gives 5,955 sentences
+103
+after removing the 2 found in WMT19 training
+104
+data. We evaluate on the sentences that contain a
+105
+character the model cannot represent. The decom-
+106
+position grid fine-tunes on 50, 250, 1,000 WMT19
+107
+Zh→En pairs and tests on 500 sentences of new-
+108
+stest2018, none of which occurs in WMT19 train-
+109
+ing data.
+110
+Metrics.
+COMET-22 (Rei et al., 2022) is our
+111
+main metric.
+For the coverage experiments we
+112
+add MetricX-24 (Juraska et al., 2024), the strongest
+113
+metric for Zh→En in Thompson (2026). Corpus
+114
+BLEU serves only as a check (Freitag et al., 2022).
+115
+We test differences with paired bootstrap tests over
+116
+sentences, Holm-corrected within each family of
+117
+comparisons (Appendix Table 10).
+118
+4
+Coverage Is the Bottleneck
+119
+The gap.
+NLLB-200 (all sizes) has a dedicated
+120
+token for only 3,719 of 27,584 CJK characters.
+121
+M2M-100 has 4,944 and opus-mt 6,504. The rest
+122
+become <unk>. This affects ordinary text. For
+123
+NLLB, 1,914 sentences (32%) of our held-out pool
+124
+contain such a character, although within those sen-
+125
+tences such characters make up only 3.2% of all
+126
+characters. LLM tokenizers do not have this gap.
+127
+None of the five we checked maps any CJK charac-
+128
+ter to <unk>, because they fall back to bytes.
+129
+The fix.
+We add one embedding row per un-
+130
+known character and route each <unk> span to
+131
+the new rows. Other tokens are untouched, and
+132
+the new ids are masked from the output. The new
+133
+rows are trained on WMT19 pairs mined to contain
+134
+these characters (at most 50 per character, 163,651
+135
+pairs for NLLB, evaluation sentences excluded),
+136
+with the model either frozen or trained jointly with
+137
+LoRA. The control is LoRA on the same mined
+138
+data with <unk> kept.
+139
+Results.
+Table 1 shows the results.
+Without
+140
+new embeddings, fine-tuning on the mined data
+141
+barely changes how names with unknown char-
+142
+acters are translated (NLLB-3.3B: 16% →16%).
+143
+With trained embeddings, recovery rises to 53%
+144
+(p < 0.001), and COMET on affected sentences
+145
+improves significantly over LoRA alone in both
+146
+NLLB models (+0.009, p < 0.001, and +0.016,
+147
+p < 0.001). These COMET gains are small be-
+148
+cause the repaired characters are a small share of
+149
+each sentence, and a sentence-level metric dilutes
+150
+an error on a single name. Name recovery isolates
+151
+those errors. MetricX-24 agrees: LoRA with new
+152
+embeddings beats LoRA alone in all four models
+153
+(NLLB-3.3B +0.38, p < 0.001, and M2M +0.45,
+154
+p = 0.002), even on M2M, where the correspond-
+155
+ing COMET gain (+0.004) is not significant after
+156
+correction. On opus-mt, which covers more char-
+157
+acters, the name-recovery gain is just as clear (4%
+158
+→35%), although COMET changes little. Where
+159
+the two systems disagree on a name target, 279 tar-
+160
+gets are recovered only with the new embeddings
+161
+and 7 only without (examples in Appendix Table 3).
+162
+Errors are often wrong but plausible names. For
+163
+赣南(southern Jiangxi, where 赣is unknown to
+164
+NLLB), the unmodified NLLB-3.3B writes “Yun-
+165
+nan”, a different province, while with trained em-
+166
+beddings it writes “Gannan” or “southern Jiangxi”.
+167
+Human evaluation.
+[PENDING: rank evalua-
+168
+tion (lab protocol): ≥4 native English speakers,
+169
+200 held-out items, reference-based; 1 native
+170
+Chinese speaker, 50-item source-aware subset;
+171
+Fleiss’ κ, Krippendorff’s α.]
+172
+5
+Decomposition Is Not the Fix
+173
+If radical structure helps a model with characters
+174
+it handles poorly, it should help in at least one of
+175
+2
+
+===== PAGE 3 =====
+NLLB-3.3B
+NLLB-600M
+opus-mt
+M2M-1.2B
+Names containing an unknown character translated correctly
+untouched model
+16%
+12%
+4%
+15%
+unknown chars →radicals
+10%
+8%
+5%
+10%
+LoRA, <unk> kept
+16%
+11%
+2%
+13%
+LoRA, unk. →radicals
+18%
+10%
+7%
+[PENDING: m2m100-1.2B]
+new embeddings only
+47%
+45%
+35%
+33%
+LoRA + new emb.
+53%
+48%
+35%
+38%
+∆COMET on affected held-out sentences, vs. untouched
+unknown chars →radicals
+−0.032∗
+−0.033∗
+−0.049∗
+−0.018∗
+LoRA, <unk> kept
+0.000
++0.006
+−0.006
++0.002
+LoRA, unk. →radicals
++0.003
++0.008∗
+−0.022∗
+[PENDING: m2m100-1.2B]
+new embeddings only
++0.008∗
++0.016∗
++0.003
++0.012∗
+LoRA + new emb.
++0.009∗
++0.022∗
++0.001
++0.007
+∆MetricX-24 error reduction on the same sentences, vs. untouched (positive = fewer errors)
+unknown chars →radicals
+−1.23∗
+−1.54∗
+−1.92∗
+−0.75∗
+LoRA, <unk> kept
+−0.07
++0.11
+−0.34
++0.12
+LoRA, unk. →radicals
+−0.04
++0.09
+−0.65∗
+[PENDING: m2m100-1.2B]
+new embeddings only
++0.38∗
++0.63∗
++0.37∗
++0.27∗
+LoRA + new emb.
++0.31∗
++0.80∗
++0.05
++0.57∗
+Affected sentences
+1,914
+1,914
+226
+459
+Table 1: The coverage fix on held-out WMT20/21 + FLORES+ sentences that contain a character the model maps
+to <unk>. Unknown chars →radicals: each <unk>-mapped character is replaced by its components, at inference
+only (Saunders et al., 2020) or also in LoRA training on the mined data. Name recovery counts reference words that
+romanize the unknown character and are reproduced exactly (753 targets for NLLB). MetricX-24 is an error score
+(lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model.
+Differences are computed before rounding. ∗paired bootstrap, Holm-corrected within each metric, p < 0.05.
+three places. It helps significantly in none.
+176
+As initialization for the fix.
+Initializing the new
+177
+embeddings from known characters that share a
+178
+component (an IDF-weighted mean), rather than
+179
+from the mean of all characters, changes name re-
+180
+covery by −2.0 pt (p = 0.194) for NLLB-3.3B and
+181
++0.4 pt (p = 0.773) for NLLB-600M. It changes
+182
+COMET by −0.001 (p = 0.472) and +0.002 (p =
+183
+0.047). These p-values are uncorrected, and none
+184
+is significant after correction. What matters is that
+185
+the character has a slot to learn into, not where the
+186
+slot starts.
+187
+For unknown characters only.
+The most di-
+188
+rect alternative to new embeddings is to decom-
+189
+pose only the characters a model cannot represent.
+190
+Saunders et al. (2020) did this at inference time in a
+191
+model trained on sub-character units. A pretrained
+192
+model has never seen such inputs, so we test de-
+193
+composition both at inference only and after LoRA
+194
+fine-tuning on decomposed inputs (Table 1). At
+195
+inference it is worse than leaving <unk> in place
+196
+in all four models. COMET drops (NLLB-3.3B
+197
+−0.032, NLLB-600M −0.033, opus-mt −0.049,
+198
+M2M −0.018), and name recovery does not rise
+199
+(NLLB-3.3B 16% →10%, p < 0.001, and NLLB-
+200
+600M 12% →8%, p = 0.097). Part of the reason
+201
+is that decomposition trades one unknown for oth-
+202
+ers. For NLLB, 1,792 of the 3,453 components it
+203
+uses are themselves <unk>, and 63% of unknown-
+204
+character occurrences in the held-out pool con-
+205
+tain at least one unknown component. Keeping
+206
+only the known components does not help either
+207
+(COMET −0.026 and −0.023 for the two NLLB
+208
+models). Neither does fine-tuning. After LoRA
+209
+on the same mined data the new embeddings use,
+210
+decomposed inputs are no better than LoRA alone
+211
+(MetricX +0.04 for NLLB-3.3B, −0.02 for NLLB-
+212
+600M, −0.32 for opus-mt). They recover 18% and
+213
+10% of names on the two NLLB models, against
+214
+53% and 48% with new embeddings (p < 0.001
+215
+and p < 0.001). On opus-mt they recover 7% of
+216
+names, against 2% for LoRA alone (p = 0.013 un-
+217
+corrected, p = 0.630 after correction) and 35%
+218
+with new embeddings. In the newstest grid, decom-
+219
+posing unknown characters during fine-tuning low-
+220
+ers COMET in all 4 NLLB-600M settings (0.005–
+221
+0.009, 4 significant) and by at most 0.001 on opus-
+222
+mt (2 of 4 significant, Appendix Table 4).
+223
+As the input representation.
+Replacing all char-
+224
+acters is what most prior work proposed, for mod-
+225
+els trained from scratch. For pretrained models,
+226
+3
+
+===== PAGE 4 =====
+opus-mt
+NLLB
+NLLB Qwen2.5
+600M
+3.3B
+7B
+LoRA
+zero-shot
+Raw (COMET)
+0.777
+0.775
+0.810
+0.826
+Morphemes
+−0.003 −0.009∗−0.009∗−0.006∗
+SentPiece
+−0.026∗−0.020∗−0.017∗−0.015∗
+Radicals
+−0.359∗−0.360∗−0.515∗−0.398∗
+Cangjie
+−0.369∗−0.368∗−0.474∗−0.529∗
+Wubi
+−0.368∗−0.363∗−0.464∗−0.455∗
+Pinyin
+−0.368∗−0.358∗−0.462∗−0.187∗
+Byte
+−0.377∗−0.357∗−0.535∗−0.366∗
+Random index
+−0.361∗−0.335∗−0.486∗−0.565∗
+Selective rad.
+−0.001 −0.005∗−0.004∗
+–
+Table 2: ∆COMET vs. raw characters on held-out new-
+stest. LoRA columns: 1,000 training pairs, mean of 5
+seeds. Byte and random index carry no linguistic infor-
+mation. Selective radicals decompose only characters
+the model maps to <unk> (Qwen has none).
+∗Holm
+p < 0.05, over the grid for LoRA columns and within
+model for zero-shot. All sizes: Appendix Table 4.
+raw characters beat every alternative in 72 of 72
+227
+grid comparisons (2 models, 9 representations, 4
+228
+training sizes including zero-shot), 69 of them sig-
+229
+nificant after Holm correction. They also win ev-
+230
+ery zero-shot comparison, 9 of 9 on NLLB-3.3B
+231
+and 8 of 8 on Qwen2.5-7B (Table 2). Character-
+232
+replacing encodings cost 0.33–0.52 COMET af-
+233
+ter fine-tuning and 0.46–0.54 on NLLB-3.3B. On
+234
+Qwen they cost 0.37–0.56, except pinyin (−0.187),
+235
+which the LLM has presumably seen in pretrain-
+236
+ing. Some loss is expected whenever a pretrained
+237
+model’s input changes, so the question is whether
+238
+linguistic structure reduces that loss. Radicals do
+239
+not reliably do so. They are worse than both byte
+240
+and random index, which carry no linguistic in-
+241
+formation, in 4 of 6 fine-tuned cells, and better
+242
+than both in only 1. Segmentations cost less (mor-
+243
+phemes 0.003–0.015, SentencePiece 0.020–0.049)
+244
+but never help. Corpus BLEU ranks systems the
+245
+same way, a Zh→Ja replication with NLLB agrees,
+246
+and LLM judges with randomized presentation or-
+247
+der prefer raw characters over SentencePiece for
+248
+both models (Appendix A).2
+249
+6
+Structure Is Already There
+250
+Why does supplying structure not help? One rea-
+251
+son is that the model already has some of it. A
+252
+2Inputs are truncated at 128 source tokens, which cuts
+many byte and radical inputs. Re-running zero-shot with 512
+tokens changes each representation’s ∆COMET by −0.030
+to +0.001, so truncation does not favor raw characters.
+linear probe on frozen encoder states recovers the
+253
+Kangxi radical of held-out characters, the dictio-
+254
+nary radical under which each character is tradi-
+255
+tionally indexed. Accuracy is 14.7%–18.5% for
+256
+opus-mt and 16.8%–19.7% for NLLB-600M, or
+257
+2.6–3.5 times the 5.6% majority baseline (bino-
+258
+mial test, all p < 0.001, Appendix Table 8). A
+259
+probe trained on Chinese characters also trans-
+260
+fers to disjoint Japanese and Korean characters
+261
+in mBERT and XLM-R (18.0%–20.8% accuracy,
+262
+4.2–5.5 times majority, all p < 0.001, Table 7).
+263
+The signal is modest, so we claim only that radical
+264
+identity is decodable, not that it is fully encoded.
+265
+Does translation rely on it? Projecting out the
+266
+probe subspace (Ravfogel et al., 2020) at any en-
+267
+coder layer hurts COMET more than projecting out
+268
+a random subspace of equal rank. But a subspace
+269
+fit to shuffled radical labels, a control in the spirit
+270
+of control tasks (Hewitt and Liang, 2019), hurts
+271
+about as much. In NLLB the radical subspace is
+272
+significantly more harmful at 4 of 13 positions and
+273
+less harmful at 2. In opus-mt it is more harmful
+274
+at 0 positions and less harmful at 1. Erasing all
+275
+layers at once, the radical subspace is less harmful
+276
+in both models. Fitted directions carry more vari-
+277
+ance than random ones, which explains the damage
+278
+without appeal to radicals. Erasure is therefore in-
+279
+conclusive about a causal role, although without
+280
+the shuffled-label control it would have suggested
+281
+one.
+282
+7
+Conclusion
+283
+For pretrained MT models, sub-character decom-
+284
+position is drawing legs on a snake. Like the ex-
+285
+tra legs in the fable, radicals and input codes add
+286
+something the drawing did not need. Replacing a
+287
+pretrained model’s character representations with
+288
+decomposed tokens spoils translations that were al-
+289
+ready good, and adding radical structure to the fix
+290
+does not improve it. The real gap lies elsewhere,
+291
+in the characters these models cannot represent at
+292
+all, and it closes when those characters get embed-
+293
+dings of their own. Leave the snake as it is, and fill
+294
+in the parts that are genuinely missing.
+295
+Limitations
+296
+We study pretrained models only and do not test
+297
+decomposition when training from scratch, where
+298
+prior work reports gains. The decomposition grid
+299
+fine-tunes with LoRA on at most 1,000 pairs, and
+300
+we cover Zh→En, plus Zh→Ja for NLLB. The cov-
+301
+4
+
+===== PAGE 5 =====
+erage fix applies only to models with closed vocab-
+302
+ularies, and its COMET gains are small. Name re-
+303
+covery is an automatic proxy restricted to roman-
+304
+ized names, and COMET and LLM judges stand
+305
+in for human judgments until the human evaluation
+306
+is complete. Probes are trained on isolated char-
+307
+acters, and single-step nullspace projection leaves
+308
+some radical information decodable. The erasure
+309
+results therefore show the limits of this method
+310
+rather than proving that radical structure is unused.
+311
+References
+312
+Konstantin Dobler and Gerard de Melo. 2023. FOCUS:
+313
+Effective embedding initialization for monolingual
+314
+specialization of multilingual models. In Proceed-
+315
+ings of the 2023 Conference on Empirical Methods
+316
+in Natural Language Processing.
+317
+Yanai Elazar, Shauli Ravfogel, Alon Jacovi, and Yoav
+318
+Goldberg. 2021. Amnesic probing: Behavioral ex-
+319
+planation with amnesic counterfactuals.
+Transac-
+320
+tions of the Association for Computational Linguis-
+321
+tics, 9:160–175.
+322
+Markus Freitag, Ricardo Rei, Nitika Mathur, Chi-
+323
+kiu Lo, Craig Stewart, Eleftherios Avramidis, Tom
+324
+Kocmi, George Foster, Alon Lavie, and André F. T.
+325
+Martins. 2022.
+Results of the WMT22 metrics
+326
+shared task: Stop using BLEU – neural metrics are
+327
+better and more robust. In Proceedings of the Sev-
+328
+enth Conference on Machine Translation (WMT).
+329
+Charles
+Goddard
+and
+Fernando
+Fernandes
+Neto.
+330
+2025.
+Training-free tokenizer transplantation
+331
+via orthogonal matching pursuit.
+arXiv preprint
+332
+arXiv:2506.06607.
+333
+Naman Goyal, Cynthia Gao, Vishrav Chaudhary, Peng-
+334
+Jen Chen, Guillaume Wenzek, Da Ju, Sanjana Kr-
+335
+ishnan, Marc’Aurelio Ranzato, Francisco Guzmán,
+336
+and Angela Fan. 2022. The Flores-101 evaluation
+337
+benchmark for low-resource and multilingual ma-
+338
+chine translation. Transactions of the Association for
+339
+Computational Linguistics, 10:522–538.
+340
+Lifeng Han, Gareth J. F. Jones, and Alan F. Smeaton.
+341
+2025.
+An empirical study on Chinese char-
+342
+acter
+decomposition
+in
+multiword
+expression-
+343
+aware neural machine translation.
+arXiv preprint
+344
+arXiv:2512.15556.
+345
+Lifeng Han, Gareth J. F. Jones, Alan F. Smeaton, and
+346
+Paolo Bolzoni. 2021. Chinese character decomposi-
+347
+tion for neural MT with multi-word expressions. In
+348
+Proceedings of the 23rd Nordic Conference on Com-
+349
+putational Linguistics (NoDaLiDa).
+350
+John Hewitt and Percy Liang. 2019. Designing and in-
+351
+terpreting probes with control tasks. In Proceedings
+352
+of EMNLP-IJCNLP 2019, pages 2733–2743.
+353
+Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan
+354
+Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and
+355
+Weizhu Chen. 2022. LoRA: Low-rank adaptation of
+356
+large language models. In International Conference
+357
+on Learning Representations.
+358
+Juraj Juraska, Daniel Deutsch, Mara Finkelstein, and
+359
+Markus Freitag. 2024.
+MetricX-24: The Google
+360
+submission to the WMT 2024 metrics shared task.
+361
+In Proceedings of the Ninth Conference on Machine
+362
+Translation, pages 492–504, Miami, Florida, USA.
+363
+Association for Computational Linguistics.
+364
+Benjamin Minixhofer, Fabian Paischer, and Navid Rek-
+365
+absaz. 2022.
+WECHSEL: Effective initialization
+366
+of subword embeddings for cross-lingual transfer of
+367
+monolingual language models.
+In Proceedings of
+368
+NAACL-HLT 2022.
+369
+Benjamin Minixhofer, Edoardo M. Ponti, and Ivan
+370
+Vulić. 2024.
+Zero-shot tokenizer transfer.
+In Ad-
+371
+vances in Neural Information Processing Systems.
+372
+NLLB Team, Marta R. Costa-jussà, James Cross, Onur
+373
+Çelebi, Maha Elbayad, Kenneth Heafield, Kevin Hef-
+374
+fernan, Elahe Kalbassi, Janice Lam, Daniel Licht,
+375
+Jean Maillard, Anna Sun, Skyler Wang, Guillaume
+376
+Wenzek, Al Youngblood, Bapi Akula, Loic Barrault,
+377
+Gabriel Mejia Gonzalez, Prangthip Hansanti, and
+378
+20 others. 2022. No language left behind: Scaling
+379
+human-centered machine translation. arXiv preprint
+380
+arXiv:2207.04672.
+381
+Qwen Team. 2024. Qwen2.5 technical report. arXiv
+382
+preprint arXiv:2412.15115.
+383
+Shauli Ravfogel, Yanai Elazar, Hila Gonen, Michael
+384
+Twiton, and Yoav Goldberg. 2020.
+Null it out:
+385
+Guarding protected attributes by iterative nullspace
+386
+projection. In Proceedings of the 58th Annual Meet-
+387
+ing of the Association for Computational Linguistics,
+388
+pages 7237–7256.
+389
+Ricardo Rei, José G. C. de Souza, Duarte Alves,
+390
+Chrysoula Zerva, Ana C Farinha, Taisiya Glushkova,
+391
+Alon Lavie, Luisa Coheur, and André F. T. Martins.
+392
+2022. COMET-22: Unbabel-IST 2022 submission
+393
+for the metrics shared task. In Proceedings of the
+394
+Seventh Conference on Machine Translation (WMT),
+395
+pages 578–585.
+396
+Danielle Saunders, Weston Feely, and Bill Byrne.
+397
+2020. Inference-only sub-character decomposition
+398
+improves translation of unseen logographic charac-
+399
+ters. In Proceedings of the 7th Workshop on Asian
+400
+Translation.
+401
+Chenglei Si, Zhengyan Zhang, Yingfa Chen, Fanchao
+402
+Qi, Xiaozhi Wang, Zhiyuan Liu, Yasheng Wang,
+403
+Qun Liu, and Maosong Sun. 2023. Sub-character to-
+404
+kenization for Chinese pretrained language models.
+405
+Transactions of the Association for Computational
+406
+Linguistics, 11:469–487.
+407
+Yaming Sun, Lei Lin, Duyu Tang, Nan Yang, Zhenzhou
+408
+Ji, and Xiaolong Wang. 2014.
+Radical-enhanced
+409
+5
+
+===== PAGE 6 =====
+Chinese character embedding.
+In Neural Informa-
+410
+tion Processing (ICONIP 2014), Lecture Notes in
+411
+Computer Science 8835, pages 279–286.
+412
+Isaac Thompson. 2026. AmanaMT: Translation direc-
+413
+tion predicts automatic metric reliability.
+In Pro-
+414
+ceedings of the Eleventh Conference on Machine
+415
+Translation (WMT), pages 754–771.
+416
+Jörg Tiedemann and Santhosh Thottingal. 2020. OPUS-
+417
+MT – building open translation services for the world.
+418
+In Proceedings of the 22nd Annual Conference of the
+419
+European Association for Machine Translation.
+420
+Longtu Zhang and Mamoru Komachi. 2018.
+Neural
+421
+machine translation of logographic language using
+422
+sub-character level information. In Proceedings of
+423
+the Third Conference on Machine Translation: Re-
+424
+search Papers.
+425
+Wei Zhang, Feifei Lin, Xiaodong Wang, Zhenshuang
+426
+Liang, and Zhen Huang. 2019.
+Subcharacter
+427
+Chinese-English neural machine translation with
+428
+Wubi encoding. arXiv preprint arXiv:1911.02737.
+429
+A
+Additional Results
+430
+Judge prompt.
+System prompt and user tem-
+431
+plate, verbatim from src/llm_eval_v2.py;
+432
+greedy decoding; the baseline is shown as A or B
+433
+at random (seeded).
+434
+You are an expert evaluator of machine
+435
+translation quality.
+436
+You will be shown a Chinese source
+437
+sentence, an English reference
+438
+translation, and two candidate English
+439
+translations (A and B). Your job is to
+440
+judge which translation is better.
+441
+442
+Evaluate on two dimensions:
+443
+- Adequacy: how well the translation
+444
+preserves the meaning of the source
+445
+(use the reference as a guide to the
+446
+intended meaning)
+447
+- Fluency: how natural and grammatical
+448
+the English is
+449
+450
+Respond ONLY in this exact format (no
+451
+other text):
+452
+A_adequacy: [1-5]
+453
+A_fluency: [1-5]
+454
+B_adequacy: [1-5]
+455
+B_fluency: [1-5]
+456
+Winner: [A/B/Equal]
+457
+Reason: [one sentence]
+458
+459
+Source (Chinese): {source}
+460
+Reference: {reference}
+461
+Translation A: {trans_a}
+462
+Translation B: {trans_b}
+463
+6
+
+===== PAGE 7 =====
+Source
+导演大鹏究竟如何面对这场“天意”，又该如何继续迎接这场天意带来的种种改变呢？
+Reference
+How did Da Peng face these “accidents”, and how did he embrace the changes brought about by the
+“accidents”?
+Untouched
+How did the director of the film deal with this sudden change in direction and how should he continue to
+deal with the changes that it brings?
++ new emb.
+How exactly should director Da Peng face this ”genius” and how should he continue to meet the changes
+brought by this genius?
+Source
+另外, 节目还邀请经济学教授薛兆丰作为节目的“知识发起人”, 联合“叮咚助教”杜海涛和靳梦
+佳, 与观众畅谈青春, 打造“全民青春公开课”。
+Reference
+Beyond that, the program also invites Xue Zhaofeng, Professor of Economics to act as the “knowledge
+initiator”and works together with the “Dingdong …
+Untouched
+In addition, the program also invited economics professor Yang Zhifeng as the program’s co-founder, and
+jointly helped teach Liu Du Hai and Liu …
++ new emb.
+In addition, the program also invited economics professor Xue Zhifeng as the program’s ”knowledge initia-
+tor”, joint ”Ding Dong Assistant Teacher” Du …
+Source
+近日，北京市海淀区人民法院对此案审理后认为，事发时学校在操场设置了防护网，已尽到适当
+的安全保障义务，且陈某已进行了赔偿，据此判决驳回了原告的诉讼请求。
+Reference
+Recently, the People’s Court of Haidian District in Beijing heard the case and believed the university
+fulfilled its obligation to provide …
+Untouched
+The Beijing Haizhu District People’s Court recently ruled that the school had set up a safety net at the
+playground at the time of the incident, had …
++ new emb.
+The People’s Court of Haidian District, Beijing, recently found that the school had set up a safety net in the
+playground at the time of the …
+Table 3: NLLB-3.3B outputs for three held-out sentences drawn at random (seed 0) from those where the untouched
+model and LoRA + new embeddings differ on a name target. Underlined characters are mapped to <unk> by NLLB.
+Across all such sentences, 279 name targets are recovered only with the new embeddings and 7 only without.
+NLLB-600M
+opus-mt
+Training pairs
+0
+50
+250
+1,000
+0
+50
+250
+1,000
+Raw characters (COMET)
+0.789
+0.790
+0.795
+0.775
+0.782
+0.782
+0.778
+0.777
+Morphemes
+−0.008∗−0.010∗−0.009∗−0.009∗−0.020∗−0.015∗−0.007∗
+−0.003
+SentencePiece
+−0.024∗−0.025∗−0.021∗−0.020∗−0.055∗−0.049∗−0.031∗−0.026∗
+Selective radicals
+−0.009∗−0.009∗−0.007∗−0.005∗−0.001∗−0.001∗
+−0.001
+−0.001
+Radicals
+−0.506∗−0.501∗−0.365∗−0.360∗−0.469∗−0.436∗−0.384∗−0.359∗
+Cangjie
+−0.500∗−0.485∗−0.382∗−0.368∗−0.514∗−0.499∗−0.363∗−0.369∗
+Wubi
+−0.462∗−0.438∗−0.356∗−0.363∗−0.484∗−0.449∗−0.379∗−0.368∗
+Pinyin
+−0.393∗−0.390∗−0.367∗−0.358∗−0.446∗−0.425∗−0.382∗−0.368∗
+Byte
+−0.521∗−0.466∗−0.340∗−0.357∗−0.490∗−0.428∗−0.376∗−0.377∗
+Random index
+−0.433∗−0.406∗−0.361∗−0.335∗−0.530∗−0.521∗−0.361∗−0.361∗
+Table 4: Full grid, held-out newstest: COMET of raw characters and ∆COMET of each representation (mean of 5
+seeds; ∗Holm-corrected p < 0.05). Inputs are truncated at 128 source tokens.
+L1
+L2
+L3
+L4
+L5
+L6
+out
+0.4
+0.6
+0.8
+COMET
+no erasure
+opus-mt (6 layers)
+L1
+L2
+L3
+L4
+L5
+L6
+L7
+L8
+L9 L10 L11 L12 out
+no erasure
+NLLB-600M (12 layers)
+radical-probe subspace
+shuffled-label-probe subspace
+random subspace
+Erased hidden state (Lk = input to encoder layer k; out = encoder output)
+Figure 1: Newstest COMET when one encoder hidden state is projected onto the nullspace of a probe fit at that
+state: radical probe, probe fit to shuffled radical labels, or a random subspace of equal rank.
+7
+
+===== PAGE 8 =====
+vs. SentencePiece
+vs. morphemes
+Judge
+MT
+base:alt
+p base:alt
+p
+Llama NLLB
+120:67 p < 0.001
+96:93 p = 0.884
+Llama opus
+135:58 p < 0.001
+109:79 p = 0.034
+Aya
+NLLB
+68:39 p = 0.007
+55:43 p = 0.266
+Aya
+opus
+98:30 p < 0.001
+60:36 p = 0.018
+Qwen NLLB
+95:49 p < 0.001
+73:61 p = 0.342
+Qwen opus
+112:38 p < 0.001
+80:56 p = 0.048
+Table 5: Pairwise LLM judgments at 1,000 training
+pairs (wins baseline:alternative; ties and unparsed re-
+sponses omitted; two-sided sign test). Translation order
+randomized. Caveats: items pool seeds (fewer distinct
+sentences than items); Llama-3.1-8B often picks a win-
+ner between identical translations.
+Training pairs
+50
+250
+500
+Raw characters (COMET)
+0.832
+0.846
+0.833
+Morphemes
+−0.004
+−0.001
++0.002
+SentencePiece
+−0.034∗
+−0.019∗
+−0.020∗
+Radicals
+−0.567∗
+−0.556∗
+−0.587∗
+Table 6: Zh→Ja, NLLB-600M on FLORES+ (mean
+of 5 seeds; ∗Holm p < 0.05). The opus-mt Zh→Ja
+checkpoint was excluded: its released tokenizer lacks
+the source vocabulary and maps a large share of Chi-
+nese input to <unk>.
+8
+
+===== PAGE 9 =====
+all characters
+known characters
+transfer (known)
+Enc.
+Set
+n [UNK]
+acc
+maj shuf.
+acc
+maj shuf.
+acc
+shuf.
+mBERT
+Chinese
+1,396
+0% 12.5% 5.7% 3.7% 12.5% 5.7% 3.7%
+–
+–
+mBERT
+Japanese-all
+1,407
+59%
+9.9% 5.6% 4.8% 22.5% 9.0% 5.5% 22.0%
+1.9%
+mBERT
+Japanese-excl 1,410
+70% 10.0% 5.4% 4.9% 24.8% 8.4% 2.9% 20.0%
+3.8%
+mBERT
+Korean-all
+1,395
+43% 13.6% 6.6% 5.3% 20.5% 7.2% 3.1% 21.2%
+3.1%
+mBERT
+Korean-excl
+1,425
+52% 14.9% 6.6% 4.6% 21.8% 6.5% 5.8% 19.5%
+2.6%
+XLM-R-L Chinese
+1,396
+0% 11.2% 5.7% 4.0% 11.2% 5.7% 4.0%
+–
+–
+XLM-R-L Japanese-all
+1,407
+54% 10.9% 5.6% 4.4% 20.5% 7.9% 3.9% 20.9%
+2.5%
+XLM-R-L Japanese-excl 1,410
+65%
+9.9% 5.4% 4.7% 21.7% 7.8% 5.3% 20.8%
+2.8%
+XLM-R-L Korean-all
+1,395
+38% 13.5% 6.6% 5.3% 21.2% 6.8% 3.8% 17.2%
+2.8%
+XLM-R-L Korean-excl
+1,425
+45% 13.9% 6.6% 4.8% 19.8% 6.6% 2.6% 18.0%
+3.5%
+Table 7: Kangxi radical probes (logistic regression, 5-fold CV) on mBERT and XLM-R-large, with majority and
+shuffled-label baselines. Transfer: probe trained on the Chinese set, tested on disjoint known characters of each set.
+opus-mt
+NLLB-600M
+Input to
+before
+after
+before
+after
+layer 1
+15.2%
+10.5%
+19.7%
+11.2%
+layer 2
+14.7%
+12.0%
+19.2%
+14.2%
+layer 3
+15.8%
+15.5%
+18.5%
+12.8%
+layer 4
+18.5%
+15.5%
+18.8%
+13.8%
+layer 5
+18.5%
+15.0%
+17.5%
+12.8%
+layer 6
+16.3%
+16.2%
+18.2%
+15.7%
+layer 7
+–
+–
+18.3%
+15.7%
+layer 8
+–
+–
+17.7%
+15.2%
+layer 9
+–
+–
+18.3%
+15.7%
+layer 10
+–
+–
+17.7%
+14.3%
+layer 11
+–
+–
+18.3%
+15.5%
+layer 12
+–
+–
+17.3%
+14.5%
+enc. output
+18.2%
+15.2%
+16.8%
+15.8%
+Table 8: Kangxi radical probes on MT encoder states
+(held-out characters), before and after projecting out the
+probe subspace at that position. Dashes: opus-mt has
+only 6 encoder layers. Majority baseline: 5.6% (opus-
+mt), 5.6% (NLLB).
+LoRA rank / α / dropout
+16 / 32 / 0.1
+LoRA targets
+query, value projections
+Learning rate / batch / epochs
+5 × 10−5 / 4 / 5
+Max length (tokens)
+128
+Seeds
+42, 123, 456, 789, 999
+Test / validation / pool
+500 / 100 / 2,900
+Table 9: Fine-tuning and evaluation settings.
+Bootstrap resamples
+10,000
+p-values (coverage)
+two-sided, from the bootstrap
+standard error (normal
+approximation), so not floored
+at the bootstrap resolution
+p-values (other)
+percentile bootstrap
+Holm family 1
+the 72 decomposition-grid
+comparisons
+Holm family 2
+zero-shot comparisons, within
+each model
+Holm family 3
+coverage-fix contrasts, all
+models; COMET, MetricX-24,
+and name recovery separately
+Holm family 4
+erasure tests across positions,
+within each model
+Probe test split
+600 held-out characters; lowest
+Wilson 95% lower bound
+12.1%
+Table 10: Statistical testing.
+9

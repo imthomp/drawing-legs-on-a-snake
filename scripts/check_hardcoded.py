@@ -17,13 +17,13 @@ ALLOW = [
     r'(?<=Training pairs & )0', r'& 0 &', r'\\section\*?\{[^}]*\}', r'12 layers', r'6 layers', r'opus-mt (6 layers)',
     r'XLM-R', r'mBERT', r'\b(?:one|two|three|four)\b',
     r'NLLB-3\.3B', r'NLLB-200', r'Qwen2\.5-7B(?:-Instruct)?', r'M2M-100(?: 1\.2B)?', r'M2M-1\.2B', r'WMT20/21', r'WMT20', r'WMT21',
-    r'\((?:1|2|3)\)~', r'\\PENDING\{.*\}',
+    r'\((?:1|2|3)\)~', r'\\PENDING(?:NOTE)?\{.*\}',
     r'\bM2M\b', r'MetricX-24', r'Qwen2\.5', r'(?<=& )3\.3B', r'(?<=& )7B', r'(?<=& )600M',  # model names (split table header)
 ]
 STRIP = [
     r'%.*', r'\\(?:cite[pt]?|citealt|ref|label|includegraphics|input|bibliography|setlength|usepackage)\s*(?:\[[^\]]*\])?\{[^}]*\}',
     r'\\begin\{tabular\}\{[^}]*\}', r'\\cmidrule\([^)]*\)\{[^}]*\}', r'\\multicolumn\{\d+\}', r'\\multirow\{\d+\}',
-    r'\{\d+(?:\.\d+)?pt\}', r'\\PENDING\{[^}]*\}', r'\\[A-Za-z]+',
+    r'\{\d+(?:\.\d+)?pt\}', r'\\PENDING(?:NOTE)?\{[^}]*\}', r'\\[A-Za-z]+',
 ]
 
 
@@ -39,7 +39,7 @@ def main():
             s = re.sub(pat, ' ', s)
         for m in re.finditer(r'\d[\d,.]*', s):
             flagged.append((ln, m.group(), line.strip()[:110]))
-    pend = [ln for ln, l in enumerate(text.splitlines(), 1) if r'\PENDING{' in l and 'newcommand' not in l]
+    pend = [ln for ln, l in enumerate(text.splitlines(), 1) if re.search(r'\\PENDING(?:NOTE)?\{', l) and 'newcommand' not in l]
     for ln, num, ctx in flagged:
         print(f'  line {ln}: "{num}"  in: {ctx}')
     print(f'{len(flagged)} unexplained numeric literal(s); {len(pend)} \\PENDING marker(s) at lines {pend}')

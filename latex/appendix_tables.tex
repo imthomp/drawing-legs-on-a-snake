@@ -67,25 +67,25 @@ Radicals & \ZJFiftyRad\ZJFiftyRadSig & \ZJTwoFiftyRad\ZJTwoFiftyRadSig & \ZJFive
 \begin{table*}[t]
 \centering\small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{llrrrrrrrrrr}
+\begin{tabular}{llrrrrrrrrrrr}
 \toprule
-& & \multicolumn{5}{c}{all characters} & \multicolumn{3}{c}{known characters} & \multicolumn{2}{c}{transfer (known)} \\
-\cmidrule(lr){3-7}\cmidrule(lr){8-10}\cmidrule(lr){11-12}
-Enc. & Set & $n$ & \texttt{[UNK]} & acc & maj & shuf. & acc & maj & shuf. & acc & shuf. \\
+& & \multicolumn{5}{c}{all characters} & \multicolumn{3}{c}{known characters} & \multicolumn{3}{c}{transfer (known)} \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Enc. & Set & $n$ & \texttt{[UNK]} & acc & maj & shuf. & acc & maj & shuf. & acc & maj & shuf. \\
 \midrule
-mBERT & Chinese & \CSMbertZhN & \CSMbertZhUnk & \CSMbertZhAcc & \CSMbertZhMaj & \CSMbertZhScr & \CSMbertZhKnownAcc & \CSMbertZhKnownMaj & \CSMbertZhKnownScr & -- & -- \\
-mBERT & Japanese-all & \CSMbertJaAllN & \CSMbertJaAllUnk & \CSMbertJaAllAcc & \CSMbertJaAllMaj & \CSMbertJaAllScr & \CSMbertJaAllKnownAcc & \CSMbertJaAllKnownMaj & \CSMbertJaAllKnownScr & \CSMbertJaAllTrAcc & \CSMbertJaAllTrScr \\
-mBERT & Japanese-excl & \CSMbertJaExclN & \CSMbertJaExclUnk & \CSMbertJaExclAcc & \CSMbertJaExclMaj & \CSMbertJaExclScr & \CSMbertJaExclKnownAcc & \CSMbertJaExclKnownMaj & \CSMbertJaExclKnownScr & \CSMbertJaExclTrAcc & \CSMbertJaExclTrScr \\
-mBERT & Korean-all & \CSMbertKoAllN & \CSMbertKoAllUnk & \CSMbertKoAllAcc & \CSMbertKoAllMaj & \CSMbertKoAllScr & \CSMbertKoAllKnownAcc & \CSMbertKoAllKnownMaj & \CSMbertKoAllKnownScr & \CSMbertKoAllTrAcc & \CSMbertKoAllTrScr \\
-mBERT & Korean-excl & \CSMbertKoExclN & \CSMbertKoExclUnk & \CSMbertKoExclAcc & \CSMbertKoExclMaj & \CSMbertKoExclScr & \CSMbertKoExclKnownAcc & \CSMbertKoExclKnownMaj & \CSMbertKoExclKnownScr & \CSMbertKoExclTrAcc & \CSMbertKoExclTrScr \\
-XLM-R-L & Chinese & \CSXlmrZhN & \CSXlmrZhUnk & \CSXlmrZhAcc & \CSXlmrZhMaj & \CSXlmrZhScr & \CSXlmrZhKnownAcc & \CSXlmrZhKnownMaj & \CSXlmrZhKnownScr & -- & -- \\
-XLM-R-L & Japanese-all & \CSXlmrJaAllN & \CSXlmrJaAllUnk & \CSXlmrJaAllAcc & \CSXlmrJaAllMaj & \CSXlmrJaAllScr & \CSXlmrJaAllKnownAcc & \CSXlmrJaAllKnownMaj & \CSXlmrJaAllKnownScr & \CSXlmrJaAllTrAcc & \CSXlmrJaAllTrScr \\
-XLM-R-L & Japanese-excl & \CSXlmrJaExclN & \CSXlmrJaExclUnk & \CSXlmrJaExclAcc & \CSXlmrJaExclMaj & \CSXlmrJaExclScr & \CSXlmrJaExclKnownAcc & \CSXlmrJaExclKnownMaj & \CSXlmrJaExclKnownScr & \CSXlmrJaExclTrAcc & \CSXlmrJaExclTrScr \\
-XLM-R-L & Korean-all & \CSXlmrKoAllN & \CSXlmrKoAllUnk & \CSXlmrKoAllAcc & \CSXlmrKoAllMaj & \CSXlmrKoAllScr & \CSXlmrKoAllKnownAcc & \CSXlmrKoAllKnownMaj & \CSXlmrKoAllKnownScr & \CSXlmrKoAllTrAcc & \CSXlmrKoAllTrScr \\
-XLM-R-L & Korean-excl & \CSXlmrKoExclN & \CSXlmrKoExclUnk & \CSXlmrKoExclAcc & \CSXlmrKoExclMaj & \CSXlmrKoExclScr & \CSXlmrKoExclKnownAcc & \CSXlmrKoExclKnownMaj & \CSXlmrKoExclKnownScr & \CSXlmrKoExclTrAcc & \CSXlmrKoExclTrScr \\
+mBERT & Chinese & \CSMbertZhN & \CSMbertZhUnk & \CSMbertZhAcc & \CSMbertZhMaj & \CSMbertZhScr & \CSMbertZhKnownAcc & \CSMbertZhKnownMaj & \CSMbertZhKnownScr & -- & -- & -- \\
+mBERT & Japanese-all & \CSMbertJaAllN & \CSMbertJaAllUnk & \CSMbertJaAllAcc & \CSMbertJaAllMaj & \CSMbertJaAllScr & \CSMbertJaAllKnownAcc & \CSMbertJaAllKnownMaj & \CSMbertJaAllKnownScr & \CSMbertJaAllTrAcc & \CSMbertJaAllTrMaj & \CSMbertJaAllTrScr \\
+mBERT & Japanese-excl & \CSMbertJaExclN & \CSMbertJaExclUnk & \CSMbertJaExclAcc & \CSMbertJaExclMaj & \CSMbertJaExclScr & \CSMbertJaExclKnownAcc & \CSMbertJaExclKnownMaj & \CSMbertJaExclKnownScr & \CSMbertJaExclTrAcc & \CSMbertJaExclTrMaj & \CSMbertJaExclTrScr \\
+mBERT & Korean-all & \CSMbertKoAllN & \CSMbertKoAllUnk & \CSMbertKoAllAcc & \CSMbertKoAllMaj & \CSMbertKoAllScr & \CSMbertKoAllKnownAcc & \CSMbertKoAllKnownMaj & \CSMbertKoAllKnownScr & \CSMbertKoAllTrAcc & \CSMbertKoAllTrMaj & \CSMbertKoAllTrScr \\
+mBERT & Korean-excl & \CSMbertKoExclN & \CSMbertKoExclUnk & \CSMbertKoExclAcc & \CSMbertKoExclMaj & \CSMbertKoExclScr & \CSMbertKoExclKnownAcc & \CSMbertKoExclKnownMaj & \CSMbertKoExclKnownScr & \CSMbertKoExclTrAcc & \CSMbertKoExclTrMaj & \CSMbertKoExclTrScr \\
+XLM-R-L & Chinese & \CSXlmrZhN & \CSXlmrZhUnk & \CSXlmrZhAcc & \CSXlmrZhMaj & \CSXlmrZhScr & \CSXlmrZhKnownAcc & \CSXlmrZhKnownMaj & \CSXlmrZhKnownScr & -- & -- & -- \\
+XLM-R-L & Japanese-all & \CSXlmrJaAllN & \CSXlmrJaAllUnk & \CSXlmrJaAllAcc & \CSXlmrJaAllMaj & \CSXlmrJaAllScr & \CSXlmrJaAllKnownAcc & \CSXlmrJaAllKnownMaj & \CSXlmrJaAllKnownScr & \CSXlmrJaAllTrAcc & \CSXlmrJaAllTrMaj & \CSXlmrJaAllTrScr \\
+XLM-R-L & Japanese-excl & \CSXlmrJaExclN & \CSXlmrJaExclUnk & \CSXlmrJaExclAcc & \CSXlmrJaExclMaj & \CSXlmrJaExclScr & \CSXlmrJaExclKnownAcc & \CSXlmrJaExclKnownMaj & \CSXlmrJaExclKnownScr & \CSXlmrJaExclTrAcc & \CSXlmrJaExclTrMaj & \CSXlmrJaExclTrScr \\
+XLM-R-L & Korean-all & \CSXlmrKoAllN & \CSXlmrKoAllUnk & \CSXlmrKoAllAcc & \CSXlmrKoAllMaj & \CSXlmrKoAllScr & \CSXlmrKoAllKnownAcc & \CSXlmrKoAllKnownMaj & \CSXlmrKoAllKnownScr & \CSXlmrKoAllTrAcc & \CSXlmrKoAllTrMaj & \CSXlmrKoAllTrScr \\
+XLM-R-L & Korean-excl & \CSXlmrKoExclN & \CSXlmrKoExclUnk & \CSXlmrKoExclAcc & \CSXlmrKoExclMaj & \CSXlmrKoExclScr & \CSXlmrKoExclKnownAcc & \CSXlmrKoExclKnownMaj & \CSXlmrKoExclKnownScr & \CSXlmrKoExclTrAcc & \CSXlmrKoExclTrMaj & \CSXlmrKoExclTrScr \\
 \bottomrule
 \end{tabular}
-\caption{Kangxi radical probes (logistic regression, 5-fold CV) on mBERT and XLM-R-large, with majority and shuffled-label baselines. Transfer: probe trained on the Chinese set, tested on disjoint known characters of each set.}
+\caption{Kangxi radical probes (logistic regression, 5-fold CV) on mBERT and XLM-R-large, with majority and shuffled-label baselines. Transfer: probe trained on the Chinese set, tested on known characters of each set. -all: all Japanese/Korean characters in the frequency list; -excl: only those not in the Chinese set (disjoint). \texttt{[UNK]}: share of characters the encoder maps to \texttt{[UNK]}.}
 \label{tab:probefull}
 \end{table*}
 

@@ -1998,3 +1998,21 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - Table 1 MetricX header: "error reduction ... (positive = fewer errors)"; caption explains negation.
 - Table 8 caption: "opus-mt has only \CEOpusNLayers{} encoder layers" (macro from data).
 - Settings table split: tab:hyper (training/eval) + tab:stats (testing, rules between groups); Metrics -> tab:stats.
+
+## 2026-10-06 (late) — Claude persona reviews (10 personas from glm53 script; PDF text via PyMuPDF)
+- reviews/persona_2026-10-06/*.md: 8/10 done (stats-pedant, numbers-auditor hit session rate limit; rerun after 23:00).
+  Converging asks: confound (decomp arms lack trainable embeddings, half components <unk>) + floor effect (5);
+  pinyin baseline (3); seen/unseen names (4); overclaiming (4); repro/definitions (3); Qwen on affected (3).
+- Verified errors fixed: opus-mt MetricX LoRA+emb vs LoRA alone is n.s. after Holm (p=.27) -> "three of four";
+  Table 7 now has transfer majority column, -all/-excl defined; §5 ranges state which cells.
+- **NEW FINDING (changes story): seen vs unseen names** (src/name_seen_unseen.py): 84% of NLLB name targets occur in
+  the mined EN data. Unseen targets (n=120): NLLB-3.3B 3%→19% (p<.001), 600M 2%→8% (p=.005), opus/M2M n.s.
+  Seen: ~55–59%. Paper now says the fix mainly lets the model learn names from data it could not use before.
+- New arms launched 21:xx (cs2 H100): selective pinyin (inference, 4 models) + LoRA pinyin (600M/3.3B/opus);
+  LoRA + component embeddings (1,792 new rows for unknown components; train_unk_embeddings --init mean_cjk
+  --decompose all, tag lora_compemb) for 600M/3.3B/opus; Qwen2.5-7B on NLLB-affected set (src/qwen_heldout.py).
+  All wired into analyze_unk_v3 / name_recovery / MetricX / macros; paper text + Table 1 show [PENDING] until in.
+- Advisor draft edits: name recovery defined in body; "closes"->"narrows"; contribution (3) "partial evidence";
+  erasure novelty claim removed; Limitations adds floor/budget + untested additive designs + seen-name caveat;
+  §6 folded into §5 paragraph, full probing/erasure text -> Appendix A; truncation footnote -> appendix.
+  \PENDING now renders "[PENDING]" (compact); \PENDINGNOTE keeps descriptions (human eval, repo URL).

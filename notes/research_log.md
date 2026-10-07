@@ -1974,3 +1974,10 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - Metrics paragraph rewritten: states SE-based normal-approx. p for coverage experiments, percentile elsewhere; BLEU
   justification cut to one clause.
 - Body ends exactly at bottom of p4: human-eval paragraph will need a trim elsewhere.
+
+## 2026-10-06 (night) — fifth review: make room for human eval
+- Fable retelling cut to ~6 lines (meaning + relevance kept). Metrics: one sentence in body; bootstrap p method, Holm
+  families and probe test split/Wilson bound moved to appendix settings table (tab:hyper). §6 probe CI detail moved
+  there too. Table 1 caption: "Differences are computed before rounding" (M2M +0.004 vs 0.007−0.002).
+- Body now ends with ~1/3 column free on p4 (Limitations on p4) — room for the human-eval paragraph.
+- M2M lora_selrad (14009723, cs2 H100): ~20 steps/min → ~17 h, ETA ~11:30 Oct 7 (under the 24 h qos=cs cap).

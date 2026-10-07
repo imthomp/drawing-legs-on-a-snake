@@ -564,7 +564,10 @@ hyp = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{ll}', r'\topr
        r'LoRA rank / $\alpha$ / dropout & \LoraR{} / \LoraAlpha{} / \LoraDropout \\', r'LoRA targets & query, value projections \\',
        r'Learning rate / batch / epochs & \LoraLR{} / \LoraBatch{} / \LoraEpochs \\', r'Max length (tokens) & \MaxLen \\',
        r'Seeds & \SeedList \\', r'Test / validation / pool & \NTestSents{} / \NValSents{} / \NPoolSents \\',
-       r'Bootstrap resamples & \NBoot \\', r'\bottomrule', r'\end{tabular}', r'\caption{Fine-tuning and evaluation settings.}', r'\label{tab:hyper}', r'\end{table}']
+       r'Bootstrap resamples & \NBoot \\',
+       r'Bootstrap $p$-values & \parbox[t]{0.62\columnwidth}{\raggedright coverage experiments: two-sided, from the bootstrap standard error (normal approximation), so not floored at the bootstrap resolution; elsewhere: percentile} \\',
+       r'Holm families & \parbox[t]{0.62\columnwidth}{\raggedright the \NComparisons{} grid comparisons; zero-shot comparisons within each model; coverage-fix contrasts (COMET, MetricX-24, name recovery separately, all models); erasure tests across positions within each model} \\',
+       r'Probe test split & \parbox[t]{0.62\columnwidth}{\raggedright \CEProbeNTest{} held-out characters; lowest Wilson \CILevel\% lower bound \CEProbeCILoMin} \\', r'\bottomrule', r'\end{tabular}', r'\caption{Fine-tuning, evaluation, and statistical-testing settings.}', r'\label{tab:hyper}', r'\end{table}']
 APP.append('\n'.join(hyp))
 jsrc = (ROOT / 'src' / 'llm_eval_v2.py').read_text()
 sys_prompt = re.search(r'JUDGE_SYSTEM = """(.*?)"""', jsrc, re.S).group(1)

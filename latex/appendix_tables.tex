@@ -127,9 +127,12 @@ Max length (tokens) & \MaxLen \\
 Seeds & \SeedList \\
 Test / validation / pool & \NTestSents{} / \NValSents{} / \NPoolSents \\
 Bootstrap resamples & \NBoot \\
+Bootstrap $p$-values & \parbox[t]{0.62\columnwidth}{\raggedright coverage experiments: two-sided, from the bootstrap standard error (normal approximation), so not floored at the bootstrap resolution; elsewhere: percentile} \\
+Holm families & \parbox[t]{0.62\columnwidth}{\raggedright the \NComparisons{} grid comparisons; zero-shot comparisons within each model; coverage-fix contrasts (COMET, MetricX-24, name recovery separately, all models); erasure tests across positions within each model} \\
+Probe test split & \parbox[t]{0.62\columnwidth}{\raggedright \CEProbeNTest{} held-out characters; lowest Wilson \CILevel\% lower bound \CEProbeCILoMin} \\
 \bottomrule
 \end{tabular}
-\caption{Fine-tuning and evaluation settings.}
+\caption{Fine-tuning, evaluation, and statistical-testing settings.}
 \label{tab:hyper}
 \end{table}
 

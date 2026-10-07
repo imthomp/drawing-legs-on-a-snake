@@ -458,7 +458,8 @@ for m, M in M4.items():
     add(f'NS{M}SeenShare', sn.n_targets.iloc[0] / tot, pct(sn.n_targets.iloc[0] / tot), 'name_seen_unseen.csv')
     add(f'NS{M}UnseenN', int(un.n_targets.iloc[0]), str(int(un.n_targets.iloc[0])), 'name_seen_unseen.csv')
     for sub, SB in [('seen', 'Seen'), ('unseen', 'Unseen')]:
-        for c, C in [('unk', 'Unk'), ('lora_unk', 'LoraUnk'), ('mean_cjk', 'Emb'), ('lora_mean_cjk', 'LoraEmb')]:
+        for c, C in [('unk', 'Unk'), ('lora_unk', 'LoraUnk'), ('mean_cjk', 'Emb'), ('lora_mean_cjk', 'LoraEmb')]\
+                    + ([('qwen', 'Qwen')] if m == 'nllb-3.3B' else []):
             x = q[(q.subset == sub) & (q.cond == c)]
             if len(x):
                 add(f'NS{M}{SB}{C}', x.rate.iloc[0], pct(x.rate.iloc[0]), 'name_seen_unseen.csv')
@@ -573,7 +574,7 @@ for title, nm, rows, sig, bold in blocks:  # bold only where the block is a rank
         t1.append(lab + ' & ' + ' & '.join(cell(nm(M, C), nm(M, C) in bests[M], sig) for M, _ in T1M) + r' \\')
 t1 += [r'\bottomrule', r'\end{tabular}',
        r'\caption{The coverage fix on held-out WMT20/21 + FLORES+ sentences that contain a character the model maps to \texttt{<unk>} ('
-       + ', '.join(f'\\V{M}HeldN' for M, _ in T1M) + r' sentences, in column order). '
+       + ', '.join(f'\\V{M}HeldN' for M, _ in T1M) + r'{} sentences, in column order). '
        r'Unknown chars $\to$ radicals: each \texttt{<unk>}-mapped character is replaced by its components, at inference only \citep{saunders-etal-2020-inference} or also in LoRA training on the mined data. '
        r'Name recovery counts reference words that romanize the unknown character and are reproduced exactly (\NRNllbBigTargets{} targets for NLLB). '
        r'MetricX-24 is an error score (lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model. Differences are computed before rounding. '

@@ -2016,3 +2016,8 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   erasure novelty claim removed; Limitations adds floor/budget + untested additive designs + seen-name caveat;
   §6 folded into §5 paragraph, full probing/erasure text -> Appendix A; truncation footnote -> appendix.
   \PENDING now renders "[PENDING]" (compact); \PENDINGNOTE keeps descriptions (human eval, repo URL).
+- **Qwen2.5-7B on NLLB-affected held-out (zero-shot)**: names 73% (552/753; unseen 48%) vs 53% for NLLB-3.3B
+  LoRA+emb; COMET +0.041 vs untouched NLLB-3.3B (fix: +0.009). Byte-fallback LLM beats the fixed NLLB -> paper scoped
+  to closed-vocabulary MT models (abstract, Results, Limitations say so).
+- selective_heldout.py --pinyin first run crashed at save (operator precedence in path); fixed, rerun 14010966.
+- Layout: §5 opener removed (claim "helps significantly in none" may not survive comp-emb result); Results trimmed.

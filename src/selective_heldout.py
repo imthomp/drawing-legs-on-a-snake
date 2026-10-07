@@ -73,7 +73,7 @@ def main():
                        batch_size=64, gpus=1, progress_bar=False).scores
     out = ROOT / 'results' / 'unk_v3' / a.model
     json.dump({'predictions': preds, 'comet_scores': list(map(float, sc)), 'decomposed_sources': dec},
-              open(out / ('selpinyin' if a.pinyin else f"selrad{'known' if a.known_only else ''}") + '_heldout_affected_step0.json', 'w'), ensure_ascii=False)
+              open(out / (('selpinyin' if a.pinyin else f"selrad{'known' if a.known_only else ''}") + '_heldout_affected_step0.json'), 'w'), ensure_ascii=False)
     print(a.model, len(srcs), 'COMET', np.mean(sc), '| ex:', dec[0][:80], '->', preds[0][:80])
 
 

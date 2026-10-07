@@ -1981,3 +1981,8 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   there too. Table 1 caption: "Differences are computed before rounding" (M2M +0.004 vs 0.007−0.002).
 - Body now ends with ~1/3 column free on p4 (Limitations on p4) — room for the human-eval paragraph.
 - M2M lora_selrad (14009723, cs2 H100): ~20 steps/min → ~17 h, ETA ~11:30 Oct 7 (under the 24 h qos=cs cap).
+- Round 6 (reviewer done until human eval): intro now "from which radical identity is partly decodable" (matches §6).
+  OPEN CHECKS (also TODO comments above Limitations in main.tex):
+  1. Human eval lands → rewrite Limitations "until the human evaluation is complete"; replace §4 PENDING paragraph.
+  2. M2M lora_selrad lands (~11:30 Oct 7) → confirm "no better than LoRA alone" (abstract, §5) holds for all 4
+     models (opus is worse than LoRA alone on COMET; if M2M is *better* than LoRA alone, reword).

@@ -2073,3 +2073,10 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   key.csv separate; content rows also validate the CC-CEDICT target. Replaces the 50-item unblinded sample.
 - Citation note slip: 12 Anthology + 5 arXiv + 1 author page = 18 (said 13 Anthology).
 - Content words, frozen new-embeddings-only arm: 72/65/79/69% (3.3B/600M/opus/M2M) ≈ LoRA+emb 71/68/81/66 -> the embedding alone suffices; LoRA alone 46/38/78/39 adds nothing. Wording: 'the embedding is what lets the model use the data'. Analysis plan: non-sig = underpowered, never a tie.
+- **Low-budget sweep (K=5, 24,061 mined pairs, NLLB-600M + LoRA; src/analyze_k5.py -> results/k5_stats.csv)**:
+  names: mean init 36%, radical (comp_nbrs) 33% (−2.5 pt, Holm .18), pinyin_str 44% (+8.8 pt vs mean, Holm <.001),
+  LoRA alone 10%. Unseen names (n=242 vs k5 data): mean 4.5%, radical 6.2% (n.s.), pinyin_str 11.2% (+6.6 pt vs
+  mean, Holm .004). COMET: no init differences (all n.s.); embeddings +0.008 over LoRA alone.
+  => at low budget a SOUND prior helps names; a STRUCTURE prior does not. Supports "structure adds nothing".
+- Cancelled V100 comp-emb copy (14015546, ~680 steps/h) in favour of A100 dupA 14016134; post_m2m_new now depends
+  on 14015537 + 14016134.

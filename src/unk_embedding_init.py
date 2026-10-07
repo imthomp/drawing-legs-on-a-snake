@@ -40,7 +40,7 @@ MODELS = {
                       bos='eng_Latn'),
     'm2m100-1.2B': dict(id='facebook/m2m100_1.2B', tok_kw=dict(src_lang='zh', tgt_lang='en'), bos='__en__'),
 }
-STRATEGIES = ['unk', 'mean_cjk', 'components', 'comp_nbrs', 'phonetic', 'variant', 'comp_phon', 'pinyin_str']
+STRATEGIES = ['unk', 'mean_cjk', 'components', 'comp_nbrs', 'phonetic', 'variant', 'comp_phon', 'pinyin_str', 'pinyin_shuf']
 IDS_MARK = re.compile(r'[⿰-⿻&;\[\]A-Za-z0-9^$]')
 
 
@@ -124,6 +124,16 @@ def build_inits(E, tok, new_chars):
         cover['comp_phon'] += bool(both)
         inits['comp_phon'][ch] = torch.stack(both).mean(0) if both else mean_cjk
         inits['mean_cjk'][ch] = mean_cjk
+    # pinyin_shuf (control): each char gets ANOTHER new char's pinyin-string init, chosen by a fixed-seed shuffle that
+    # never keeps a char's own reading -> separates 'the right sound' from 'starting near Latin-script token embeddings'
+    import random as _r
+    reading = {ch: pinyin(ch, style=Style.NORMAL)[0][0] for ch in new_chars}
+    donors = list(new_chars); _r.Random(0).shuffle(donors)
+    for k, ch in enumerate(new_chars):
+        j = k
+        while reading[donors[j % len(donors)]] == reading[ch]:
+            j += 1
+        inits['pinyin_shuf'][ch] = inits['pinyin_str'][donors[j % len(donors)]]
     # averaging shrinks norms; rescale every init to the mean norm of known CJK embeddings
     target = E[known_ids].norm(dim=1).mean()
     for d in inits.values():
@@ -159,6 +169,16 @@ def load_heldout():
     return df
 
 
+_VOCAB = {}
+
+
+def _vocab(tok):
+    """tok.get_vocab() rebuilds a ~128k-entry dict on slow tokenizers (~300 ms); cache it per tokenizer object."""
+    if id(tok) not in _VOCAB:
+        _VOCAB[id(tok)] = tok.get_vocab()
+    return _VOCAB[id(tok)]
+
+
 def encode(tok, s, newmap):
     """Base tokenization, with each <unk> span expanded to per-character new ids (if newmap).
     Nothing else changes, so sentences without unknown chars are byte-identical to the original."""
@@ -172,7 +192,7 @@ def encode(tok, s, newmap):
             else:
                 ids.append(i)
         return ids
-    vocab = tok.get_vocab()                                  # slow tokenizers: map unknown pieces
+    vocab = _vocab(tok)                                      # slow tokenizers: map unknown pieces
     full = tok(s, truncation=True, max_length=256)['input_ids']
     special = set(tok.all_special_ids)
     pre = []

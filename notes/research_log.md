@@ -2080,3 +2080,4 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   => at low budget a SOUND prior helps names; a STRUCTURE prior does not. Supports "structure adds nothing".
 - Cancelled V100 comp-emb copy (14015546, ~680 steps/h) in favour of A100 dupA 14016134; post_m2m_new now depends
   on 14015537 + 14016134.
+- **M2M speed bug**: U.encode() called tok.get_vocab() per sentence on slow tokenizers (~305 ms; 128k-entry dict). Cached per tokenizer -> 1.5 ms, identical output on 100 sentences. M2M runs had been ~18–24 h for this reason (CPU-bound). Restarted M2M lora_selpinyin (14016563) + lora_compemb (14016564); cancelled slow 14015537/14016134; post_m2m_new now depends on the new pair. selrad (14009723) left to finish on old code (identical output).

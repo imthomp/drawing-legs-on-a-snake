@@ -72,6 +72,7 @@ def main():
         df = held[[bool(unknown & set(z)) for z in held.zh]].reset_index(drop=True)
         preds = {c: N.final(m, c) for c in CONDS}
         preds = {c: p for c, p in preds.items() if p is not None}
+        mined_zh = '\n'.join(json.loads(l)['zh'] for l in open(ROOT / 'data' / ('unk_train_pairs_k50.jsonl' if m.startswith('nllb') else f'unk_train_pairs_k50_{m}.jsonl'), encoding='utf-8'))
         items, name_only = [], []
         for i, (z, e) in enumerate(zip(df.zh, df.en)):
             names = N.targets(z, e, unknown)
@@ -102,15 +103,24 @@ def main():
         uniq = np.unique(sent)
         bi = np.random.default_rng(0).integers(0, len(uniq), (10_000, len(uniq)))
         pos = {s: np.where(sent == s)[0] for s in uniq}
+        seen = np.array([w in mined_zh for _, _, w, _ in items])  # word occurs in the mined training pairs (zh side)
         for c in preds:
-            rows.append(dict(model=m, cond=c, n_items=len(items), n_sents=len(uniq), rate=float(hits[c].mean())))
-        for a, b in PAIRS:
-            if a in hits and b in hits:
-                d = hits[a] - hits[b]
-                per = np.array([d[pos[s]].sum() for s in uniq]); cnt = np.array([len(pos[s]) for s in uniq])
-                bm = per[bi].sum(1) / cnt[bi].sum(1)
-                rows.append(dict(model=m, cond=f'{a}-{b}', n_items=len(items), n_sents=len(uniq), rate=float(d.mean()),
-                                 p=float(2 * norm.sf(abs(d.mean()) / bm.std(ddof=1))) if bm.std() > 0 else 1.0))
+            rows.append(dict(model=m, cond=c, subset='all', n_items=len(items), n_sents=len(uniq), rate=float(hits[c].mean())))
+            for sub, mk in [('seen', seen), ('unseen', ~seen)]:
+                if mk.any():
+                    rows.append(dict(model=m, cond=c, subset=sub, n_items=int(mk.sum()), n_sents=len(set(sent[mk])), rate=float(hits[c][mk].mean())))
+        for a, b in PAIRS:  # sentence-level bootstrap: resample sentences, sum item differences within each
+            if a not in hits or b not in hits:
+                continue
+            for sub, mk in [('all', np.ones(len(items), bool)), ('seen', seen), ('unseen', ~seen)]:
+                if not mk.any():
+                    continue
+                d = (hits[a] - hits[b]) * mk
+                us = np.unique(sent[mk]); bb = np.random.default_rng(0).integers(0, len(us), (10_000, len(us)))
+                per = np.array([d[pos[x]].sum() for x in us]); cnt = np.array([mk[pos[x]].sum() for x in us])
+                bm = per[bb].sum(1) / cnt[bb].sum(1); dd = per.sum() / cnt.sum()
+                rows.append(dict(model=m, cond=f'{a}-{b}', subset=sub, n_items=int(mk.sum()), n_sents=len(us), rate=float(dd),
+                                 p=float(2 * norm.sf(abs(dd) / bm.std(ddof=1))) if bm.std() > 0 else 1.0))
         # COMET on name-only vs other affected sentences
         no = np.array(name_only)
         for c in preds:

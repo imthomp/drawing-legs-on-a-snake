@@ -2063,3 +2063,12 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   (slow-tokenizer encode), so GPU type barely matters; V100 via qos=standby was idle.
 - Related-work candidates verified (Anthology .bib / arXiv API / author page) and added to custom.bib (uncited): Sennrich16, Luong15, Gulcehre16, ChineseBERT, Glyce, ByT5, CANINE, Salesky21, Artetxe20, Garcia21, Kumar22, LEACE, Chinese-LLaMA (Cui23), byte-level BPE (Wang19 arXiv), Hewitt21 blog.
 - Also verified + added (uncited): Wang et al. 2019 CoNLL K19-1030 (mBERT vocab expansion; title 'Model' singular), Timkey & van Schijndel 2021 EMNLP (rogue dimensions), Wang/Liu/Zhang 2022 EMNLP stroke-sequence NMT. M2M comp-emb duplicate 14016134 running on cs A100 alongside V100 14015546; keep the faster.
+- Content words seen/unseen (word in mined zh): 94% seen (1,020/1,080). Unseen 60 items / 28 sentences: 3.3B fix 63%
+  vs untouched 8% (comp emb 45%, Qwen 82%), 600M fix 8% vs 7% (n.s.) — too thin to claim. Pinyin+LoRA BELOW
+  untouched on content words (46 vs 49, 34 vs 40, 25 vs 75): pinyin helps names, hurts ordinary words. opus: fix
+  only +6 pt over untouched (75->81); its large gap vs pinyin/comp-emb comes from those breaking things.
+  content_words.py p-values: sentence-level bootstrap (resample sentences, sum item diffs), now also per subset.
+- human_eval/word_eval/ (src/make_word_eval.py): blinded 100-item word-level check for one native Chinese speaker:
+  50 name + 50 content items (40 seen + 10 unseen each), outputs untouched / pinyin+LoRA / fix shuffled A/B/C,
+  key.csv separate; content rows also validate the CC-CEDICT target. Replaces the 50-item unblinded sample.
+- Citation note slip: 12 Anthology + 5 arXiv + 1 author page = 18 (said 13 Anthology).

@@ -2097,3 +2097,8 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   to the ARR cycle with deadline 2027-01-04. Title: "Drawing Legs on a Snake: Handling Out-of-Vocabulary Characters
   in Pretrained Chinese MT". Structured edit (not blank-page rebuild): rewrite abstract/contributions/§4–5/tables/
   conclusion, keep intro/related/setup/appendix, then full reread against the new thesis.
+- **Gap-closing runs queued (scripts/submit_init_gaps.sh, 61 runs + 2 mining jobs):** K=5 sweep on NLLB-3.3B /
+  opus-mt / M2M (lora_unk + {mean, radical, pinyin_str, pinyin_shuf, mean_pinyin} × 3 seeds) -> results/unk_v3_k5/<m>;
+  new mean_pinyin init (avg of unit mean + unit pinyin_str, then rescaled) on NLLB-600M K=5 × 3 seeds; K=50
+  pinyin_shuf + mean_pinyin for both NLLB, pinyin_str + pinyin_shuf + mean_pinyin for opus/M2M -> results/unk_v3/<m>.
+  opus/M2M K=5 data mined first (mine_unk_pairs.py 5 <model>). Content-word rerun for M2M arms on m9.

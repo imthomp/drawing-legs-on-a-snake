@@ -28,12 +28,12 @@ EVAL_AT = [0, 250, 1000, 3000]
 BS, MICRO, LR, MAX_LEN = 16, 8, 5e-4, 128
 
 
-def main(init, lora, decomp=None):
+def main(init, lora, decomp=None, seed=0):
     tag = ('lora_' if lora else '') + ({'all': 'selrad', 'known': 'selradknown', 'pinyin': 'selpinyin'}[decomp] if decomp and init == 'unk'
-                                      else 'compemb' if decomp else init)
+                                      else 'compemb' if decomp else init) + (f'_s{seed}' if seed else '')
     from comet import download_model, load_from_checkpoint
     comet = load_from_checkpoint(download_model('Unbabel/wmt22-comet-da'))
-    torch.manual_seed(0)
+    torch.manual_seed(seed)
     tok = AutoTokenizer.from_pretrained(CFG['id'], **CFG['tok_kw'])
     new_chars = [c for c in U.cjk_range() if tok.unk_token_id in tok(c, add_special_tokens=False)['input_ids']]
     newset = set(new_chars)
@@ -119,7 +119,7 @@ def main(init, lora, decomp=None):
     print(f"  trainable tensors: {sum(len(g['params']) for g in groups)} (lora={lora}, new_rows={init != 'unk'})", flush=True)
 
     pairs = [json.loads(l) for l in open(ROOT / 'data' / DATA, encoding='utf-8')]
-    random.Random(0).shuffle(pairs)
+    random.Random(seed).shuffle(pairs)
     steps = min(max(EVAL_AT), math.ceil(EPOCHS * len(pairs) / BS))
     print(f"  {len(pairs)} training pairs; training {steps} steps", flush=True)
     model.train()
@@ -146,13 +146,15 @@ def main(init, lora, decomp=None):
             rows += evaluate(step, evals)
             pd.DataFrame(rows).to_csv(OUT / f'{tag}_results.csv', index=False)
     assert torch.equal(W[:start].detach().cpu(), E0), "pre-existing embeddings changed!"
+    if newmap:  # save the learned rows for interpretability analysis (embedding_neighbors.py)
+        torch.save({'chars': list(newmap), 'rows': W[start:].detach().float().cpu(), 'start': start}, OUT / f'{tag}_newrows.pt')
     rows += evaluate(steps, evals_final)
     pd.DataFrame(rows).to_csv(OUT / f'{tag}_results.csv', index=False)
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--init', choices=['unk', 'random', 'mean_cjk', 'comp_nbrs', 'comp_phon', 'pinyin_str'], required=True)
+    ap.add_argument('--init', choices=['unk', 'random', 'mean_cjk', 'comp_nbrs', 'comp_phon', 'pinyin_str', 'pinyin_shuf', 'mean_pinyin'], required=True)
     ap.add_argument('--data', default='unk_train_pairs.jsonl')
     ap.add_argument('--epochs', type=float, default=1.0)
     ap.add_argument('--eval_at', type=int, nargs='*', default=[0, 250, 1000, 3000])
@@ -162,10 +164,11 @@ if __name__ == '__main__':
     ap.add_argument('--bf16', action='store_true')
     ap.add_argument('--micro', type=int, default=8)
     ap.add_argument('--decompose', choices=['all', 'known', 'pinyin'], default=None)
+    ap.add_argument('--seed', type=int, default=0)
     a = ap.parse_args()
     CFG = U.MODELS[a.model]
     BF16, MICRO = a.bf16, a.micro
     DATA, EPOCHS, EVAL_AT = a.data, a.epochs, a.eval_at
     OUT = ROOT / 'results' / a.out
     OUT.mkdir(parents=True, exist_ok=True)
-    main(a.init, a.lora, a.decompose)
+    main(a.init, a.lora, a.decompose, a.seed)

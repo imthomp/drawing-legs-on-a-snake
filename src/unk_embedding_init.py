@@ -40,7 +40,7 @@ MODELS = {
                       bos='eng_Latn'),
     'm2m100-1.2B': dict(id='facebook/m2m100_1.2B', tok_kw=dict(src_lang='zh', tgt_lang='en'), bos='__en__'),
 }
-STRATEGIES = ['unk', 'mean_cjk', 'components', 'comp_nbrs', 'phonetic', 'variant', 'comp_phon', 'pinyin_str', 'pinyin_shuf']
+STRATEGIES = ['unk', 'mean_cjk', 'components', 'comp_nbrs', 'phonetic', 'variant', 'comp_phon', 'pinyin_str', 'pinyin_shuf', 'mean_pinyin']
 IDS_MARK = re.compile(r'[⿰-⿻&;\[\]A-Za-z0-9^$]')
 
 
@@ -134,6 +134,10 @@ def build_inits(E, tok, new_chars):
         while reading[donors[j % len(donors)]] == reading[ch]:
             j += 1
         inits['pinyin_shuf'][ch] = inits['pinyin_str'][donors[j % len(donors)]]
+    # mean_pinyin: average of the mean_cjk and pinyin_str starting points (norm-rescaled below like every init)
+    for ch in new_chars:
+        inits['mean_pinyin'][ch] = (inits['mean_cjk'][ch] / inits['mean_cjk'][ch].norm()
+                                    + inits['pinyin_str'][ch] / inits['pinyin_str'][ch].norm().clamp(min=1e-6)) / 2
     # averaging shrinks norms; rescale every init to the mean norm of known CJK embeddings
     target = E[known_ids].norm(dim=1).mean()
     for d in inits.values():

@@ -60,6 +60,28 @@ def gloss_re(g):
     return re.compile(r'\b' + re.escape(g) + (r'(?:s|es|ed|d|ing)?' if ' ' not in g else '') + r'\b', re.I)
 
 
+def content_items(z_list, e_list, unknown, ced=None, maxlen=None):
+    """Content-word targets per sentence (same rule as main()); returns [(sentence_idx, char, word, [glosses])]."""
+    ced = ced or load_cedict(); maxlen = maxlen or max(map(len, ced))
+    items = []
+    for i, (z, e) in enumerate(zip(z_list, e_list)):
+        names = N.targets(z, e, unknown)
+        name_syl = {s for w in names for seg in N.pinyin_segmentations(w.lower()) for s in seg}
+        for p, ch in enumerate(z):
+            if ch not in unknown:
+                continue
+            reads = {re.sub(r'[^a-z]', '', r) for r in pinyin(ch, style=Style.NORMAL, heteronym=True)[0]}
+            if reads & name_syl:
+                continue
+            best = next((z[a:a + L] for L in range(min(maxlen, len(z)), 0, -1)
+                         for a in range(max(0, p - L + 1), min(p, len(z) - L) + 1) if z[a:a + L] in ced), None)
+            if best:
+                tg = sorted({g for g in ced[best] if gloss_re(g).search(e)})
+                if tg:
+                    items.append((i, ch, best, tg))
+    return items
+
+
 def main():
     ced = load_cedict()
     maxlen = max(map(len, ced))

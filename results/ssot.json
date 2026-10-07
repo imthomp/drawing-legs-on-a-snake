@@ -4441,12 +4441,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbP": {
-  "raw": 1.681086750807005e-17,
+  "raw": 1.9752769321982308e-17,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbSig": {
-  "raw": 1.681086750807005e-17,
+  "raw": 1.9752769321982308e-17,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4456,12 +4456,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbP": {
-  "raw": 9.881094098322556e-23,
+  "raw": 1.1763207259907804e-22,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbSig": {
-  "raw": 9.881094098322556e-23,
+  "raw": 1.1763207259907804e-22,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4471,12 +4471,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraRadP": {
-  "raw": 7.855569183729677e-30,
+  "raw": 9.64092581639551e-30,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraRadSig": {
-  "raw": 7.855569183729677e-30,
+  "raw": 9.64092581639551e-30,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4486,12 +4486,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraUnkP": {
-  "raw": 9.497556229991674e-21,
+  "raw": 1.1119090220478055e-20,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraUnkSig": {
-  "raw": 9.497556229991674e-21,
+  "raw": 1.1119090220478055e-20,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4501,12 +4501,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbVsLoraUnkP": {
-  "raw": 8.258512303304279e-06,
+  "raw": 9.634931020521658e-06,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbVsLoraUnkSig": {
-  "raw": 8.258512303304279e-06,
+  "raw": 9.634931020521658e-06,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4531,12 +4531,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelRadP": {
-  "raw": 1.7405841526931648e-50,
+  "raw": 2.1568107979024e-50,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelRadSig": {
-  "raw": 1.7405841526931648e-50,
+  "raw": 2.1568107979024e-50,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4546,12 +4546,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbVsSelRadP": {
-  "raw": 1.2357044093052303e-99,
+  "raw": 1.5264583879652846e-99,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbVsSelRadSig": {
-  "raw": 1.2357044093052303e-99,
+  "raw": 1.5264583879652846e-99,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4561,12 +4561,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelRadKnownP": {
-  "raw": 5.43898738421862e-29,
+  "raw": 6.703868171246206e-29,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelRadKnownSig": {
-  "raw": 5.43898738421862e-29,
+  "raw": 6.703868171246206e-29,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4576,12 +4576,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraSelRadP": {
-  "raw": 0.0012435206716689,
+  "raw": 0.001356568005457,
   "display": "$p=0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraSelRadSig": {
-  "raw": 0.0012435206716689,
+  "raw": 0.001356568005457,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4591,12 +4591,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraSelRadP": {
-  "raw": 9.368766873449334e-16,
+  "raw": 1.114123628193975e-15,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraSelRadSig": {
-  "raw": 9.368766873449334e-16,
+  "raw": 1.114123628193975e-15,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4616,19 +4616,19 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{nllb-600M}",
-  "source": "PENDING"
+  "raw": -0.0206482553292093,
+  "display": "$-$0.021",
+  "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{nllb-600M}",
-  "source": "PENDING"
+  "raw": 7.867210834022631e-23,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelPinyinSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 7.867210834022631e-23,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraSelPinyin": {
   "raw": null,
@@ -4836,12 +4836,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbP": {
-  "raw": 4.875337496166282e-06,
+  "raw": 5.661682253612457e-06,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbSig": {
-  "raw": 4.875337496166282e-06,
+  "raw": 5.661682253612457e-06,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4851,12 +4851,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbP": {
-  "raw": 2.7421629445522265e-05,
+  "raw": 3.214949659130197e-05,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbSig": {
-  "raw": 2.7421629445522265e-05,
+  "raw": 3.214949659130197e-05,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4866,12 +4866,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraRadP": {
-  "raw": 0.0002065099994887,
+  "raw": 0.0002294555549875,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraRadSig": {
-  "raw": 0.0002065099994887,
+  "raw": 0.0002294555549875,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4881,12 +4881,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsLoraUnkP": {
-  "raw": 1.865527356898283e-08,
+  "raw": 2.139869615265677e-08,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsLoraUnkSig": {
-  "raw": 1.865527356898283e-08,
+  "raw": 2.139869615265677e-08,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4896,12 +4896,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbVsLoraUnkP": {
-  "raw": 0.0010031060140196,
+  "raw": 0.0010866981818546,
   "display": "$p=0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbVsLoraUnkSig": {
-  "raw": 0.0010031060140196,
+  "raw": 0.0010866981818546,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4926,12 +4926,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelRadP": {
-  "raw": 1.1105676560650724e-57,
+  "raw": 1.3704877457824297e-57,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelRadSig": {
-  "raw": 1.1105676560650724e-57,
+  "raw": 1.3704877457824297e-57,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4941,12 +4941,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbVsSelRadP": {
-  "raw": 3.39378589026422e-77,
+  "raw": 4.1715284901164355e-77,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbVsSelRadSig": {
-  "raw": 3.39378589026422e-77,
+  "raw": 4.1715284901164355e-77,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4956,12 +4956,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelRadKnownP": {
-  "raw": 5.0617943237719536e-48,
+  "raw": 6.299121825138433e-48,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelRadKnownSig": {
-  "raw": 5.0617943237719536e-48,
+  "raw": 6.299121825138433e-48,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4986,12 +4986,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsLoraSelRadP": {
-  "raw": 0.0003114894854535,
+  "raw": 0.0003474305799289,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsLoraSelRadSig": {
-  "raw": 0.0003114894854535,
+  "raw": 0.0003474305799289,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5011,19 +5011,19 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{nllb-3.3B}",
-  "source": "PENDING"
+  "raw": -0.0165362386354084,
+  "display": "$-$0.017",
+  "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{nllb-3.3B}",
-  "source": "PENDING"
+  "raw": 1.4693919739939155e-24,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelPinyinSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 1.4693919739939155e-24,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraSelPinyin": {
   "raw": null,
@@ -5091,12 +5091,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldQwenP": {
-  "raw": 1.5141410279520392e-97,
+  "raw": 1.8775348746605288e-97,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldQwenSig": {
-  "raw": 1.5141410279520392e-97,
+  "raw": 1.8775348746605288e-97,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5106,12 +5106,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsQwenP": {
-  "raw": 1.5495798273442695e-82,
+  "raw": 1.897444686544004e-82,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsQwenSig": {
-  "raw": 1.5495798273442695e-82,
+  "raw": 1.897444686544004e-82,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5351,12 +5351,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelRadP": {
-  "raw": 1.2546239851652162e-15,
+  "raw": 1.4985786489473417e-15,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelRadSig": {
-  "raw": 1.2546239851652162e-15,
+  "raw": 1.4985786489473417e-15,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5366,12 +5366,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldEmbVsSelRadP": {
-  "raw": 2.1859969014077282e-17,
+  "raw": 2.5783553196091148e-17,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldEmbVsSelRadSig": {
-  "raw": 2.1859969014077282e-17,
+  "raw": 2.5783553196091148e-17,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5381,12 +5381,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelRadKnownP": {
-  "raw": 1.2489355961251625e-12,
+  "raw": 1.4987227153501946e-12,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelRadKnownSig": {
-  "raw": 1.2489355961251625e-12,
+  "raw": 1.4987227153501946e-12,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5396,12 +5396,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadP": {
-  "raw": 0.0003696749521883,
+  "raw": 0.0004140359464509,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadSig": {
-  "raw": 0.0003696749521883,
+  "raw": 0.0004140359464509,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5411,12 +5411,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraSelRadP": {
-  "raw": 0.0001344876751995,
+  "raw": 0.0001488970689708,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraSelRadSig": {
-  "raw": 0.0001344876751995,
+  "raw": 0.0001488970689708,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5426,89 +5426,89 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadVsLoraUnkP": {
-  "raw": 0.0149927364000368,
-  "display": "$p=0.015$",
+  "raw": 0.0157423732200387,
+  "display": "$p=0.016$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadVsLoraUnkSig": {
-  "raw": 0.0149927364000368,
+  "raw": 0.0157423732200387,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": -0.036036123876023,
+  "display": "$-$0.036",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 2.2000949587104944e-10,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelPinyinSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 2.2000949587104944e-10,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": -0.0238889442608419,
+  "display": "$-$0.024",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0005524514020743,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelPinyinSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 0.0005524514020743,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0248990437362046,
+  "display": "$+$0.025",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0001165936297154,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraSelPinyinSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 0.0001165936297154,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraCompEmb": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": -0.0169566239403412,
+  "display": "$-$0.017",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraCompEmbP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0182425117448908,
+  "display": "$p=0.018$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraCompEmbSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 0.0182425117448908,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraCompEmb": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0179667234157039,
+  "display": "$+$0.018",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraCompEmbP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0036546659334822,
+  "display": "$p=0.004$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraCompEmbSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 0.0036546659334822,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
  },
  "VOpusNewsAllN": {
   "raw": 500,
@@ -5656,12 +5656,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldEmbP": {
-  "raw": 0.0010728277632516,
+  "raw": 0.0011661171339692,
   "display": "$p=0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldEmbSig": {
-  "raw": 0.0010728277632516,
+  "raw": 0.0011661171339692,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5686,12 +5686,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraRadP": {
-  "raw": 0.0138749967508388,
-  "display": "$p=0.014$",
+  "raw": 0.0145357108818311,
+  "display": "$p=0.015$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraRadSig": {
-  "raw": 0.0138749967508388,
+  "raw": 0.0145357108818311,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5746,12 +5746,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelRadP": {
-  "raw": 3.1348654315484304e-06,
+  "raw": 3.6246881552278727e-06,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelRadSig": {
-  "raw": 3.1348654315484304e-06,
+  "raw": 3.6246881552278727e-06,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5761,12 +5761,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldEmbVsSelRadP": {
-  "raw": 2.1859969014077282e-17,
+  "raw": 2.5805707146126738e-17,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldEmbVsSelRadSig": {
-  "raw": 2.1859969014077282e-17,
+  "raw": 2.5805707146126738e-17,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5776,12 +5776,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelRadKnownP": {
-  "raw": 3.616075884572786e-07,
+  "raw": 4.163966170114117e-07,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelRadKnownSig": {
-  "raw": 3.616075884572786e-07,
+  "raw": 4.163966170114117e-07,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5831,19 +5831,19 @@
   "source": "PENDING"
  },
  "VMtmHeldSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{m2m100-1.2B}",
-  "source": "PENDING"
+  "raw": -0.0161215250658313,
+  "display": "$-$0.016",
+  "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{m2m100-1.2B}",
-  "source": "PENDING"
+  "raw": 4.85916237425908e-05,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelPinyinSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 4.85916237425908e-05,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraSelPinyin": {
   "raw": null,
@@ -6041,12 +6041,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbEmbP": {
-  "raw": 5.199452397974963e-25,
+  "raw": 6.1572462607598245e-25,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbEmbSig": {
-  "raw": 5.199452397974963e-25,
+  "raw": 6.1572462607598245e-25,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6056,12 +6056,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbLoraEmbP": {
-  "raw": 5.802519151193791e-29,
+  "raw": 6.96302298143255e-29,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbLoraEmbSig": {
-  "raw": 5.802519151193791e-29,
+  "raw": 6.96302298143255e-29,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6071,12 +6071,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbSelRadP": {
-  "raw": 6.124251003231669e-98,
+  "raw": 7.557586344413549e-98,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbSelRadSig": {
-  "raw": 6.124251003231669e-98,
+  "raw": 7.557586344413549e-98,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6101,12 +6101,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbLoraEmbVsLoraUnkP": {
-  "raw": 4.0501077128418665e-35,
+  "raw": 4.82155680100222e-35,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbLoraEmbVsLoraUnkSig": {
-  "raw": 4.0501077128418665e-35,
+  "raw": 4.82155680100222e-35,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6116,12 +6116,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbLoraEmbVsLoraSelRadP": {
-  "raw": 1.245902784683281e-35,
+  "raw": 1.4776986516011005e-35,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbLoraEmbVsLoraSelRadSig": {
-  "raw": 1.245902784683281e-35,
+  "raw": 1.4776986516011005e-35,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6141,19 +6141,19 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{nllb-600M}",
-  "source": "PENDING"
+  "raw": -1.2664826810671368,
+  "display": "$-$1.27",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{nllb-600M}",
-  "source": "PENDING"
+  "raw": 2.211703839156497e-64,
+  "display": "$p<0.001$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbSelPinyinSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 2.211703839156497e-64,
+  "display": "$^{*}$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbLoraSelPinyin": {
   "raw": null,
@@ -6236,12 +6236,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigEmbP": {
-  "raw": 1.626302150237733e-12,
+  "raw": 1.87271156694042e-12,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigEmbSig": {
-  "raw": 1.626302150237733e-12,
+  "raw": 1.87271156694042e-12,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6251,12 +6251,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigLoraEmbP": {
-  "raw": 6.682724532979241e-05,
+  "raw": 7.672757797124314e-05,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigLoraEmbSig": {
-  "raw": 6.682724532979241e-05,
+  "raw": 7.672757797124314e-05,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6266,12 +6266,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigSelRadP": {
-  "raw": 1.0719753606317035e-81,
+  "raw": 1.3050134825081609e-81,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigSelRadSig": {
-  "raw": 1.0719753606317035e-81,
+  "raw": 1.3050134825081609e-81,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6296,12 +6296,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigLoraEmbVsLoraUnkP": {
-  "raw": 4.5486980761551306e-11,
+  "raw": 5.1551911529758146e-11,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigLoraEmbVsLoraUnkSig": {
-  "raw": 4.5486980761551306e-11,
+  "raw": 5.1551911529758146e-11,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6311,12 +6311,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigLoraEmbVsLoraSelRadP": {
-  "raw": 3.748485236101891e-09,
+  "raw": 4.283983126973589e-09,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigLoraEmbVsLoraSelRadSig": {
-  "raw": 3.748485236101891e-09,
+  "raw": 4.283983126973589e-09,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6336,19 +6336,19 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{nllb-3.3B}",
-  "source": "PENDING"
+  "raw": -0.9121677952749476,
+  "display": "$-$0.91",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{nllb-3.3B}",
-  "source": "PENDING"
+  "raw": 4.389551890661618e-43,
+  "display": "$p<0.001$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigSelPinyinSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 4.389551890661618e-43,
+  "display": "$^{*}$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigLoraSelPinyin": {
   "raw": null,
@@ -6411,34 +6411,34 @@
   "source": "PENDING"
  },
  "WNllbBigQwen": {
-  "raw": null,
-  "display": "\\PENDING{nllb-3.3B}",
-  "source": "PENDING"
+  "raw": 1.8105311219345936,
+  "display": "$+$1.81",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigQwenP": {
-  "raw": null,
-  "display": "\\PENDING{nllb-3.3B}",
-  "source": "PENDING"
+  "raw": 1.3476457457043018e-137,
+  "display": "$p<0.001$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigQwenSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 1.3476457457043018e-137,
+  "display": "$^{*}$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigLoraEmbVsQwen": {
-  "raw": null,
-  "display": "\\PENDING{nllb-3.3B}",
-  "source": "PENDING"
+  "raw": -1.5051309073357495,
+  "display": "$-$1.51",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigLoraEmbVsQwenP": {
-  "raw": null,
-  "display": "\\PENDING{nllb-3.3B}",
-  "source": "PENDING"
+  "raw": 5.70665815274775e-103,
+  "display": "$p<0.001$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WNllbBigLoraEmbVsQwenSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 5.70665815274775e-103,
+  "display": "$^{*}$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraUnk": {
   "raw": -0.3350041482300885,
@@ -6461,12 +6461,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusEmbP": {
-  "raw": 0.0302981259884405,
-  "display": "$p=0.030$",
+  "raw": 0.0336645844316006,
+  "display": "$p=0.034$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusEmbSig": {
-  "raw": 0.0302981259884405,
+  "raw": 0.0336645844316006,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6491,12 +6491,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusSelRadP": {
-  "raw": 1.48734505625525e-18,
+  "raw": 1.728536146458804e-18,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusSelRadSig": {
-  "raw": 1.48734505625525e-18,
+  "raw": 1.728536146458804e-18,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6506,12 +6506,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraSelRadP": {
-  "raw": 0.0090220937819036,
-  "display": "$p=0.009$",
+  "raw": 0.0103754078491891,
+  "display": "$p=0.010$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraSelRadSig": {
-  "raw": 0.0090220937819036,
+  "raw": 0.0103754078491891,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6536,12 +6536,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraEmbVsLoraSelRadP": {
-  "raw": 0.0016000061965802,
+  "raw": 0.0018909164141402,
   "display": "$p=0.002$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraEmbVsLoraSelRadSig": {
-  "raw": 0.0016000061965802,
+  "raw": 0.0018909164141402,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6561,79 +6561,79 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": -1.4122303650442478,
+  "display": "$-$1.41",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 1.0579094225414196e-11,
+  "display": "$p<0.001$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusSelPinyinSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 1.0579094225414196e-11,
+  "display": "$^{*}$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": -0.6230641592920354,
+  "display": "$-$0.62",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0520677977725835,
+  "display": "$p=0.052$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraSelPinyinSig": {
-  "raw": null,
+  "raw": 0.0520677977725835,
   "display": "",
-  "source": "PENDING"
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraEmbVsLoraSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.6775961006637168,
+  "display": "$+$0.68",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraEmbVsLoraSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0076234023519358,
+  "display": "$p=0.008$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraEmbVsLoraSelPinyinSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 0.0076234023519358,
+  "display": "$^{*}$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraCompEmb": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": -0.5296252765486725,
+  "display": "$-$0.53",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraCompEmbP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0870435659306644,
+  "display": "$p=0.087$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraCompEmbSig": {
-  "raw": null,
+  "raw": 0.0870435659306644,
   "display": "",
-  "source": "PENDING"
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraEmbVsLoraCompEmb": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.584157217920354,
+  "display": "$+$0.58",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraEmbVsLoraCompEmbP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0159722623940272,
+  "display": "$p=0.016$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WOpusLoraEmbVsLoraCompEmbSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 0.0159722623940272,
+  "display": "$^{*}$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WMtmLoraUnk": {
   "raw": 0.117603443287037,
@@ -6656,12 +6656,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WMtmEmbP": {
-  "raw": 0.0283813900440937,
-  "display": "$p=0.028$",
+  "raw": 0.0313689047855772,
+  "display": "$p=0.031$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WMtmEmbSig": {
-  "raw": 0.0283813900440937,
+  "raw": 0.0313689047855772,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6671,12 +6671,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WMtmLoraEmbP": {
-  "raw": 0.0001472280844296,
+  "raw": 0.0001707845779383,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WMtmLoraEmbSig": {
-  "raw": 0.0001472280844296,
+  "raw": 0.0001707845779383,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6686,12 +6686,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WMtmSelRadP": {
-  "raw": 8.157846813605438e-10,
+  "raw": 9.283067063757913e-10,
   "display": "$p<0.001$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WMtmSelRadSig": {
-  "raw": 8.157846813605438e-10,
+  "raw": 9.283067063757913e-10,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6716,12 +6716,12 @@
   "source": "unk_v3_metricx_stats.csv"
  },
  "WMtmLoraEmbVsLoraUnkP": {
-  "raw": 0.00217157441764,
-  "display": "$p=0.002$",
+  "raw": 0.0025852076400476,
+  "display": "$p=0.003$",
   "source": "unk_v3_metricx_stats.csv"
  },
  "WMtmLoraEmbVsLoraUnkSig": {
-  "raw": 0.00217157441764,
+  "raw": 0.0025852076400476,
   "display": "$^{*}$",
   "source": "unk_v3_metricx_stats.csv"
  },
@@ -6756,19 +6756,19 @@
   "source": "PENDING"
  },
  "WMtmSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{m2m100-1.2B}",
-  "source": "PENDING"
+  "raw": -1.1103058193763615,
+  "display": "$-$1.11",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WMtmSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{m2m100-1.2B}",
-  "source": "PENDING"
+  "raw": 1.741260844383356e-18,
+  "display": "$p<0.001$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WMtmSelPinyinSig": {
-  "raw": null,
-  "display": "",
-  "source": "PENDING"
+  "raw": 1.741260844383356e-18,
+  "display": "$^{*}$",
+  "source": "unk_v3_metricx_stats.csv"
  },
  "WMtmLoraSelPinyin": {
   "raw": null,
@@ -6861,7 +6861,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbEmbP": {
-  "raw": 6.631010265139272e-68,
+  "raw": 1.0062442150595956e-67,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -6871,7 +6871,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraEmbP": {
-  "raw": 8.381062114347838e-80,
+  "raw": 1.2544204079644803e-79,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -6881,7 +6881,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraRadP": {
-  "raw": 7.710886708208871e-77,
+  "raw": 1.1591862799757707e-76,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -6891,8 +6891,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadP": {
-  "raw": 0.1239997419200646,
-  "display": "$p=0.124$",
+  "raw": 0.1787055104142108,
+  "display": "$p=0.179$",
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadKnown": {
@@ -6901,8 +6901,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadKnownP": {
-  "raw": 0.0094066623599458,
-  "display": "$p=0.009$",
+  "raw": 0.014357537286233,
+  "display": "$p=0.014$",
   "source": "name_recovery.csv"
  },
  "NRNllbLoraSelRad": {
@@ -6911,14 +6911,19 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraSelRadP": {
-  "raw": 0.8203320448949323,
-  "display": "$p=0.820$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NRNllbSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{nllb-600M}",
-  "source": "PENDING"
+  "raw": 0.4103585657370518,
+  "display": "41\\%",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbSelPinyinP": {
+  "raw": 5.809450763167854e-48,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
  },
  "NRNllbLoraSelPinyin": {
   "raw": null,
@@ -6976,7 +6981,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigEmbP": {
-  "raw": 1.245217316071144e-57,
+  "raw": 1.8768492879912893e-57,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -6986,7 +6991,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbP": {
-  "raw": 2.823699519968885e-75,
+  "raw": 4.254373943419787e-75,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -6996,7 +7001,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraRadP": {
-  "raw": 1.4838716898378884e-70,
+  "raw": 2.2464168637823587e-70,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7006,7 +7011,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelRadP": {
-  "raw": 1.931070059775957e-06,
+  "raw": 3.052336546097481e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7016,7 +7021,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelRadKnownP": {
-  "raw": 6.646667696562854e-05,
+  "raw": 0.0001080083500691,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7031,9 +7036,14 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{nllb-3.3B}",
-  "source": "PENDING"
+  "raw": 0.4541832669322709,
+  "display": "45\\%",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigSelPinyinP": {
+  "raw": 1.5512341109938204e-44,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
  },
  "NRNllbBigLoraSelPinyin": {
   "raw": null,
@@ -7051,7 +7061,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigQwenP": {
-  "raw": 1.4946834781176139e-172,
+  "raw": 2.1292976922904555e-172,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7096,7 +7106,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusEmbP": {
-  "raw": 2.1161714689659218e-08,
+  "raw": 3.1037181544833525e-08,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7106,7 +7116,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraEmbP": {
-  "raw": 1.129546902332603e-07,
+  "raw": 1.7098645769255e-07,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7116,7 +7126,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraRadP": {
-  "raw": 1.0814919177576453e-06,
+  "raw": 1.6835595833134478e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7156,19 +7166,29 @@
   "source": "name_recovery.csv"
  },
  "NROpusSelPinyinP": {
-  "raw": 0.198548825340045,
-  "display": "$p=0.199$",
+  "raw": 0.2887982914037018,
+  "display": "$p=0.289$",
   "source": "name_recovery.csv"
  },
  "NROpusLoraSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.2886597938144329,
+  "display": "29\\%",
+  "source": "name_recovery.csv"
+ },
+ "NROpusLoraSelPinyinP": {
+  "raw": 1.0643114588566611e-05,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
  },
  "NROpusLoraCompEmb": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.1443298969072164,
+  "display": "14\\%",
+  "source": "name_recovery.csv"
+ },
+ "NROpusLoraCompEmbP": {
+  "raw": 0.4188398551923074,
+  "display": "$p=0.419$",
+  "source": "name_recovery.csv"
  },
  "NROpusQwen": {
   "raw": null,
@@ -7216,7 +7236,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmEmbP": {
-  "raw": 7.90862750273457e-06,
+  "raw": 1.2560761327872552e-05,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7226,7 +7246,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraEmbP": {
-  "raw": 1.5926800390406662e-06,
+  "raw": 2.497992903337466e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7236,7 +7256,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraRadP": {
-  "raw": 6.618951435494506e-06,
+  "raw": 1.0621108117421415e-05,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7266,9 +7286,14 @@
   "source": "PENDING"
  },
  "NRMtmSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{m2m100-1.2B}",
-  "source": "PENDING"
+  "raw": 0.256,
+  "display": "26\\%",
+  "source": "name_recovery.csv"
+ },
+ "NRMtmSelPinyinP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "name_recovery.csv"
  },
  "NRMtmLoraSelPinyin": {
   "raw": null,
@@ -7301,7 +7326,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbEmbVsSelRadP": {
-  "raw": 3.655976422538069e-91,
+  "raw": 5.36060346617545e-91,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7311,7 +7336,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigEmbVsSelRadP": {
-  "raw": 5.298686472191825e-85,
+  "raw": 7.86365571987704e-85,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7321,7 +7346,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusEmbVsSelRadP": {
-  "raw": 8.155249144899032e-08,
+  "raw": 1.2232873717348549e-07,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7331,7 +7356,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmEmbVsSelRadP": {
-  "raw": 1.6927113728166395e-07,
+  "raw": 2.59549077165218e-07,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7341,7 +7366,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraEmbVsLoraSelRadP": {
-  "raw": 3.736051911629128e-94,
+  "raw": 5.446533509724391e-94,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7351,7 +7376,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbVsLoraSelRadP": {
-  "raw": 2.612475999233514e-62,
+  "raw": 3.9094498995622095e-62,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7361,7 +7386,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraEmbVsLoraSelRadP": {
-  "raw": 2.4980694898659443e-06,
+  "raw": 3.996911183785511e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7436,8 +7461,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraSelRadVsLoraUnkP": {
-  "raw": 0.7203542030358168,
-  "display": "$p=0.720$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NROpusLoraSelRadVsLoraUnkPRaw": {
@@ -7506,14 +7531,14 @@
   "source": "PENDING"
  },
  "NRNllbLoraEmbVsSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{nllb-600M}",
-  "source": "PENDING"
+  "raw": 0.0743691899070385,
+  "display": "$+$7.4\\,pt",
+  "source": "name_recovery.csv"
  },
  "NRNllbLoraEmbVsSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{nllb-600M}",
-  "source": "PENDING"
+  "raw": 0.0294890194352632,
+  "display": "$p=0.029$",
+  "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbVsLoraSelPinyin": {
   "raw": null,
@@ -7541,39 +7566,39 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbVsQwenP": {
-  "raw": 1.737522781046472e-19,
+  "raw": 2.497688997754304e-19,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbVsSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{nllb-3.3B}",
-  "source": "PENDING"
+  "raw": 0.0717131474103585,
+  "display": "$+$7.2\\,pt",
+  "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbVsSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{nllb-3.3B}",
-  "source": "PENDING"
+  "raw": 0.0888775758017745,
+  "display": "$p=0.089$",
+  "source": "name_recovery.csv"
  },
  "NROpusLoraEmbVsLoraSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0618556701030927,
+  "display": "$+$6.2\\,pt",
+  "source": "name_recovery.csv"
  },
  "NROpusLoraEmbVsLoraSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "name_recovery.csv"
  },
  "NROpusLoraEmbVsLoraCompEmb": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.2061855670103092,
+  "display": "$+$20.6\\,pt",
+  "source": "name_recovery.csv"
  },
  "NROpusLoraEmbVsLoraCompEmbP": {
-  "raw": null,
-  "display": "\\PENDING{opus-mt}",
-  "source": "PENDING"
+  "raw": 0.0040235621591243,
+  "display": "$p=0.004$",
+  "source": "name_recovery.csv"
  },
  "NROpusLoraEmbVsQwen": {
   "raw": null,
@@ -7591,8 +7616,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraEmbVsSelPinyinP": {
-  "raw": 0.0458955452101307,
-  "display": "$p=0.046$",
+  "raw": 0.0665808613611756,
+  "display": "$p=0.067$",
   "source": "name_recovery.csv"
  },
  "NRMtmLoraEmbVsLoraSelPinyin": {
@@ -7626,14 +7651,14 @@
   "source": "PENDING"
  },
  "NRMtmLoraEmbVsSelPinyin": {
-  "raw": null,
-  "display": "\\PENDING{m2m100-1.2B}",
-  "source": "PENDING"
+  "raw": 0.128,
+  "display": "$+$12.8\\,pt",
+  "source": "name_recovery.csv"
  },
  "NRMtmLoraEmbVsSelPinyinP": {
-  "raw": null,
-  "display": "\\PENDING{m2m100-1.2B}",
-  "source": "PENDING"
+  "raw": 0.4049101594007507,
+  "display": "$p=0.405$",
+  "source": "name_recovery.csv"
  },
  "NSNllbSeenShare": {
   "raw": 0.8406374501992032,

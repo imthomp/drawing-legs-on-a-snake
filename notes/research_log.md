@@ -2021,3 +2021,10 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   to closed-vocabulary MT models (abstract, Results, Limitations say so).
 - selective_heldout.py --pinyin first run crashed at save (operator precedence in path); fixed, rerun 14010966.
 - Layout: §5 opener removed (claim "helps significantly in none" may not survive comp-emb result); Results trimmed.
+- **Pinyin substitution (inference, no training)**: names NLLB-3.3B 45%, 600M 41%, M2M 26%, opus 15% (fix: 53/48/38/35%);
+  3.3B fix vs pinyin +7.2 pt, Holm p=.089 (n.s.!). But pinyin lowers COMET in all 4 (−0.017 to −0.036), fix raises it.
+  Unseen names 3.3B: pinyin 12.5% vs fix 19%. => name recovery partly rewards transliteration; the fix's advantage
+  is overall quality. Text + Limitations say so.
+- opus trained arms: LoRA+component emb 14% names, COMET −0.017 vs untouched, char-emb fix +0.018 over it (Holm .004);
+  LoRA+pinyin 29% names, fix +0.025 COMET over it. NLLB trained arms ETA ~22:10 (600M) / ~23:00 (3.3B).
+- Qwen MetricX 3.68 vs NLLB-3.3B LoRA+emb 5.18 (lower better).

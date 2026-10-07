@@ -2037,3 +2037,7 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   SelPinyinComet*), opus/M2M fix well ahead on names; "7.2 pt below the fix" (abs macro + assert sign);
   Limitations: Qwen may have seen WMT20/21/FLORES+. Contingency agreed: report NLLB comp-emb numbers to reviewer
   before rewording if they come close to character embeddings.
+- Review: pinyin rows restored in Table 1 COMET/MetricX blocks; §5 gives 4-model pinyin COMET cost (0.016–0.036,
+  SelPinyinComet*), opus/M2M fix well ahead on names; "7.2 pt below the fix" (abs macro + assert sign);
+  Limitations: Qwen may have seen WMT20/21/FLORES+. Contingency agreed: report NLLB comp-emb numbers to reviewer
+  before rewording if they come close to character embeddings.

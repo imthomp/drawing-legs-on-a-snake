@@ -374,6 +374,18 @@ for m, M in M4.items():
                 add(k + 'P', pp, pval(pp), S); add(k + 'Sig', pp, star(pp), S)
             else:
                 pend(k, m); pend(k + 'P', m); add(k + 'Sig', None, '', 'PENDING')
+wx = pd.read_csv(R / 'unk_v3_metricx_stats.csv')  # MetricX-24, sign flipped (positive = better); Holm within MetricX family
+for m, M in M4.items():
+    for (c, ref) in [('lora_unk', 'unk'), ('mean_cjk', 'unk'), ('lora_mean_cjk', 'unk'), ('selrad', 'unk'), ('lora_selrad', 'unk'),
+                     ('lora_mean_cjk', 'lora_unk'), ('lora_mean_cjk', 'lora_selrad'), ('lora_selrad', 'lora_unk')]:
+        k = f'W{M}{C5[c]}' + ('' if ref == 'unk' else 'Vs' + C5[ref])
+        r = wx[(wx.model == m) & (wx.cond == c) & (wx.ref == ref)]
+        if len(r):
+            add(k, r.delta.iloc[0], sgn(r.delta.iloc[0], f2), 'unk_v3_metricx_stats.csv')
+            add(k + 'P', r.p_holm.iloc[0], pval(r.p_holm.iloc[0]), 'unk_v3_metricx_stats.csv')
+            add(k + 'Sig', r.p_holm.iloc[0], star(r.p_holm.iloc[0]), 'unk_v3_metricx_stats.csv')
+        else:
+            pend(k, m); pend(k + 'P', m); add(k + 'Sig', None, '', 'PENDING')
 nr = pd.read_csv(R / 'name_recovery.csv')
 S = 'name_recovery.csv'
 for m, M in M4.items():

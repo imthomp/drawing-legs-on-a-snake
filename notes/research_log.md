@@ -1948,3 +1948,16 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - Probe stats: binomial test vs majority + Wilson CI (n=600 held-out chars, 20% of N_CHARS=3000): all p<.001,
   min lower bound 12.1% (MT); cross-script transfer all p<.001, min lower bound 15.3%.
 - Setup paragraph states all correction families. Note: Holm family for Table 1 grows when M2M + lora_selrad land.
+
+## 2026-10-06 (evening) — all runs in; MetricX-24; final claims
+- M2M v3 done: names 15%→38% (LoRA+emb), LoRA-only 13%; COMET emb-only +0.012*, LoRA+emb +0.007 (n.s. after Holm).
+- Trained decomposition (lora_selrad, same mined data): no better than LoRA alone on NLLB (COMET/MetricX n.s.),
+  worse on opus; names 18%/10% vs 53%/48% with new embeddings. M2M lora_selrad launched 18:40 (14009723, cs2 H100).
+- MetricX-24 hybrid-large (src/score_metricx.py; sanity check 0.0/1.2/15.9 for exact/wrong/garbage) on all held-out
+  outputs; analyze_unk_v3 → unk_v3_metricx_stats.csv (sign flipped, own Holm family). LoRA+emb beats LoRA alone in
+  all 4 models (incl. M2M where COMET n.s.). Decomposition worst everywhere. Table 1 has a MetricX block.
+- Bootstrap p for coverage/name-recovery now from bootstrap SE (normal approx.): 1/B floor x Holm(~130) had made
+  every p = 0.013. Percentile CIs unchanged.
+- Citations: AmanaMT (Thompson 2026, WMT) + MetricX-24 (Juraska et al. 2024) in Metrics. Mapudungun paper STAGED
+  (commented out) until corrected arXiv v2 is posted.
+- Needle paper: not cited (anonymous, under review; topic not relevant).

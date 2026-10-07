@@ -18,7 +18,7 @@ ALLOW = [
     r'XLM-R', r'mBERT', r'\b(?:one|two|three|four)\b',
     r'NLLB-3\.3B', r'NLLB-200', r'Qwen2\.5-7B(?:-Instruct)?', r'M2M-100(?: 1\.2B)?', r'M2M-1\.2B', r'WMT20/21', r'WMT20', r'WMT21',
     r'\((?:1|2|3)\)~', r'\\PENDING\{.*\}',
-    r'\bM2M\b', r'Qwen2\.5', r'(?<=& )3\.3B', r'(?<=& )7B', r'(?<=& )600M',  # model names (split table header)
+    r'\bM2M\b', r'MetricX-24', r'Qwen2\.5', r'(?<=& )3\.3B', r'(?<=& )7B', r'(?<=& )600M',  # model names (split table header)
 ]
 STRIP = [
     r'%.*', r'\\(?:cite[pt]?|citealt|ref|label|includegraphics|input|bibliography|setlength|usepackage)\s*(?:\[[^\]]*\])?\{[^}]*\}',

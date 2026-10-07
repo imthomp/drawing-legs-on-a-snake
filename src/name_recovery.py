@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import norm
 import pandas as pd
 from pypinyin import Style, pinyin
 from transformers import AutoTokenizer
@@ -90,7 +91,8 @@ def main():
                     d = (hits[c] - hits[ref])
                     bm = d[bi].sum(1) / tot[bi].sum(1)
                     row[f'd_vs_{ref}'] = float(d.sum() / tot.sum())
-                    row[f'p_vs_{ref}'] = min(1.0, max(2 * min((bm >= 0).mean(), (bm <= 0).mean()), 1e-4))
+                    # two-sided p from the bootstrap SE (normal approx.), not floored at 1/B (see analyze_unk_v3.py)
+                    row[f'p_vs_{ref}'] = float(2 * norm.sf(abs(row[f'd_vs_{ref}']) / bm.std(ddof=1))) if bm.std() > 0 else 1.0
             rows.append(row)
         print(m, {c: f"{hits[c].sum()}/{tot.sum()}" for c in preds}, flush=True)
     out = pd.DataFrame(rows)

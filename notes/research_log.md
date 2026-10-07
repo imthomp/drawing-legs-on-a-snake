@@ -2082,3 +2082,14 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   on 14015537 + 14016134.
 - **M2M speed bug**: U.encode() called tok.get_vocab() per sentence on slow tokenizers (~305 ms; 128k-entry dict). Cached per tokenizer -> 1.5 ms, identical output on 100 sentences. M2M runs had been ~18–24 h for this reason (CPU-bound). Restarted M2M lora_selpinyin (14016563) + lora_compemb (14016564); cancelled slow 14015537/14016134; post_m2m_new now depends on the new pair. selrad (14009723) left to finish on old code (identical output).
 - Plan agreed: go/no-go 13:40 (3 seeds + shuffled control + init-distance); Findings positioning; rebuild from outline (notes/paper_v3_outline.md, DRAFT for Isaac), not patching; checkpoint Oct 10 (full draft + human eval) else hold.
+
+## 2026-10-07 (14:00) — all runs in (go/no-go)
+- Init distance (src/init_distance.py): radical init cos to mean median .86/.88 (p10 .71), pairwise .72; pinyin init
+  ~orthogonal (−.01/.03). Radical null is non-trivial but has less power than pinyin -> Limitations; structure
+  claim leans on component embeddings.
+- K=5, 3 seeds (NLLB-600M): names mean 37.0, radical 34.0 (−3.0, Holm .003), pinyin 43.7 (+6.8, <.001), shuffled
+  15.8 (−21), LoRA alone 10.5. Unseen names: 6.6 / 6.3 (n.s.) / 11.8 (+5.2, .002) / 2.3. Content: 61.1 / 57.0
+  (−4.2, .001) / 42.6 (−18.6) / 43.8 (pinyin vs shuffled n.s.). COMET flat.
+  => right reading drives the name gain; the content cost comes from a Latin-space start (shuffled pays it too);
+  radical init slightly WORSE than mean at low budget.
+- M2M trained arms finished (fast after encode fix) and post-processed automatically.

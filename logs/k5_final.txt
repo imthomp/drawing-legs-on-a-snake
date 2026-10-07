@@ -1,0 +1,49 @@
+ metric subset                             cond    n   value  seeds      p  p_holm
+  names    all                              unk  753  0.1182    1.0    NaN     NaN
+  names    all                         lora_unk  753  0.1049    1.0    NaN     NaN
+  names    all                    lora_mean_cjk  753  0.3696    3.0    NaN     NaN
+  names    all                   lora_comp_nbrs  753  0.3400    3.0    NaN     NaN
+  names    all                  lora_pinyin_str  753  0.4374    3.0    NaN     NaN
+  names    all                 lora_pinyin_shuf  753  0.1576    3.0    NaN     NaN
+  names    all     lora_comp_nbrs-lora_mean_cjk  753 -0.0297    NaN 0.0003  0.0031
+  names    all    lora_pinyin_str-lora_mean_cjk  753  0.0677    NaN 0.0000  0.0000
+  names    all           lora_mean_cjk-lora_unk  753  0.2647    NaN 0.0000  0.0000
+  names    all   lora_pinyin_str-lora_comp_nbrs  753  0.0974    NaN 0.0000  0.0000
+  names    all lora_pinyin_str-lora_pinyin_shuf  753  0.2798    NaN 0.0000  0.0000
+  names    all   lora_pinyin_shuf-lora_mean_cjk  753 -0.2120    NaN 0.0000  0.0000
+  names unseen                              unk  242  0.0165    1.0    NaN     NaN
+  names unseen                         lora_unk  242  0.0165    1.0    NaN     NaN
+  names unseen                    lora_mean_cjk  242  0.0661    3.0    NaN     NaN
+  names unseen                   lora_comp_nbrs  242  0.0634    3.0    NaN     NaN
+  names unseen                  lora_pinyin_str  242  0.1185    3.0    NaN     NaN
+  names unseen                 lora_pinyin_shuf  242  0.0234    3.0    NaN     NaN
+  names unseen     lora_comp_nbrs-lora_mean_cjk  242 -0.0028    NaN 0.6411  0.6411
+  names unseen    lora_pinyin_str-lora_mean_cjk  242  0.0523    NaN 0.0002  0.0023
+  names unseen           lora_mean_cjk-lora_unk  242  0.0496    NaN 0.0004  0.0036
+  names unseen   lora_pinyin_str-lora_comp_nbrs  242  0.0551    NaN 0.0002  0.0018
+  names unseen lora_pinyin_str-lora_pinyin_shuf  242  0.0950    NaN 0.0000  0.0000
+  names unseen   lora_pinyin_shuf-lora_mean_cjk  242 -0.0427    NaN 0.0022  0.0133
+  comet    all                              unk 1914  0.7404    1.0    NaN     NaN
+  comet    all                         lora_unk 1914  0.7457    1.0    NaN     NaN
+  comet    all                    lora_mean_cjk 1914  0.7553    3.0    NaN     NaN
+  comet    all                   lora_comp_nbrs 1914  0.7567    3.0    NaN     NaN
+  comet    all                  lora_pinyin_str 1914  0.7530    3.0    NaN     NaN
+  comet    all                 lora_pinyin_shuf 1914  0.7516    3.0    NaN     NaN
+  comet    all     lora_comp_nbrs-lora_mean_cjk 1914  0.0014    NaN 0.1079  0.4317
+  comet    all    lora_pinyin_str-lora_mean_cjk 1914 -0.0023    NaN 0.0418  0.2089
+  comet    all           lora_mean_cjk-lora_unk 1914  0.0096    NaN 0.0000  0.0000
+  comet    all   lora_pinyin_str-lora_comp_nbrs 1914 -0.0037    NaN 0.0004  0.0033
+  comet    all lora_pinyin_str-lora_pinyin_shuf 1914  0.0015    NaN 0.1244  0.4317
+  comet    all   lora_pinyin_shuf-lora_mean_cjk 1914 -0.0038    NaN 0.0013  0.0088
+content    all                              unk 1080  0.4000    1.0    NaN     NaN
+content    all                         lora_unk 1080  0.3815    1.0    NaN     NaN
+content    all                    lora_mean_cjk 1080  0.6114    3.0    NaN     NaN
+content    all                   lora_comp_nbrs 1080  0.5698    3.0    NaN     NaN
+content    all                  lora_pinyin_str 1080  0.4256    3.0    NaN     NaN
+content    all                 lora_pinyin_shuf 1080  0.4383    3.0    NaN     NaN
+content    all     lora_comp_nbrs-lora_mean_cjk 1080 -0.0417    NaN 0.0001  0.0010
+content    all    lora_pinyin_str-lora_mean_cjk 1080 -0.1858    NaN 0.0000  0.0000
+content    all           lora_mean_cjk-lora_unk 1080  0.2299    NaN 0.0000  0.0000
+content    all   lora_pinyin_str-lora_comp_nbrs 1080 -0.1441    NaN 0.0000  0.0000
+content    all lora_pinyin_str-lora_pinyin_shuf 1080 -0.0127    NaN 0.2568  0.5135
+content    all   lora_pinyin_shuf-lora_mean_cjk 1080 -0.1731    NaN 0.0000  0.0000

@@ -2093,3 +2093,7 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   => right reading drives the name gain; the content cost comes from a Latin-space start (shuffled pays it too);
   radical init slightly WORSE than mean at low budget.
 - M2M trained arms finished (fast after encode fix) and post-processed automatically.
+- **Timeline change (user, 2026-10-07):** Oct 10/12 deadlines dropped. Finish the paper, post to arXiv, then submit
+  to the ARR cycle with deadline 2027-01-04. Title: "Drawing Legs on a Snake: Handling Out-of-Vocabulary Characters
+  in Pretrained Chinese MT". Structured edit (not blank-page rebuild): rewrite abstract/contributions/§4–5/tables/
+  conclusion, keep intro/related/setup/appendix, then full reread against the new thesis.

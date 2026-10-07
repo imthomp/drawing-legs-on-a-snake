@@ -19,6 +19,7 @@ LoRA + new emb. & \textbf{\NRNllbBigLoraEmb} & \textbf{\NRNllbLoraEmb} & \textbf
 \midrule
 \multicolumn{5}{l}{\textit{$\Delta$COMET on affected held-out sentences, vs.\ untouched}} \\
 unknown chars $\to$ radicals & \VNllbBigHeldSelRad\VNllbBigHeldSelRadSig & \VNllbHeldSelRad\VNllbHeldSelRadSig & \VOpusHeldSelRad\VOpusHeldSelRadSig & \VMtmHeldSelRad\VMtmHeldSelRadSig \\
+unknown chars $\to$ pinyin & \VNllbBigHeldSelPinyin\VNllbBigHeldSelPinyinSig & \VNllbHeldSelPinyin\VNllbHeldSelPinyinSig & \VOpusHeldSelPinyin\VOpusHeldSelPinyinSig & \VMtmHeldSelPinyin\VMtmHeldSelPinyinSig \\
 LoRA, \texttt{<unk>} kept & \VNllbBigHeldLoraUnk\VNllbBigHeldLoraUnkSig & \VNllbHeldLoraUnk\VNllbHeldLoraUnkSig & \VOpusHeldLoraUnk\VOpusHeldLoraUnkSig & \VMtmHeldLoraUnk\VMtmHeldLoraUnkSig \\
 LoRA, unk.\ $\to$ radicals & \VNllbBigHeldLoraSelRad\VNllbBigHeldLoraSelRadSig & \VNllbHeldLoraSelRad\VNllbHeldLoraSelRadSig & \VOpusHeldLoraSelRad\VOpusHeldLoraSelRadSig & \VMtmHeldLoraSelRad\VMtmHeldLoraSelRadSig \\
 LoRA, unk.\ $\to$ pinyin & \VNllbBigHeldLoraSelPinyin\VNllbBigHeldLoraSelPinyinSig & \VNllbHeldLoraSelPinyin\VNllbHeldLoraSelPinyinSig & \VOpusHeldLoraSelPinyin\VOpusHeldLoraSelPinyinSig & \VMtmHeldLoraSelPinyin\VMtmHeldLoraSelPinyinSig \\
@@ -28,6 +29,7 @@ LoRA + new emb. & \VNllbBigHeldLoraEmb\VNllbBigHeldLoraEmbSig & \VNllbHeldLoraEm
 \midrule
 \multicolumn{5}{l}{\textit{$\Delta$MetricX-24 error reduction on the same sentences, vs.\ untouched (positive = fewer errors)}} \\
 unknown chars $\to$ radicals & \WNllbBigSelRad\WNllbBigSelRadSig & \WNllbSelRad\WNllbSelRadSig & \WOpusSelRad\WOpusSelRadSig & \WMtmSelRad\WMtmSelRadSig \\
+unknown chars $\to$ pinyin & \WNllbBigSelPinyin\WNllbBigSelPinyinSig & \WNllbSelPinyin\WNllbSelPinyinSig & \WOpusSelPinyin\WOpusSelPinyinSig & \WMtmSelPinyin\WMtmSelPinyinSig \\
 LoRA, \texttt{<unk>} kept & \WNllbBigLoraUnk\WNllbBigLoraUnkSig & \WNllbLoraUnk\WNllbLoraUnkSig & \WOpusLoraUnk\WOpusLoraUnkSig & \WMtmLoraUnk\WMtmLoraUnkSig \\
 LoRA, unk.\ $\to$ radicals & \WNllbBigLoraSelRad\WNllbBigLoraSelRadSig & \WNllbLoraSelRad\WNllbLoraSelRadSig & \WOpusLoraSelRad\WOpusLoraSelRadSig & \WMtmLoraSelRad\WMtmLoraSelRadSig \\
 LoRA, unk.\ $\to$ pinyin & \WNllbBigLoraSelPinyin\WNllbBigLoraSelPinyinSig & \WNllbLoraSelPinyin\WNllbLoraSelPinyinSig & \WOpusLoraSelPinyin\WOpusLoraSelPinyinSig & \WMtmLoraSelPinyin\WMtmLoraSelPinyinSig \\

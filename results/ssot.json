@@ -7660,6 +7660,26 @@
   "display": "$p=0.405$",
   "source": "name_recovery.csv"
  },
+ "SelPinyinCometMin": {
+  "raw": 0.0161215250658313,
+  "display": "0.016",
+  "source": "unk_v3_stats.csv (selpinyin vs unk, |delta| range)"
+ },
+ "SelPinyinCometMax": {
+  "raw": 0.036036123876023,
+  "display": "0.036",
+  "source": "unk_v3_stats.csv (selpinyin vs unk, |delta| range)"
+ },
+ "SelPinyinNWorse": {
+  "raw": 4,
+  "display": "4",
+  "source": "unk_v3_stats.csv"
+ },
+ "NRNllbBigLoraEmbVsSelPinyinAbs": {
+  "raw": 0.0717131474103585,
+  "display": "7.2\\,pt",
+  "source": "name_recovery.csv (|fix - pinyin|)"
+ },
  "NSNllbSeenShare": {
   "raw": 0.8406374501992032,
   "display": "84\\%",

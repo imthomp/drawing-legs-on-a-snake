@@ -450,6 +450,16 @@ for m, M in M4.items():  # LoRA + new emb. vs the new comparison arms (name reco
             add(f'NR{M}LoraEmbVs{RF}P', r[c].iloc[0], pval(r[c].iloc[0]), S)
         else:
             pend(f'NR{M}LoraEmbVs{RF}', m); pend(f'NR{M}LoraEmbVs{RF}P', m)
+_sp = v3[(v3['eval'] == 'heldout_affected') & (v3.cond == 'selpinyin') & (v3.ref == 'unk')]  # pinyin COMET cost, all models
+if len(_sp) == len(M4):
+    add('SelPinyinCometMin', -_sp.delta.max(), f3(-_sp.delta.max()), 'unk_v3_stats.csv (selpinyin vs unk, |delta| range)')
+    add('SelPinyinCometMax', -_sp.delta.min(), f3(-_sp.delta.min()), 'unk_v3_stats.csv (selpinyin vs unk, |delta| range)')
+    add('SelPinyinNWorse', int((_sp.delta < 0).sum()), str(int((_sp.delta < 0).sum())), 'unk_v3_stats.csv')
+else:
+    pend('SelPinyinCometMin', 'pinyin'); pend('SelPinyinCometMax', 'pinyin'); pend('SelPinyinNWorse', 'pinyin')
+r = nr[(nr.model == 'nllb-3.3B') & (nr.cond == 'lora_mean_cjk')]
+add('NRNllbBigLoraEmbVsSelPinyinAbs', abs(r.d_vs_selpinyin.iloc[0]), f1(abs(r.d_vs_selpinyin.iloc[0]) * 100) + r'\,pt', S + ' (|fix - pinyin|)')
+assert r.d_vs_selpinyin.iloc[0] > 0, 'text says pinyin is BELOW the fix'
 su = pd.read_csv(R / 'name_seen_unseen.csv')  # name_seen_unseen.py
 for m, M in M4.items():
     q = su[su.model == m]
@@ -564,9 +574,9 @@ T1R = [(r'untouched model', 'Unk'), (r'unknown chars $\to$ radicals', 'SelRad'),
 t1 = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{8pt}', r'\begin{tabular}{lrrrr}', r'\toprule',
       '& ' + ' & '.join(n for _, n in T1M) + r' \\']
 blocks = [(r'\textit{Names containing an unknown character translated correctly}', lambda M, C: f'NR{M}{C}', T1R, False, True),
-          (r'\textit{$\Delta$COMET on affected held-out sentences, vs.\ untouched}', lambda M, C: f'V{M}Held{C}', [r for r in T1R[1:] if r[1] != 'SelPinyin'], True, False),
+          (r'\textit{$\Delta$COMET on affected held-out sentences, vs.\ untouched}', lambda M, C: f'V{M}Held{C}', T1R[1:], True, False),
           (r'\textit{$\Delta$MetricX-24 error reduction on the same sentences, vs.\ untouched (positive = fewer errors)}',
-           lambda M, C: f'W{M}{C}', [r for r in T1R[1:] if r[1] != 'SelPinyin'], True, False)]
+           lambda M, C: f'W{M}{C}', T1R[1:], True, False)]
 for title, nm, rows, sig, bold in blocks:  # bold only where the block is a ranking (name recovery)
     t1 += [r'\midrule', r'\multicolumn{5}{l}{' + title + r'} \\']
     bests = {M: best_set([nm(M, C) for _, C in rows]) if bold else set() for M, _ in T1M}

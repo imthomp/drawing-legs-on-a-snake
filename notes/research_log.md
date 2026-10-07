@@ -2033,3 +2033,7 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   seen-name caveat, Qwen 73%, comp-emb (opus; NLLB PENDINGNOTE); §4 "The Coverage Gap"; contribution (1) "diagnosis
   ... with a partial fix"; conclusion mentions pinyin + LLM ("fill in the missing parts with the simplest tool that
   works"). opus trained-decomp: raw p + "not significant after correction". Fixed ", Untrained" splice bug.
+- Review: pinyin rows restored in Table 1 COMET/MetricX blocks; §5 gives 4-model pinyin COMET cost (0.016–0.036,
+  SelPinyinComet*), opus/M2M fix well ahead on names; "7.2 pt below the fix" (abs macro + assert sign);
+  Limitations: Qwen may have seen WMT20/21/FLORES+. Contingency agreed: report NLLB comp-emb numbers to reviewer
+  before rewording if they come close to character embeddings.

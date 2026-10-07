@@ -2028,3 +2028,8 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - opus trained arms: LoRA+component emb 14% names, COMET −0.017 vs untouched, char-emb fix +0.018 over it (Holm .004);
   LoRA+pinyin 29% names, fix +0.025 COMET over it. NLLB trained arms ETA ~22:10 (600M) / ~23:00 (3.3B).
 - Qwen MetricX 3.68 vs NLLB-3.3B LoRA+emb 5.18 (lower better).
+- Reframed (reviewer ~3, Findings-level diagnostic + negative result): title "Drawing Legs on a Snake: Character
+  Decomposition Does Not Fix the Coverage Gap in Pretrained Chinese MT"; abstract rewritten with pinyin (45% vs 53%),
+  seen-name caveat, Qwen 73%, comp-emb (opus; NLLB PENDINGNOTE); §4 "The Coverage Gap"; contribution (1) "diagnosis
+  ... with a partial fix"; conclusion mentions pinyin + LLM ("fill in the missing parts with the simplest tool that
+  works"). opus trained-decomp: raw p + "not significant after correction". Fixed ", Untrained" splice bug.

@@ -2062,3 +2062,4 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - Lesson: M2M runs should have been queued at 20:30 with the others (slow = start first). M2M is CPU-bound
   (slow-tokenizer encode), so GPU type barely matters; V100 via qos=standby was idle.
 - Related-work candidates verified (Anthology .bib / arXiv API / author page) and added to custom.bib (uncited): Sennrich16, Luong15, Gulcehre16, ChineseBERT, Glyce, ByT5, CANINE, Salesky21, Artetxe20, Garcia21, Kumar22, LEACE, Chinese-LLaMA (Cui23), byte-level BPE (Wang19 arXiv), Hewitt21 blog.
+- Also verified + added (uncited): Wang et al. 2019 CoNLL K19-1030 (mBERT vocab expansion; title 'Model' singular), Timkey & van Schijndel 2021 EMNLP (rogue dimensions), Wang/Liu/Zhang 2022 EMNLP stroke-sequence NMT. M2M comp-emb duplicate 14016134 running on cs A100 alongside V100 14015546; keep the faster.

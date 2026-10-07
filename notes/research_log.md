@@ -2072,3 +2072,4 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   50 name + 50 content items (40 seen + 10 unseen each), outputs untouched / pinyin+LoRA / fix shuffled A/B/C,
   key.csv separate; content rows also validate the CC-CEDICT target. Replaces the 50-item unblinded sample.
 - Citation note slip: 12 Anthology + 5 arXiv + 1 author page = 18 (said 13 Anthology).
+- Content words, frozen new-embeddings-only arm: 72/65/79/69% (3.3B/600M/opus/M2M) ≈ LoRA+emb 71/68/81/66 -> the embedding alone suffices; LoRA alone 46/38/78/39 adds nothing. Wording: 'the embedding is what lets the model use the data'. Analysis plan: non-sig = underpowered, never a tie.

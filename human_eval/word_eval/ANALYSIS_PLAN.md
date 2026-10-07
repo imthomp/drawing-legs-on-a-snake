@@ -15,3 +15,10 @@ Inter-annotator agreement:
 - A second annotator (native Chinese speaker if possible) labels rows 1–30 (row order is already random).
 - Report Cohen's kappa (linear-weighted, ordinal no < partly < yes) on the A/B/C correctness labels for those rows,
   and raw agreement.
+
+Interpretation rule (added 2026-10-07, still before any annotation):
+- A non-significant comparison is reported with its counts and described as underpowered for equivalence
+  (~40 items per category); it is never described as a tie. In particular, no claim that the fix and pinyin are
+  equal on names can come from this test.
+- Rows 1–30 (second-annotator overlap) were checked to mix categories: 14 name-seen, 12 content-seen, 3 name-unseen,
+  1 content-unseen.

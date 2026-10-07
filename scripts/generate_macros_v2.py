@@ -457,6 +457,15 @@ if len(_sp) == len(M4):
     add('SelPinyinNWorse', int((_sp.delta < 0).sum()), str(int((_sp.delta < 0).sum())), 'unk_v3_stats.csv')
 else:
     pend('SelPinyinCometMin', 'pinyin'); pend('SelPinyinCometMax', 'pinyin'); pend('SelPinyinNWorse', 'pinyin')
+_wp = wx[(wx.cond == 'selpinyin') & (wx.ref == 'unk')]  # pinyin MetricX cost (sign flipped: negative = worse)
+if len(_wp) == len(M4):
+    assert (_wp.delta < 0).all() and (_wp.p_holm < 0.05).all()
+    add('SelPinyinMetricXMin', -_wp.delta.max(), f2(-_wp.delta.max()), 'unk_v3_metricx_stats.csv (selpinyin vs unk)')
+    add('SelPinyinMetricXMax', -_wp.delta.min(), f2(-_wp.delta.min()), 'unk_v3_metricx_stats.csv (selpinyin vs unk)')
+else:
+    pend('SelPinyinMetricXMin', 'pinyin'); pend('SelPinyinMetricXMax', 'pinyin')
+assert (v3[(v3['eval'] == 'heldout_affected') & (v3.cond == 'lora_mean_cjk') & (v3.ref == 'unk')].delta >= 0).all()
+assert (wx[(wx.cond == 'lora_mean_cjk') & (wx.ref == 'unk')].delta >= 0).all()
 r = nr[(nr.model == 'nllb-3.3B') & (nr.cond == 'lora_mean_cjk')]
 add('NRNllbBigLoraEmbVsSelPinyinAbs', abs(r.d_vs_selpinyin.iloc[0]), f1(abs(r.d_vs_selpinyin.iloc[0]) * 100) + r'\,pt', S + ' (|fix - pinyin|)')
 assert r.d_vs_selpinyin.iloc[0] > 0, 'text says pinyin is BELOW the fix'

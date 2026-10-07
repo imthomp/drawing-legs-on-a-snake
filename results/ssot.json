@@ -7675,6 +7675,16 @@
   "display": "4",
   "source": "unk_v3_stats.csv"
  },
+ "SelPinyinMetricXMin": {
+  "raw": 0.9121677952749476,
+  "display": "0.91",
+  "source": "unk_v3_metricx_stats.csv (selpinyin vs unk)"
+ },
+ "SelPinyinMetricXMax": {
+  "raw": 1.4122303650442478,
+  "display": "1.41",
+  "source": "unk_v3_metricx_stats.csv (selpinyin vs unk)"
+ },
  "NRNllbBigLoraEmbVsSelPinyinAbs": {
   "raw": 0.0717131474103585,
   "display": "7.2\\,pt",

@@ -2041,3 +2041,4 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   SelPinyinComet*), opus/M2M fix well ahead on names; "7.2 pt below the fix" (abs macro + assert sign);
   Limitations: Qwen may have seen WMT20/21/FLORES+. Contingency agreed: report NLLB comp-emb numbers to reviewer
   before rewording if they come close to character embeddings.
+- Pinyin MetricX cost 0.91–1.41 (all Holm sig; SelPinyinMetricX*), close to inference-radicals 0.75–1.92; abstract 'at a cost in COMET and MetricX'; §5 'while the fix lowers neither' (generator asserts fix deltas >= 0 for both metrics).

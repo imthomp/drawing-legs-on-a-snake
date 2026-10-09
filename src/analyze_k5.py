@@ -18,11 +18,14 @@ from analyze_v8 import holm
 
 ROOT = Path(__file__).resolve().parent.parent
 N.R = ROOT / 'results' / 'unk_v3_k5'
-M = 'nllb-600M'
-ARMS = ['lora_unk', 'lora_mean_cjk', 'lora_comp_nbrs', 'lora_pinyin_str', 'lora_pinyin_shuf']
+DATA5 = {'nllb-600M': 'unk_train_pairs_k5.jsonl', 'nllb-3.3B': 'unk_train_pairs_k5.jsonl',
+         'opus-mt': 'unk_train_pairs_k5_opus-mt.jsonl', 'm2m100-1.2B': 'unk_train_pairs_k5_m2m100-1.2B.jsonl'}
+M = None
+ARMS = ['lora_unk', 'lora_mean_cjk', 'lora_comp_nbrs', 'lora_pinyin_str', 'lora_pinyin_shuf', 'lora_mean_pinyin']
 CONDS = ['unk'] + ARMS
 PAIRS = [('lora_comp_nbrs', 'lora_mean_cjk'), ('lora_pinyin_str', 'lora_mean_cjk'), ('lora_mean_cjk', 'lora_unk'),
-         ('lora_pinyin_str', 'lora_comp_nbrs'), ('lora_pinyin_str', 'lora_pinyin_shuf'), ('lora_pinyin_shuf', 'lora_mean_cjk')]
+         ('lora_pinyin_str', 'lora_comp_nbrs'), ('lora_pinyin_str', 'lora_pinyin_shuf'), ('lora_pinyin_shuf', 'lora_mean_cjk'),
+         ('lora_mean_pinyin', 'lora_mean_cjk'), ('lora_mean_pinyin', 'lora_pinyin_str')]
 
 
 def seeds(arm):
@@ -35,14 +38,16 @@ def comet(c):
     return np.array(json.load(open(f))['comet_scores'])
 
 
-def main():
+def run(model):
+    global M
+    M = model
     cfg = U.MODELS[M]
     tok = AutoTokenizer.from_pretrained(cfg['id'], **cfg['tok_kw'])
     unknown = {c for c in U.cjk_range() if tok.unk_token_id in tok(c, add_special_tokens=False)['input_ids']}
     held = U.load_heldout()
     df = held[[bool(unknown & set(z)) for z in held.zh]].reset_index(drop=True)
     seen_words = set()
-    for l in open(ROOT / 'data' / 'unk_train_pairs_k5.jsonl', encoding='utf-8'):
+    for l in open(ROOT / 'data' / DATA5[M], encoding='utf-8'):
         seen_words |= set(re.findall(r"\b[A-Z][a-z]+\b", json.loads(l)['en']))
     T = [N.targets(z, e, unknown) for z, e in zip(df.zh, df.en)]
     S_ = {c: seeds(c) for c in CONDS}
@@ -88,11 +93,21 @@ def main():
             bm = per[bb].sum(1) / cnt[bb].sum(1)
             rows.append(dict(metric='content', subset='all', cond=f'{a}-{b}', n=len(items), value=float(d.mean()),
                              p=float(2 * norm.sf(abs(d.mean()) / bm.std(ddof=1))) if bm.std() > 0 else 1.0))
+    for r in rows:
+        r['model'] = M
+    return rows
+
+
+def main():
+    rows = []
+    for m in DATA5:
+        rows += run(m)
+        print(m, 'done', flush=True)
     out = pd.DataFrame(rows)
-    t = out.p.notna()
-    out.loc[t, 'p_holm'] = holm(out.loc[t, 'p'].values)
+    for m in DATA5:  # Holm within each model's family
+        t = out.p.notna() & (out.model == m)
+        out.loc[t, 'p_holm'] = holm(out.loc[t, 'p'].values)
     out.to_csv(ROOT / 'results' / 'k5_stats.csv', index=False)
-    print(out.round(4).to_string(index=False))
 
 
 if __name__ == '__main__':

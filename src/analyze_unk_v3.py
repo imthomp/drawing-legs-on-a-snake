@@ -17,7 +17,7 @@ CONTRASTS = [('lora_unk', 'unk'), ('mean_cjk', 'unk'), ('lora_mean_cjk', 'unk'),
              ('selrad', 'unk'), ('mean_cjk', 'selrad'), ('selradknown', 'unk'), ('lora_selrad', 'unk'),
              ('lora_mean_cjk', 'lora_selrad'), ('lora_selrad', 'lora_unk'),
              ('selpinyin', 'unk'), ('lora_selpinyin', 'unk'), ('lora_mean_cjk', 'lora_selpinyin'), ('mean_cjk', 'selpinyin'),
-             ('lora_compemb', 'unk'), ('lora_mean_cjk', 'lora_compemb'), ('qwen', 'unk'), ('lora_mean_cjk', 'qwen')]  # Saunders-style inference-only decomposition (selective_heldout.py)
+             ('lora_compemb', 'unk'), ('lora_mean_cjk', 'lora_compemb'), ('qwen', 'unk'), ('lora_mean_cjk', 'qwen'), ('lora_pinyin_str', 'lora_mean_cjk'), ('lora_pinyin_str', 'unk'), ('lora_pinyin_shuf', 'lora_mean_cjk'), ('lora_mean_pinyin', 'lora_mean_cjk')]  # Saunders-style inference-only decomposition (selective_heldout.py)
 
 
 def final(model, cond, ev):

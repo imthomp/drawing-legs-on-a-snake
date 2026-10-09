@@ -24,7 +24,7 @@ import unk_embedding_init as U
 
 ROOT = Path(__file__).resolve().parent.parent
 R = ROOT / 'results' / 'unk_v3'
-CONDS = ['unk', 'lora_unk', 'mean_cjk', 'lora_mean_cjk', 'lora_comp_nbrs', 'selrad', 'selradknown', 'lora_selrad', 'selpinyin', 'lora_selpinyin', 'lora_compemb', 'qwen']  # selrad*: selective_heldout.py; lora_selrad: train_unk_embeddings --decompose
+CONDS = ['unk', 'lora_unk', 'mean_cjk', 'lora_mean_cjk', 'lora_comp_nbrs', 'selrad', 'selradknown', 'lora_selrad', 'selpinyin', 'lora_selpinyin', 'lora_compemb', 'qwen', 'lora_pinyin_str', 'lora_pinyin_shuf', 'lora_mean_pinyin']  # selrad*: selective_heldout.py; lora_selrad: train_unk_embeddings --decompose
 
 
 def final(model, cond):

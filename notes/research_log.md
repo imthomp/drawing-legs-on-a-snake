@@ -2102,3 +2102,14 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   new mean_pinyin init (avg of unit mean + unit pinyin_str, then rescaled) on NLLB-600M K=5 × 3 seeds; K=50
   pinyin_shuf + mean_pinyin for both NLLB, pinyin_str + pinyin_shuf + mean_pinyin for opus/M2M -> results/unk_v3/<m>.
   opus/M2M K=5 data mined first (mine_unk_pairs.py 5 <model>). Content-word rerun for M2M arms on m9.
+
+## 2026-10-09 — gap-closing runs analyzed (all 64 done)
+- K=5, 4 models × {LoRA alone, mean, radical, pinyin, shuffled pinyin, mean+pinyin} × 3 seeds (Holm within model):
+  radical vs mean: n.s. on 3.3B/opus/M2M; worse on 600M (names −3.0, content −4.2). Structure never helps.
+  pinyin vs mean, names: NLLB-3.3B 51 vs 43 (Holm <.001; unseen 21.6 vs 14.3, .001), 600M 44 vs 37 (<.001; unseen
+  .003); M2M 31 vs 34 and opus 22 vs 18 n.s. Pinyin vs shuffled: sig on NLLB×2 + M2M. Content cost of pinyin init:
+  3.3B −5.4, 600M −18.5, M2M −6.1 (all sig), opus none. mean+pinyin: names +4.9 (3.3B) / +5.7 (600M) over mean
+  (sig), content cost smaller (3.3B −2.0 n.s.; 600M −6.1 sig). COMET flat everywhere.
+- K=50 new arms: init differences mostly wash out (within ~±3–7 pt; pinyin 3.3B 60 vs 53 names as before);
+  shuffled pinyin K=50 inconsistent (600M 41 vs 49; M2M 42 vs 38) -> no claim at K=50.
+- TODO: name_seen_unseen CONDS lacks lora_comp_nbrs (unseen NaN); analyze_unk_v3 lacks new-arm vs unk contrasts.

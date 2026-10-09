@@ -65,7 +65,9 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / 'items.csv', 'w', newline='', encoding='utf-8') as fi, open(OUT / 'key.csv', 'w', newline='', encoding='utf-8') as fk:
         wi, wk = csv.writer(fi), csv.writer(fk)
-        wi.writerow(['item', 'chinese (word in 【】)', 'word', 'reference', 'output_A', 'output_B', 'output_C',
+        import opencc
+        s2t = opencc.OpenCC('s2tw')
+        wi.writerow(['item', 'chinese (word in 【】)', 'traditional (Taiwan)', 'word', 'reference', 'output_A', 'output_B', 'output_C',
                      'A_correct (yes/partly/no)', 'B_correct', 'C_correct', 'dictionary_target (content items)', 'target_ok (yes/no)', 'notes'])
         wk.writerow(['item', 'sentence_index', 'kind', 'seen', 'word', 'auto_target', 'A', 'B', 'C'])
         for n, it in enumerate(pick, 1):
@@ -75,7 +77,7 @@ def main():
             else:
                 z_m = ''.join('【' + c + '】' if c in unknown else c for c in z)
             order = SYS[:]; rng.shuffle(order)
-            wi.writerow([n, z_m, it['word'] if it['kind'] == 'content' else '(name: see 【】)', df.en[it['i']]] + [P[s][it['i']] for s in order]
+            wi.writerow([n, z_m, s2t.convert(z_m), it['word'] if it['kind'] == 'content' else '(name: see 【】)', df.en[it['i']]] + [P[s][it['i']] for s in order]
                         + ['', '', '', it['target'] if it['kind'] == 'content' else '', '', ''])
             wk.writerow([n, it['i'], it['kind'], it['seen'], it['word'], it['target']] + order)
     (OUT / 'INSTRUCTIONS.md').write_text("""# Word-level check (native Chinese speaker)
@@ -94,7 +96,12 @@ Ignore the quality of the rest of the sentence. The English reference is only a 
 For rows with a `dictionary_target`, also say whether that English word/phrase is a correct translation of the 【】 word
 in this sentence (yes/no). Leave it blank for name rows.
 
-Please don't look up which system is which. About 100 rows; roughly 1–1.5 hours.
+The `traditional (Taiwan)` column shows the same sentence in traditional characters, if that is easier to read.
+You may use a dictionary (e.g. Pleco or MDBG) for unfamiliar characters: the question is whether the translation is
+correct, not whether you knew the character. Please do all rows.
+
+Before starting, please fill in `proficiency.md` (first language, years of Chinese, which script you read).
+Please don't try to find out which system is which. About 100 rows; roughly 1.5–2 hours.
 """, encoding='utf-8')
     print(len(pick), {k: sum(1 for p in pick if p['kind'] == k) for k in ['name', 'content']},
           {s: sum(1 for p in pick if p['seen'] == s) for s in ['seen', 'unseen']})

@@ -14,6 +14,9 @@ Ignore the quality of the rest of the sentence. The English reference is only a 
 For rows with a `dictionary_target`, also say whether that English word/phrase is a correct translation of the 【】 word
 in this sentence (yes/no). Leave it blank for name rows.
 
-Please don't look up which system is which. About 100 rows; roughly 1–1.5 hours.
+The `traditional (Taiwan)` column shows the same sentence in traditional characters, if that is easier to read.
+You may use a dictionary (e.g. Pleco or MDBG) for unfamiliar characters: the question is whether the translation is
+correct, not whether you knew the character. Please do all rows.
 
-(If you are the second annotator: please label rows 1–30 only.)
+Before starting, please fill in `proficiency.md` (first language, years of Chinese, which script you read).
+Please don't try to find out which system is which. About 100 rows; roughly 1.5–2 hours.

@@ -22,3 +22,14 @@ Interpretation rule (added 2026-10-07, still before any annotation):
   equal on names can come from this test.
 - Rows 1–30 (second-annotator overlap) were checked to mix categories: 14 name-seen, 12 content-seen, 3 name-unseen,
   1 content-unseen.
+
+Amendment (2026-10-09, before any annotation): three annotators, all 100 rows each.
+- Annotators: one Malaysian (L1 to be recorded in proficiency.md) and two American L2 speakers who learned Mandarin in
+  Taiwan (traditional script). Dictionary use is allowed; a traditional-script column is provided. Proficiency is
+  recorded before annotation and reported in the paper.
+- Primary label per item and system: majority of the three (yes/partly/no); ties (all three differ) count as partly.
+  Primary score: majority label with partly = 0.5. Strict score (partly = 0) reported alongside.
+- Agreement: Fleiss' kappa (3 categories) and Krippendorff's alpha (ordinal, no < partly < yes) over all three;
+  pairwise linear-weighted Cohen's kappa. Sensitivity: results with the native/heritage annotator alone, and with the
+  two L2 annotators alone, reported in an appendix.
+- The rows 1–30 overlap design above is superseded (everyone does all rows). Tests and the equivalence rule unchanged.

@@ -2125,3 +2125,4 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   C5 gains LoraPy/LoraPyShuf/LoraMeanPy; NR*VsLoraEmb(Sig/P). Body ends p4; 0 literals; 1 PENDING (human eval).
 - Wording fixes after reading: §6 opener "beat a plain character embedding" (component emb. DO help over LoRA
   alone); pinyin+LoRA vs fix names "not significant after correction" (no Holm-saturated p=1.000).
+- v4 plan started (notes/PLAN_v4.md). A: zero-data split (258 held-out chars, pairs 163,651 -> 133,304; same for both NLLB), training 14039175/6 + eval 14039201/2 queued; inits: mean/pinyin/radical/gloss/gloss_pinyin/ridge predictors (sound/struct/glyph FandolSong/all)/shuffled controls. D: sheet has traditional (Taiwan) column, dictionary allowed, proficiency.md; plan amended for 3 annotators (majority vote, Fleiss/Krippendorff, native vs L2 sensitivity). Neighbor analysis timed out twice (3 h) — deprioritized.

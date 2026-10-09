@@ -59,6 +59,10 @@ def main(init, lora, decomp=None, seed=0):
         m = [bool(newset & set(s)) for s in df['zh']]
         evals[f'{split}_affected'] = df[m].reset_index(drop=True)
     evals_final = {'newstest_all': sets['newstest']}
+    if EVAL_HANT:  # breadth: real traditional-script test sets (FLORES+ cmn_Hant, yue_Hant), affected sentences only
+        for v in ['cmn', 'yue']:
+            df = U.load_hant(v)
+            evals[f'hant_{v}_affected'] = df[[bool(newset & set(s)) for s in df['zh']]].reset_index(drop=True)
 
     if init != 'unk':
         inits, _, _ = U.build_inits(E0, tok, new_chars)
@@ -165,9 +169,11 @@ if __name__ == '__main__':
     ap.add_argument('--micro', type=int, default=8)
     ap.add_argument('--decompose', choices=['all', 'known', 'pinyin'], default=None)
     ap.add_argument('--seed', type=int, default=0)
+    ap.add_argument('--eval_hant', action='store_true')
     a = ap.parse_args()
     CFG = U.MODELS[a.model]
     BF16, MICRO = a.bf16, a.micro
+    EVAL_HANT = a.eval_hant
     DATA, EPOCHS, EVAL_AT = a.data, a.epochs, a.eval_at
     OUT = ROOT / 'results' / a.out
     OUT.mkdir(parents=True, exist_ok=True)

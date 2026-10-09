@@ -153,6 +153,15 @@ def load_eval_sets():
     return {'newstest': news[['zh', 'en']], 'unseen': unseen[['zh', 'en']], 'heldout': load_heldout()}
 
 
+def load_hant(variety):
+    """FLORES+ dev+devtest in traditional script: variety 'cmn' (cmn_Hant, Taiwanese Mandarin) or 'yue' (yue_Hant)."""
+    zh, en = [], []
+    for sp in ['dev', 'devtest']:
+        zh += load_dataset('openlanguagedata/flores_plus', f'{variety}_Hant', split=sp)['text']
+        en += load_dataset('openlanguagedata/flores_plus', 'eng_Latn', split=sp)['text']
+    return pd.DataFrame({'zh': zh, 'en': en})
+
+
 def load_heldout():
     """WMT20 + WMT21 news test (sacrebleu) + FLORES+ dev/devtest; drop sentences found in WMT19 train
     (list computed by src/provenance_check.py) and exact duplicates."""

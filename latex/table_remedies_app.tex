@@ -1,0 +1,24 @@
+% AUTO-GENERATED
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{opus-mt} & \multicolumn{3}{c}{M2M-100 1.2B} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& names & words & $\Delta$COMET & names & words & $\Delta$COMET \\
+\midrule
+untouched & \NROpusUnk & \CWOpusUnk & 0 & \NRMtmUnk & \CWMtmUnk & 0 \\
+LoRA alone & \NROpusLoraUnk & \CWOpusLoraUnk & \VOpusHeldLoraUnk\VOpusHeldLoraUnkSig & \NRMtmLoraUnk & \CWMtmLoraUnk & \VMtmHeldLoraUnk\VMtmHeldLoraUnkSig \\
+pinyin input & \NROpusSelPinyin & \CWOpusSelPinyin & \VOpusHeldSelPinyin\VOpusHeldSelPinyinSig & \NRMtmSelPinyin & \CWMtmSelPinyin & \VMtmHeldSelPinyin\VMtmHeldSelPinyinSig \\
+pinyin input + LoRA & \NROpusLoraSelPinyin & \CWOpusLoraSelPinyin & \VOpusHeldLoraSelPinyin\VOpusHeldLoraSelPinyinSig & \NRMtmLoraSelPinyin & \CWMtmLoraSelPinyin & \VMtmHeldLoraSelPinyin\VMtmHeldLoraSelPinyinSig \\
+decomposed input + LoRA & \NROpusLoraSelRad & \CWOpusLoraSelRad & \VOpusHeldLoraSelRad\VOpusHeldLoraSelRadSig & \NRMtmLoraSelRad & \CWMtmLoraSelRad & \VMtmHeldLoraSelRad\VMtmHeldLoraSelRadSig \\
+component emb.\ + LoRA & \NROpusLoraCompEmb & \CWOpusLoraCompEmb & \VOpusHeldLoraCompEmb\VOpusHeldLoraCompEmbSig & \NRMtmLoraCompEmb & \CWMtmLoraCompEmb & \VMtmHeldLoraCompEmb\VMtmHeldLoraCompEmbSig \\
+new embeddings (frozen) & \NROpusEmb & \CWOpusEmb & \VOpusHeldEmb\VOpusHeldEmbSig & \NRMtmEmb & \CWMtmEmb & \VMtmHeldEmb\VMtmHeldEmbSig \\
+new embeddings + LoRA & \NROpusLoraEmb & \CWOpusLoraEmb & \VOpusHeldLoraEmb\VOpusHeldLoraEmbSig & \NRMtmLoraEmb & \CWMtmLoraEmb & \VMtmHeldLoraEmb\VMtmHeldLoraEmbSig \\
+\midrule
+\bottomrule
+\end{tabular}
+\caption{Table~\ref{tab:remedies} for opus-mt and M2M-100 (name targets: \NROpusTargets{} and \NRMtmTargets; content words: \CWOpusN{} and \CWMtmN).}
+\label{tab:remedies-app}
+\end{table*}

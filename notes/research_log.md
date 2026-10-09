@@ -2113,3 +2113,15 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - K=50 new arms: init differences mostly wash out (within ~±3–7 pt; pinyin 3.3B 60 vs 53 names as before);
   shuffled pinyin K=50 inconsistent (600M 41 vs 49; M2M 42 vs 38) -> no claim at K=50.
 - TODO: name_seen_unseen CONDS lacks lora_comp_nbrs (unseen NaN); analyze_unk_v3 lacks new-arm vs unk contrasts.
+
+## 2026-10-09 — v3 paper written (4-page short format, user agreed)
+- latex/main.tex rewritten (old 4-page v2 kept as main_v2_short.tex). Title "Drawing Legs on a Snake: Handling
+  Out-of-Vocabulary Characters in Pretrained Chinese MT". Structure: gap (§3), setup (§4: remedies, name +
+  content-word targets), Which remedy works (§5, Table 1 = table_remedies.tex), Does structure help (§6, Table 2 =
+  table_init.tex: K=5 x3 seeds + K=50, stars vs mean init), human eval PENDINGNOTE, conclusion, limitations.
+  Appendix: opus/M2M versions (table_remedies_app, table_init_app), old detailed table (table_unk, incl. MetricX),
+  whole-input table (table_decomp), probing/erasure text, settings/stats tables.
+- Generator: v3 section (CW*/CC*/KFive*/ID* macros, both main tables + appendix versions); KLow macro for budgets;
+  C5 gains LoraPy/LoraPyShuf/LoraMeanPy; NR*VsLoraEmb(Sig/P). Body ends p4; 0 literals; 1 PENDING (human eval).
+- Wording fixes after reading: §6 opener "beat a plain character embedding" (component emb. DO help over LoRA
+  alone); pinyin+LoRA vs fix names "not significant after correction" (no Holm-saturated p=1.000).

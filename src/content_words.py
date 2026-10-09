@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CONDS = ['unk', 'lora_unk', 'mean_cjk', 'lora_mean_cjk', 'lora_comp_nbrs', 'lora_pinyin_str', 'selrad', 'lora_selrad',
          'selpinyin', 'lora_selpinyin', 'lora_compemb', 'qwen', 'lora_pinyin_shuf', 'lora_mean_pinyin']
 PAIRS = [('lora_mean_cjk', 'lora_selpinyin'), ('lora_mean_cjk', 'lora_unk'), ('lora_mean_cjk', 'lora_compemb'),
-         ('lora_mean_cjk', 'selpinyin'), ('lora_pinyin_str', 'lora_mean_cjk'), ('lora_pinyin_shuf', 'lora_mean_cjk'), ('lora_mean_pinyin', 'lora_mean_cjk')]
+         ('lora_mean_cjk', 'selpinyin'), ('lora_pinyin_str', 'lora_mean_cjk'), ('lora_pinyin_shuf', 'lora_mean_cjk'), ('lora_mean_pinyin', 'lora_mean_cjk'),
+         ('lora_comp_nbrs', 'lora_mean_cjk'), ('mean_cjk', 'unk'), ('lora_mean_cjk', 'unk'), ('lora_selpinyin', 'unk'), ('lora_compemb', 'unk')]
 
 
 # English function words: too generic to count as a translation of a specific character

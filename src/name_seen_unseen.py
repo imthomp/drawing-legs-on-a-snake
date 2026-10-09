@@ -18,7 +18,7 @@ import unk_embedding_init as U
 ROOT = Path(__file__).resolve().parent.parent
 DATA = {'nllb-600M': 'unk_train_pairs_k50.jsonl', 'nllb-3.3B': 'unk_train_pairs_k50.jsonl',
         'opus-mt': 'unk_train_pairs_k50_opus-mt.jsonl', 'm2m100-1.2B': 'unk_train_pairs_k50_m2m100-1.2B.jsonl'}
-CONDS = ['unk', 'lora_unk', 'mean_cjk', 'lora_mean_cjk', 'selrad', 'lora_selrad', 'selpinyin', 'lora_selpinyin', 'lora_compemb', 'qwen', 'lora_pinyin_str', 'lora_pinyin_shuf', 'lora_mean_pinyin']
+CONDS = ['unk', 'lora_unk', 'mean_cjk', 'lora_mean_cjk', 'lora_comp_nbrs', 'selrad', 'lora_selrad', 'selpinyin', 'lora_selpinyin', 'lora_compemb', 'qwen', 'lora_pinyin_str', 'lora_pinyin_shuf', 'lora_mean_pinyin']
 
 
 def main():

@@ -127,9 +127,25 @@ def main():
         P = torch.tensor(rr.predict(X[n:]) + mu, dtype=torch.float32)
         inits[f'pred_{name}'] = torch.stack([scale(v) for v in P])
         fit_stats[name] = dict(alpha=float(rr.alpha_), r2_train=float(rr.score(X[:n], Y - mu)))
+    # ---- mapped priors: learn a linear map from a prior vector (gloss / pinyin string embedding) to the CHARACTER
+    # embedding, fitted on known chars that have both (WECHSEL/Procrustes-style alignment), then apply to held-out chars.
+    kc = [c for c in known if ced.get(c)]
+    Yk = E[torch.tensor([known[c] for c in kc])].numpy()
+    for prior, fn in [('gloss', lambda c: str_vec(ced[c][0]) if ced.get(c) else None),
+                      ('pinyin', lambda c: str_vec(pinyin(c, style=Style.NORMAL)[0][0]))]:
+        Xk = [fn(c) for c in kc]; ok = [k for k, x in enumerate(Xk) if x is not None]
+        Xk = np.stack([Xk[k].numpy() for k in ok]); Yk_ = Yk[ok]
+        rr = RidgeCV(alphas=np.logspace(-1, 5, 13)).fit(Xk, Yk_)
+        Xh = [fn(c) for c in H]
+        P = [torch.tensor(rr.predict(x.numpy()[None])[0], dtype=torch.float32) if x is not None else None for x in Xh]
+        inits[f'{prior}_mapped'] = torch.stack([scale(v) if v is not None else inits['mean'][k] for k, v in enumerate(P)])
+        fit_stats[f'{prior}_mapped'] = dict(alpha=float(rr.alpha_), r2_train=float(rr.score(Xk, Yk_)), n_fit=len(ok))
+    gm = torch.nn.functional.normalize(inits['gloss_mapped'], dim=1) + torch.nn.functional.normalize(inits['pinyin'], dim=1)
+    inits['gloss_mapped_pinyin'] = torch.stack([scale(v) for v in gm])
     d = derange(len(H))
     inits['shuffled_gloss'] = inits['gloss'][d]
     inits['shuffled_pinyin'] = inits['pinyin'][d]
+    inits['shuffled_gloss_mapped'] = inits['gloss_mapped'][d]
     torch.save({'chars': H, 'inits': inits, 'coverage': cover, 'fit': fit_stats, 'n_train_rows': n}, out / 'zs_inits.pt')
     print('held out', len(H), 'train rows', n, 'coverage', cover, 'fit', json.dumps(fit_stats))
 

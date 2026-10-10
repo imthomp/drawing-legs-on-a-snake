@@ -2144,3 +2144,4 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - **C. WMT24++** (post-Qwen2.5, zh translationese source): content 3.3B 41->56%, 600M 34->63%; Qwen 80%, COMET
   .810 vs .764 -> LLM advantage holds without contamination. Only 4 name targets.
 - **E.** release/oov_benchmark_zh_en.jsonl + README (license/human-label PENDING).
+- LLM judge (Qwen2.5-32B, no dictionary; results/llm_word_judge.csv): main split CONFIRMED (name-only: pinyin+LoRA 32% ~ fix 31%; other: fix 26% vs pinyin 19%, pinyin vs untouched n.s.; overall 16->27%). Zero-data: sound confirmed (name-only gloss+pinyin 8->20%, Holm .0002; pinyin 23%); DICTIONARY content gain NOT confirmed (other: gloss 12.7->16.4%, Holm .05; gloss+pinyin n.s.) -> CC-CEDICT metric circularity inflated it. Radical n.s. Judge absolute rates low (strict?) -> calibrate vs human. Next: mapped priors (ridge gloss->char embedding fitted on known chars; also pinyin_mapped, gloss_mapped+pinyin, shuffled) queued.

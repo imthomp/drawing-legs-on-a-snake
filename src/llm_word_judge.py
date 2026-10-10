@@ -44,6 +44,9 @@ def name_only(z, e, chars):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument('--zs_variants', nargs='*'); ap.add_argument('--only_zs', action='store_true'); ap.add_argument('--tag', default='')
+    a = ap.parse_args()
     tok = AutoTokenizer.from_pretrained(JUDGE, padding_side='left')
     model = AutoModelForCausalLM.from_pretrained(JUDGE, torch_dtype=torch.bfloat16, device_map='cuda').eval()
     yes = [tok.encode(w, add_special_tokens=False)[0] for w in ['yes', 'Yes']]
@@ -69,9 +72,10 @@ def main():
     H = set(json.load(open(ROOT / 'data' / 'zs_heldout_chars_nllb-3.3B.json'))['heldout_chars'])
     dz = held[[bool(H & set(z)) for z in held.zh]].reset_index(drop=True)
     sets['zs'] = (dz, H, 'mean', {v: json.load(open(ROOT / 'results' / 'unk_v3_zs' / 'nllb-3.3B' / f'zs_preds_{v}.json'))['predictions']
-                                  for v in ['mean', 'gloss_pinyin', 'pinyin', 'gloss', 'radical', 'shuffled_gloss']})
+                                  for v in (a.zs_variants or ['mean', 'gloss_pinyin', 'pinyin', 'gloss', 'radical', 'shuffled_gloss'])})
     dm = held[[bool(unknown & set(z)) for z in held.zh]].reset_index(drop=True)
-    sets['main'] = (dm, unknown, 'unk', {c: N.final('nllb-3.3B', c) for c in ['unk', 'lora_selpinyin', 'lora_mean_cjk', 'mean_cjk']})
+    if not a.only_zs:
+      sets['main'] = (dm, unknown, 'unk', {c: N.final('nllb-3.3B', c) for c in ['unk', 'lora_selpinyin', 'lora_mean_cjk', 'mean_cjk']})
     for name, (df, chars, ref, P) in sets.items():
         no_flag = np.array([name_only(z, e, chars) for z, e in zip(df.zh, df.en)])
         S = {}
@@ -92,8 +96,8 @@ def main():
                     fam.append(dict(set=name, system=f'{sysname}-{ref}', subset=sub, n=int(mk.sum()), correct=float(dd),
                                     p=float(2 * norm.sf(abs(dd) / bm.std(ddof=1))) if bm.std() > 0 else 1.0))
         f = pd.DataFrame(fam); f['p_holm'] = holm(f.p.values); rows += f.to_dict('records')
-    pd.DataFrame(rows).to_csv(ROOT / 'results' / 'llm_word_judge.csv', index=False)
-    with open(ROOT / 'results' / 'llm_word_judge_items.jsonl', 'w', encoding='utf-8') as fo:
+    pd.DataFrame(rows).to_csv(ROOT / 'results' / f'llm_word_judge{a.tag}.csv', index=False)
+    with open(ROOT / 'results' / f'llm_word_judge_items{a.tag}.jsonl', 'w', encoding='utf-8') as fo:
         for d in dump:
             fo.write(json.dumps(d, ensure_ascii=False) + '\n')
     print(pd.DataFrame(rows).round(3).to_string(index=False))

@@ -1,0 +1,103 @@
+"""llm_word_judge.py — Dictionary-independent check of word-level correctness (validates the CC-CEDICT / pinyin metrics).
+Judge: Qwen2.5-32B-Instruct. One prompt per (sentence, system): Chinese source with the relevant unknown characters
+marked 【】, English reference, one candidate; "Is the marked word or name translated correctly? yes/no". Score =
+P(yes) / (P(yes) + P(no)) from next-token logits; judged correct if > 0.5. Systems judged independently (no order
+effects). Two sets:
+  zs   — zero-data experiment (results/unk_v3_zs/nllb-3.3B/zs_preds_<variant>.json; held-out chars marked)
+  main — NLLB-3.3B remedies (unk, lora_selpinyin, lora_mean_cjk, mean_cjk; all NLLB-unknown chars marked)
+Each sentence is also tagged name_only (every marked char's reading is a syllable of a name target) for subset results.
+Paired bootstrap over sentences vs the reference system (mean / unk), SE-based p, Holm within set.
+Output: results/llm_word_judge.csv, results/llm_word_judge_items.jsonl"""
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+from pypinyin import Style, pinyin
+from scipy.stats import norm
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+import name_recovery as N
+import unk_embedding_init as U
+from analyze_v8 import holm
+
+ROOT = Path(__file__).resolve().parent.parent
+JUDGE = 'Qwen/Qwen2.5-32B-Instruct'
+SYS = ("You are a careful bilingual Chinese-English translation evaluator. You judge ONE thing only: whether the "
+       "Chinese word or name marked with 【】 is translated correctly in the candidate English translation.")
+TMPL = ("Chinese source (marked word in 【】):\n{src}\n\nEnglish reference translation:\n{ref}\n\nCandidate translation:\n{hyp}\n\n"
+        "Is the marked word or name translated correctly in the candidate (correct meaning, or an acceptable "
+        "romanization/English name for a name)? Ignore every other part of the sentence. Answer yes or no.")
+
+
+def mark(z, chars):
+    return ''.join('【' + c + '】' if c in chars else c for c in z)
+
+
+def name_only(z, e, chars):
+    T = N.targets(z, e, chars)
+    syl = {s for w in T for seg in N.pinyin_segmentations(w.lower()) for s in seg}
+    reads = [{re.sub(r'[^a-z]', '', r) for r in pinyin(c, style=Style.NORMAL, heteronym=True)[0]} for c in set(z) & chars]
+    return bool(reads) and all(r & syl for r in reads)
+
+
+def main():
+    tok = AutoTokenizer.from_pretrained(JUDGE, padding_side='left')
+    model = AutoModelForCausalLM.from_pretrained(JUDGE, torch_dtype=torch.bfloat16, device_map='cuda').eval()
+    yes = [tok.encode(w, add_special_tokens=False)[0] for w in ['yes', 'Yes']]
+    no = [tok.encode(w, add_special_tokens=False)[0] for w in ['no', 'No']]
+
+    def judge(items):
+        out = []
+        prompts = [tok.apply_chat_template([{'role': 'system', 'content': SYS}, {'role': 'user', 'content': TMPL.format(**it)}],
+                                           tokenize=False, add_generation_prompt=True) for it in items]
+        for i in range(0, len(prompts), 16):
+            enc = tok(prompts[i:i + 16], return_tensors='pt', padding=True).to('cuda')
+            with torch.no_grad():
+                lp = model(**enc).logits[:, -1].float().log_softmax(-1)
+            py = lp[:, yes].exp().sum(1); pn = lp[:, no].exp().sum(1)
+            out += (py / (py + pn)).cpu().tolist()
+        return np.array(out)
+
+    cfg = U.MODELS['nllb-3.3B']; ntok = AutoTokenizer.from_pretrained(cfg['id'], **cfg['tok_kw'])
+    unknown = {c for c in U.cjk_range() if ntok.unk_token_id in ntok(c, add_special_tokens=False)['input_ids']}
+    held = U.load_heldout()
+    rows, dump = [], []
+    sets = {}
+    H = set(json.load(open(ROOT / 'data' / 'zs_heldout_chars_nllb-3.3B.json'))['heldout_chars'])
+    dz = held[[bool(H & set(z)) for z in held.zh]].reset_index(drop=True)
+    sets['zs'] = (dz, H, 'mean', {v: json.load(open(ROOT / 'results' / 'unk_v3_zs' / 'nllb-3.3B' / f'zs_preds_{v}.json'))['predictions']
+                                  for v in ['mean', 'gloss_pinyin', 'pinyin', 'gloss', 'radical', 'shuffled_gloss']})
+    dm = held[[bool(unknown & set(z)) for z in held.zh]].reset_index(drop=True)
+    sets['main'] = (dm, unknown, 'unk', {c: N.final('nllb-3.3B', c) for c in ['unk', 'lora_selpinyin', 'lora_mean_cjk', 'mean_cjk']})
+    for name, (df, chars, ref, P) in sets.items():
+        no_flag = np.array([name_only(z, e, chars) for z, e in zip(df.zh, df.en)])
+        S = {}
+        for sysname, preds in P.items():
+            items = [dict(src=mark(z, chars), ref=e, hyp=h) for z, e, h in zip(df.zh, df.en, preds)]
+            S[sysname] = judge(items)
+            for k, it in enumerate(items):
+                dump.append(dict(set=name, system=sysname, idx=k, name_only=bool(no_flag[k]), p_yes=float(S[sysname][k]), **it))
+            print(name, sysname, 'correct', (S[sysname] > 0.5).mean().round(3), flush=True)
+        bi = np.random.default_rng(0).integers(0, len(df), (10_000, len(df)))
+        fam = []
+        for sysname, s in S.items():
+            for sub, mk in [('all', np.ones(len(df), bool)), ('name_only', no_flag), ('other', ~no_flag)]:
+                rows.append(dict(set=name, system=sysname, subset=sub, n=int(mk.sum()), correct=float((s[mk] > 0.5).mean())))
+                if sysname != ref:
+                    d = ((s > 0.5).astype(float) - (S[ref] > 0.5).astype(float)) * mk
+                    bm = d[bi].sum(1) / mk[bi].sum(1); dd = d.sum() / mk.sum()
+                    fam.append(dict(set=name, system=f'{sysname}-{ref}', subset=sub, n=int(mk.sum()), correct=float(dd),
+                                    p=float(2 * norm.sf(abs(dd) / bm.std(ddof=1))) if bm.std() > 0 else 1.0))
+        f = pd.DataFrame(fam); f['p_holm'] = holm(f.p.values); rows += f.to_dict('records')
+    pd.DataFrame(rows).to_csv(ROOT / 'results' / 'llm_word_judge.csv', index=False)
+    with open(ROOT / 'results' / 'llm_word_judge_items.jsonl', 'w', encoding='utf-8') as fo:
+        for d in dump:
+            fo.write(json.dumps(d, ensure_ascii=False) + '\n')
+    print(pd.DataFrame(rows).round(3).to_string(index=False))
+
+
+if __name__ == '__main__':
+    main()

@@ -45,7 +45,7 @@ def name_only(z, e, chars):
 
 def main():
     import argparse
-    ap = argparse.ArgumentParser(); ap.add_argument('--zs_variants', nargs='*'); ap.add_argument('--only_zs', action='store_true'); ap.add_argument('--tag', default='')
+    ap = argparse.ArgumentParser(); ap.add_argument('--zs_variants', nargs='*'); ap.add_argument('--only_zs', action='store_true'); ap.add_argument('--tag', default=''); ap.add_argument('--model', default='nllb-3.3B')
     a = ap.parse_args()
     tok = AutoTokenizer.from_pretrained(JUDGE, padding_side='left')
     model = AutoModelForCausalLM.from_pretrained(JUDGE, torch_dtype=torch.bfloat16, device_map='cuda').eval()
@@ -69,9 +69,9 @@ def main():
     held = U.load_heldout()
     rows, dump = [], []
     sets = {}
-    H = set(json.load(open(ROOT / 'data' / 'zs_heldout_chars_nllb-3.3B.json'))['heldout_chars'])
+    H = set(json.load(open(ROOT / 'data' / f'zs_heldout_chars_{a.model}.json'))['heldout_chars'])
     dz = held[[bool(H & set(z)) for z in held.zh]].reset_index(drop=True)
-    sets['zs'] = (dz, H, 'mean', {v: json.load(open(ROOT / 'results' / 'unk_v3_zs' / 'nllb-3.3B' / f'zs_preds_{v}.json'))['predictions']
+    sets['zs'] = (dz, H, 'mean', {v: json.load(open(ROOT / 'results' / 'unk_v3_zs' / a.model / f'zs_preds_{v}.json'))['predictions']
                                   for v in (a.zs_variants or ['mean', 'gloss_pinyin', 'pinyin', 'gloss', 'radical', 'shuffled_gloss'])})
     dm = held[[bool(unknown & set(z)) for z in held.zh]].reset_index(drop=True)
     if not a.only_zs:

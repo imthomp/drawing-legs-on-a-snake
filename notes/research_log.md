@@ -2127,3 +2127,20 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   alone); pinyin+LoRA vs fix names "not significant after correction" (no Holm-saturated p=1.000).
 - v4 plan started (notes/PLAN_v4.md). A: zero-data split (258 held-out chars, pairs 163,651 -> 133,304; same for both NLLB), training 14039175/6 + eval 14039201/2 queued; inits: mean/pinyin/radical/gloss/gloss_pinyin/ridge predictors (sound/struct/glyph FandolSong/all)/shuffled controls. D: sheet has traditional (Taiwan) column, dictionary allowed, proficiency.md; plan amended for 3 annotators (majority vote, Fleiss/Krippendorff, native vs L2 sensitivity). Neighbor analysis timed out twice (3 h) — deprioritized.
 - B breadth: Japanese FLORES only 2% affected (NLLB covers kanji) -> not a breadth case; Traditional Mandarin (cmn_Hant 28%) and Cantonese (yue_Hant 29%) are. mine_unk_pairs_hant.py (WMT19 zh -> OpenCC s2tw, K=50; FLORES Hant excluded); train --eval_hant (FLORES+ cmn/yue_Hant affected). 10 runs queued after mining 14039223 -> results/unk_hant/. C: WMT24++ en-zh_CN (2025, post-Qwen2.5) reversed (zh source, en original ref; translationese): 338/960 affected; src/wmt24pp_eval.py (NLLB untouched vs frozen new emb vs Qwen) queued.
+
+## 2026-10-09/10 — v4 results (A zero-data, B breadth, C WMT24++, E release)
+- **A. Zero-data generalization** (258 held-out chars, no training pairs; swap inits at eval; 806 sentences, 202 name
+  targets, 362 content items). NLLB-3.3B: mean 14% names / 24% content / COMET .767; **gloss+pinyin 31% / 38% / .769
+  (names & content Holm <.001; COMET n.s.)**; pinyin 38% / 23% / .758 (COMET worse); gloss 8% / 43%; radical 10% / 28%
+  (n.s.); ridge predictors from components / glyph images n.s.; shuffled gloss/pinyin no help. NLLB-600M same pattern
+  (gloss+pinyin names 8->25%, content 20->33%). => meaning (dictionary) + sound complementary with zero data;
+  structure (radicals, components, glyphs) fails even with zero data.
+  **Caveat:** content metric uses CC-CEDICT glosses = same source as gloss init (metric favors dictionary wording);
+  name metric pinyin-based. COMET independent but gain n.s. -> need independent check (LLM judge / human eval).
+- **B. Breadth** (FLORES+ real traditional test; training pairs WMT19 converted s2tw; src/analyze_hant.py ->
+  results/hant_stats.csv): content words 3.3B cmn 53->80% (frozen emb) vs LoRA alone 57; yue 57->81 vs 57; 600M cmn
+  39->74 vs 42; yue 41->77 vs 40. Pinyin+LoRA ~ LoRA alone; radical init = mean. COMET +0.012 to +0.018. Names: 14
+  targets (cmn), 0 (yue) -> no claim. Japanese not a case (2% affected).
+- **C. WMT24++** (post-Qwen2.5, zh translationese source): content 3.3B 41->56%, 600M 34->63%; Qwen 80%, COMET
+  .810 vs .764 -> LLM advantage holds without contamination. Only 4 name targets.
+- **E.** release/oov_benchmark_zh_en.jsonl + README (license/human-label PENDING).

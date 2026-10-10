@@ -33,7 +33,7 @@ PAIRS = [('lora_mean_cjk', 'lora_selpinyin'), ('lora_mean_cjk', 'lora_unk'), ('l
 STOP = set('a an the and or but nor of to in on at by for with from as is are was were be been being have has had do does did not no so if than then this that these those it its he she they we you i me him her them us our your their his my which who whom what when where why how all any each both few more most other some such only own same too very can will just also there here up down out over under again further once into about'.split())
 
 
-def load_cedict():
+def load_cedict(script='simp'):
     d = defaultdict(list)
     for l in open(ROOT / 'data' / 'cedict_ts.u8', encoding='utf-8'):
         if l.startswith('#'):
@@ -41,7 +41,7 @@ def load_cedict():
         m = re.match(r'(\S+) (\S+) \[([^\]]*)\] /(.*)/\s*$', l)
         if not m:
             continue
-        simp, py, gl = m.group(2), m.group(3), m.group(4)
+        simp, py, gl = (m.group(2) if script == 'simp' else m.group(1)), m.group(3), m.group(4)
         if any(s[:1].isupper() for s in py.split()):  # proper noun entry
             continue
         gs = []

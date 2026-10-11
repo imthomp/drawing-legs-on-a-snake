@@ -25,9 +25,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); ap.add_argument('--bf16', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); ap.add_argument('--bf16', action='store_true'); ap.add_argument('--suffix', default='')
     a = ap.parse_args()
-    out = ROOT / 'results' / 'unk_v3_zs' / a.model
+    out = ROOT / 'results' / f'unk_v3_zs{a.suffix}' / a.model
     cfg = U.MODELS[a.model]
     tok = AutoTokenizer.from_pretrained(cfg['id'], **cfg['tok_kw'])
     R = torch.load(out / 'mean_cjk_newrows.pt'); Z = torch.load(out / 'zs_inits.pt')
@@ -39,10 +39,12 @@ def main():
         W[start:] = R['rows'].to(W)
     newmap = dict(zip(R['chars'], range(start, start + len(R['chars']))))
     hid = torch.tensor([newmap[c] for c in H], device=W.device)
-    held = U.load_heldout()
+    from heldout_chars import test_pool
+    held = test_pool('hant' if 'hant' in a.suffix else 'simp')
     df = held[[bool(Hs & set(z)) for z in held.zh]].reset_index(drop=True)
-    names = [N.targets(z, e, Hs) for z, e in zip(df.zh, df.en)]
-    citems = CW.content_items(list(df.zh), list(df.en), Hs)
+    names = [N.targets(z, e, Hs) if v != 'yue' else set() for z, e, v in zip(df.zh, df.en, df.variety)]  # no pinyin names for Cantonese
+    ced = CW.load_cedict('trad' if 'hant' in a.suffix else 'simp')
+    citems = CW.content_items(list(df.zh), list(df.en), Hs, ced=ced)
     from comet import download_model, load_from_checkpoint
     comet = load_from_checkpoint(download_model('Unbabel/wmt22-comet-da'))
     res = {}
@@ -56,7 +58,7 @@ def main():
         nh = np.array([sum(bool(re.search(rf'\b{re.escape(w)}\b', preds[i])) for w in names[i]) for i in range(len(df))])
         ch = np.array([float(any(CW.gloss_re(g).search(preds[i]) for g in tg)) for i, _, _, tg in citems])
         res[v] = dict(preds=preds, comet=sc, names=nh, content=ch)
-        json.dump({'variant': v, 'predictions': preds}, open(out / f'zs_preds_{v}.json', 'w'), ensure_ascii=False)
+        json.dump({'variant': v, 'predictions': preds, 'variety': list(df.variety)}, open(out / f'zs_preds_{v}.json', 'w'), ensure_ascii=False)
         print(v, 'names', nh.sum(), 'content', ch.mean().round(3), 'comet', sc.mean().round(4), flush=True)
     ntot = np.array([len(t) for t in names]); sidx = np.array([i for i, *_ in citems]); us = np.unique(sidx)
     rng = np.random.default_rng(0); bi = rng.integers(0, len(df), (10_000, len(df))); bu = rng.integers(0, len(us), (10_000, len(us)))

@@ -43,10 +43,10 @@ def derange(n, seed=0):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); a = ap.parse_args()
-    out = ROOT / 'results' / 'unk_v3_zs' / a.model
+    ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); ap.add_argument('--suffix', default=''); a = ap.parse_args()
+    out = ROOT / 'results' / f'unk_v3_zs{a.suffix}' / a.model
     R = torch.load(out / 'mean_cjk_newrows.pt')
-    H = json.load(open(ROOT / 'data' / f'zs_heldout_chars_{a.model}.json'))['heldout_chars']
+    H = json.load(open(ROOT / 'data' / f'zs_heldout_chars_{a.model}{a.suffix}.json'))['heldout_chars']
     cfg = U.MODELS[a.model]
     tok = AutoTokenizer.from_pretrained(cfg['id'], **cfg['tok_kw'])
     E = AutoModelForSeq2SeqLM.from_pretrained(cfg['id']).get_input_embeddings().weight.detach().float()
@@ -56,14 +56,14 @@ def main():
     scale = lambda v: v * (target / v.norm().clamp(min=1e-6))
     base = U.build_inits(E, tok, H)[0]
     pos = {c: i for i, c in enumerate(R['chars'])}
-    mined = set(''.join(json.loads(l)['zh'] for l in open(ROOT / 'data' / f'unk_train_pairs_k50_zs_{a.model}.jsonl', encoding='utf-8')))
+    mined = set(''.join(json.loads(l)['zh'] for l in open(ROOT / 'data' / f'unk_train_pairs_k50_zs_{a.model}{a.suffix}.jsonl', encoding='utf-8')))
     train_chars = [c for c in R['chars'] if c in mined and c not in set(H)]          # rows that were actually trained
 
     def str_vec(s):
         ids = [i for i in tok(s, add_special_tokens=False)['input_ids'] if i != tok.unk_token_id]
         return E[ids].mean(0) if ids else None
 
-    ced = CW.load_cedict()
+    ced = CW.load_cedict('trad' if 'hant' in a.suffix else 'simp')
     inits, cover = {}, {}
     inits['mean'] = torch.stack([scale(base['mean_cjk'][c]) for c in H])
     inits['pinyin'] = torch.stack([scale(base['pinyin_str'][c]) for c in H])
@@ -142,6 +142,12 @@ def main():
         fit_stats[f'{prior}_mapped'] = dict(alpha=float(rr.alpha_), r2_train=float(rr.score(Xk, Yk_)), n_fit=len(ok))
     gm = torch.nn.functional.normalize(inits['gloss_mapped'], dim=1) + torch.nn.functional.normalize(inits['pinyin'], dim=1)
     inits['gloss_mapped_pinyin'] = torch.stack([scale(v) for v in gm])
+    # weighted (2:1) and per-character choice: pinyin for chars whose CC-CEDICT entries are all names/surnames
+    # (load_cedict drops those, so ced.get(c) is empty), mapped gloss otherwise; chars absent from CC-CEDICT -> pinyin
+    gw = 2 * torch.nn.functional.normalize(inits['gloss_mapped'], dim=1) + torch.nn.functional.normalize(inits['pinyin'], dim=1)
+    inits['gloss_mapped2_pinyin1'] = torch.stack([scale(v) for v in gw])
+    inits['perchar'] = torch.stack([inits['gloss_mapped'][k] if ced.get(c) else inits['pinyin'][k] for k, c in enumerate(H)])
+    cover['perchar_gloss_share'] = float(np.mean([bool(ced.get(c)) for c in H]))
     d = derange(len(H))
     inits['shuffled_gloss'] = inits['gloss'][d]
     inits['shuffled_pinyin'] = inits['pinyin'][d]

@@ -30,7 +30,7 @@ BS, MICRO, LR, MAX_LEN = 16, 8, 5e-4, 128
 
 def main(init, lora, decomp=None, seed=0):
     tag = ('lora_' if lora else '') + ({'all': 'selrad', 'known': 'selradknown', 'pinyin': 'selpinyin'}[decomp] if decomp and init == 'unk'
-                                      else 'compemb' if decomp else init) + (f'_s{seed}' if seed else '')
+                                      else 'compemb' if decomp else init) + (f'_s{seed}' if seed else '') + TAG_SUFFIX
     from comet import download_model, load_from_checkpoint
     comet = load_from_checkpoint(download_model('Unbabel/wmt22-comet-da'))
     torch.manual_seed(seed)
@@ -77,6 +77,13 @@ def main(init, lora, decomp=None, seed=0):
         W = model.get_input_embeddings().weight
         with torch.no_grad():
             W[start:] = vecs.to(W)
+        if INIT_OVERRIDE:  # few-shot curve: start chosen chars (e.g. held-out ones) from precomputed rows (zero_shot_inits.py)
+            Z = torch.load(INIT_OVERRIDE[0])
+            idx = [newmap[c] for c in Z['chars'] if c in newmap]
+            rows_ = Z['inits'][INIT_OVERRIDE[1]][[k for k, c in enumerate(Z['chars']) if c in newmap]]
+            with torch.no_grad():
+                W[torch.tensor(idx, device=W.device)] = rows_.to(W)
+            print(f'  init override: {len(idx)} rows from {INIT_OVERRIDE[1]}', flush=True)
         assert model.lm_head.weight.data_ptr() == W.data_ptr()
 
     def evaluate(step, which):
@@ -170,10 +177,14 @@ if __name__ == '__main__':
     ap.add_argument('--decompose', choices=['all', 'known', 'pinyin'], default=None)
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--eval_hant', action='store_true')
+    ap.add_argument('--init_override', nargs=2, metavar=('ZS_INITS_PT', 'VARIANT'), default=None)
+    ap.add_argument('--tag_suffix', default='')
     a = ap.parse_args()
     CFG = U.MODELS[a.model]
     BF16, MICRO = a.bf16, a.micro
     EVAL_HANT = a.eval_hant
+    INIT_OVERRIDE = a.init_override
+    TAG_SUFFIX = a.tag_suffix
     DATA, EPOCHS, EVAL_AT = a.data, a.epochs, a.eval_at
     OUT = ROOT / 'results' / a.out
     OUT.mkdir(parents=True, exist_ok=True)

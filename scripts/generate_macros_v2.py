@@ -1090,6 +1090,9 @@ def fewshot_table():
           r'\label{tab:fewshot}', r'\end{table*}']
     return '\n'.join(L)
 (ROOT / 'latex' / 'table_fewshot.tex').write_text('% AUTO-GENERATED\n' + fewshot_table() + '\n')
+nl = lambda f: sum(1 for _ in open(ROOT / 'data' / f, encoding='utf-8'))
+add('FSFiftyAdded', nl('unk_train_pairs_k50_zs_nllb-600M_few50.jsonl') - nl('unk_train_pairs_k50_zs_nllb-600M.jsonl'),
+    comma(nl('unk_train_pairs_k50_zs_nllb-600M_few50.jsonl') - nl('unk_train_pairs_k50_zs_nllb-600M.jsonl')), 'data/unk_train_pairs_k50_zs_nllb-600M_few50.jsonl minus zero-data set')
 fs_struct = FJ[FJ.init.isin(['radical', 'pred_struct', 'pred_glyph']) & FJ.p_holm.notna() & (FJ.n > 0)]
 add('FSStructSig', int((fs_struct.p_holm < .05).sum()), str(int((fs_struct.p_holm < .05).sum())), 'fewshot_judge.csv (n>0)')
 add('FSStructCells', len(fs_struct), str(len(fs_struct)), 'fewshot_judge.csv (n>0)')

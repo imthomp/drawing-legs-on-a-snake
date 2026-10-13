@@ -14510,295 +14510,945 @@
   "display": "145",
   "source": "data/zs_heldout_chars_nllb-600M_hant.json"
  },
- "JMNllbBigUnk": {
-  "raw": 0.1635318704284221,
-  "display": "16.4\\%",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigN": {
-  "raw": 1914,
-  "display": "1,914",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigUnkName": {
-  "raw": 0.1041666666666666,
-  "display": "10.4\\%",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigUnkOther": {
-  "raw": 0.1761723700887199,
-  "display": "17.6\\%",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraSelPinyin": {
-  "raw": 0.2126436781609195,
-  "display": "21.3\\%",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraSelPinyinName": {
-  "raw": 0.3184523809523809,
-  "display": "31.8\\%",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraSelPinyinOther": {
-  "raw": 0.1901140684410646,
-  "display": "19.0\\%",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraEmb": {
-  "raw": 0.2690700104493208,
-  "display": "26.9\\%",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraEmbName": {
-  "raw": 0.306547619047619,
-  "display": "30.7\\%",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraEmbOther": {
-  "raw": 0.2610899873257287,
-  "display": "26.1\\%",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigEmb": {
-  "raw": 0.2387669801462905,
-  "display": "23.9\\%",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigEmbName": {
-  "raw": 0.2559523809523809,
-  "display": "25.6\\%",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigEmbOther": {
-  "raw": 0.2351077313054499,
-  "display": "23.5\\%",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraSelPinyinVsUnk": {
-  "raw": 0.0491118077324973,
-  "display": "$+$4.9",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraSelPinyinVsUnkP": {
-  "raw": 3.9546296024077126e-09,
-  "display": "$p<0.001$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraSelPinyinVsUnkSig": {
-  "raw": 3.9546296024077126e-09,
-  "display": "$^{*}$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraSelPinyinVsUnkName": {
-  "raw": 0.2142857142857142,
-  "display": "$+$21.4",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraSelPinyinVsUnkNameP": {
-  "raw": 1.243948587202872e-16,
-  "display": "$p<0.001$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraSelPinyinVsUnkNameSig": {
-  "raw": 1.243948587202872e-16,
-  "display": "$^{*}$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraSelPinyinVsUnkOther": {
-  "raw": 0.0139416983523447,
-  "display": "$+$1.4",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraSelPinyinVsUnkOtherP": {
-  "raw": 0.0825236963417999,
-  "display": "$p=0.083$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraSelPinyinVsUnkOtherSig": {
-  "raw": 0.0825236963417999,
-  "display": "",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraEmbVsUnk": {
-  "raw": 0.1055381400208986,
-  "display": "$+$10.6",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraEmbVsUnkP": {
-  "raw": 1.0955230280838605e-29,
-  "display": "$p<0.001$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraEmbVsUnkSig": {
-  "raw": 1.0955230280838605e-29,
-  "display": "$^{*}$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraEmbVsUnkName": {
-  "raw": 0.2023809523809523,
-  "display": "$+$20.2",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraEmbVsUnkNameP": {
-  "raw": 1.3005566240215688e-17,
-  "display": "$p<0.001$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraEmbVsUnkNameSig": {
-  "raw": 1.3005566240215688e-17,
-  "display": "$^{*}$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraEmbVsUnkOther": {
-  "raw": 0.0849176172370088,
-  "display": "$+$8.5",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraEmbVsUnkOtherP": {
-  "raw": 5.110271602833249e-17,
-  "display": "$p<0.001$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigLoraEmbVsUnkOtherSig": {
-  "raw": 5.110271602833249e-17,
-  "display": "$^{*}$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigEmbVsUnk": {
-  "raw": 0.0752351097178683,
-  "display": "$+$7.5",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigEmbVsUnkP": {
-  "raw": 3.66062166484861e-21,
-  "display": "$p<0.001$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigEmbVsUnkSig": {
-  "raw": 3.66062166484861e-21,
-  "display": "$^{*}$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigEmbVsUnkName": {
-  "raw": 0.1517857142857142,
-  "display": "$+$15.2",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigEmbVsUnkNameP": {
-  "raw": 1.350522871642885e-11,
-  "display": "$p<0.001$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigEmbVsUnkNameSig": {
-  "raw": 1.350522871642885e-11,
-  "display": "$^{*}$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigEmbVsUnkOther": {
-  "raw": 0.05893536121673,
-  "display": "$+$5.9",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigEmbVsUnkOtherP": {
-  "raw": 1.908267953518451e-12,
-  "display": "$p<0.001$",
-  "source": "llm_word_judge.csv"
- },
- "JMNllbBigEmbVsUnkOtherSig": {
-  "raw": 1.908267953518451e-12,
-  "display": "$^{*}$",
-  "source": "llm_word_judge.csv"
- },
  "JMNllbUnk": {
   "raw": 0.0966562173458725,
   "display": "9.7\\%",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbN": {
   "raw": 1914,
   "display": "1,914",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbUnkName": {
+  "raw": 0.0714285714285714,
+  "display": "7.1\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbUnkOther": {
+  "raw": 0.1020278833967046,
+  "display": "10.2\\%",
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraUnk": {
   "raw": 0.0961337513061651,
   "display": "9.6\\%",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraUnkName": {
+  "raw": 0.050595238095238,
+  "display": "5.1\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraUnkOther": {
+  "raw": 0.1058301647655259,
+  "display": "10.6\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelPinyin": {
+  "raw": 0.0621734587251828,
+  "display": "6.2\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelPinyinName": {
+  "raw": 0.1785714285714285,
+  "display": "17.9\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelPinyinOther": {
+  "raw": 0.0373891001267427,
+  "display": "3.7\\%",
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraSelPinyin": {
   "raw": 0.1217345872518286,
   "display": "12.2\\%",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelPinyinName": {
+  "raw": 0.1934523809523809,
+  "display": "19.3\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelPinyinOther": {
+  "raw": 0.1064638783269961,
+  "display": "10.6\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelRad": {
+  "raw": 0.0940438871473354,
+  "display": "9.4\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelRadName": {
+  "raw": 0.0476190476190476,
+  "display": "4.8\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelRadOther": {
+  "raw": 0.1039290240811153,
+  "display": "10.4\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraCompEmb": {
+  "raw": 0.1217345872518286,
+  "display": "12.2\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraCompEmbName": {
+  "raw": 0.1011904761904761,
+  "display": "10.1\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraCompEmbOther": {
+  "raw": 0.1261089987325728,
+  "display": "12.6\\%",
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbEmb": {
   "raw": 0.1692789968652037,
   "display": "16.9\\%",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbEmbName": {
+  "raw": 0.1845238095238095,
+  "display": "18.5\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbEmbOther": {
+  "raw": 0.1660329531051964,
+  "display": "16.6\\%",
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraEmb": {
   "raw": 0.1755485893416928,
   "display": "17.6\\%",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraEmbName": {
+  "raw": 0.175595238095238,
+  "display": "17.6\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraEmbOther": {
+  "raw": 0.1755386565272496,
+  "display": "17.6\\%",
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraUnkVsUnk": {
   "raw": -0.0005224660397074,
   "display": "$-$0.1",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraUnkVsUnkP": {
-  "raw": 0.9218391233359532,
-  "display": "$p=0.922$",
-  "source": "judge_extra.csv"
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraUnkVsUnkSig": {
-  "raw": 0.9218391233359532,
+  "raw": 1.0,
   "display": "",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraUnkVsUnkName": {
+  "raw": -0.0208333333333333,
+  "display": "$-$2.1",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraUnkVsUnkNameP": {
+  "raw": 0.517993609899555,
+  "display": "$p=0.518$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraUnkVsUnkNameSig": {
+  "raw": 0.517993609899555,
+  "display": "",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraUnkVsUnkOther": {
+  "raw": 0.0038022813688212,
+  "display": "$+$0.4",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraUnkVsUnkOtherP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraUnkVsUnkOtherSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelPinyinVsUnk": {
+  "raw": -0.0344827586206896,
+  "display": "$-$3.4",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelPinyinVsUnkP": {
+  "raw": 7.207793559834645e-06,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelPinyinVsUnkSig": {
+  "raw": 7.207793559834645e-06,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelPinyinVsUnkName": {
+  "raw": 0.1071428571428571,
+  "display": "$+$10.7",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelPinyinVsUnkNameP": {
+  "raw": 4.461103167942863e-07,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelPinyinVsUnkNameSig": {
+  "raw": 4.461103167942863e-07,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelPinyinVsUnkOther": {
+  "raw": -0.0646387832699619,
+  "display": "$-$6.5",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelPinyinVsUnkOtherP": {
+  "raw": 1.0832413048314682e-18,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelPinyinVsUnkOtherSig": {
+  "raw": 1.0832413048314682e-18,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraSelPinyinVsUnk": {
   "raw": 0.0250783699059561,
   "display": "$+$2.5",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraSelPinyinVsUnkP": {
-  "raw": 0.0004361518385498,
-  "display": "$p<0.001$",
-  "source": "judge_extra.csv"
+  "raw": 0.0023988351120243,
+  "display": "$p=0.002$",
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraSelPinyinVsUnkSig": {
-  "raw": 0.0004361518385498,
+  "raw": 0.0023988351120243,
   "display": "$^{*}$",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelPinyinVsUnkName": {
+  "raw": 0.1220238095238095,
+  "display": "$+$12.2",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelPinyinVsUnkNameP": {
+  "raw": 7.339980022877806e-08,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelPinyinVsUnkNameSig": {
+  "raw": 7.339980022877806e-08,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelPinyinVsUnkOther": {
+  "raw": 0.0044359949302915,
+  "display": "$+$0.4",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelPinyinVsUnkOtherP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelPinyinVsUnkOtherSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelRadVsUnk": {
+  "raw": -0.002612330198537,
+  "display": "$-$0.3",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelRadVsUnkP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelRadVsUnkSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelRadVsUnkName": {
+  "raw": -0.0238095238095238,
+  "display": "$-$2.4",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelRadVsUnkNameP": {
+  "raw": 0.3980529699148285,
+  "display": "$p=0.398$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelRadVsUnkNameSig": {
+  "raw": 0.3980529699148285,
+  "display": "",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelRadVsUnkOther": {
+  "raw": 0.0019011406844106,
+  "display": "$+$0.2",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelRadVsUnkOtherP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelRadVsUnkOtherSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraCompEmbVsUnk": {
+  "raw": 0.0250783699059561,
+  "display": "$+$2.5",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraCompEmbVsUnkP": {
+  "raw": 0.0023988351120243,
+  "display": "$p=0.002$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraCompEmbVsUnkSig": {
+  "raw": 0.0023988351120243,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraCompEmbVsUnkName": {
+  "raw": 0.0297619047619047,
+  "display": "$+$3.0",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraCompEmbVsUnkNameP": {
+  "raw": 0.3980529699148285,
+  "display": "$p=0.398$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraCompEmbVsUnkNameSig": {
+  "raw": 0.3980529699148285,
+  "display": "",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraCompEmbVsUnkOther": {
+  "raw": 0.0240811153358681,
+  "display": "$+$2.4",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraCompEmbVsUnkOtherP": {
+  "raw": 0.0139639856502523,
+  "display": "$p=0.014$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraCompEmbVsUnkOtherSig": {
+  "raw": 0.0139639856502523,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbEmbVsUnk": {
   "raw": 0.0726227795193312,
   "display": "$+$7.3",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbEmbVsUnkP": {
-  "raw": 2.6286279068458022e-23,
+  "raw": 1.380029651094046e-22,
   "display": "$p<0.001$",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbEmbVsUnkSig": {
-  "raw": 2.6286279068458022e-23,
+  "raw": 1.380029651094046e-22,
   "display": "$^{*}$",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbEmbVsUnkName": {
+  "raw": 0.1130952380952381,
+  "display": "$+$11.3",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbEmbVsUnkNameP": {
+  "raw": 6.852257588191869e-08,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbEmbVsUnkNameSig": {
+  "raw": 6.852257588191869e-08,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbEmbVsUnkOther": {
+  "raw": 0.0640050697084917,
+  "display": "$+$6.4",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbEmbVsUnkOtherP": {
+  "raw": 2.673766557994336e-15,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbEmbVsUnkOtherSig": {
+  "raw": 2.673766557994336e-15,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraEmbVsUnk": {
   "raw": 0.0788923719958202,
   "display": "$+$7.9",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraEmbVsUnkP": {
-  "raw": 1.1094240843882492e-22,
+  "raw": 7.396160562588329e-22,
   "display": "$p<0.001$",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraEmbVsUnkSig": {
-  "raw": 1.1094240843882492e-22,
+  "raw": 7.396160562588329e-22,
   "display": "$^{*}$",
-  "source": "judge_extra.csv"
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraEmbVsUnkName": {
+  "raw": 0.1041666666666666,
+  "display": "$+$10.4",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraEmbVsUnkNameP": {
+  "raw": 2.5884993820302924e-06,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraEmbVsUnkNameSig": {
+  "raw": 2.5884993820302924e-06,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraEmbVsUnkOther": {
+  "raw": 0.0735107731305449,
+  "display": "$+$7.4",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraEmbVsUnkOtherP": {
+  "raw": 3.7724976201087045e-16,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraEmbVsUnkOtherSig": {
+  "raw": 3.7724976201087045e-16,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbBigUnk": {
+  "raw": 0.1635318704284221,
+  "display": "16.4\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigN": {
+  "raw": 1914,
+  "display": "1,914",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigUnkName": {
+  "raw": 0.1041666666666666,
+  "display": "10.4\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigUnkOther": {
+  "raw": 0.1761723700887199,
+  "display": "17.6\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraUnk": {
+  "raw": 0.160919540229885,
+  "display": "16.1\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraUnkName": {
+  "raw": 0.0922619047619047,
+  "display": "9.2\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraUnkOther": {
+  "raw": 0.1755386565272496,
+  "display": "17.6\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelPinyin": {
+  "raw": 0.1191222570532915,
+  "display": "11.9\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelPinyinName": {
+  "raw": 0.2678571428571428,
+  "display": "26.8\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelPinyinOther": {
+  "raw": 0.0874524714828897,
+  "display": "8.7\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelPinyin": {
+  "raw": 0.2126436781609195,
+  "display": "21.3\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelPinyinName": {
+  "raw": 0.3184523809523809,
+  "display": "31.8\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelPinyinOther": {
+  "raw": 0.1901140684410646,
+  "display": "19.0\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelRad": {
+  "raw": 0.1577847439916405,
+  "display": "15.8\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelRadName": {
+  "raw": 0.0982142857142857,
+  "display": "9.8\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelRadOther": {
+  "raw": 0.1704689480354879,
+  "display": "17.0\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraCompEmb": {
+  "raw": 0.2079414838035527,
+  "display": "20.8\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraCompEmbName": {
+  "raw": 0.1607142857142857,
+  "display": "16.1\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraCompEmbOther": {
+  "raw": 0.2179974651457541,
+  "display": "21.8\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigEmb": {
+  "raw": 0.2387669801462905,
+  "display": "23.9\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigEmbName": {
+  "raw": 0.2559523809523809,
+  "display": "25.6\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigEmbOther": {
+  "raw": 0.2351077313054499,
+  "display": "23.5\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraEmb": {
+  "raw": 0.2690700104493208,
+  "display": "26.9\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraEmbName": {
+  "raw": 0.306547619047619,
+  "display": "30.7\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraEmbOther": {
+  "raw": 0.2610899873257287,
+  "display": "26.1\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwen": {
+  "raw": 0.4733542319749216,
+  "display": "47.3\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenName": {
+  "raw": 0.5714285714285714,
+  "display": "57.1\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOther": {
+  "raw": 0.4524714828897338,
+  "display": "45.2\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraUnkVsUnk": {
+  "raw": -0.002612330198537,
+  "display": "$-$0.3",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraUnkVsUnkP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraUnkVsUnkSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraUnkVsUnkName": {
+  "raw": -0.0119047619047619,
+  "display": "$-$1.2",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraUnkVsUnkNameP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraUnkVsUnkNameSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraUnkVsUnkOther": {
+  "raw": -0.0006337135614702,
+  "display": "$-$0.1",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraUnkVsUnkOtherP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraUnkVsUnkOtherSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelPinyinVsUnk": {
+  "raw": -0.0444096133751306,
+  "display": "$-$4.4",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelPinyinVsUnkP": {
+  "raw": 9.736483934457005e-07,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelPinyinVsUnkSig": {
+  "raw": 9.736483934457005e-07,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelPinyinVsUnkName": {
+  "raw": 0.1636904761904762,
+  "display": "$+$16.4",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelPinyinVsUnkNameP": {
+  "raw": 2.7538806632271727e-11,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelPinyinVsUnkNameSig": {
+  "raw": 2.7538806632271727e-11,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelPinyinVsUnkOther": {
+  "raw": -0.0887198986058301,
+  "display": "$-$8.9",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelPinyinVsUnkOtherP": {
+  "raw": 3.5737244060476075e-25,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelPinyinVsUnkOtherSig": {
+  "raw": 3.5737244060476075e-25,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelPinyinVsUnk": {
+  "raw": 0.0491118077324973,
+  "display": "$+$4.9",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelPinyinVsUnkP": {
+  "raw": 2.3727777614446277e-08,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelPinyinVsUnkSig": {
+  "raw": 2.3727777614446277e-08,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelPinyinVsUnkName": {
+  "raw": 0.2142857142857142,
+  "display": "$+$21.4",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelPinyinVsUnkNameP": {
+  "raw": 3.980635479049191e-16,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelPinyinVsUnkNameSig": {
+  "raw": 3.980635479049191e-16,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelPinyinVsUnkOther": {
+  "raw": 0.0139416983523447,
+  "display": "$+$1.4",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelPinyinVsUnkOtherP": {
+  "raw": 0.5776658743925999,
+  "display": "$p=0.578$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelPinyinVsUnkOtherSig": {
+  "raw": 0.5776658743925999,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelRadVsUnk": {
+  "raw": -0.0057471264367816,
+  "display": "$-$0.6",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelRadVsUnkP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelRadVsUnkSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelRadVsUnkName": {
+  "raw": -0.0059523809523809,
+  "display": "$-$0.6",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelRadVsUnkNameP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelRadVsUnkNameSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelRadVsUnkOther": {
+  "raw": -0.0057034220532319,
+  "display": "$-$0.6",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelRadVsUnkOtherP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelRadVsUnkOtherSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraCompEmbVsUnk": {
+  "raw": 0.0444096133751306,
+  "display": "$+$4.4",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraCompEmbVsUnkP": {
+  "raw": 8.360344294717086e-07,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraCompEmbVsUnkSig": {
+  "raw": 8.360344294717086e-07,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraCompEmbVsUnkName": {
+  "raw": 0.056547619047619,
+  "display": "$+$5.7",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraCompEmbVsUnkNameP": {
+  "raw": 0.0201069904062144,
+  "display": "$p=0.020$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraCompEmbVsUnkNameSig": {
+  "raw": 0.0201069904062144,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraCompEmbVsUnkOther": {
+  "raw": 0.0418250950570342,
+  "display": "$+$4.2",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraCompEmbVsUnkOtherP": {
+  "raw": 4.498457148596621e-05,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraCompEmbVsUnkOtherSig": {
+  "raw": 4.498457148596621e-05,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigEmbVsUnk": {
+  "raw": 0.0752351097178683,
+  "display": "$+$7.5",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigEmbVsUnkP": {
+  "raw": 8.693976454015448e-21,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigEmbVsUnkSig": {
+  "raw": 8.693976454015448e-21,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigEmbVsUnkName": {
+  "raw": 0.1517857142857142,
+  "display": "$+$15.2",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigEmbVsUnkNameP": {
+  "raw": 5.852265777119168e-11,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigEmbVsUnkNameSig": {
+  "raw": 5.852265777119168e-11,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigEmbVsUnkOther": {
+  "raw": 0.05893536121673,
+  "display": "$+$5.9",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigEmbVsUnkOtherP": {
+  "raw": 7.156004825694191e-12,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigEmbVsUnkOtherSig": {
+  "raw": 7.156004825694191e-12,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraEmbVsUnk": {
+  "raw": 0.1055381400208986,
+  "display": "$+$10.6",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraEmbVsUnkP": {
+  "raw": 2.5562203988623405e-29,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraEmbVsUnkSig": {
+  "raw": 2.5562203988623405e-29,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraEmbVsUnkName": {
+  "raw": 0.2023809523809523,
+  "display": "$+$20.2",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraEmbVsUnkNameP": {
+  "raw": 3.3442884617697476e-17,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraEmbVsUnkNameSig": {
+  "raw": 3.3442884617697476e-17,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraEmbVsUnkOther": {
+  "raw": 0.0849176172370088,
+  "display": "$+$8.5",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraEmbVsUnkOtherP": {
+  "raw": 1.4479102874694202e-16,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraEmbVsUnkOtherSig": {
+  "raw": 1.4479102874694202e-16,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenVsUnk": {
+  "raw": 0.3098223615464995,
+  "display": "$+$31.0",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenVsUnkP": {
+  "raw": 7.854149326348401e-153,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenVsUnkSig": {
+  "raw": 7.854149326348401e-153,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenVsUnkName": {
+  "raw": 0.4672619047619047,
+  "display": "$+$46.7",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenVsUnkNameP": {
+  "raw": 1.2612425626436725e-59,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenVsUnkNameSig": {
+  "raw": 1.2612425626436725e-59,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenVsUnkOther": {
+  "raw": 0.2762991128010139,
+  "display": "$+$27.6",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenVsUnkOtherP": {
+  "raw": 3.5303929247289674e-104,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenVsUnkOtherSig": {
+  "raw": 3.5303929247289674e-104,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
  },
  "JHNllbBigCmnUnk": {
   "raw": 0.2028725314183123,
@@ -26016,12 +26666,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedZeroAllSig": {
-  "raw": 4.417560244067808e-05,
+  "raw": 4.864279819310621e-05,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedZeroAllP": {
-  "raw": 4.417560244067808e-05,
+  "raw": 4.864279819310621e-05,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -26036,13 +26686,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedZeroNameSig": {
-  "raw": 0.0124088258161372,
+  "raw": 0.0136980544723592,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedZeroNameP": {
-  "raw": 0.0124088258161372,
-  "display": "$p=0.012$",
+  "raw": 0.0136980544723592,
+  "display": "$p=0.014$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedZeroOther": {
@@ -26056,13 +26706,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedZeroOtherSig": {
-  "raw": 0.014670702606292,
+  "raw": 0.0162355775509631,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedZeroOtherP": {
-  "raw": 0.014670702606292,
-  "display": "$p=0.015$",
+  "raw": 0.0162355775509631,
+  "display": "$p=0.016$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyZeroAll": {
@@ -26076,13 +26726,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyZeroAllSig": {
-  "raw": 0.0072274135738543,
+  "raw": 0.0080613459092991,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyZeroAllP": {
-  "raw": 0.0072274135738543,
-  "display": "$p=0.007$",
+  "raw": 0.0080613459092991,
+  "display": "$p=0.008$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyZeroName": {
@@ -26096,13 +26746,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyZeroNameSig": {
-  "raw": 0.018097151757508,
+  "raw": 0.0200536005961575,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyZeroNameP": {
-  "raw": 0.018097151757508,
-  "display": "$p=0.018$",
+  "raw": 0.0200536005961575,
+  "display": "$p=0.020$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyZeroOther": {
@@ -26116,13 +26766,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyZeroOtherSig": {
-  "raw": 0.8168935453454056,
+  "raw": 0.9379148113225028,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyZeroOtherP": {
-  "raw": 0.8168935453454056,
-  "display": "$p=0.817$",
+  "raw": 0.9379148113225028,
+  "display": "$p=0.938$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbMeanZeroAll": {
@@ -26151,13 +26801,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharZeroAllSig": {
-  "raw": 0.0551532196890241,
+  "raw": 0.0614564447963411,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharZeroAllP": {
-  "raw": 0.0551532196890241,
-  "display": "$p=0.055$",
+  "raw": 0.0614564447963411,
+  "display": "$p=0.061$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharZeroName": {
@@ -26191,12 +26841,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharZeroOtherSig": {
-  "raw": 0.0045413207966419,
+  "raw": 0.0050522193862641,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharZeroOtherP": {
-  "raw": 0.0045413207966419,
+  "raw": 0.0050522193862641,
   "display": "$p=0.005$",
   "source": "fewshot_judge.csv"
  },
@@ -26371,13 +27021,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbRadZeroOtherSig": {
-  "raw": 0.7878234513850004,
+  "raw": 0.9024159534046368,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbRadZeroOtherP": {
-  "raw": 0.7878234513850004,
-  "display": "$p=0.788$",
+  "raw": 0.9024159534046368,
+  "display": "$p=0.902$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTenAll": {
@@ -26471,13 +27121,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTenNameSig": {
-  "raw": 0.1900135544068695,
+  "raw": 0.2130455003955809,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTenNameP": {
-  "raw": 0.1900135544068695,
-  "display": "$p=0.190$",
+  "raw": 0.2130455003955809,
+  "display": "$p=0.213$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTenOther": {
@@ -26586,12 +27236,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedOneAllSig": {
-  "raw": 0.0008907286809382,
+  "raw": 0.0009839444731295,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedOneAllP": {
-  "raw": 0.0008907286809382,
+  "raw": 0.0009839444731295,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -26606,13 +27256,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedOneNameSig": {
-  "raw": 0.0022661457613149,
+  "raw": 0.0025148690765812,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedOneNameP": {
-  "raw": 0.0022661457613149,
-  "display": "$p=0.002$",
+  "raw": 0.0025148690765812,
+  "display": "$p=0.003$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedOneOther": {
@@ -26626,13 +27276,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedOneOtherSig": {
-  "raw": 0.4532294714978498,
+  "raw": 0.5126694021860925,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedOneOtherP": {
-  "raw": 0.4532294714978498,
-  "display": "$p=0.453$",
+  "raw": 0.5126694021860925,
+  "display": "$p=0.513$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyOneAll": {
@@ -26646,12 +27296,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyOneAllSig": {
-  "raw": 0.0019527734489676,
+  "raw": 0.0021619991756427,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyOneAllP": {
-  "raw": 0.0019527734489676,
+  "raw": 0.0021619991756427,
   "display": "$p=0.002$",
   "source": "fewshot_judge.csv"
  },
@@ -26666,12 +27316,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyOneNameSig": {
-  "raw": 0.0002861134322371,
+  "raw": 0.0003153750332614,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyOneNameP": {
-  "raw": 0.0002861134322371,
+  "raw": 0.0003153750332614,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -26721,13 +27371,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharOneAllSig": {
-  "raw": 0.3303650261189969,
+  "raw": 0.372316140546806,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharOneAllP": {
-  "raw": 0.3303650261189969,
-  "display": "$p=0.330$",
+  "raw": 0.372316140546806,
+  "display": "$p=0.372$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharOneName": {
@@ -26761,13 +27411,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharOneOtherSig": {
-  "raw": 0.7537812876422181,
+  "raw": 0.8595751525744592,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharOneOtherP": {
-  "raw": 0.7537812876422181,
-  "display": "$p=0.754$",
+  "raw": 0.8595751525744592,
+  "display": "$p=0.860$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPredGlyphOneAll": {
@@ -26961,13 +27611,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwentyAllSig": {
-  "raw": 0.3560248841074372,
+  "raw": 0.4019635788309775,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwentyAllP": {
-  "raw": 0.3560248841074372,
-  "display": "$p=0.356$",
+  "raw": 0.4019635788309775,
+  "display": "$p=0.402$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwentyName": {
@@ -26981,13 +27631,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwentyNameSig": {
-  "raw": 0.0031945818595567,
+  "raw": 0.0035495353995074,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwentyNameP": {
-  "raw": 0.0031945818595567,
-  "display": "$p=0.003$",
+  "raw": 0.0035495353995074,
+  "display": "$p=0.004$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwentyOther": {
@@ -27021,13 +27671,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwentyAllSig": {
-  "raw": 0.4532294714978498,
+  "raw": 0.5126694021860925,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwentyAllP": {
-  "raw": 0.4532294714978498,
-  "display": "$p=0.453$",
+  "raw": 0.5126694021860925,
+  "display": "$p=0.513$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwentyName": {
@@ -27041,12 +27691,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwentyNameSig": {
-  "raw": 0.0003090263491142,
+  "raw": 0.000340994592126,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwentyNameP": {
-  "raw": 0.0003090263491142,
+  "raw": 0.000340994592126,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -27156,12 +27806,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwoAllSig": {
-  "raw": 5.742470621978903e-06,
+  "raw": 6.316717684176794e-06,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwoAllP": {
-  "raw": 5.742470621978903e-06,
+  "raw": 6.316717684176794e-06,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -27176,13 +27826,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwoNameSig": {
-  "raw": 0.0374769629069588,
+  "raw": 0.0415840273351187,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwoNameP": {
-  "raw": 0.0374769629069588,
-  "display": "$p=0.037$",
+  "raw": 0.0415840273351187,
+  "display": "$p=0.042$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwoOther": {
@@ -27196,12 +27846,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwoOtherSig": {
-  "raw": 0.0019527734489676,
+  "raw": 0.0021619991756427,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedTwoOtherP": {
-  "raw": 0.0019527734489676,
+  "raw": 0.0021619991756427,
   "display": "$p=0.002$",
   "source": "fewshot_judge.csv"
  },
@@ -27216,13 +27866,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwoAllSig": {
-  "raw": 0.0013770648296133,
+  "raw": 0.0015228716939253,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwoAllP": {
-  "raw": 0.0013770648296133,
-  "display": "$p=0.001$",
+  "raw": 0.0015228716939253,
+  "display": "$p=0.002$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwoName": {
@@ -27236,13 +27886,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwoNameSig": {
-  "raw": 0.038261312469294,
+  "raw": 0.0425125694103267,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwoNameP": {
-  "raw": 0.038261312469294,
-  "display": "$p=0.038$",
+  "raw": 0.0425125694103267,
+  "display": "$p=0.043$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwoOther": {
@@ -27256,13 +27906,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwoOtherSig": {
-  "raw": 0.1592058359122753,
+  "raw": 0.1782154879615023,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyTwoOtherP": {
-  "raw": 0.1592058359122753,
-  "display": "$p=0.159$",
+  "raw": 0.1782154879615023,
+  "display": "$p=0.178$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbMeanTwoAll": {
@@ -27291,13 +27941,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharTwoAllSig": {
-  "raw": 0.0061638328753033,
+  "raw": 0.0068660416838822,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharTwoAllP": {
-  "raw": 0.0061638328753033,
-  "display": "$p=0.006$",
+  "raw": 0.0068660416838822,
+  "display": "$p=0.007$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharTwoName": {
@@ -27331,13 +27981,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharTwoOtherSig": {
-  "raw": 0.0130484404202866,
+  "raw": 0.0144219604645273,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPerCharTwoOtherP": {
-  "raw": 0.0130484404202866,
-  "display": "$p=0.013$",
+  "raw": 0.0144219604645273,
+  "display": "$p=0.014$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPredGlyphTwoAll": {
@@ -27411,13 +28061,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbPredStructTwoAllSig": {
-  "raw": 0.7537812876422181,
+  "raw": 0.8595751525744592,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPredStructTwoAllP": {
-  "raw": 0.7537812876422181,
-  "display": "$p=0.754$",
+  "raw": 0.8595751525744592,
+  "display": "$p=0.860$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPredStructTwoName": {
@@ -27451,13 +28101,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbPredStructTwoOtherSig": {
-  "raw": 0.3216657012777739,
+  "raw": 0.3618739139374957,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPredStructTwoOtherP": {
-  "raw": 0.3216657012777739,
-  "display": "$p=0.322$",
+  "raw": 0.3618739139374957,
+  "display": "$p=0.362$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbRadTwoAll": {
@@ -27471,13 +28121,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbRadTwoAllSig": {
-  "raw": 0.2734999641684861,
+  "raw": 0.307161498219992,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbRadTwoAllP": {
-  "raw": 0.2734999641684861,
-  "display": "$p=0.273$",
+  "raw": 0.307161498219992,
+  "display": "$p=0.307$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbRadTwoName": {
@@ -27511,28 +28161,208 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbRadTwoOtherSig": {
-  "raw": 0.0434626960510452,
+  "raw": 0.0483599012398954,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbRadTwoOtherP": {
-  "raw": 0.0434626960510452,
-  "display": "$p=0.043$",
+  "raw": 0.0483599012398954,
+  "display": "$p=0.048$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbWeightedFiftyAll": {
+  "raw": 0.1786600496277915,
+  "display": "17.9\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbWeightedFiftyAllDelta": {
+  "raw": 0.0235732009925558,
+  "display": "$+$2.4",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbWeightedFiftyAllSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbWeightedFiftyAllP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbWeightedFiftyName": {
+  "raw": 0.1958041958041958,
+  "display": "19.6\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbWeightedFiftyNameDelta": {
+  "raw": 0.1118881118881118,
+  "display": "$+$11.2",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbWeightedFiftyNameSig": {
+  "raw": 0.0135199085785175,
+  "display": "$^{*}$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbWeightedFiftyNameP": {
+  "raw": 0.0135199085785175,
+  "display": "$p=0.014$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbWeightedFiftyOther": {
+  "raw": 0.1749622926093514,
+  "display": "17.5\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbWeightedFiftyOtherDelta": {
+  "raw": 0.004524886877828,
+  "display": "$+$0.5",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbWeightedFiftyOtherSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbWeightedFiftyOtherP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbGlossMapPyFiftyAll": {
+  "raw": 0.1674937965260546,
+  "display": "16.7\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbGlossMapPyFiftyAllDelta": {
+  "raw": 0.0124069478908188,
+  "display": "$+$1.2",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbGlossMapPyFiftyAllSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbGlossMapPyFiftyAllP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbGlossMapPyFiftyName": {
+  "raw": 0.1538461538461538,
+  "display": "15.4\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbGlossMapPyFiftyNameDelta": {
+  "raw": 0.0699300699300699,
+  "display": "$+$7.0",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbGlossMapPyFiftyNameSig": {
+  "raw": 0.9473762188129896,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbGlossMapPyFiftyNameP": {
+  "raw": 0.9473762188129896,
+  "display": "$p=0.947$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbGlossMapPyFiftyOther": {
+  "raw": 0.1704374057315233,
+  "display": "17.0\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbGlossMapPyFiftyOtherDelta": {
+  "raw": 0.0,
+  "display": "0.0",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbGlossMapPyFiftyOtherSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbGlossMapPyFiftyOtherP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbMeanFiftyAll": {
-  "raw": 0.1997518610421836,
-  "display": "20.0\\%",
+  "raw": 0.1550868486352357,
+  "display": "15.5\\%",
   "source": "fewshot_judge.csv"
  },
  "FSNllbMeanFiftyName": {
-  "raw": 0.2167832167832167,
-  "display": "21.7\\%",
+  "raw": 0.0839160839160839,
+  "display": "8.4\\%",
   "source": "fewshot_judge.csv"
  },
  "FSNllbMeanFiftyOther": {
-  "raw": 0.196078431372549,
-  "display": "19.6\\%",
+  "raw": 0.1704374057315233,
+  "display": "17.0\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbPerCharFiftyAll": {
+  "raw": 0.1637717121588089,
+  "display": "16.4\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbPerCharFiftyAllDelta": {
+  "raw": 0.0086848635235732,
+  "display": "$+$0.9",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbPerCharFiftyAllSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbPerCharFiftyAllP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbPerCharFiftyName": {
+  "raw": 0.1258741258741259,
+  "display": "12.6\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbPerCharFiftyNameDelta": {
+  "raw": 0.0419580419580419,
+  "display": "$+$4.2",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbPerCharFiftyNameSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbPerCharFiftyNameP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbPerCharFiftyOther": {
+  "raw": 0.171945701357466,
+  "display": "17.2\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbPerCharFiftyOtherDelta": {
+  "raw": 0.0015082956259426,
+  "display": "$+$0.2",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbPerCharFiftyOtherSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbPerCharFiftyOtherP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedFiveAll": {
@@ -27546,13 +28376,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedFiveAllSig": {
-  "raw": 0.0790196929889367,
+  "raw": 0.0883161274582234,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedFiveAllP": {
-  "raw": 0.0790196929889367,
-  "display": "$p=0.079$",
+  "raw": 0.0883161274582234,
+  "display": "$p=0.088$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedFiveName": {
@@ -27566,13 +28396,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedFiveNameSig": {
-  "raw": 0.591221152470049,
+  "raw": 0.6727688976383317,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedFiveNameP": {
-  "raw": 0.591221152470049,
-  "display": "$p=0.591$",
+  "raw": 0.6727688976383317,
+  "display": "$p=0.673$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedFiveOther": {
@@ -27586,13 +28416,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedFiveOtherSig": {
-  "raw": 0.8231301573293187,
+  "raw": 0.9473762188129896,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbWeightedFiveOtherP": {
-  "raw": 0.8231301573293187,
-  "display": "$p=0.823$",
+  "raw": 0.9473762188129896,
+  "display": "$p=0.947$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyFiveAll": {
@@ -27606,13 +28436,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyFiveAllSig": {
-  "raw": 0.4850584938266546,
+  "raw": 0.5508291370573876,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyFiveAllP": {
-  "raw": 0.4850584938266546,
-  "display": "$p=0.485$",
+  "raw": 0.5508291370573876,
+  "display": "$p=0.551$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyFiveName": {
@@ -27626,13 +28456,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyFiveNameSig": {
-  "raw": 0.0680601732467465,
+  "raw": 0.0759512078260795,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyFiveNameP": {
-  "raw": 0.0680601732467465,
-  "display": "$p=0.068$",
+  "raw": 0.0759512078260795,
+  "display": "$p=0.076$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbGlossMapPyFiveOther": {
@@ -27761,13 +28591,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbPredGlyphFiveNameSig": {
-  "raw": 0.908250592644702,
+  "raw": 1.0,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPredGlyphFiveNameP": {
-  "raw": 0.908250592644702,
-  "display": "$p=0.908$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbPredGlyphFiveOther": {
@@ -27921,12 +28751,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedZeroAllSig": {
-  "raw": 7.486203606471853e-08,
+  "raw": 8.234823967119037e-08,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedZeroAllP": {
-  "raw": 7.486203606471853e-08,
+  "raw": 8.234823967119037e-08,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -27941,13 +28771,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedZeroNameSig": {
-  "raw": 0.0124701829045335,
+  "raw": 0.0138908366531512,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedZeroNameP": {
-  "raw": 0.0124701829045335,
-  "display": "$p=0.012$",
+  "raw": 0.0138908366531512,
+  "display": "$p=0.014$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedZeroOther": {
@@ -27961,12 +28791,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedZeroOtherSig": {
-  "raw": 5.41200871481496e-05,
+  "raw": 5.965509606102853e-05,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedZeroOtherP": {
-  "raw": 5.41200871481496e-05,
+  "raw": 5.965509606102853e-05,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -27981,12 +28811,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyZeroAllSig": {
-  "raw": 9.75457164975083e-06,
+  "raw": 1.0740989007590802e-05,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyZeroAllP": {
-  "raw": 9.75457164975083e-06,
+  "raw": 1.0740989007590802e-05,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -28001,13 +28831,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyZeroNameSig": {
-  "raw": 0.0009608398141057,
+  "raw": 0.0010662978424832,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyZeroNameP": {
-  "raw": 0.0009608398141057,
-  "display": "$p<0.001$",
+  "raw": 0.0010662978424832,
+  "display": "$p=0.001$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyZeroOther": {
@@ -28021,13 +28851,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyZeroOtherSig": {
-  "raw": 0.018769244031884,
+  "raw": 0.0209349260355629,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyZeroOtherP": {
-  "raw": 0.018769244031884,
-  "display": "$p=0.019$",
+  "raw": 0.0209349260355629,
+  "display": "$p=0.021$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigMeanZeroAll": {
@@ -28056,12 +28886,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharZeroAllSig": {
-  "raw": 0.000715696906172,
+  "raw": 0.0007933025947931,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharZeroAllP": {
-  "raw": 0.000715696906172,
+  "raw": 0.0007933025947931,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -28096,12 +28926,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharZeroOtherSig": {
-  "raw": 0.0019958802028625,
+  "raw": 0.0022176446698472,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharZeroOtherP": {
-  "raw": 0.0019958802028625,
+  "raw": 0.0022176446698472,
   "display": "$p=0.002$",
   "source": "fewshot_judge.csv"
  },
@@ -28256,13 +29086,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigRadZeroNameSig": {
-  "raw": 0.7641843122494066,
+  "raw": 0.8440244642754641,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigRadZeroNameP": {
-  "raw": 0.7641843122494066,
-  "display": "$p=0.764$",
+  "raw": 0.8440244642754641,
+  "display": "$p=0.844$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigRadZeroOther": {
@@ -28376,13 +29206,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyTenNameSig": {
-  "raw": 0.3902811896801156,
+  "raw": 0.4355311826865058,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyTenNameP": {
-  "raw": 0.3902811896801156,
-  "display": "$p=0.390$",
+  "raw": 0.4355311826865058,
+  "display": "$p=0.436$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyTenOther": {
@@ -28431,13 +29261,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharTenAllSig": {
-  "raw": 0.0405822376570478,
+  "raw": 0.0453880289585404,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharTenAllP": {
-  "raw": 0.0405822376570478,
-  "display": "$p=0.041$",
+  "raw": 0.0453880289585404,
+  "display": "$p=0.045$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharTenName": {
@@ -28451,13 +29281,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharTenNameSig": {
-  "raw": 0.2451506381263089,
+  "raw": 0.2727732452391325,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharTenNameP": {
-  "raw": 0.2451506381263089,
-  "display": "$p=0.245$",
+  "raw": 0.2727732452391325,
+  "display": "$p=0.273$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharTenOther": {
@@ -28471,13 +29301,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharTenOtherSig": {
-  "raw": 0.7724325239907548,
+  "raw": 0.8543571856261379,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharTenOtherP": {
-  "raw": 0.7724325239907548,
-  "display": "$p=0.772$",
+  "raw": 0.8543571856261379,
+  "display": "$p=0.854$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedOneAll": {
@@ -28491,12 +29321,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedOneAllSig": {
-  "raw": 0.0001115585129506,
+  "raw": 0.0001232332410501,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedOneAllP": {
-  "raw": 0.0001115585129506,
+  "raw": 0.0001232332410501,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -28511,12 +29341,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedOneNameSig": {
-  "raw": 0.0001565231664402,
+  "raw": 0.0001732935057016,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedOneNameP": {
-  "raw": 0.0001565231664402,
+  "raw": 0.0001732935057016,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -28531,13 +29361,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedOneOtherSig": {
-  "raw": 0.1584969180661238,
+  "raw": 0.1761076867401376,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedOneOtherP": {
-  "raw": 0.1584969180661238,
-  "display": "$p=0.158$",
+  "raw": 0.1761076867401376,
+  "display": "$p=0.176$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyOneAll": {
@@ -28551,12 +29381,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyOneAllSig": {
-  "raw": 6.740272383100443e-05,
+  "raw": 7.437541939972902e-05,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyOneAllP": {
-  "raw": 6.740272383100443e-05,
+  "raw": 7.437541939972902e-05,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -28571,12 +29401,12 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyOneNameSig": {
-  "raw": 0.0001279107579542,
+  "raw": 0.0001414542499729,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyOneNameP": {
-  "raw": 0.0001279107579542,
+  "raw": 0.0001414542499729,
   "display": "$p<0.001$",
   "source": "fewshot_judge.csv"
  },
@@ -28591,13 +29421,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyOneOtherSig": {
-  "raw": 0.1474249526432701,
+  "raw": 0.1633627853614614,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyOneOtherP": {
-  "raw": 0.1474249526432701,
-  "display": "$p=0.147$",
+  "raw": 0.1633627853614614,
+  "display": "$p=0.163$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigMeanOneAll": {
@@ -28626,13 +29456,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharOneAllSig": {
-  "raw": 0.005395808155535,
+  "raw": 0.0060028365730327,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharOneAllP": {
-  "raw": 0.005395808155535,
-  "display": "$p=0.005$",
+  "raw": 0.0060028365730327,
+  "display": "$p=0.006$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharOneName": {
@@ -28646,13 +29476,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharOneNameSig": {
-  "raw": 0.0249086106820191,
+  "raw": 0.0278200067357616,
   "display": "$^{*}$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharOneNameP": {
-  "raw": 0.0249086106820191,
-  "display": "$p=0.025$",
+  "raw": 0.0278200067357616,
+  "display": "$p=0.028$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharOneOther": {
@@ -28666,13 +29496,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharOneOtherSig": {
-  "raw": 0.3001961655901827,
+  "raw": 0.3345042988004894,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPerCharOneOtherP": {
-  "raw": 0.3001961655901827,
-  "display": "$p=0.300$",
+  "raw": 0.3345042988004894,
+  "display": "$p=0.335$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPredGlyphOneAll": {
@@ -28706,13 +29536,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPredGlyphOneNameSig": {
-  "raw": 0.1439628814037014,
+  "raw": 0.1593189220867629,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPredGlyphOneNameP": {
-  "raw": 0.1439628814037014,
-  "display": "$p=0.144$",
+  "raw": 0.1593189220867629,
+  "display": "$p=0.159$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPredGlyphOneOther": {
@@ -28766,13 +29596,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPredStructOneNameSig": {
-  "raw": 0.4668751553424672,
+  "raw": 0.5218016442062869,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPredStructOneNameP": {
-  "raw": 0.4668751553424672,
-  "display": "$p=0.467$",
+  "raw": 0.5218016442062869,
+  "display": "$p=0.522$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigPredStructOneOther": {
@@ -29141,13 +29971,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyTwoNameSig": {
-  "raw": 0.1480041878532033,
+  "raw": 0.1642238248782118,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyTwoNameP": {
-  "raw": 0.1480041878532033,
-  "display": "$p=0.148$",
+  "raw": 0.1642238248782118,
+  "display": "$p=0.164$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyTwoOther": {
@@ -29425,19 +30255,199 @@
   "display": "$p=1.000$",
   "source": "fewshot_judge.csv"
  },
+ "FSNllbBigWeightedFiftyAll": {
+  "raw": 0.2332506203473945,
+  "display": "23.3\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigWeightedFiftyAllDelta": {
+  "raw": 0.0037220843672456,
+  "display": "$+$0.4",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigWeightedFiftyAllSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigWeightedFiftyAllP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigWeightedFiftyName": {
+  "raw": 0.1958041958041958,
+  "display": "19.6\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigWeightedFiftyNameDelta": {
+  "raw": 0.0629370629370629,
+  "display": "$+$6.3",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigWeightedFiftyNameSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigWeightedFiftyNameP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigWeightedFiftyOther": {
+  "raw": 0.2413273001508295,
+  "display": "24.1\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigWeightedFiftyOtherDelta": {
+  "raw": -0.0090497737556561,
+  "display": "$-$0.9",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigWeightedFiftyOtherSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigWeightedFiftyOtherP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigGlossMapPyFiftyAll": {
+  "raw": 0.249379652605459,
+  "display": "24.9\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigGlossMapPyFiftyAllDelta": {
+  "raw": 0.0198511166253101,
+  "display": "$+$2.0",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigGlossMapPyFiftyAllSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigGlossMapPyFiftyAllP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigGlossMapPyFiftyName": {
+  "raw": 0.2237762237762237,
+  "display": "22.4\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigGlossMapPyFiftyNameDelta": {
+  "raw": 0.0909090909090909,
+  "display": "$+$9.1",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigGlossMapPyFiftyNameSig": {
+  "raw": 0.0838461638401771,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigGlossMapPyFiftyNameP": {
+  "raw": 0.0838461638401771,
+  "display": "$p=0.084$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigGlossMapPyFiftyOther": {
+  "raw": 0.2549019607843137,
+  "display": "25.5\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigGlossMapPyFiftyOtherDelta": {
+  "raw": 0.004524886877828,
+  "display": "$+$0.5",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigGlossMapPyFiftyOtherSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigGlossMapPyFiftyOtherP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "fewshot_judge.csv"
+ },
  "FSNllbBigMeanFiftyAll": {
-  "raw": 0.2741935483870967,
-  "display": "27.4\\%",
+  "raw": 0.2295285359801488,
+  "display": "23.0\\%",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigMeanFiftyName": {
-  "raw": 0.2167832167832167,
-  "display": "21.7\\%",
+  "raw": 0.1328671328671328,
+  "display": "13.3\\%",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigMeanFiftyOther": {
-  "raw": 0.2865761689291101,
-  "display": "28.7\\%",
+  "raw": 0.2503770739064856,
+  "display": "25.0\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigPerCharFiftyAll": {
+  "raw": 0.2481389578163771,
+  "display": "24.8\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigPerCharFiftyAllDelta": {
+  "raw": 0.0186104218362282,
+  "display": "$+$1.9",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigPerCharFiftyAllSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigPerCharFiftyAllP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigPerCharFiftyName": {
+  "raw": 0.2097902097902098,
+  "display": "21.0\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigPerCharFiftyNameDelta": {
+  "raw": 0.0769230769230769,
+  "display": "$+$7.7",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigPerCharFiftyNameSig": {
+  "raw": 0.7664669080333667,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigPerCharFiftyNameP": {
+  "raw": 0.7664669080333667,
+  "display": "$p=0.766$",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigPerCharFiftyOther": {
+  "raw": 0.2564102564102564,
+  "display": "25.6\\%",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigPerCharFiftyOtherDelta": {
+  "raw": 0.0060331825037707,
+  "display": "$+$0.6",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigPerCharFiftyOtherSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "fewshot_judge.csv"
+ },
+ "FSNllbBigPerCharFiftyOtherP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigWeightedFiveAll": {
@@ -29551,13 +30561,13 @@
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyFiveOtherSig": {
-  "raw": 0.9560950999649536,
+  "raw": 1.0,
   "display": "",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigGlossMapPyFiveOtherP": {
-  "raw": 0.9560950999649536,
-  "display": "$p=0.956$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "fewshot_judge.csv"
  },
  "FSNllbBigMeanFiveAll": {
@@ -29819,6 +30829,11 @@
   "raw": 0.0419580419580419,
   "display": "4.2\\%",
   "source": "fewshot_judge.csv (max over n<=20)"
+ },
+ "FSFiftyAdded": {
+  "raw": 12281,
+  "display": "12,281",
+  "source": "data/unk_train_pairs_k50_zs_nllb-600M_few50.jsonl minus zero-data set"
  },
  "FSStructSig": {
   "raw": 1,

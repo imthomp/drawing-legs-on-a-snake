@@ -2195,3 +2195,12 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - Table 1 judge column: src/judge_main.py (all remedies incl. LoRA alone on 3.3B, decomposition, components, pinyin inference, Qwen) jobs 14123060/61.
 - **v4 paper drafted (latex/main.tex; 4-page v3 kept as main_v3_short.tex):** body ~7 of 8 pages; new sections: judge in setup, seeds, breadth (table_breadth), structure as predicted embeddings + neighbor probe, §7 characters with no training data (table_zs, table_zs_rob in appendix), few-shot figure (src/plot_fewshot.py) + table_fewshot; benchmark paragraph. All numbers via v4 macros in generate_macros_v2.py; scanner 0 (allowlist +names, judge threshold 0.5, 95% CI, 2:1). Bib: WMT24++ and MADLAD-400 as arXiv (verified via arXiv API; check published venues in the citation audit), mBART-50 from the Anthology.
 - Limitations discloses that 2:1 was chosen after the equal-weight split-1 result, then evaluated on 2 new splits + NLLB-1.3B.
+- **Table 1 judge (src/judge_main.py, results/judge_main_<m>.csv):** confirms every remedy claim on both models.
+  - LoRA alone: 3.3B 16.4 -> 16.1 (n.s.), 600M 9.7 -> 9.6.
+  - pinyin+LoRA, name-only: +21.4* (3.3B); other: +1.4 (n.s.).
+  - Pinyin inference, other: -8.9*.
+  - Embeddings: 3.3B 23.9* (frozen) and 26.9* (LoRA); component embeddings +4.4*; decomposition -0.6 (n.s.).
+  - Qwen: 47.3%.
+- **Matched n=50 few-shot runs:** the mean init reaches only 23.0% overall on 3.3B (weighted 23.3, n.s.) and 8.4% on 600M name-only vs 19.6%* for the weighted prior. The prior helps names on 600M at every budget.
+  - The old n=50 point (main fix, 21.7% on 600M names) is higher because the main data keeps pairs mined for OTHER chars that incidentally contain held-out chars. The few-shot sets remove those (30,347) and add back only the chosen ones (12,281 at n=50): 145,585 vs 163,651 pairs.
+  - The paper text discloses this. Figure and table updated.

@@ -807,7 +807,7 @@ def remedy_table(models, label, caption, star_ok=True, judge=False):
             jc = [(f'\\{j}' + (f'\\{js}' if js in SSOT else '')) if j in SSOT else '--'] if judge else []
             cells += [f'\\NR{M}{C}', f'\\CW{M}{C}'] + jc + [('0' if C == 'Unk' else f'\\{v}\\{v}Sig' if v in SSOT else '--')]
         L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
-    L += [r'\midrule', r'\textit{Qwen2.5-7B (no gap), zero-shot} & \NRNllbBigQwen & \CWNllbBigQwen & ' + ('-- & ' if judge else '') + r'\VNllbBigHeldQwen\VNllbBigHeldQwenSig' + (' &' * w if len(models) > 1 else '') + r' \\'] if models[0][0] == 'NllbBig' else [r'\midrule']
+    L += [r'\midrule', r'\textit{Qwen2.5-7B (no gap), zero-shot} & \NRNllbBigQwen & \CWNllbBigQwen & ' + (('\\JMNllbBigQwen\\JMNllbBigQwenVsUnkSig & ' if 'JMNllbBigQwen' in SSOT else '-- & ') if judge else '') + r'\VNllbBigHeldQwen\VNllbBigHeldQwenSig' + (' &' * w if len(models) > 1 else '') + r' \\'] if models[0][0] == 'NllbBig' else [r'\midrule']
     L += [r'\bottomrule', r'\end{tabular}', r'\caption{' + caption + '}', r'\label{' + label + '}', r'\end{table*}']
     return '\n'.join(x for x in L if x)
 cap1 = (r'Remedies for out-of-vocabulary characters on held-out sentences that contain one. Names: name targets recovered '
@@ -879,23 +879,36 @@ if fp.exists():
 
 # LLM judge, main split (NLLB-3.3B: llm_word_judge.csv; NLLB-600M: judge_extra.csv set main600)
 JSYS = {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'lora_selpinyin': 'LoraSelPinyin', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb'}
-J0 = pd.read_csv(R / 'llm_word_judge.csv'); J0 = J0[J0.set == 'main']
-for _, r in J0.iterrows():
-    sy, sub = r.system, SUB[r.subset]
-    if '-' in sy:
-        a = JSYS[sy.split('-')[0]]; k = f'JMNllbBig{a}VsUnk' + ('' if sub == 'All' else sub)
-        add(k, r.correct, pts(r.correct), 'llm_word_judge.csv'); add(k + 'P', r.p_holm, pval(r.p_holm), 'llm_word_judge.csv'); add(k + 'Sig', r.p_holm, star(r.p_holm), 'llm_word_judge.csv')
-    else:
-        add(f'JMNllbBig{JSYS[sy]}' + ('' if sub == 'All' else sub), r.correct, p1(r.correct), 'llm_word_judge.csv')
-        if sub == 'All' and sy == 'unk': add('JMNllbBigN', int(r.n), comma(r.n), 'llm_word_judge.csv')
 JE = pd.read_csv(R / 'judge_extra.csv')
-for _, r in JE[JE.set == 'main600'].iterrows():
-    if '-' in r.system:
-        k = f'JMNllb{JSYS[r.system.split("-")[0]]}VsUnk'
-        add(k, r.correct, pts(r.correct), 'judge_extra.csv'); add(k + 'P', r.p_holm, pval(r.p_holm), 'judge_extra.csv'); add(k + 'Sig', r.p_holm, star(r.p_holm), 'judge_extra.csv')
-    else:
-        add(f'JMNllb{JSYS[r.system]}', r.correct, p1(r.correct), 'judge_extra.csv')
-        if r.system == 'unk': add('JMNllbN', int(r.n), comma(r.n), 'judge_extra.csv')
+JSYS.update({'selpinyin': 'SelPinyin', 'lora_selrad': 'LoraSelRad', 'lora_compemb': 'LoraCompEmb', 'qwen': 'Qwen'})
+JMF = {M: R / f'judge_main_{m}.csv' for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]}
+if all(f.exists() for f in JMF.values()):  # one judge run over every Table 1 remedy per model (src/judge_main.py)
+    for M, f in JMF.items():
+        for _, r in pd.read_csv(f).iterrows():
+            sub = SUB[r.subset]; sfx = '' if sub == 'All' else sub
+            if r.system.endswith('-unk'):
+                k = f'JM{M}{JSYS[r.system[:-4]]}VsUnk{sfx}'
+                add(k, r.correct, pts(r.correct), f.name); add(k + 'P', r.p_holm, pval(r.p_holm), f.name); add(k + 'Sig', r.p_holm, star(r.p_holm), f.name)
+            else:
+                add(f'JM{M}{JSYS[r.system]}{sfx}', r.correct, p1(r.correct), f.name)
+                if r.system == 'unk' and sub == 'All': add(f'JM{M}N', int(r.n), comma(r.n), f.name)
+else:  # earlier partial runs: llm_word_judge.csv (four NLLB-3.3B systems) and judge_extra.csv (five NLLB-600M systems)
+    J0 = pd.read_csv(R / 'llm_word_judge.csv'); J0 = J0[J0.set == 'main']
+    for _, r in J0.iterrows():
+        sy, sub = r.system, SUB[r.subset]
+        if '-' in sy:
+            a_ = JSYS[sy.split('-')[0]]; k = f'JMNllbBig{a_}VsUnk' + ('' if sub == 'All' else sub)
+            add(k, r.correct, pts(r.correct), 'llm_word_judge.csv'); add(k + 'P', r.p_holm, pval(r.p_holm), 'llm_word_judge.csv'); add(k + 'Sig', r.p_holm, star(r.p_holm), 'llm_word_judge.csv')
+        else:
+            add(f'JMNllbBig{JSYS[sy]}' + ('' if sub == 'All' else sub), r.correct, p1(r.correct), 'llm_word_judge.csv')
+            if sub == 'All' and sy == 'unk': add('JMNllbBigN', int(r.n), comma(r.n), 'llm_word_judge.csv')
+    for _, r in JE[JE.set == 'main600'].iterrows():
+        if '-' in r.system:
+            k = f'JMNllb{JSYS[r.system.split("-")[0]]}VsUnk'
+            add(k, r.correct, pts(r.correct), 'judge_extra.csv'); add(k + 'P', r.p_holm, pval(r.p_holm), 'judge_extra.csv'); add(k + 'Sig', r.p_holm, star(r.p_holm), 'judge_extra.csv')
+        else:
+            add(f'JMNllb{JSYS[r.system]}', r.correct, p1(r.correct), 'judge_extra.csv')
+            if r.system == 'unk': add('JMNllbN', int(r.n), comma(r.n), 'judge_extra.csv')
 
 # breadth: Traditional Mandarin / Cantonese (FLORES+ Hant) and WMT24++, judged
 JSYS2 = dict(JSYS, lora_comp_nbrs='LoraRad')
@@ -1025,7 +1038,7 @@ def breadth_table():
     sysc = [('Unk', 'untouched'), ('LoraUnk', 'LoRA'), ('LoraSelPinyin', 'pinyin+L'), ('Emb', 'emb.'), ('LoraEmb', 'emb.+L')]
     L = [r'\begin{table}[t]', r'\centering\small', r'\setlength{\tabcolsep}{2.5pt}', r'\resizebox{\columnwidth}{!}{%', r'\begin{tabular}{ll' + 'r' * len(sysc) + '}', r'\toprule',
          r'test set & model & ' + ' & '.join(n for _, n in sysc) + r' \\', r'\midrule']
-    for Vv, vn in [('Cmn', 'Trad.\ Mandarin'), ('Yue', 'Cantonese')]:
+    for Vv, vn in [('Cmn', r'Trad.\ Mandarin'), ('Yue', 'Cantonese')]:
         for k, (M, mn) in enumerate([('Nllb', '600M'), ('NllbBig', '3.3B')]):
             cells = []
             for C, _ in sysc:

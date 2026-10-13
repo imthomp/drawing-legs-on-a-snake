@@ -2169,7 +2169,7 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - **Seeds (3 training seeds, held-out affected sentences; src/seeds_summary.py -> results/seeds_summary.csv):** the ordering is stable, with SDs of 0.2–2 pt.
   - 3.3B names: LoRA alone .151, char emb .470, emb+LoRA .510, pinyin+LoRA .520.
   - 3.3B content: LoRA alone .470, pinyin+LoRA .461, char emb .729, emb+LoRA .712.
-  - 600M follows the same pattern (pinyin+LoRA content .344 vs LoRA .381, i.e. pinyin hurts words across all seeds).
+  - 600M follows the same pattern (pinyin+LoRA content .344 vs LoRA .381). CORRECTION: pinyin+LoRA is below LoRA alone on content in 5 of 6 model x seed runs, not all; on 3.3B it is 'no better than' LoRA alone (46.1 vs 47.0).
   - COMET SDs are at most .002.
 - **Few-shot curve extended to n=10/20, plus the weighted prior and structure overrides at n=1/2/5 (results/fewshot_curve.csv, CC-CEDICT/name metrics, not the judge):**
   - Structure priors (radical, pred_struct, pred_glyph) roughly track the mean init at every n. The structure null holds in few-shot as well.
@@ -2195,3 +2195,19 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - Table 1 judge column: src/judge_main.py (all remedies incl. LoRA alone on 3.3B, decomposition, components, pinyin inference, Qwen) jobs 14123060/61.
 - **v4 paper drafted (latex/main.tex; 4-page v3 kept as main_v3_short.tex):** body ~7 of 8 pages; new sections: judge in setup, seeds, breadth (table_breadth), structure as predicted embeddings + neighbor probe, §7 characters with no training data (table_zs, table_zs_rob in appendix), few-shot figure (src/plot_fewshot.py) + table_fewshot; benchmark paragraph. All numbers via v4 macros in generate_macros_v2.py; scanner 0 (allowlist +names, judge threshold 0.5, 95% CI, 2:1). Bib: WMT24++ and MADLAD-400 as arXiv (verified via arXiv API; check published venues in the citation audit), mBART-50 from the Anthology.
 - Limitations discloses that 2:1 was chosen after the equal-weight split-1 result, then evaluated on 2 new splits + NLLB-1.3B.
+
+## 2026-10-13 (afternoon) — matched 50-pair runs, v4 draft
+- **Matched n=50 few-shot runs** (8 jobs, 14122747–54): the old n=50 point came from the main-experiment fix (unk_v3_rows), a different pipeline. The new runs use all mined pairs per held-out char in the same pipeline as n<=20 (fewshot_data.py n=50: 12,281 added pairs), with mean, weighted, gloss+pinyin and perchar inits.
+  - Dependent jobs 14123205/06 package the runs and judge them (results/llm_word_judge_items_few50_<m>.jsonl).
+  - analyze_fewshot_judge.py merges those items, replacing the old few50_mean; the main-experiment point is kept as fewfull_mean, for reference only.
+- **Judge fill for Table 1** (src/judge_main.py, jobs 14123060/61, matrix): judges all Table 1 remedies plus Qwen on both NLLB models, Holm vs untouched within model. NLLB-3.3B LoRA alone was never judged before.
+  - TODO: switch the JM macros to results/judge_main_<m>.csv once it exists.
+- **WMT24++ stats fix:** judge_extra tested every system against NLLB-3.3B untouched. The new src/wmt24pp_judge_stats.py tests within model: 600M fix +4.7 (p=.002), 3.3B fix +7.4 (p<.001), Qwen vs 3.3B fix +21.0 (p<.001).
+- **Correction:** the zero-data COMET gain (gloss_mapped_pinyin, 3.3B, +0.006) is Holm p=.052 in the full zs family, NOT significant. Earlier notes said .040, from a smaller family. The paper says not significant after correction.
+- **v4 draft:** latex/main.tex is the long paper; the 4-page v3 is in main_v3_short.tex.
+  - New sections: §7 no-data (Table zs, Figure fewshot), breadth table, judge column in Table 1, neighbor probe, benchmark paragraph.
+  - Appendix: zs robustness and few-shot tables.
+  - Macros added in the generate_macros_v2.py v4 section (6,005 macros). Scanner: 0 unexplained literals (new allowlist: names, judge threshold, CI level, 2:1 weight).
+  - Body ends about p.7 of 8, with room left for the human-eval section.
+  - Method descriptions were checked against the code (first gloss; structure predictors fit on trained rows; neighbor probe uses delta from init, Kangxi radical).
+  - WMT24++ and MADLAD are cited as arXiv (DBLP unreachable). Check for published venues in the citation audit.

@@ -16,7 +16,7 @@ in this sentence (yes/no). Leave it blank for name rows.
 
 The `traditional (Taiwan)` column shows the same sentence in traditional characters, if that is easier to read.
 You may use a dictionary (e.g. Pleco or MDBG) for unfamiliar characters: the question is whether the translation is
-correct, not whether you knew the character. Please do all rows.
+correct, not whether you knew the character. Please do all rows, in both files: `items.csv` (rows 1–100) and `items_zerodata.csv` (rows 101–150).
 
 Before starting, please fill in `proficiency.md` (first language, years of Chinese, which script you read).
 Please don't try to find out which system is which. About 100 rows; roughly 1.5–2 hours.

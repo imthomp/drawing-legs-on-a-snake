@@ -33,3 +33,10 @@ Amendment (2026-10-09, before any annotation): three annotators, all 100 rows ea
   pairwise linear-weighted Cohen's kappa. Sensitivity: results with the native/heritage annotator alone, and with the
   two L2 annotators alone, reported in an appendix.
 - The rows 1–30 overlap design above is superseded (everyone does all rows). Tests and the equivalence rule unchanged.
+
+Amendment 2 (2026-10-12, before any annotation): zero-data extension, items 101–150 (items_zerodata.csv /
+key_zerodata.csv). NLLB-3.3B, characters with no training data; systems: mean init, weighted mapped gloss:pinyin 2:1,
+pinyin init. Same labels, majority vote and scoring as above. Tests: weighted prior vs mean and pinyin vs mean,
+separately for the 25 name and 25 content items (paired sign test on per-item scores, Holm over these 4 tests).
+With 25 items per type these are powered only for large effects; non-significant results are reported with counts
+and never as ties. Also: agreement between the LLM judge (Qwen2.5-32B) and the human majority on these items.

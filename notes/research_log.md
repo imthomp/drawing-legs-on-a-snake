@@ -2160,3 +2160,4 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   NLLB-3.3B content mean 25/39/50/54/66 (n=0/1/2/5/50), perchar 35/44/49/52, gmp 31/43/40/41 (plateaus below mean);
   names gmp 36/33/37/33 vs mean 14/13/23/26 (47 at 50). 600M perchar beats mean on content at every n. => priors pay
   off at 0-1 pairs; sound keeps name edge through 5 pairs; mean catches up on content by 2-5. TODO: judge few-shot.
+- Few-shot judge jobs (prep_fewshot_judge.py -> results/unk_v3_zs_fewjudge/, llm_word_judge --zs_ref few0_mean) running. Human eval: zero-data extension items 101–150 (25 name + 25 content, NLLB-3.3B held-out chars; mean vs weighted 2:1 vs pinyin) in items_zerodata.csv; ANALYSIS_PLAN amendment 2 before annotation; INSTRUCTIONS mention both files. Main key unchanged.

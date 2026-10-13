@@ -2164,3 +2164,20 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - **Round 5 queued (scripts/submit_round5.sh, 71 jobs):** A seeds 1,2 for main remedies (lora_unk, lora_selpinyin, mean_cjk, lora_mean_cjk) x 2 NLLB; B judge_extra.py (main 600M, Traditional/Cantonese remedies, WMT24++); D zs structure baselines (zero_shot_inits adds pred_struct2 = depth-2 components, pred_stroke = Unihan kTotalStrokes + residual strokes + radical; data/kTotalStrokes.txt); C few-shot completion (weighted 2:1 at n=1,2,5,10,20; mean/gmp/perchar at 10,20); E few-shot structure overrides (radical, pred_struct, pred_glyph at n=1,2,5); F zero-data on nllb-1.3B (same split), mbart-50 (19,895 unk CJK), madlad-3b (20,060 unk; '<2en> ' source prefix via SRC_PREFIX in encode; untied lm_head check made conditional) incl. mining + untouched evals; G embedding-neighbor probe (GPU + progress logs). Cluster saturated at submit (cs2 nodes drained; 1 free GPU) -> ETA ~1-2 days.
 - mBART-50 weights were missing from cache (downloaded on login node). Failed jobs resubmitted: 600M seed1 lora_unk (OOM on shared A100) and mbart untouched run. **Coverage on real text:** test-pool unknown chars NLLB 865 vs MADLAD-3B 67 vs mBART-50 25 (despite ~20k unknown in the CJK range) -> gap is mainly NLLB/M2M/opus. Zero-data on mBART (6 held-out) cancelled; MADLAD (19) kept as descriptive.
 - **Few-shot judge (independent, results/llm_word_judge_few_*.csv):** same-budget gain over mean start, all sentences: 3.3B gmp +5.3*/+6.1*/+1.4/-1.9 (n=0/1/2/5), perchar +4.2*/+4.5*/+1.9/+1.6; 600M gmp +3.7*/+4.1*/+4.2*/+2.6*, perchar +2.9*/+2.2*/+3.6*/+1.1. Full fix (50 pairs): 27.4% (3.3B), 20.0% (600M). => priors pay off at 0-1 pairs; larger model catches up by ~2 pairs; smaller model keeps the gain to 5. Confirms metric-based curve.
+
+## 2026-10-13 — Round 5 complete
+- **Seeds (3 training seeds, held-out affected sentences; src/seeds_summary.py -> results/seeds_summary.csv):** the ordering is stable, with SDs of 0.2–2 pt.
+  - 3.3B names: LoRA alone .151, char emb .470, emb+LoRA .510, pinyin+LoRA .520.
+  - 3.3B content: LoRA alone .470, pinyin+LoRA .461, char emb .729, emb+LoRA .712.
+  - 600M follows the same pattern (pinyin+LoRA content .344 vs LoRA .381, i.e. pinyin hurts words across all seeds).
+  - COMET SDs are at most .002.
+- **Few-shot curve extended to n=10/20, plus the weighted prior and structure overrides at n=1/2/5 (results/fewshot_curve.csv, CC-CEDICT/name metrics, not the judge):**
+  - Structure priors (radical, pred_struct, pred_glyph) roughly track the mean init at every n. The structure null holds in few-shot as well.
+  - Sound-carrying priors keep the name advantage up to n=20 on 3.3B, while mean catches up on content by n=5–20.
+- **Embedding-neighbor probe (job 14117003; results/embedding_neighbors.csv):** compares learned char embeddings to their own gloss, pinyin token and same-radical chars, against shuffled controls.
+  - Meaning +.048/+.036 (600M/3.3B).
+  - Sound +.020/+.017.
+  - Semantic radical +.011/+.007.
+  - Other component only +.004/+.002.
+  - All CIs exclude 0, but meaning is far stronger than shape. The model learns meaning, then sound, and almost no shape.
+- Next: write the 8-page v4 paper (all numbers via macros), then persona review, audit, arXiv.

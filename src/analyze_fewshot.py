@@ -42,10 +42,10 @@ def main():
             nh = sum(sum(bool(re.search(rf'\b{re.escape(w)}\b', preds[i])) for w in names[i]) for i in range(len(df)))
             ch = np.mean([any(CW.gloss_re(g).search(preds[i]) for g in tg) for i, _, _, tg in items])
             return nh / ntot, float(ch), float(np.mean(comet)) if comet is not None else np.nan
-        for v in ['mean', 'gloss_mapped_pinyin', 'perchar']:
+        for v in ['mean', 'gloss_mapped_pinyin', 'gloss_mapped2_pinyin1', 'perchar', 'radical', 'pred_struct', 'pred_glyph']:
             z = json.load(open(ROOT / 'results' / 'unk_v3_zs' / m / f'zs_preds_{v}.json'))   # n=0 (already the H-sentence subset)
             rows.append(dict(model=m, n=0, init=v, **dict(zip(['names', 'content', 'comet'], score(z['predictions'], None)))))
-            for n in [1, 2, 5]:
+            for n in [1, 2, 5, 10, 20]:
                 tag = f'mean_cjk_few{n}' + ('' if v == 'mean' else f'_{v}')
                 d = last(ROOT / 'results' / 'unk_v3_few' / m / f'{tag}_heldout_affected_step*.json')
                 if d is None:

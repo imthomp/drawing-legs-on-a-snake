@@ -1,6 +1,7 @@
 """prep_fewshot_judge.py — Package few-shot predictions (held-out-char sentences, same order as eval_swapped) as
 zs_preds_<variant>.json under results/unk_v3_zs_fewjudge/<model>/ so llm_word_judge.py (--suffix _fewjudge) can judge
-them. Variants: few<n>_<init> for n in 0,1,2,5 and init in mean / gloss_mapped_pinyin / perchar, plus few50_mean."""
+them. Variants: few<n>_<init> for n in 0,1,2,5,10,20 and init in mean / gloss_mapped_pinyin /
+gloss_mapped2_pinyin1 / perchar; n in 0,1,2,5 for the structure inits radical / pred_struct / pred_glyph; plus few50_mean."""
 import glob
 import json
 import re
@@ -22,11 +23,12 @@ for m in ['nllb-600M', 'nllb-3.3B']:
     H = set(json.load(open(ROOT / 'data' / f'zs_heldout_chars_{m}.json'))['heldout_chars'])
     sel = [i for i, z in enumerate(aff.zh) if H & set(z)]
     variants = []
-    for v in ['mean', 'gloss_mapped_pinyin', 'perchar']:
+    for v, ns in [(v, [1, 2, 5, 10, 20]) for v in ['mean', 'gloss_mapped_pinyin', 'gloss_mapped2_pinyin1', 'perchar']] + \
+                 [(v, [1, 2, 5]) for v in ['radical', 'pred_struct', 'pred_glyph']]:
         z = json.load(open(ROOT / 'results' / 'unk_v3_zs' / m / f'zs_preds_{v}.json'))
         json.dump({'variant': f'few0_{v}', 'predictions': z['predictions']}, open(out / f'zs_preds_few0_{v}.json', 'w'), ensure_ascii=False)
         variants.append(f'few0_{v}')
-        for n in [1, 2, 5]:
+        for n in ns:
             tag = f'mean_cjk_few{n}' + ('' if v == 'mean' else f'_{v}')
             fs = glob.glob(str(ROOT / 'results' / 'unk_v3_few' / m / f'{tag}_heldout_affected_step*.json'))
             d = json.load(open(max(fs, key=lambda x: int(re.search(r'step(\d+)', x).group(1)))))

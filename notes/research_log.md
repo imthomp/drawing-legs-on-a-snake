@@ -2181,3 +2181,10 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   - Other component only +.004/+.002.
   - All CIs exclude 0, but meaning is far stronger than shape. The model learns meaning, then sound, and almost no shape.
 - Next: write the 8-page v4 paper (all numbers via macros), then persona review, audit, arXiv.
+- **Few-shot curve on the LLM judge (jobs 14119430/14119432; src/analyze_fewshot_judge.py -> results/fewshot_judge.csv; each prior vs the mean init at the same n, Holm within model):**
+  - 3.3B: priors are significant at 0–1 pairs, and the mean catches up by 2. perchar is also significant at 10 pairs (23.3 vs 18.9).
+  - 600M: the gloss+pinyin priors are significant at 0–2 pairs.
+  - Names on 600M: the mean init stays at about 3–4% name-only all the way to 20 pairs, while the sound priors stay at 12–17% (significant at 0–2 and 20).
+  - Structure inits (radical, pred_struct, pred_glyph) give 1 significant cell out of 24: radical, 600M, other, n=2, 14.3 vs 10.9. Everything else is null.
+  - Caveat: few50_mean comes from the full K50 run (unk_v3_rows), a different pipeline from the n<=20 held-out runs. The jump from 20 to 50 pairs (600M names 4.2 -> 21.7) must not be plotted as one continuous curve without disclosure.
+  - Old judge CSVs were kept as *_v1.csv.

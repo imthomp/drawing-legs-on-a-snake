@@ -1,6 +1,6 @@
 """fewshot_data.py — Few-shot curve data: the zero-data training set (held-out chars removed) plus exactly n mined pairs
 per held-out character (random, seed 0, from the full K=50 mined set; a pair may serve several held-out chars).
-Output: data/unk_train_pairs_k50_zs_<model>_few<n>.jsonl for n in 1 2 5
+Output: data/unk_train_pairs_k50_zs_<model>_few<n>.jsonl for n in 1 2 5 10 20
 Usage: PYTHONPATH=src python src/fewshot_data.py MODEL"""
 import json
 import random
@@ -16,7 +16,7 @@ base = [json.loads(l) for l in open(ROOT / 'data' / f'unk_train_pairs_k50_zs_{M}
 by = {c: [k for k, p in enumerate(full) if c in p['zh']] for c in H}
 rng = random.Random(0)
 order = {c: rng.sample(v, len(v)) for c, v in by.items()}
-for n in [1, 2, 5]:
+for n in [1, 2, 5, 10, 20]:
     add = sorted({k for c in H for k in order[c][:n]})
     with open(ROOT / 'data' / f'unk_train_pairs_k50_zs_{M}_few{n}.jsonl', 'w', encoding='utf-8') as f:
         for p in base + [full[k] for k in add]:

@@ -39,7 +39,12 @@ MODELS = {
     'nllb-3.3B': dict(id='facebook/nllb-200-3.3B', tok_kw=dict(src_lang='zho_Hans', tgt_lang='eng_Latn'),
                       bos='eng_Latn'),
     'm2m100-1.2B': dict(id='facebook/m2m100_1.2B', tok_kw=dict(src_lang='zh', tgt_lang='en'), bos='__en__'),
+    'nllb-1.3B': dict(id='facebook/nllb-200-distilled-1.3B', tok_kw=dict(src_lang='zho_Hans', tgt_lang='eng_Latn'),
+                      bos='eng_Latn'),
+    'mbart-50': dict(id='facebook/mbart-large-50-many-to-many-mmt', tok_kw=dict(src_lang='zh_CN', tgt_lang='en_XX'), bos='en_XX'),
+    'madlad-3b': dict(id='google/madlad400-3b-mt', tok_kw={}, bos=None, prefix='<2en> '),
 }
+SRC_PREFIX = {c['id']: c['prefix'] for c in MODELS.values() if c.get('prefix')}  # e.g. MADLAD target tag on the source
 STRATEGIES = ['unk', 'mean_cjk', 'components', 'comp_nbrs', 'phonetic', 'variant', 'comp_phon', 'pinyin_str', 'pinyin_shuf', 'mean_pinyin']
 IDS_MARK = re.compile(r'[⿰-⿻&;\[\]A-Za-z0-9^$]')
 
@@ -195,6 +200,7 @@ def _vocab(tok):
 def encode(tok, s, newmap):
     """Base tokenization, with each <unk> span expanded to per-character new ids (if newmap).
     Nothing else changes, so sentences without unknown chars are byte-identical to the original."""
+    s = SRC_PREFIX.get(getattr(tok, 'name_or_path', ''), '') + s
     unk = tok.unk_token_id
     if tok.is_fast:
         e = tok(s, return_offsets_mapping=True, truncation=True, max_length=256)

@@ -116,7 +116,34 @@ def main():
     Gm = np.stack([x if x is not None else np.zeros(1024, np.float32) for x in G])
     pca = PCA(64, random_state=0).fit(Gm[:len(train_chars)])
     Gp = pca.transform(Gm); Gp[[x is None for x in G]] = 0
+    # extra structure baselines: depth-2 components; stroke features (total strokes, residual strokes, radical)
+    def comps2(c):
+        d1 = set(comps.get(c, []))
+        return d1 | {y for x in d1 for y in comps.get(x, [])}
+    comp2_vocab = sorted({x for c in allc for x in comps2(c)}); c2i = {x: i for i, x in enumerate(comp2_vocab)}
+    def f_struct2(c):
+        v = np.zeros(len(comp2_vocab) + len(comp_vocab))
+        for x in comps2(c):
+            v[c2i[x]] = 1
+        v[len(comp2_vocab):] = f_struct(c)
+        return v
+    total = {}
+    for l in open(ROOT / 'data' / 'kTotalStrokes.txt', encoding='utf-8'):
+        p_ = l.rstrip('\n').split('\t')
+        if len(p_) == 3:
+            total[chr(int(p_[0][2:], 16))] = int(p_[2].split()[0])
+    rs = {}
+    for l in open(ROOT / 'data' / 'kRSUnicode.txt', encoding='utf-8'):
+        p_ = l.rstrip('\n').split('\t')
+        if len(p_) == 3 and p_[1] == 'kRSUnicode':
+            rr_, st_ = p_[2].split()[0].split('.')
+            rs[chr(int(p_[0][2:], 16))] = int(st_)
+    def f_stroke(c):
+        v = np.zeros(40 + 30 + 1)
+        v[min(total.get(c, 0), 39)] = 1; v[40 + min(rs.get(c, 0), 29)] = 1; v[70] = total.get(c, 0) / 30
+        return np.concatenate([v, f_struct(c)[[ci[x] for x in comp_vocab if x.startswith('R')]]])
     F = {'sound': np.stack([f_sound(c) for c in allc]), 'struct': np.stack([f_struct(c) for c in allc]), 'glyph': Gp}
+    F['struct2'] = np.stack([f_struct2(c) for c in allc]); F['stroke'] = np.stack([f_stroke(c) for c in allc])
     F['all'] = np.concatenate([F['sound'], F['struct'], F['glyph']], 1)
     Y = R['rows'][[pos[c] for c in train_chars]].numpy()
     mu = Y.mean(0)

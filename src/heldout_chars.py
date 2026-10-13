@@ -33,7 +33,9 @@ def main():
     ap.add_argument('--variety', default='simp', choices=['simp', 'hant']); a = ap.parse_args()
     src = ('unk_train_pairs_hant_k50.jsonl' if a.variety == 'hant' else
            {'nllb-600M': 'unk_train_pairs_k50.jsonl', 'nllb-3.3B': 'unk_train_pairs_k50.jsonl',
-            'opus-mt': 'unk_train_pairs_k50_opus-mt.jsonl', 'm2m100-1.2B': 'unk_train_pairs_k50_m2m100-1.2B.jsonl'}[a.model])
+            'opus-mt': 'unk_train_pairs_k50_opus-mt.jsonl', 'm2m100-1.2B': 'unk_train_pairs_k50_m2m100-1.2B.jsonl',
+            'nllb-1.3B': 'unk_train_pairs_k50.jsonl', 'mbart-50': 'unk_train_pairs_k50_mbart-50.jsonl',
+            'madlad-3b': 'unk_train_pairs_k50_madlad-3b.jsonl'}[a.model])
     cfg = U.MODELS[a.model]
     tok = AutoTokenizer.from_pretrained(cfg['id'], **cfg['tok_kw'])
     unknown = {c for c in U.cjk_range() if tok.unk_token_id in tok(c, add_special_tokens=False)['input_ids']}

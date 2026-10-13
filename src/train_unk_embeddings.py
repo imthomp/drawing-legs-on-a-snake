@@ -84,7 +84,8 @@ def main(init, lora, decomp=None, seed=0):
             with torch.no_grad():
                 W[torch.tensor(idx, device=W.device)] = rows_.to(W)
             print(f'  init override: {len(idx)} rows from {INIT_OVERRIDE[1]}', flush=True)
-        assert model.lm_head.weight.data_ptr() == W.data_ptr()
+        if getattr(model.config, 'tie_word_embeddings', True):  # untied models (e.g. MADLAD/T5): output rows are masked anyway
+            assert model.lm_head.weight.data_ptr() == W.data_ptr()
 
     def evaluate(step, which):
         model.eval()

@@ -2,24 +2,24 @@
 \begin{table*}[t]
 \centering\small
 \setlength{\tabcolsep}{6pt}
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrrrrrr}
 \toprule
-& \multicolumn{3}{c}{NLLB-3.3B} & \multicolumn{3}{c}{NLLB-600M} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-& names & words & $\Delta$COMET & names & words & $\Delta$COMET \\
+& \multicolumn{4}{c}{NLLB-3.3B} & \multicolumn{4}{c}{NLLB-600M} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+& names & words & judge & $\Delta$COMET & names & words & judge & $\Delta$COMET \\
 \midrule
-untouched & \NRNllbBigUnk & \CWNllbBigUnk & 0 & \NRNllbUnk & \CWNllbUnk & 0 \\
-LoRA alone & \NRNllbBigLoraUnk & \CWNllbBigLoraUnk & \VNllbBigHeldLoraUnk\VNllbBigHeldLoraUnkSig & \NRNllbLoraUnk & \CWNllbLoraUnk & \VNllbHeldLoraUnk\VNllbHeldLoraUnkSig \\
-pinyin input & \NRNllbBigSelPinyin & \CWNllbBigSelPinyin & \VNllbBigHeldSelPinyin\VNllbBigHeldSelPinyinSig & \NRNllbSelPinyin & \CWNllbSelPinyin & \VNllbHeldSelPinyin\VNllbHeldSelPinyinSig \\
-pinyin input + LoRA & \NRNllbBigLoraSelPinyin & \CWNllbBigLoraSelPinyin & \VNllbBigHeldLoraSelPinyin\VNllbBigHeldLoraSelPinyinSig & \NRNllbLoraSelPinyin & \CWNllbLoraSelPinyin & \VNllbHeldLoraSelPinyin\VNllbHeldLoraSelPinyinSig \\
-decomposed input + LoRA & \NRNllbBigLoraSelRad & \CWNllbBigLoraSelRad & \VNllbBigHeldLoraSelRad\VNllbBigHeldLoraSelRadSig & \NRNllbLoraSelRad & \CWNllbLoraSelRad & \VNllbHeldLoraSelRad\VNllbHeldLoraSelRadSig \\
-component emb.\ + LoRA & \NRNllbBigLoraCompEmb & \CWNllbBigLoraCompEmb & \VNllbBigHeldLoraCompEmb\VNllbBigHeldLoraCompEmbSig & \NRNllbLoraCompEmb & \CWNllbLoraCompEmb & \VNllbHeldLoraCompEmb\VNllbHeldLoraCompEmbSig \\
-new embeddings (frozen) & \NRNllbBigEmb & \CWNllbBigEmb & \VNllbBigHeldEmb\VNllbBigHeldEmbSig & \NRNllbEmb & \CWNllbEmb & \VNllbHeldEmb\VNllbHeldEmbSig \\
-new embeddings + LoRA & \NRNllbBigLoraEmb & \CWNllbBigLoraEmb & \VNllbBigHeldLoraEmb\VNllbBigHeldLoraEmbSig & \NRNllbLoraEmb & \CWNllbLoraEmb & \VNllbHeldLoraEmb\VNllbHeldLoraEmbSig \\
+untouched & \NRNllbBigUnk & \CWNllbBigUnk & \JMNllbBigUnk & 0 & \NRNllbUnk & \CWNllbUnk & \JMNllbUnk & 0 \\
+LoRA alone & \NRNllbBigLoraUnk & \CWNllbBigLoraUnk & -- & \VNllbBigHeldLoraUnk\VNllbBigHeldLoraUnkSig & \NRNllbLoraUnk & \CWNllbLoraUnk & \JMNllbLoraUnk\JMNllbLoraUnkVsUnkSig & \VNllbHeldLoraUnk\VNllbHeldLoraUnkSig \\
+pinyin input & \NRNllbBigSelPinyin & \CWNllbBigSelPinyin & -- & \VNllbBigHeldSelPinyin\VNllbBigHeldSelPinyinSig & \NRNllbSelPinyin & \CWNllbSelPinyin & -- & \VNllbHeldSelPinyin\VNllbHeldSelPinyinSig \\
+pinyin input + LoRA & \NRNllbBigLoraSelPinyin & \CWNllbBigLoraSelPinyin & \JMNllbBigLoraSelPinyin\JMNllbBigLoraSelPinyinVsUnkSig & \VNllbBigHeldLoraSelPinyin\VNllbBigHeldLoraSelPinyinSig & \NRNllbLoraSelPinyin & \CWNllbLoraSelPinyin & \JMNllbLoraSelPinyin\JMNllbLoraSelPinyinVsUnkSig & \VNllbHeldLoraSelPinyin\VNllbHeldLoraSelPinyinSig \\
+decomposed input + LoRA & \NRNllbBigLoraSelRad & \CWNllbBigLoraSelRad & -- & \VNllbBigHeldLoraSelRad\VNllbBigHeldLoraSelRadSig & \NRNllbLoraSelRad & \CWNllbLoraSelRad & -- & \VNllbHeldLoraSelRad\VNllbHeldLoraSelRadSig \\
+component emb.\ + LoRA & \NRNllbBigLoraCompEmb & \CWNllbBigLoraCompEmb & -- & \VNllbBigHeldLoraCompEmb\VNllbBigHeldLoraCompEmbSig & \NRNllbLoraCompEmb & \CWNllbLoraCompEmb & -- & \VNllbHeldLoraCompEmb\VNllbHeldLoraCompEmbSig \\
+new embeddings (frozen) & \NRNllbBigEmb & \CWNllbBigEmb & \JMNllbBigEmb\JMNllbBigEmbVsUnkSig & \VNllbBigHeldEmb\VNllbBigHeldEmbSig & \NRNllbEmb & \CWNllbEmb & \JMNllbEmb\JMNllbEmbVsUnkSig & \VNllbHeldEmb\VNllbHeldEmbSig \\
+new embeddings + LoRA & \NRNllbBigLoraEmb & \CWNllbBigLoraEmb & \JMNllbBigLoraEmb\JMNllbBigLoraEmbVsUnkSig & \VNllbBigHeldLoraEmb\VNllbBigHeldLoraEmbSig & \NRNllbLoraEmb & \CWNllbLoraEmb & \JMNllbLoraEmb\JMNllbLoraEmbVsUnkSig & \VNllbHeldLoraEmb\VNllbHeldLoraEmbSig \\
 \midrule
-\textit{Qwen2.5-7B (no gap), zero-shot} & \NRNllbBigQwen & \CWNllbBigQwen & \VNllbBigHeldQwen\VNllbBigHeldQwenSig & & &  \\
+\textit{Qwen2.5-7B (no gap), zero-shot} & \NRNllbBigQwen & \CWNllbBigQwen & -- & \VNllbBigHeldQwen\VNllbBigHeldQwenSig & & & & \\
 \bottomrule
 \end{tabular}
-\caption{Remedies for out-of-vocabulary characters on held-out sentences that contain one. Names: name targets recovered (\NRNllbBigTargets{} for NLLB). Words: content-word targets translated (\CWNllbBigN{} for NLLB). $\Delta$COMET vs.\ the untouched model ($^{*}$paired bootstrap, Holm). LoRA rows are trained on the same mined pairs.}
+\caption{Remedies for out-of-vocabulary characters on held-out sentences that contain one. Names: name targets recovered (\NRNllbBigTargets{} for NLLB). Words: content-word targets translated (\CWNllbBigN{} for NLLB). Judge: sentences whose unknown words the LLM judge accepts, without a dictionary (\JMNllbBigN{} sentences). $\Delta$COMET vs.\ the untouched model ($^{*}$paired bootstrap, Holm). LoRA rows are trained on the same mined pairs.}
 \label{tab:remedies}
 \end{table*}

@@ -791,24 +791,28 @@ for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]:
 
 # Table 1 (remedies): rows x (NLLB-3.3B, NLLB-600M) x (names, content words, dCOMET vs untouched)
 REM = [('untouched', 'Unk'), ('LoRA alone', 'LoraUnk'), ('pinyin input', 'SelPinyin'), ('pinyin input + LoRA', 'LoraSelPinyin'),
-       ('decomposed input + LoRA', 'LoraSelRad'), ('component emb.\ + LoRA', 'LoraCompEmb'), ('new embeddings (frozen)', 'Emb'),
+       ('decomposed input + LoRA', 'LoraSelRad'), (r'component emb.\ + LoRA', 'LoraCompEmb'), ('new embeddings (frozen)', 'Emb'),
        ('new embeddings + LoRA', 'LoraEmb')]
-def remedy_table(models, label, caption, star_ok=True):
-    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{6pt}', r'\begin{tabular}{l' + 'rrr' * len(models) + '}', r'\toprule',
-         '& ' + ' & '.join(r'\multicolumn{3}{c}{' + n + '}' for _, n in models) + r' \\',
-         ''.join(r'\cmidrule(lr){%d-%d}' % (2 + 3 * k, 4 + 3 * k) for k in range(len(models))),
-         '& ' + ' & '.join(['names', 'words', r'$\Delta$COMET'] * len(models)) + r' \\', r'\midrule']
+def remedy_table(models, label, caption, star_ok=True, judge=False):
+    w = 4 if judge else 3
+    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{6pt}', r'\begin{tabular}{l' + 'r' * w * len(models) + '}', r'\toprule',
+         '& ' + ' & '.join(r'\multicolumn{%d}{c}{' % w + n + '}' for _, n in models) + r' \\',
+         ''.join(r'\cmidrule(lr){%d-%d}' % (2 + w * k, 1 + w * (k + 1)) for k in range(len(models))),
+         '& ' + ' & '.join((['names', 'words'] + (['judge'] if judge else []) + [r'$\Delta$COMET']) * len(models)) + r' \\', r'\midrule']
     for lab, C in REM:
         cells = []
         for M, _ in models:
             v = f'V{M}Held{C}'
-            cells += [f'\\NR{M}{C}', f'\\CW{M}{C}', ('0' if C == 'Unk' else f'\\{v}\\{v}Sig' if v in SSOT else '--')]
+            j = f'JM{M}{C}'; js = f'JM{M}{C}VsUnkSig'
+            jc = [(f'\\{j}' + (f'\\{js}' if js in SSOT else '')) if j in SSOT else '--'] if judge else []
+            cells += [f'\\NR{M}{C}', f'\\CW{M}{C}'] + jc + [('0' if C == 'Unk' else f'\\{v}\\{v}Sig' if v in SSOT else '--')]
         L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
-    L += [r'\midrule', r'\textit{Qwen2.5-7B (no gap), zero-shot} & \NRNllbBigQwen & \CWNllbBigQwen & \VNllbBigHeldQwen\VNllbBigHeldQwenSig' + (' & & & ' if len(models) > 1 else '') + r' \\'] if models[0][0] == 'NllbBig' else [r'\midrule']
+    L += [r'\midrule', r'\textit{Qwen2.5-7B (no gap), zero-shot} & \NRNllbBigQwen & \CWNllbBigQwen & ' + ('-- & ' if judge else '') + r'\VNllbBigHeldQwen\VNllbBigHeldQwenSig' + (' &' * w if len(models) > 1 else '') + r' \\'] if models[0][0] == 'NllbBig' else [r'\midrule']
     L += [r'\bottomrule', r'\end{tabular}', r'\caption{' + caption + '}', r'\label{' + label + '}', r'\end{table*}']
     return '\n'.join(x for x in L if x)
 cap1 = (r'Remedies for out-of-vocabulary characters on held-out sentences that contain one. Names: name targets recovered '
-        r'(\NRNllbBigTargets{} for NLLB). Words: content-word targets translated (\CWNllbBigN{} for NLLB). $\Delta$COMET vs.\ the '
+        r'(\NRNllbBigTargets{} for NLLB). Words: content-word targets translated (\CWNllbBigN{} for NLLB). Judge: sentences whose unknown words '
+        r'the LLM judge accepts, without a dictionary (\JMNllbBigN{} sentences). $\Delta$COMET vs.\ the '
         r'untouched model ($^{*}$paired bootstrap, Holm). LoRA rows are trained on the same mined pairs.')
 (ROOT / 'latex' / 'table_remedies.tex').write_text('% AUTO-GENERATED\n' + remedy_table([('NllbBig', 'NLLB-3.3B'), ('Nllb', 'NLLB-600M')], 'tab:remedies', cap1) + '\n')
 (ROOT / 'latex' / 'table_remedies_app.tex').write_text('% AUTO-GENERATED\n' + remedy_table([('Opus', 'opus-mt'), ('Mtm', 'M2M-100 1.2B')], 'tab:remedies-app',
@@ -843,6 +847,256 @@ cap2 = (r'Initializing the new embeddings, with LoRA, at two data budgets. \KLow
 (ROOT / 'latex' / 'table_init.tex').write_text('% AUTO-GENERATED\n' + init_table([('NllbBig', 'NLLB-3.3B'), ('Nllb', 'NLLB-600M')], 'tab:init', cap2) + '\n')
 (ROOT / 'latex' / 'table_init_app.tex').write_text('% AUTO-GENERATED\n' + init_table([('Opus', 'opus-mt'), ('Mtm', 'M2M-100 1.2B')], 'tab:init-app',
     r'Table~\ref{tab:init} for opus-mt and M2M-100.') + '\n')
+
+# ══ v4: judge, breadth, seeds, zero-data, few-shot, neighbor probe, benchmark ══════════════════════════
+V4M = {'nllb-600M': 'Nllb', 'nllb-1.3B': 'NllbMid', 'nllb-3.3B': 'NllbBig', 'opus-mt': 'Opus', 'm2m100-1.2B': 'Mtm',
+       'madlad-3b': 'Madlad', 'mbart-50': 'Mbart'}
+ZI = {'mean': 'Mean', 'radical': 'Rad', 'pred_struct': 'PredStruct', 'pred_struct2': 'PredStructB', 'pred_stroke': 'PredStroke',
+      'pred_glyph': 'PredGlyph', 'pinyin': 'Py', 'gloss_mapped': 'GlossMap', 'shuffled_gloss_mapped': 'GlossMapShuf',
+      'gloss_mapped_pinyin': 'GlossMapPy', 'gloss_mapped2_pinyin1': 'Weighted', 'perchar': 'PerChar', 'gloss': 'Gloss',
+      'gloss_pinyin': 'GlossPy', 'shuffled_gloss': 'GlossShuf', 'pinyin_mapped': 'PyMap', 'pred_sound': 'PredSound',
+      'pred_all': 'PredAll', 'shuffled_pinyin': 'PyShuf'}
+SUB = {'all': 'All', 'name_only': 'Name', 'other': 'Other'}
+SPL = {'': '', '_s1': 'SplitB', '_s2': 'SplitC', '_hant': 'Hant'}
+NW = {0: 'Zero', 1: 'One', 2: 'Two', 5: 'Five', 10: 'Ten', 20: 'Twenty', 50: 'Fifty'}
+def pts(x): return sgn(100 * x, f1)
+def p1(x): return pct(x, 1)
+
+# held-out design (zero-data)
+for m, M in V4M.items():
+    fp = ROOT / 'data' / f'zs_heldout_chars_{m}.json'
+    if fp.exists():
+        d = json.load(open(fp)); S_ = f'data/{fp.name}'
+        add(f'ZsHeld{M}', len(d['heldout_chars']), comma(len(d['heldout_chars'])), S_)
+        add(f'ZsTestUnk{M}', d['n_test_unknown_chars'], comma(d['n_test_unknown_chars']), S_)
+        add(f'ZsCand{M}', d['n_candidates'], comma(d['n_candidates']), S_)
+        add(f'ZsPairsRemoved{M}', d['pairs_before'] - d['pairs_after'], comma(d['pairs_before'] - d['pairs_after']), S_)
+d = json.load(open(ROOT / 'data' / 'zs_heldout_chars_nllb-600M.json'))
+add('ZsHeldShare', len(d['heldout_chars']) / d['n_candidates'], pct(len(d['heldout_chars']) / d['n_candidates']), 'data/zs_heldout_chars_nllb-600M.json')
+fp = ROOT / 'data' / 'zs_heldout_chars_nllb-600M_hant.json'
+if fp.exists():
+    d = json.load(open(fp)); add('ZsHeldHant', len(d['heldout_chars']), comma(len(d['heldout_chars'])), f'data/{fp.name}')
+
+# LLM judge, main split (NLLB-3.3B: llm_word_judge.csv; NLLB-600M: judge_extra.csv set main600)
+JSYS = {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'lora_selpinyin': 'LoraSelPinyin', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb'}
+J0 = pd.read_csv(R / 'llm_word_judge.csv'); J0 = J0[J0.set == 'main']
+for _, r in J0.iterrows():
+    sy, sub = r.system, SUB[r.subset]
+    if '-' in sy:
+        a = JSYS[sy.split('-')[0]]; k = f'JMNllbBig{a}VsUnk' + ('' if sub == 'All' else sub)
+        add(k, r.correct, pts(r.correct), 'llm_word_judge.csv'); add(k + 'P', r.p_holm, pval(r.p_holm), 'llm_word_judge.csv'); add(k + 'Sig', r.p_holm, star(r.p_holm), 'llm_word_judge.csv')
+    else:
+        add(f'JMNllbBig{JSYS[sy]}' + ('' if sub == 'All' else sub), r.correct, p1(r.correct), 'llm_word_judge.csv')
+        if sub == 'All' and sy == 'unk': add('JMNllbBigN', int(r.n), comma(r.n), 'llm_word_judge.csv')
+JE = pd.read_csv(R / 'judge_extra.csv')
+for _, r in JE[JE.set == 'main600'].iterrows():
+    if '-' in r.system:
+        k = f'JMNllb{JSYS[r.system.split("-")[0]]}VsUnk'
+        add(k, r.correct, pts(r.correct), 'judge_extra.csv'); add(k + 'P', r.p_holm, pval(r.p_holm), 'judge_extra.csv'); add(k + 'Sig', r.p_holm, star(r.p_holm), 'judge_extra.csv')
+    else:
+        add(f'JMNllb{JSYS[r.system]}', r.correct, p1(r.correct), 'judge_extra.csv')
+        if r.system == 'unk': add('JMNllbN', int(r.n), comma(r.n), 'judge_extra.csv')
+
+# breadth: Traditional Mandarin / Cantonese (FLORES+ Hant) and WMT24++, judged
+JSYS2 = dict(JSYS, lora_comp_nbrs='LoraRad')
+for (m, v), g in JE[JE.set.str.startswith('hant_')].groupby(JE.set.str.extract(r'hant_(.+)_(cmn|yue)').apply(tuple, axis=1)):
+    M = V4M[m]; Vv = {'cmn': 'Cmn', 'yue': 'Yue'}[v]
+    for _, r in g.iterrows():
+        if '-' in r.system:
+            k = f'JH{M}{Vv}{JSYS2[r.system.split("-")[0]]}VsUnk'
+            add(k, r.correct, pts(r.correct), 'judge_extra.csv'); add(k + 'Sig', r.p_holm, star(r.p_holm), 'judge_extra.csv'); add(k + 'P', r.p_holm, pval(r.p_holm), 'judge_extra.csv')
+        else:
+            add(f'JH{M}{Vv}{JSYS2[r.system]}', r.correct, p1(r.correct), 'judge_extra.csv')
+            if r.system == 'unk': add(f'JH{M}{Vv}N', int(r.n), comma(r.n), 'judge_extra.csv')
+WS = {'nllb-600M|untouched': 'NllbUnk', 'nllb-600M|new_embeddings': 'NllbEmb', 'nllb-3.3B|untouched': 'NllbBigUnk',
+      'nllb-3.3B|new_embeddings': 'NllbBigEmb', 'qwen2.5-7b|zero-shot': 'Qwen'}
+for _, r in JE[JE.set == 'wmt24pp'].iterrows():
+    if r.system in WS:
+        add(f'JW{WS[r.system]}', r.correct, p1(r.correct), 'judge_extra.csv')
+for _, r in pd.read_csv(R / 'wmt24pp_judge_stats.csv').iterrows():  # within-model tests (judge_extra compared all to 3.3B untouched)
+    a, b = WS[r.a], WS[r.b]; S_ = 'wmt24pp_judge_stats.csv'
+    add(f'JW{a}Vs{b}', r.delta, pts(r.delta), S_); add(f'JW{a}Vs{b}Sig', r.p_holm, star(r.p_holm), S_); add(f'JW{a}Vs{b}P', r.p_holm, pval(r.p_holm), S_)
+add('JWN', int(JE[JE.set == 'wmt24pp'].n.iloc[0]), comma(JE[JE.set == 'wmt24pp'].n.iloc[0]), 'judge_extra.csv')
+W24 = pd.read_csv(R / 'wmt24pp_eval.csv')
+for _, r in W24.iterrows():
+    k = WS[r.system]; add(f'WC{k}', r.content, p1(r.content), 'wmt24pp_eval.csv'); add(f'WCOMET{k}', r.comet, f3(r.comet), 'wmt24pp_eval.csv')
+add('WmtNameTargets', int(W24.name_targets.iloc[0]), str(int(W24.name_targets.iloc[0])), 'wmt24pp_eval.csv')
+add('WmtContentN', int(W24.content_items.iloc[0]), comma(W24.content_items.iloc[0]), 'wmt24pp_eval.csv')
+
+# seeds (main remedies, 3 training seeds)
+SD = pd.read_csv(R / 'seeds_summary.csv')
+add('SdNSeeds', SD.seed.nunique(), str(SD.seed.nunique()), 'seeds_summary.csv')
+for mt, Mt in [('names', 'Names'), ('content', 'Content')]:
+    v = SD.groupby(['model', 'cond'])[mt].std().max(); add(f'Sd{Mt}SdMax', v, f1(100 * v), 'seeds_summary.csv (max SD over model x remedy, points)')
+v = SD.groupby(['model', 'cond']).comet.std().max(); add('SdCometSdMax', v, f3(v), 'seeds_summary.csv')
+pv = SD.pivot_table(index=['model', 'seed'], columns='cond', values='content')
+add('SdPyBelowLora', int((pv.lora_selpinyin < pv.lora_unk).sum()), str(int((pv.lora_selpinyin < pv.lora_unk).sum())), 'seeds_summary.csv')
+add('SdRuns', len(pv), str(len(pv)), 'seeds_summary.csv')
+for (m, c), g in SD.groupby(['model', 'cond']):
+    for mt, Mt in [('names', 'Names'), ('content', 'Content')]:
+        add(f'Sd{V4M[m]}{JSYS[c]}{Mt}', g[mt].mean(), p1(g[mt].mean()), 'seeds_summary.csv')
+        add(f'Sd{V4M[m]}{JSYS[c]}{Mt}Sd', g[mt].std(), f1(100 * g[mt].std()), 'seeds_summary.csv')
+
+# zero-data: judge (all splits/models) and dictionary metrics
+ZJR = {}
+for fp in sorted(R.glob('llm_word_judge_zs_*.csv')):
+    mm = re.match(r'llm_word_judge_zs_(.+?)(_s1|_s2|_hant)?\.csv', fp.name); m, sp = mm.group(1), mm.group(2) or ''
+    M = V4M[m] + SPL[sp]; Z = pd.read_csv(fp); ZJR[M] = Z
+    for _, r in Z.iterrows():
+        sub = SUB[r.subset]
+        if r.system.endswith('-mean'):
+            k = f'ZsJ{M}{ZI[r.system[:-5]]}{sub}Delta'
+            add(k, r.correct, pts(r.correct), fp.name); add(k + 'P', r.p_holm, pval(r.p_holm), fp.name); add(k + 'Sig', r.p_holm, star(r.p_holm), fp.name)
+        else:
+            add(f'ZsJ{M}{ZI[r.system]}{sub}', r.correct, p1(r.correct), fp.name)
+            if r.system == 'mean': add(f'ZsJ{M}N{sub}', int(r.n), comma(r.n), fp.name)
+ROB = ['Nllb', 'NllbSplitB', 'NllbSplitC', 'NllbBig', 'NllbBigSplitB', 'NllbBigSplitC']
+for sub in ['All', 'Name', 'Other']:
+    n = sum(SSOT[f'ZsJ{M}Weighted{sub}DeltaP']['raw'] < .05 for M in ROB)
+    add(f'ZsRobWeighted{sub}', n, str(n), 'llm_word_judge_zs_*.csv (Holm p<.05 count over 3 splits x 2 NLLB)')
+add('ZsRobRuns', len(ROB), str(len(ROB)), 'llm_word_judge_zs_*.csv')
+STRUCT = ['radical', 'pred_struct', 'pred_struct2', 'pred_stroke', 'pred_glyph']
+cells = [(M, i, sub) for M in ['Nllb', 'NllbMid', 'NllbBig'] for i in STRUCT for sub in ['All', 'Name', 'Other']]
+cells = [c for c in cells if f'ZsJ{c[0]}{ZI[c[1]]}{c[2]}DeltaP' in SSOT]
+nsig = sum(SSOT[f'ZsJ{M}{ZI[i]}{sub}DeltaP']['raw'] < .05 for M, i, sub in cells)
+add('ZsStructSig', nsig, str(nsig), 'llm_word_judge_zs_nllb-*.csv'); add('ZsStructCells', len(cells), str(len(cells)), 'llm_word_judge_zs_nllb-*.csv')
+for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B']:
+    Z = pd.read_csv(R / 'unk_v3_zs' / m / 'zs_eval.csv'); M = V4M[m]; S_ = f'unk_v3_zs/{m}/zs_eval.csv'
+    for _, r in Z.iterrows():
+        if r.variant.split('-')[0] not in ZI: continue
+        mt = {'names': 'Names', 'content': 'Content', 'comet': 'Comet'}[r.metric]; fmt = f3 if mt == 'Comet' else p1
+        if r.variant.endswith('-mean'):
+            k = f'ZsD{M}{ZI[r.variant[:-5]]}{mt}Delta'
+            add(k, r.value, sgn(r.value) if mt == 'Comet' else pts(r.value), S_); add(k + 'P', r.p_holm, pval(r.p_holm), S_); add(k + 'Sig', r.p_holm, star(r.p_holm), S_)
+            add(k + 'Praw', r.p, pval(r.p), S_ + ' (uncorrected)')
+        else:
+            add(f'ZsD{M}{ZI[r.variant]}{mt}', r.value, fmt(r.value), S_)
+# raw-gloss circularity: dictionary metric vs judge on the first zero-data judge run (NLLB-3.3B)
+J1 = pd.read_csv(R / 'llm_word_judge.csv'); J1 = J1[J1.set == 'zs']
+for _, r in J1[J1.system.isin(['gloss-mean', 'gloss_pinyin-mean']) & (J1.subset == 'other')].iterrows():
+    k = f'ZsCirc{ZI[r.system[:-5]]}JudgeOther'
+    add(k, r.correct, pts(r.correct), 'llm_word_judge.csv'); add(k + 'P', r.p_holm, pval(r.p_holm), 'llm_word_judge.csv')
+
+def zs_table():
+    rows = [('mean (baseline)', 'mean'), None, ('radical', 'radical'), ('predicted from structure', 'pred_struct'),
+            ('predicted from strokes', 'pred_stroke'), ('predicted from glyph', 'pred_glyph'), None,
+            ('pinyin (sound)', 'pinyin'), ('mapped gloss (meaning)', 'gloss_mapped'), ('shuffled mapped gloss', 'shuffled_gloss_mapped'), None,
+            ('mapped gloss + pinyin', 'gloss_mapped_pinyin'), ('weighted 2:1', 'gloss_mapped2_pinyin1'), ('per character', 'perchar')]
+    cols = [('Nllb', 'All'), ('Nllb', 'Name'), ('Nllb', 'Other'), ('NllbMid', 'All'), ('NllbBig', 'All'), ('NllbBig', 'Name'), ('NllbBig', 'Other')]
+    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{5pt}', r'\begin{tabular}{lrrrrrrr}', r'\toprule',
+         r'& \multicolumn{3}{c}{NLLB-600M} & NLLB-1.3B & \multicolumn{3}{c}{NLLB-3.3B} \\',
+         r'\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-8}',
+         r'initialization & all & names & words & all & all & names & words \\', r'\midrule']
+    for row in rows:
+        if row is None:
+            L.append(r'\addlinespace'); continue
+        lab, i = row; cells = []
+        for M, sub in cols:
+            k = f'ZsJ{M}{ZI[i]}{sub}'; sk = f'ZsJ{M}{ZI[i]}{sub}DeltaSig'
+            cells.append(f'\\{k}' + (f'\\{sk}' if sk in SSOT else '') if k in SSOT else '--')
+        L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}',
+          r'\caption{Characters with no training data: held-out characters (\ZsHeldNllb{} of the \ZsCandNllb{} test-set characters with mined pairs) '
+          r'have every pair removed and keep their initialization. Sentences judged correct by the LLM judge on the unknown words '
+          r'(\ZsJNllbNAll{} sentences: \ZsJNllbNName{} with only name targets, \ZsJNllbNOther{} others). '
+          r'$^{*}$differs from the mean initialization (paired bootstrap, Holm within model).}',
+          r'\label{tab:zs}', r'\end{table*}']
+    return '\n'.join(L)
+(ROOT / 'latex' / 'table_zs.tex').write_text('% AUTO-GENERATED\n' + zs_table() + '\n')
+
+def zs_rob_table():
+    rs = [('NLLB-600M, split 1', 'Nllb'), ('NLLB-600M, split 2', 'NllbSplitB'), ('NLLB-600M, split 3', 'NllbSplitC'),
+          ('NLLB-1.3B, split 1', 'NllbMid'), ('NLLB-3.3B, split 1', 'NllbBig'), ('NLLB-3.3B, split 2', 'NllbBigSplitB'),
+          ('NLLB-3.3B, split 3', 'NllbBigSplitC'), ('NLLB-600M, Traditional', 'NllbHant'), ('NLLB-3.3B, Traditional', 'NllbBigHant'),
+          ('opus-mt', 'Opus'), ('M2M-100 1.2B', 'Mtm'), ('MADLAD-400 3B', 'Madlad')]
+    L = [r'\begin{table}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\resizebox{\columnwidth}{!}{%', r'\begin{tabular}{lrrrrr}', r'\toprule',
+         r'run & $n$ & mean & \multicolumn{3}{c}{weighted 2:1 $-$ mean} \\', r'\cmidrule(lr){4-6}', r'& & all & all & names & words \\', r'\midrule']
+    for lab, M in rs:
+        if f'ZsJ{M}MeanAll' not in SSOT: continue
+        c = [f'\\ZsJ{M}NAll', f'\\ZsJ{M}MeanAll'] + [f'\\ZsJ{M}Weighted{s}Delta\\ZsJ{M}Weighted{s}DeltaSig' for s in ['All', 'Name', 'Other']]
+        L.append(lab + ' & ' + ' & '.join(c) + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}}', r'\caption{The weighted prior across held-out splits, models, and script. Judged-correct rates (\%) and '
+          r'differences in points; $^{*}$Holm $p<0.05$ within run. Traditional: FLORES+ \texttt{cmn\_Hant}/\texttt{yue\_Hant}, almost no name-only sentences.}',
+          r'\label{tab:zs-rob}', r'\end{table}']
+    return '\n'.join(L)
+(ROOT / 'latex' / 'table_zs_rob.tex').write_text('% AUTO-GENERATED\n' + zs_rob_table() + '\n')
+
+def breadth_table():
+    sysc = [('Unk', 'untouched'), ('LoraUnk', 'LoRA'), ('LoraSelPinyin', 'pinyin+L'), ('Emb', 'emb.'), ('LoraEmb', 'emb.+L')]
+    L = [r'\begin{table}[t]', r'\centering\small', r'\setlength{\tabcolsep}{2.5pt}', r'\resizebox{\columnwidth}{!}{%', r'\begin{tabular}{ll' + 'r' * len(sysc) + '}', r'\toprule',
+         r'test set & model & ' + ' & '.join(n for _, n in sysc) + r' \\', r'\midrule']
+    for Vv, vn in [('Cmn', 'Trad.\ Mandarin'), ('Yue', 'Cantonese')]:
+        for k, (M, mn) in enumerate([('Nllb', '600M'), ('NllbBig', '3.3B')]):
+            cells = []
+            for C, _ in sysc:
+                key = f'JH{M}{Vv}{C}'; sk = f'JH{M}{Vv}{C}VsUnkSig'
+                cells.append(f'\\{key}' + (f'\\{sk}' if sk in SSOT else '') if key in SSOT else '--')
+            L.append((vn if k == 0 else '') + f' & {mn} & ' + ' & '.join(cells) + r' \\')
+    for k, (M, mn) in enumerate([('Nllb', '600M'), ('NllbBig', '3.3B')]):
+        cells = [f'\\JW{M}Unk', '--', '--', f'\\JW{M}Emb\\JW{M}EmbVs{M}UnkSig', '--']
+        L.append(('WMT24++' if k == 0 else '') + f' & {mn} & ' + ' & '.join(cells) + r' \\')
+    L += [r'& \textit{Qwen2.5-7B} & \multicolumn{%d}{c}{\JWQwen{} (zero-shot)} \\' % len(sysc), r'\bottomrule', r'\end{tabular}}',
+          r'\caption{Breadth: sentences judged correct (\%). FLORES+ in Traditional script (Mandarin, \JHNllbCmnN{} affected sentences; '
+          r'Cantonese, \JHNllbYueN) with fixes trained on WMT19 converted to Traditional, and WMT24++ (\JWN{} affected segments, '
+          r'released after Qwen2.5) with the frozen Simplified-script fix. L = with LoRA; emb.\ = new embeddings. '
+          r'$^{*}$differs from untouched (paired bootstrap, Holm).}',
+          r'\label{tab:breadth}', r'\end{table}']
+    return '\n'.join(L)
+(ROOT / 'latex' / 'table_breadth.tex').write_text('% AUTO-GENERATED\n' + breadth_table() + '\n')
+
+# few-shot curve on the judge (each prior vs mean at the same n)
+FJ = pd.read_csv(R / 'fewshot_judge.csv')
+for _, r in FJ.iterrows():
+    if r.n not in NW: continue
+    k = f'FS{V4M[r.model]}{ZI[r.init]}{NW[r.n]}{SUB[r.subset]}'
+    add(k, r.correct, p1(r.correct), 'fewshot_judge.csv')
+    if pd.notna(r.p_holm):
+        add(k + 'Delta', r.delta_vs_mean, pts(r.delta_vs_mean), 'fewshot_judge.csv'); add(k + 'Sig', r.p_holm, star(r.p_holm), 'fewshot_judge.csv')
+        add(k + 'P', r.p_holm, pval(r.p_holm), 'fewshot_judge.csv')
+v = FJ[(FJ.model == 'nllb-600M') & (FJ.init == 'mean') & (FJ.subset == 'name_only') & (FJ.n <= 20)].correct.max()
+add('FSNllbMeanNameMaxLeTwenty', v, p1(v), 'fewshot_judge.csv (max over n<=20)')
+def fewshot_table():
+    inits = [('mean', 'mean'), ('weighted 2:1', 'gloss_mapped2_pinyin1'), ('mapped gloss + pinyin', 'gloss_mapped_pinyin'),
+             ('per character', 'perchar'), ('radical', 'radical'), (r'pred.\ structure', 'pred_struct'), (r'pred.\ glyph', 'pred_glyph')]
+    ns = sorted(FJ.n.unique())
+    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{ll' + 'r' * len(ns) + '}', r'\toprule',
+         r'& & \multicolumn{%d}{c}{pairs per held-out character} \\' % len(ns), r'\cmidrule(lr){3-%d}' % (2 + len(ns)),
+         'model & initialization & ' + ' & '.join(str(n) for n in ns) + r' \\', r'\midrule']
+    for m, mn in [('nllb-600M', 'NLLB-600M'), ('nllb-3.3B', 'NLLB-3.3B')]:
+        for sub, sn in [('all', 'all'), ('name_only', 'names'), ('other', 'words')]:
+            for k, (lab, i) in enumerate(inits):
+                cells = []
+                for n in ns:
+                    key = f'FS{V4M[m]}{ZI[i]}{NW[n]}{SUB[sub]}'
+                    cells.append(f'\\{key}' + (f'\\{key}Sig' if key + 'Sig' in SSOT else '') if key in SSOT else '--')
+                L.append((f'{mn}, {sn}' if k == 0 else '') + f' & {lab} & ' + ' & '.join(cells) + r' \\')
+            L.append(r'\addlinespace')
+    L[-1] = r'\bottomrule'
+    L += [r'\end{tabular}', r'\caption{Few-shot curve (Figure~\ref{fig:fewshot}): sentences judged correct (\%) with held-out characters given '
+          r'a fixed number of training pairs. $^{*}$differs from the mean initialization at the same budget (paired bootstrap, Holm within model).}',
+          r'\label{tab:fewshot}', r'\end{table*}']
+    return '\n'.join(L)
+(ROOT / 'latex' / 'table_fewshot.tex').write_text('% AUTO-GENERATED\n' + fewshot_table() + '\n')
+fs_struct = FJ[FJ.init.isin(['radical', 'pred_struct', 'pred_glyph']) & FJ.p_holm.notna() & (FJ.n > 0)]
+add('FSStructSig', int((fs_struct.p_holm < .05).sum()), str(int((fs_struct.p_holm < .05).sum())), 'fewshot_judge.csv (n>0)')
+add('FSStructCells', len(fs_struct), str(len(fs_struct)), 'fewshot_judge.csv (n>0)')
+
+# embedding-neighbor probe
+NBp = pd.read_csv(R / 'embedding_neighbors.csv')
+NG = {('meaning', 'content'): 'Meaning', ('sound', 'all'): 'Sound', ('sound', 'name'): 'SoundName', ('shape', 'semantic_radical'): 'Radical',
+      ('shape', 'other_component_only'): 'Component'}
+for _, r in NBp.iterrows():
+    if (r.probe, r.group) not in NG: continue
+    k = f'Nbr{V4M[r.model]}{NG[(r.probe, r.group)]}'
+    add(k, r['diff'], f3(r['diff']), 'embedding_neighbors.csv'); add(k + 'Lo', r.ci_lo, f3(r.ci_lo), 'embedding_neighbors.csv'); add(k + 'Hi', r.ci_hi, f3(r.ci_hi), 'embedding_neighbors.csv')
+    add(k + 'N', int(r.n), comma(r.n), 'embedding_neighbors.csv')
+
+# Table 1 again, now with the judge column (JM* macros exist only from here on)
+(ROOT / 'latex' / 'table_remedies.tex').write_text('% AUTO-GENERATED\n' + remedy_table([('NllbBig', 'NLLB-3.3B'), ('Nllb', 'NLLB-600M')], 'tab:remedies', cap1, judge=True) + '\n')
+
+# released benchmark
+B = [json.loads(l) for l in open(ROOT / 'release' / 'oov_benchmark_zh_en.jsonl', encoding='utf-8')]
+add('BenchN', len(B), comma(len(B)), 'release/oov_benchmark_zh_en.jsonl')
 
 # ── write ────────────────────────────────────────────────────────────────────
 json.dump(SSOT, open(R / 'ssot.json', 'w'), indent=1, ensure_ascii=False)

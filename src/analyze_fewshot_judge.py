@@ -1,7 +1,7 @@
 """analyze_fewshot_judge.py — Few-shot curve on the LLM judge (dictionary-independent). For each model, budget n and
 init, the judged-correct rate (P(yes) > .5) on all held-out-char sentences, name-only, and other; each prior is tested
 against the mean init at the SAME n (paired sentence bootstrap, SE-based p, Holm within model). Reads
-results/llm_word_judge_items_few_<model>.jsonl. Output: results/fewshot_judge.csv"""
+results/llm_word_judge_items_few_<model>.jsonl (+ _few50_ for the matched n=50 runs, replacing the old few50_mean). Output: results/fewshot_judge.csv"""
 import json
 import re
 from pathlib import Path
@@ -23,6 +23,9 @@ def holm(p):
 rows = []
 for m in ['nllb-600M', 'nllb-3.3B']:
     it = pd.DataFrame([json.loads(l) for l in open(ROOT / 'results' / f'llm_word_judge_items_few_{m}.jsonl')])
+    f50 = ROOT / 'results' / f'llm_word_judge_items_few50_{m}.jsonl'  # matched n=50 runs, judged separately (same judge, deterministic)
+    if f50.exists():
+        it = pd.concat([it[it.system != 'few50_mean'], pd.DataFrame([json.loads(l) for l in open(f50)])])
     it['ok'] = (it.p_yes > .5).astype(float)
     W = it.pivot(index='idx', columns='system', values='ok'); no = it.drop_duplicates('idx').set_index('idx').name_only.loc[W.index].values
     bi = np.random.default_rng(0).integers(0, len(W), (10_000, len(W)))

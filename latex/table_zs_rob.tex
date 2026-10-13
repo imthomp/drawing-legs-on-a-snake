@@ -1,0 +1,28 @@
+% AUTO-GENERATED
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+run & $n$ & mean & \multicolumn{3}{c}{weighted 2:1 $-$ mean} \\
+\cmidrule(lr){4-6}
+& & all & all & names & words \\
+\midrule
+NLLB-600M, split 1 & \ZsJNllbNAll & \ZsJNllbMeanAll & \ZsJNllbWeightedAllDelta\ZsJNllbWeightedAllDeltaSig & \ZsJNllbWeightedNameDelta\ZsJNllbWeightedNameDeltaSig & \ZsJNllbWeightedOtherDelta\ZsJNllbWeightedOtherDeltaSig \\
+NLLB-600M, split 2 & \ZsJNllbSplitBNAll & \ZsJNllbSplitBMeanAll & \ZsJNllbSplitBWeightedAllDelta\ZsJNllbSplitBWeightedAllDeltaSig & \ZsJNllbSplitBWeightedNameDelta\ZsJNllbSplitBWeightedNameDeltaSig & \ZsJNllbSplitBWeightedOtherDelta\ZsJNllbSplitBWeightedOtherDeltaSig \\
+NLLB-600M, split 3 & \ZsJNllbSplitCNAll & \ZsJNllbSplitCMeanAll & \ZsJNllbSplitCWeightedAllDelta\ZsJNllbSplitCWeightedAllDeltaSig & \ZsJNllbSplitCWeightedNameDelta\ZsJNllbSplitCWeightedNameDeltaSig & \ZsJNllbSplitCWeightedOtherDelta\ZsJNllbSplitCWeightedOtherDeltaSig \\
+NLLB-1.3B, split 1 & \ZsJNllbMidNAll & \ZsJNllbMidMeanAll & \ZsJNllbMidWeightedAllDelta\ZsJNllbMidWeightedAllDeltaSig & \ZsJNllbMidWeightedNameDelta\ZsJNllbMidWeightedNameDeltaSig & \ZsJNllbMidWeightedOtherDelta\ZsJNllbMidWeightedOtherDeltaSig \\
+NLLB-3.3B, split 1 & \ZsJNllbBigNAll & \ZsJNllbBigMeanAll & \ZsJNllbBigWeightedAllDelta\ZsJNllbBigWeightedAllDeltaSig & \ZsJNllbBigWeightedNameDelta\ZsJNllbBigWeightedNameDeltaSig & \ZsJNllbBigWeightedOtherDelta\ZsJNllbBigWeightedOtherDeltaSig \\
+NLLB-3.3B, split 2 & \ZsJNllbBigSplitBNAll & \ZsJNllbBigSplitBMeanAll & \ZsJNllbBigSplitBWeightedAllDelta\ZsJNllbBigSplitBWeightedAllDeltaSig & \ZsJNllbBigSplitBWeightedNameDelta\ZsJNllbBigSplitBWeightedNameDeltaSig & \ZsJNllbBigSplitBWeightedOtherDelta\ZsJNllbBigSplitBWeightedOtherDeltaSig \\
+NLLB-3.3B, split 3 & \ZsJNllbBigSplitCNAll & \ZsJNllbBigSplitCMeanAll & \ZsJNllbBigSplitCWeightedAllDelta\ZsJNllbBigSplitCWeightedAllDeltaSig & \ZsJNllbBigSplitCWeightedNameDelta\ZsJNllbBigSplitCWeightedNameDeltaSig & \ZsJNllbBigSplitCWeightedOtherDelta\ZsJNllbBigSplitCWeightedOtherDeltaSig \\
+NLLB-600M, Traditional & \ZsJNllbHantNAll & \ZsJNllbHantMeanAll & \ZsJNllbHantWeightedAllDelta\ZsJNllbHantWeightedAllDeltaSig & \ZsJNllbHantWeightedNameDelta\ZsJNllbHantWeightedNameDeltaSig & \ZsJNllbHantWeightedOtherDelta\ZsJNllbHantWeightedOtherDeltaSig \\
+NLLB-3.3B, Traditional & \ZsJNllbBigHantNAll & \ZsJNllbBigHantMeanAll & \ZsJNllbBigHantWeightedAllDelta\ZsJNllbBigHantWeightedAllDeltaSig & \ZsJNllbBigHantWeightedNameDelta\ZsJNllbBigHantWeightedNameDeltaSig & \ZsJNllbBigHantWeightedOtherDelta\ZsJNllbBigHantWeightedOtherDeltaSig \\
+opus-mt & \ZsJOpusNAll & \ZsJOpusMeanAll & \ZsJOpusWeightedAllDelta\ZsJOpusWeightedAllDeltaSig & \ZsJOpusWeightedNameDelta\ZsJOpusWeightedNameDeltaSig & \ZsJOpusWeightedOtherDelta\ZsJOpusWeightedOtherDeltaSig \\
+M2M-100 1.2B & \ZsJMtmNAll & \ZsJMtmMeanAll & \ZsJMtmWeightedAllDelta\ZsJMtmWeightedAllDeltaSig & \ZsJMtmWeightedNameDelta\ZsJMtmWeightedNameDeltaSig & \ZsJMtmWeightedOtherDelta\ZsJMtmWeightedOtherDeltaSig \\
+MADLAD-400 3B & \ZsJMadladNAll & \ZsJMadladMeanAll & \ZsJMadladWeightedAllDelta\ZsJMadladWeightedAllDeltaSig & \ZsJMadladWeightedNameDelta\ZsJMadladWeightedNameDeltaSig & \ZsJMadladWeightedOtherDelta\ZsJMadladWeightedOtherDeltaSig \\
+\bottomrule
+\end{tabular}}
+\caption{The weighted prior across held-out splits, models, and script. Judged-correct rates (\%) and differences in points; $^{*}$Holm $p<0.05$ within run. Traditional: FLORES+ \texttt{cmn\_Hant}/\texttt{yue\_Hant}, almost no name-only sentences.}
+\label{tab:zs-rob}
+\end{table}

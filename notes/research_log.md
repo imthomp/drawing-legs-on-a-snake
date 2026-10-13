@@ -2188,3 +2188,10 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   - Structure inits (radical, pred_struct, pred_glyph) give 1 significant cell out of 24: radical, 600M, other, n=2, 14.3 vs 10.9. Everything else is null.
   - Caveat: few50_mean comes from the full K50 run (unk_v3_rows), a different pipeline from the n<=20 held-out runs. The jump from 20 to 50 pairs (600M names 4.2 -> 21.7) must not be plotted as one continuous curve without disclosure.
   - Old judge CSVs were kept as *_v1.csv.
+- Correction (seeds): pinyin+LoRA content < LoRA alone in 5/6 model-seed runs, not all; on 3.3B it is "no better than" LoRA alone (46.1 vs 47.0, overlapping), on 600M below in all 3.
+- Zero-data COMET: gloss_mapped_pinyin on 3.3B +0.006 is Holm p=.052 now (family grew with more inits); no longer "significant" — paper says not significant after correction.
+- WMT24++ judge: judge_extra tested all systems vs 3.3B untouched; within-model tests added (src/wmt24pp_judge_stats.py): 600M fix +4.7 (p=.002), 3.3B +7.4 (p<.001), Qwen +21–30 over the fixes.
+- Matched n=50 few-shot runs (8 jobs, data/..._few50.jsonl = all mined pairs, same pipeline as n<=20) + dependent judge jobs (14123205/6). Old n=50 point (main-experiment fix) renamed fewfull_mean, reference only.
+- Table 1 judge column: src/judge_main.py (all remedies incl. LoRA alone on 3.3B, decomposition, components, pinyin inference, Qwen) jobs 14123060/61.
+- **v4 paper drafted (latex/main.tex; 4-page v3 kept as main_v3_short.tex):** body ~7 of 8 pages; new sections: judge in setup, seeds, breadth (table_breadth), structure as predicted embeddings + neighbor probe, §7 characters with no training data (table_zs, table_zs_rob in appendix), few-shot figure (src/plot_fewshot.py) + table_fewshot; benchmark paragraph. All numbers via v4 macros in generate_macros_v2.py; scanner 0 (allowlist +names, judge threshold 0.5, 95% CI, 2:1). Bib: WMT24++ and MADLAD-400 as arXiv (verified via arXiv API; check published venues in the citation audit), mBART-50 from the Anthology.
+- Limitations discloses that 2:1 was chosen after the equal-weight split-1 result, then evaluated on 2 new splits + NLLB-1.3B.

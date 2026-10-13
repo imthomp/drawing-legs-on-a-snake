@@ -1,0 +1,31 @@
+{
+ "model": "madlad-3b",
+ "seed": 0,
+ "variety": "simp",
+ "source_pairs": "unk_train_pairs_k50_madlad-3b.jsonl",
+ "heldout_chars": [
+  "妩",
+  "抿",
+  "殚",
+  "潴",
+  "猁",
+  "猞",
+  "瓴",
+  "篙",
+  "簋",
+  "綦",
+  "膘",
+  "芈",
+  "莨",
+  "藿",
+  "跶",
+  "铯",
+  "馁",
+  "馊",
+  "馐"
+ ],
+ "n_candidates": 63,
+ "n_test_unknown_chars": 67,
+ "pairs_before": 47027,
+ "pairs_after": 46218
+}

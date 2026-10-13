@@ -1,0 +1,18 @@
+{
+ "model": "mbart-50",
+ "seed": 0,
+ "variety": "simp",
+ "source_pairs": "unk_train_pairs_k50_mbart-50.jsonl",
+ "heldout_chars": [
+  "枳",
+  "綦",
+  "蝽",
+  "讣",
+  "铯",
+  "镫"
+ ],
+ "n_candidates": 21,
+ "n_test_unknown_chars": 25,
+ "pairs_before": 31219,
+ "pairs_after": 30921
+}

@@ -136,8 +136,9 @@ def build_inits(E, tok, new_chars):
     donors = list(new_chars); _r.Random(0).shuffle(donors)
     for k, ch in enumerate(new_chars):
         j = k
-        while reading[donors[j % len(donors)]] == reading[ch]:
-            j += 1
+        tries = 0
+        while reading[donors[j % len(donors)]] == reading[ch] and tries < len(donors):  # guard: a donor with another reading may not exist
+            j += 1; tries += 1
         inits['pinyin_shuf'][ch] = inits['pinyin_str'][donors[j % len(donors)]]
     # mean_pinyin: average of the mean_cjk and pinyin_str starting points (norm-rescaled below like every init)
     for ch in new_chars:

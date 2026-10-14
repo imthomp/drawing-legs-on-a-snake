@@ -2209,3 +2209,7 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   - Reimplemented name/content metrics: same conclusions on both NLLB models; absolute name rates about 5 pts higher under the looser reimplementation.
   - Significance agrees under a permutation test.
   - Next: persona review round.
+- **Persona review v4** (reviews/v4/, 10 reviews): mean Overall 2.78; the area chair predicts 2.75 (Findings). Triage is in reviews/v4/TRIAGE.md.
+  - Real errors: the Appendix B judge prompt is the stale pairwise prompt (7/10 caught it); the M2M-100 citation is wrong; 1,989 vs 1,914 is unexplained; the WMT24++ contamination claim is too strong; the Cantonese claim is too broad.
+  - Overclaims to fix: "every split", "one or two pairs", "does nothing", "in any".
+  - Main asks: an equivalence bound for the structure null, a clustered bootstrap, a non-Qwen judge, size-matched LLMs, a compositional-structure test on unseen chars, and human-eval power.

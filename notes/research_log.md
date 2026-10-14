@@ -2213,3 +2213,21 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   - Real errors: the Appendix B judge prompt is the stale pairwise prompt (7/10 caught it); the M2M-100 citation is wrong; 1,989 vs 1,914 is unexplained; the WMT24++ contamination claim is too strong; the Cantonese claim is too broad.
   - Overclaims to fix: "every split", "one or two pairs", "does nothing", "in any".
   - Main asks: an equivalence bound for the structure null, a clustered bootstrap, a non-Qwen judge, size-matched LLMs, a compositional-structure test on unseen chars, and human-eval power.
+
+## 2026-10-13/14 — split decision, second judge, structure bounds, Paper B pilot
+- **Decision (user, 2026-10-13): split into two papers.**
+  - Paper A (Jan 4): gap, remedies, names/words, benchmark, and the structure null as a bound.
+  - Paper B (checkpoint ~Nov 20): dictionary prior (mapped meaning + sound) across languages and models.
+- **Second judge, Gemma-2-27B-it** (src/judge_agreement.py; results/judge_agreement.csv, judge_compare.csv):
+  - Agreement with Qwen-32B is 70–90% per item, kappa .40–.52. Gemma is about 2x more lenient.
+  - Every Paper A conclusion holds under Gemma, mostly with larger effects. The weighted prior beats mean on both models; all structure inits are null.
+  - No Qwen self-preference: Gemma rates Qwen-7B HIGHER (78% vs 47% on main; WMT24++ lead over the 3.3B fix +34.6 vs +21.0).
+- **Structure bounds** (src/structure_bounds.py; results/structure_bounds.csv): character-clustered bootstrap (clustered SE ≈ 1.17x sentence SE), TOST at ±3 pts.
+  - Zero-data, all sentences: 17/19 structure cells (Qwen) are equivalent to mean, 0 significant. Name-only is underpowered (MDE ~3–10 pts).
+  - Few-shot: 6/54 cells have uncorrected clustered p<.05, all small positive (radical/pred_struct at n=2 on 600M +2–3.5 pts; pred_struct/glyph at n=1 names on 3.3B). About 3 expected by chance; Holm leaves 1/54.
+  - Framing: structure gives at most a small, inconsistent benefit with 1–2 pairs and nothing measurable with 0 or 50 pairs.
+  - The weighted prior survives clustering on all 6 splits overall (CI excludes 0).
+- **Paper B pilot** (src/forget_pilot.py): a "forgetting" protocol. Known chars are replaced by rare Ext-A placeholders the model maps to <unk>; 600 forgotten chars, 30% held out with zero data; oracle = original row.
+  - Settings: zh-nllb (validates against real-OOV), zh-madlad (other family), ja-nllb (KANJIDIC2).
+  - Japanese natural OOV is too small for its own setting: 41 unknown kanji, 46 FLORES sentences.
+  - Jobs: prep 14141294 (ja) / 14141295 (zh) on m9 -> GPU 14141297–99 (train, eval, judge).

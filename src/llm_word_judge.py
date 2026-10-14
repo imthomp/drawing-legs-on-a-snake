@@ -24,7 +24,15 @@ import unk_embedding_init as U
 from analyze_v8 import holm
 
 ROOT = Path(__file__).resolve().parent.parent
-JUDGE = 'Qwen/Qwen2.5-32B-Instruct'
+JUDGE = __import__('os').environ.get('JUDGE_MODEL', 'Qwen/Qwen2.5-32B-Instruct')  # second judge: google/gemma-2-27b-it
+JTAG = '' if JUDGE.startswith('Qwen/Qwen2.5-32B') else '_' + JUDGE.split('/')[-1]  # output-file suffix for non-default judges
+
+
+def messages(it):
+    """Chat messages for one item; models without a system role (Gemma) get the system text prepended to the user turn."""
+    if 'gemma' in JUDGE.lower():
+        return [{'role': 'user', 'content': SYS + '\n\n' + TMPL.format(**it)}]
+    return [{'role': 'system', 'content': SYS}, {'role': 'user', 'content': TMPL.format(**it)}]
 SYS = ("You are a careful bilingual Chinese-English translation evaluator. You judge ONE thing only: whether the "
        "Chinese word or name marked with 【】 is translated correctly in the candidate English translation.")
 TMPL = ("Chinese source (marked word in 【】):\n{src}\n\nEnglish reference translation:\n{ref}\n\nCandidate translation:\n{hyp}\n\n"
@@ -54,7 +62,7 @@ def main():
 
     def judge(items):
         out = []
-        prompts = [tok.apply_chat_template([{'role': 'system', 'content': SYS}, {'role': 'user', 'content': TMPL.format(**it)}],
+        prompts = [tok.apply_chat_template(messages(it),
                                            tokenize=False, add_generation_prompt=True) for it in items]
         for i in range(0, len(prompts), 16):
             enc = tok(prompts[i:i + 16], return_tensors='pt', padding=True).to('cuda')
@@ -98,8 +106,8 @@ def main():
                     fam.append(dict(set=name, system=f'{sysname}-{ref}', subset=sub, n=int(mk.sum()), correct=float(dd),
                                     p=float(2 * norm.sf(abs(dd) / bm.std(ddof=1))) if bm.std() > 0 else 1.0))
         f = pd.DataFrame(fam); f['p_holm'] = holm(f.p.values); rows += f.to_dict('records')
-    pd.DataFrame(rows).to_csv(ROOT / 'results' / f'llm_word_judge{a.tag}.csv', index=False)
-    with open(ROOT / 'results' / f'llm_word_judge_items{a.tag}.jsonl', 'w', encoding='utf-8') as fo:
+    pd.DataFrame(rows).to_csv(ROOT / 'results' / f'llm_word_judge{a.tag}{JTAG}.csv', index=False)
+    with open(ROOT / 'results' / f'llm_word_judge_items{a.tag}{JTAG}.jsonl', 'w', encoding='utf-8') as fo:
         for d in dump:
             fo.write(json.dumps(d, ensure_ascii=False) + '\n')
     print(pd.DataFrame(rows).round(3).to_string(index=False))

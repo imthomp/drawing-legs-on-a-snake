@@ -16,7 +16,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 import name_recovery as N
 import unk_embedding_init as U
 from analyze_v8 import holm
-from llm_word_judge import JUDGE, SYS, TMPL, mark, name_only
+from llm_word_judge import JTAG, JUDGE, SYS, TMPL, mark, messages, name_only
 
 ROOT = Path(__file__).resolve().parent.parent
 CONDS = ['unk', 'lora_unk', 'selpinyin', 'lora_selpinyin', 'lora_selrad', 'lora_compemb', 'mean_cjk', 'lora_mean_cjk', 'qwen']
@@ -30,7 +30,7 @@ def main():
 
     def judge(items):
         out = []
-        prompts = [tok.apply_chat_template([{'role': 'system', 'content': SYS}, {'role': 'user', 'content': TMPL.format(**it)}],
+        prompts = [tok.apply_chat_template(messages(it),
                                            tokenize=False, add_generation_prompt=True) for it in items]
         for i in range(0, len(prompts), 16):
             enc = tok(prompts[i:i + 16], return_tensors='pt', padding=True).to('cuda')
@@ -65,8 +65,8 @@ def main():
                 fam.append(dict(model=m, system=f'{c}-unk', subset=sub, n=int(mk.sum()), correct=float(dd),
                                 p=float(2 * norm.sf(abs(dd) / bm.std(ddof=1))) if bm.std() > 0 else 1.0))
     f = pd.DataFrame(fam); f['p_holm'] = holm(f.p.values)
-    out = pd.concat([pd.DataFrame(rows), f]); out.to_csv(ROOT / 'results' / f'judge_main_{m}.csv', index=False)
-    with open(ROOT / 'results' / f'judge_main_items_{m}.jsonl', 'w') as fo:
+    out = pd.concat([pd.DataFrame(rows), f]); out.to_csv(ROOT / 'results' / f'judge_main_{m}{JTAG}.csv', index=False)
+    with open(ROOT / 'results' / f'judge_main_items_{m}{JTAG}.jsonl', 'w') as fo:
         for d in dump:
             fo.write(json.dumps(d) + '\n')
     print(out.round(3).to_string(index=False))

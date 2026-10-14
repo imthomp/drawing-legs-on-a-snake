@@ -18,7 +18,7 @@ import unk_embedding_init as U
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'human_eval' / 'word_eval'
-M, SYS = 'nllb-3.3B', ['unk', 'lora_selpinyin', 'lora_mean_cjk']
+M, SYS = 'nllb-3.3B', ['unk', 'lora_selpinyin', 'lora_mean_cjk', 'qwen']  # qwen added in amendment 3 (judge calibration incl. the LLM)
 
 
 def main():
@@ -67,9 +67,9 @@ def main():
         wi, wk = csv.writer(fi), csv.writer(fk)
         import opencc
         s2t = opencc.OpenCC('s2tw')
-        wi.writerow(['item', 'chinese (word in 【】)', 'traditional (Taiwan)', 'word', 'reference', 'output_A', 'output_B', 'output_C',
-                     'A_correct (yes/partly/no)', 'B_correct', 'C_correct', 'dictionary_target (content items)', 'target_ok (yes/no)', 'notes'])
-        wk.writerow(['item', 'sentence_index', 'kind', 'seen', 'word', 'auto_target', 'A', 'B', 'C'])
+        wi.writerow(['item', 'chinese (word in 【】)', 'traditional (Taiwan)', 'word', 'reference', 'output_A', 'output_B', 'output_C', 'output_D',
+                     'A_correct (yes/partly/no)', 'B_correct', 'C_correct', 'D_correct', 'dictionary_target (content items)', 'target_ok (yes/no)', 'notes'])
+        wk.writerow(['item', 'sentence_index', 'kind', 'seen', 'word', 'auto_target', 'A', 'B', 'C', 'D'])
         for n, it in enumerate(pick, 1):
             z = df.zh[it['i']]
             if it['kind'] == 'content':
@@ -78,15 +78,15 @@ def main():
                 z_m = ''.join('【' + c + '】' if c in unknown else c for c in z)
             order = SYS[:]; rng.shuffle(order)
             wi.writerow([n, z_m, s2t.convert(z_m), it['word'] if it['kind'] == 'content' else '(name: see 【】)', df.en[it['i']]] + [P[s][it['i']] for s in order]
-                        + ['', '', '', it['target'] if it['kind'] == 'content' else '', '', ''])
+                        + ['', '', '', '', it['target'] if it['kind'] == 'content' else '', '', ''])
             wk.writerow([n, it['i'], it['kind'], it['seen'], it['word'], it['target']] + order)
     (OUT / 'INSTRUCTIONS.md').write_text("""# Word-level check (native Chinese speaker)
 
 Each row is one Chinese sentence from a news or Wikipedia test set. The word or name in 【】 contains a character that
-some MT systems cannot read. Three English translations (A, B, C) are shown in random order; they come from different
+some MT systems cannot read. Four English translations (A, B, C, D) are shown in random order; they come from different
 systems and the order changes from row to row.
 
-For each of A, B, C, decide only whether the 【】 word is translated correctly in context:
+For each of A, B, C, D, decide only whether the 【】 word is translated correctly in context:
 - **yes**: correct (any acceptable translation or romanization; for names, the standard romanization or English name),
 - **partly**: recognizably right but flawed (e.g. one syllable of a name wrong, or a near-synonym that changes meaning slightly),
 - **no**: wrong, missing, or garbled.
@@ -101,7 +101,7 @@ You may use a dictionary (e.g. Pleco or MDBG) for unfamiliar characters: the que
 correct, not whether you knew the character. Please do all rows.
 
 Before starting, please fill in `proficiency.md` (first language, years of Chinese, which script you read).
-Please don't try to find out which system is which. About 100 rows; roughly 1.5–2 hours.
+Please don't try to find out which system is which. About 100 rows; roughly 2–2.5 hours.
 """, encoding='utf-8')
     print(len(pick), {k: sum(1 for p in pick if p['kind'] == k) for k in ['name', 'content']},
           {s: sum(1 for p in pick if p['seen'] == s) for s in ['seen', 'unseen']})

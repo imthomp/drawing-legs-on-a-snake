@@ -1,0 +1,42 @@
+# Word-level check: analysis plan (fixed 2026-10-07, before any annotation)
+
+Scoring, decided in advance:
+- **Primary:** yes = 1, partly = 0.5, no = 0. Per system: mean score over items.
+- **Strict (secondary, reported alongside):** partly = 0 (only "yes" counts).
+
+Comparisons (NLLB-3.3B; systems unblinded via key.csv):
+- Fix (lora_mean_cjk) vs pinyin + LoRA (lora_selpinyin), and fix vs untouched (unk), separately for name items and
+  content items: paired sign test on per-item scores, Holm over these 4 tests. Seen items only (n ≈ 40 per type).
+- Unseen rows (10 names + 10 content words): descriptive only, no tests.
+- Metric validity: share of content rows with target_ok = yes; agreement between the automatic content-word metric
+  and the judge's yes/no for the fix's output (raw agreement and Cohen's kappa, partly counted as no).
+
+Inter-annotator agreement:
+- A second annotator (native Chinese speaker if possible) labels rows 1–30 (row order is already random).
+- Report Cohen's kappa (linear-weighted, ordinal no < partly < yes) on the A/B/C correctness labels for those rows,
+  and raw agreement.
+
+Interpretation rule (added 2026-10-07, still before any annotation):
+- A non-significant comparison is reported with its counts and described as underpowered for equivalence
+  (~40 items per category); it is never described as a tie. In particular, no claim that the fix and pinyin are
+  equal on names can come from this test.
+- Rows 1–30 (second-annotator overlap) were checked to mix categories: 14 name-seen, 12 content-seen, 3 name-unseen,
+  1 content-unseen.
+
+Amendment (2026-10-09, before any annotation): three annotators, all 100 rows each.
+- Annotators: one Malaysian (L1 to be recorded in proficiency.md) and two American L2 speakers who learned Mandarin in
+  Taiwan (traditional script). Dictionary use is allowed; a traditional-script column is provided. Proficiency is
+  recorded before annotation and reported in the paper.
+- Primary label per item and system: majority of the three (yes/partly/no); ties (all three differ) count as partly.
+  Primary score: majority label with partly = 0.5. Strict score (partly = 0) reported alongside.
+- Agreement: Fleiss' kappa (3 categories) and Krippendorff's alpha (ordinal, no < partly < yes) over all three;
+  pairwise linear-weighted Cohen's kappa. Sensitivity: results with the native/heritage annotator alone, and with the
+  two L2 annotators alone, reported in an appendix.
+- The rows 1–30 overlap design above is superseded (everyone does all rows). Tests and the equivalence rule unchanged.
+
+Amendment 2 (2026-10-12, before any annotation): zero-data extension, items 101–150 (items_zerodata.csv /
+key_zerodata.csv). NLLB-3.3B, characters with no training data; systems: mean init, weighted mapped gloss:pinyin 2:1,
+pinyin init. Same labels, majority vote and scoring as above. Tests: weighted prior vs mean and pinyin vs mean,
+separately for the 25 name and 25 content items (paired sign test on per-item scores, Holm over these 4 tests).
+With 25 items per type these are powered only for large effects; non-significant results are reported with counts
+and never as ties. Also: agreement between the LLM judge (Qwen2.5-32B) and the human majority on these items.

@@ -40,3 +40,13 @@ pinyin init. Same labels, majority vote and scoring as above. Tests: weighted pr
 separately for the 25 name and 25 content items (paired sign test on per-item scores, Holm over these 4 tests).
 With 25 items per type these are powered only for large effects; non-significant results are reported with counts
 and never as ties. Also: agreement between the LLM judge (Qwen2.5-32B) and the human majority on these items.
+
+Amendment 3 (2026-10-14, before any annotation; the packet had not been sent):
+- **Systems:** Qwen2.5-7B-Instruct zero-shot is added as a fourth output (D). Output positions were re-randomized per row; the 100 items are unchanged (same selection, same order). Old files are kept in v3_backup/.
+- **Zero-data items 101–150 are withdrawn** from this study, moved to ../word_eval_paperB/, and will be redesigned with adequate power for the separate dictionary-prior study. Amendment 2 no longer applies here.
+- **Judge calibration (new, primary for the paper's use of LLM judges):**
+  - Both LLM judges (Qwen2.5-32B-Instruct, Gemma-2-27B-it) are re-run on exactly the spans the annotators see (the 【】 marking of items.csv), on all 400 item x system cells. Script: src/judge_human_items.py; results/judge_human_items*.csv.
+  - Human label for calibration: majority label with partly = no (strict) and, as a sensitivity check, partly = yes.
+  - Reported per judge: agreement, Cohen's kappa, judge precision and recall against the human label. Calibration is shown separately for name and content items.
+  - Per-system human vs judge rates. Self-preference check: for Qwen vs the NLLB fix, (judge rate - human rate) compared with a paired bootstrap over items.
+- **Tests:** the four pre-registered tests (fix vs pinyin+LoRA, fix vs untouched; names and content separately; Holm over 4) are unchanged. Qwen vs fix is reported descriptively, without a test.

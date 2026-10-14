@@ -1,0 +1,19 @@
+% AUTO-GENERATED
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+vs.\ mean init & NLLB-600M & NLLB-1.3B & NLLB-3.3B \\
+\midrule
+radical (components) & \SBTNllbRad{} [\SBTNllbRadLo, \SBTNllbRadHi]\SBTNllbRadEq & \SBTNllbMidRad{} [\SBTNllbMidRadLo, \SBTNllbMidRadHi]\SBTNllbMidRadEq & \SBTNllbBigRad{} [\SBTNllbBigRadLo, \SBTNllbBigRadHi]\SBTNllbBigRadEq \\
+predicted: components & \SBTNllbPredStruct{} [\SBTNllbPredStructLo, \SBTNllbPredStructHi]\SBTNllbPredStructEq & \SBTNllbMidPredStruct{} [\SBTNllbMidPredStructLo, \SBTNllbMidPredStructHi]\SBTNllbMidPredStructEq & \SBTNllbBigPredStruct{} [\SBTNllbBigPredStructLo, \SBTNllbBigPredStructHi]\SBTNllbBigPredStructEq \\
+predicted: strokes & \SBTNllbPredStroke{} [\SBTNllbPredStrokeLo, \SBTNllbPredStrokeHi]\SBTNllbPredStrokeEq & \SBTNllbMidPredStroke{} [\SBTNllbMidPredStrokeLo, \SBTNllbMidPredStrokeHi]\SBTNllbMidPredStrokeEq & \SBTNllbBigPredStroke{} [\SBTNllbBigPredStrokeLo, \SBTNllbBigPredStrokeHi]\SBTNllbBigPredStrokeEq \\
+predicted: glyph & \SBTNllbPredGlyph{} [\SBTNllbPredGlyphLo, \SBTNllbPredGlyphHi]\SBTNllbPredGlyphEq & \SBTNllbMidPredGlyph{} [\SBTNllbMidPredGlyphLo, \SBTNllbMidPredGlyphHi]\SBTNllbMidPredGlyphEq & \SBTNllbBigPredGlyph{} [\SBTNllbBigPredGlyphLo, \SBTNllbBigPredGlyphHi]\SBTNllbBigPredGlyphEq \\
+pinyin (sound) & \SBTNllbPy{} [\SBTNllbPyLo, \SBTNllbPyHi]\SBTNllbPyEq & \SBTNllbMidPy{} [\SBTNllbMidPyLo, \SBTNllbMidPyHi]\SBTNllbMidPyEq & \SBTNllbBigPy{} [\SBTNllbBigPyLo, \SBTNllbBigPyHi]\SBTNllbBigPyEq \\
+\bottomrule
+\end{tabular}}
+\caption{Characters with no training data: change in sentences judged correct (points) when held-out characters start from each prior instead of the mean, with 95\% CIs from a character-clustered bootstrap. $^{\dagger}$equivalent to the mean within $\pm$\SBMargin{} points (90\% CI inside the margin). Pinyin trades names for words (\S\ref{sec:structure}).}
+\label{tab:zsbounds}
+\end{table}

@@ -659,7 +659,7 @@ for J in ['Llama', 'Aya', 'Qwen']:
     for M, ml in [('Nllb', 'NLLB'), ('Opus', 'opus')]:
         jt.append(f'{J} & {ml} & \\Judge{J}{M}SpBase:\\Judge{J}{M}SpRep & \\Judge{J}{M}SpP & \\Judge{J}{M}MorphBase:\\Judge{J}{M}MorphRep & \\Judge{J}{M}MorphP \\\\')
 jt += [r'\bottomrule', r'\end{tabular}', r'\caption{Pairwise LLM judgments at \MTMaxSizeWord{} training pairs (wins baseline:alternative; ties and unparsed responses omitted; two-sided sign test). Translation order randomized. Caveats: items pool seeds (fewer distinct sentences than items); Llama-3.1-8B often picks a winner between identical translations.}', r'\label{tab:judges}', r'\end{table}']
-APP.append('\n'.join(jt))
+pass  # v4 Paper A: pairwise-judge table (tab:judges) dropped as off-topic
 APP.append(r'\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/v2_erasure.pdf}\caption{Newstest COMET when one encoder hidden state is projected onto the nullspace of a probe fit at that state: radical probe, probe fit to shuffled radical labels, or a random subspace of equal rank.}\label{fig:erasure}\end{figure*}')
 zrows = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{lrrr}', r'\toprule',
          'Training pairs & ' + ' & '.join(comma(n) for n in sorted(zj.train_size.unique())) + r' \\', r'\midrule',
@@ -667,7 +667,7 @@ zrows = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{lrrr}', r'\
 for rep, nm in [('morphemes', 'Morphemes'), ('sentencepiece', 'SentencePiece'), ('radicals', 'Radicals')]:
     zrows.append(nm + ' & ' + ' & '.join(f'\\ZJ{SIZE[n]}{REP[rep]}\\ZJ{SIZE[n]}{REP[rep]}Sig' for n in sorted(zj.train_size.unique())) + r' \\')
 zrows += [r'\bottomrule', r'\end{tabular}', r'\caption{Zh$\to$Ja, NLLB-600M on FLORES+ (mean of \NSeeds{} seeds; $^{*}$ Holm $p<\AlphaLevel$). The opus-mt Zh$\to$Ja checkpoint was excluded: its released tokenizer lacks the source vocabulary and maps a large share of Chinese input to \texttt{<unk>}.}', r'\label{tab:zhja}', r'\end{table}']
-APP.append('\n'.join(zrows))
+pass  # v4 Paper A: Zh->Ja table (tab:zhja) dropped as off-topic
 prow = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{llrrrrrrrrrrr}', r'\toprule',
         r'& & \multicolumn{5}{c}{all characters} & \multicolumn{3}{c}{known characters} & \multicolumn{3}{c}{transfer (known)} \\',
         r'\cmidrule(lr){3-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}',
@@ -677,7 +677,7 @@ for _, r in cs.iterrows():
     tr = f'{k}TrAcc & {k}TrMaj & {k}TrScr' if r.partition != 'Chinese' else '-- & -- & --'
     prow.append(f'{r.model} & {r.partition} & {k}N & {k}Unk & {k}Acc & {k}Maj & {k}Scr & {k}KnownAcc & {k}KnownMaj & {k}KnownScr & {tr} \\\\')
 prow += [r'\bottomrule', r'\end{tabular}', r'\caption{Kangxi radical probes (logistic regression, 5-fold CV) on mBERT and XLM-R-large, with majority and shuffled-label baselines. Transfer: probe trained on the Chinese set, tested on known characters of each set. -all: all Japanese/Korean characters in the frequency list; -excl: only those not in the Chinese set (disjoint). \texttt{[UNK]}: share of characters the encoder maps to \texttt{[UNK]}.}', r'\label{tab:probefull}', r'\end{table*}']
-APP.append('\n'.join(prow))
+pass  # v4 Paper A: mBERT/XLM-R probe table (tab:probefull) dropped as off-topic
 order = [f'in{i}' for i in range(1, 13)] + ['final']
 pm = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{lrrrr}', r'\toprule',
       r'& \multicolumn{2}{c}{opus-mt} & \multicolumn{2}{c}{NLLB-600M} \\', r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
@@ -702,20 +702,26 @@ stat = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{l' + W_ + '}
         r'Bootstrap resamples & \NBoot \\', r'\midrule',
         r'$p$-values (coverage) & two-sided, from the bootstrap standard error (normal approximation), so not floored at the bootstrap resolution \\', r'\midrule',
         r'$p$-values (other) & percentile bootstrap \\', r'\midrule',
-        r'Holm family 1 & the \NComparisons{} decomposition-grid comparisons \\',
-        r'Holm family 2 & zero-shot comparisons, within each model \\',
-        r'Holm family 3 & coverage-fix contrasts, all models; COMET, MetricX-24, and name recovery separately \\',
-        r'Holm family 4 & erasure tests across positions, within each model \\', r'\midrule',
+        r'Holm: remedies & each remedy vs.\ untouched (and stated pairs), all models; COMET, MetricX-24, names, and content words separately \\',
+        r'Holm: judge & each system vs.\ untouched, within model, over all/name-only/other subsets (Table~\ref{tab:remedies}, Table~\ref{tab:breadth}) \\',
+        r'Holm: initialization & each initialization vs.\ mean, within model and budget (Table~\ref{tab:init}) \\',
+        r'Holm: zero data / few pairs & each initialization vs.\ mean at the same budget, within model and split, over subsets \\',
+        r'Holm: input grid / erasure & the \NComparisons{} decomposition-grid comparisons; erasure positions within model \\', r'\midrule',
+        r'Clustered bootstrap & zero-data and few-pair bounds resample held-out characters (each sentence assigned to its first held-out character); equivalence = 90\% CI within $\pm$\SBMargin{} points \\', r'\midrule',
         r'Probe test split & \CEProbeNTest{} held-out characters; lowest Wilson \CILevel\% lower bound \CEProbeCILoMin \\',
         r'\bottomrule', r'\end{tabular}', r'\caption{Statistical testing.}', r'\label{tab:stats}', r'\end{table}']
 APP.append('\n'.join(stat))
-jsrc = (ROOT / 'src' / 'llm_eval_v2.py').read_text()
-sys_prompt = re.search(r'JUDGE_SYSTEM = """(.*?)"""', jsrc, re.S).group(1)
-tmpl = re.search(r'JUDGE_TEMPLATE = """(.*?)"""', jsrc, re.S).group(1)
+jsrc = (ROOT / 'src' / 'llm_word_judge.py').read_text()  # the word judge behind every judged number
+sys_prompt = ' '.join(re.findall(r'"([^"]*)"', re.search(r'SYS = \((.*?)\)\n', jsrc, re.S).group(1)))
+tmpl = ''.join(re.findall(r'"([^"]*)"', re.search(r'TMPL = \((.*?)\)\n', jsrc, re.S).group(1))).replace('\\n', '\n')
 import textwrap
-sys_prompt = '\n'.join(textwrap.fill(l, 40, subsequent_indent='  ') if l else '' for l in sys_prompt.split('\n'))
-APP.append(r'\paragraph{Judge prompt.} System prompt and user template, verbatim from \texttt{src/llm\_eval\_v2.py}; greedy decoding; the baseline is shown as A or B at random (seeded).' + '\n' +
-           r'\begin{footnotesize}\begin{verbatim}' + '\n' + sys_prompt + '\n\n' + tmpl + '\n' + r'\end{verbatim}\end{footnotesize}')
+wrap = lambda t: '\n'.join(textwrap.fill(l, 40) if l else '' for l in t.split('\n'))
+APP.append(r'\paragraph{Judge prompt.} System prompt and user template, verbatim from \texttt{src/llm\_word\_judge.py}. The unknown characters of the '
+           r'source (for zero-data experiments: the held-out ones) are marked with 【】. One forward pass per (sentence, system); the score is '
+           r'$P(\textit{yes})/(P(\textit{yes})+P(\textit{no}))$ from the next-token distribution (\textit{yes}/\textit{Yes}, \textit{no}/\textit{No} summed), '
+           r'and a sentence is judged correct if it exceeds 0.5, so a sentence with several marked characters is correct only if the judge accepts all of them. '
+           r'Systems are judged independently. Gemma-2, which has no system role, receives the system text at the start of the user turn.' + '\n' +
+           r'\begin{footnotesize}\begin{verbatim}' + '\n' + wrap(sys_prompt) + '\n\n' + wrap(tmpl) + '\n' + r'\end{verbatim}\end{footnotesize}')
 (ROOT / 'latex' / 'appendix_tables.tex').write_text('% AUTO-GENERATED by scripts/generate_macros_v2.py — do not edit\n' + '\n\n'.join(APP) + '\n')
 
 
@@ -953,6 +959,7 @@ for (m, c), g in SD.groupby(['model', 'cond']):
 # zero-data: judge (all splits/models) and dictionary metrics
 ZJR = {}
 for fp in sorted(R.glob('llm_word_judge_zs_*.csv')):
+    if 'gemma' in fp.name: continue  # second-judge files are handled in the v4b section
     mm = re.match(r'llm_word_judge_zs_(.+?)(_s1|_s2|_hant)?\.csv', fp.name); m, sp = mm.group(1), mm.group(2) or ''
     M = V4M[m] + SPL[sp]; Z = pd.read_csv(fp); ZJR[M] = Z
     for _, r in Z.iterrows():
@@ -1113,6 +1120,107 @@ for _, r in NBp.iterrows():
 # released benchmark
 B = [json.loads(l) for l in open(ROOT / 'release' / 'oov_benchmark_zh_en.jsonl', encoding='utf-8')]
 add('BenchN', len(B), comma(len(B)), 'release/oov_benchmark_zh_en.jsonl')
+
+
+# ══ v4b (Paper A): second judge, structure bounds, deployment checks ══════════════════════════════════════════
+GA = pd.read_csv(R / 'judge_agreement.csv'); GC = pd.read_csv(R / 'judge_compare.csv')
+add('GKappaMin', GA.kappa.min(), f2(GA.kappa.min()), 'judge_agreement.csv'); add('GKappaMax', GA.kappa.max(), f2(GA.kappa.max()), 'judge_agreement.csv')
+add('GAgreeMin', GA.agreement.min(), pct(GA.agreement.min()), 'judge_agreement.csv'); add('GAgreeMax', GA.agreement.max(), pct(GA.agreement.max()), 'judge_agreement.csv')
+r_ = GA[GA.set == 'main']; add('GLenientRatio', (r_.gemma_rate / r_.qwen_rate).mean(), f1((r_.gemma_rate / r_.qwen_rate).mean()), 'judge_agreement.csv (main sets, mean ratio)')
+rates = GC[GC.judge.isna()]
+for (st, m, sy), r in rates.set_index(['set', 'model', 'system']).iterrows():
+    if st == 'main':
+        M = V4M[m]; C = JSYS_ALL.get(sy) if 'JSYS_ALL' in globals() else None
+        C = C or {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'selpinyin': 'SelPinyin', 'lora_selpinyin': 'LoraSelPinyin', 'lora_selrad': 'LoraSelRad',
+                  'lora_compemb': 'LoraCompEmb', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'qwen': 'Qwen'}[sy]
+        add(f'JG{M}{C}', r.gemma, p1(r.gemma), 'judge_compare.csv (Gemma-2-27B)')
+    if st == 'wmt24pp':
+        add(f'JGW{WS[sy]}', r.gemma, p1(r.gemma), 'judge_compare.csv (Gemma-2-27B)')
+T_ = GC[GC.judge.notna()]
+def gk(st, m, sy, sub, j):
+    q = T_[(T_.set == st) & (T_.model.fillna('') == m) & (T_.system == sy) & (T_.subset == sub) & (T_.judge == j)]; return q.iloc[0]
+for j, J_ in [('gemma', 'Gemma'), ('qwen', 'Qwen')]:
+    q = gk('wmt24pp', '', 'qwen2.5-7b|zero-shot - nllb-3.3B|new_embeddings', 'all', j)
+    add(f'SelfPref{J_}WmtLead', q.delta, pts(q.delta), 'judge_compare.csv')
+# how many key comparisons keep their sign and significance under Gemma
+keys = T_[T_.set.isin(['main', 'zs', 'wmt24pp'])].pivot_table(index=['set', 'model', 'system', 'subset'], columns='judge', values=['delta', 'p'])
+sig_same = int(((keys['p']['gemma'] < .05) == (keys['p']['qwen'] < .05)).sum())
+both = (keys['p']['gemma'] < .05) & (keys['p']['qwen'] < .05)
+flip = int((both & (np.sign(keys['delta']['gemma']) != np.sign(keys['delta']['qwen']))).sum())
+add('GSigAgree', sig_same, str(sig_same), 'judge_compare.csv (same p<.05 status, permutation, uncorrected)'); add('GTests', len(keys), str(len(keys)), 'judge_compare.csv')
+add('GSigFlip', flip, str(flip), 'judge_compare.csv (significant under both judges, opposite sign)')
+SB = pd.read_csv(R / 'structure_bounds.csv'); STRU = ['radical', 'pred_struct', 'pred_struct2', 'pred_stroke', 'pred_glyph']
+add('SBMargin', 3, '3', 'structure_bounds.py MARGIN')
+z = SB[(SB.judge == 'qwen') & (SB.exp == 'zero-data') & SB.init.isin(STRU) & (SB.subset == 'all')]
+add('SBZsCells', len(z), str(len(z)), 'structure_bounds.csv'); add('SBZsEquiv', int(z.equivalent.sum()), str(int(z.equivalent.sum())), 'structure_bounds.csv')
+add('SBZsSig', int((z.p_cluster < .05).sum()), str(int((z.p_cluster < .05).sum())), 'structure_bounds.csv')
+add('SBZsMaxHi', z.ci95_hi.max(), f1(100 * z.ci95_hi.max()), 'structure_bounds.csv (max upper 95% CI, points)')
+add('SBZsMinLo', z.ci95_lo.min(), sgn(100 * z.ci95_lo.min(), f1), 'structure_bounds.csv')
+add('SBZsMdeMed', z.mde.median(), f1(100 * z.mde.median()), 'structure_bounds.csv')
+zn = SB[(SB.judge == 'qwen') & (SB.exp == 'zero-data') & SB.init.isin(STRU) & (SB.subset == 'name_only')]
+add('SBZsNameMdeMed', zn.mde.median(), f1(100 * zn.mde.median()), 'structure_bounds.csv')
+zg = SB[(SB.judge == 'gemma') & (SB.exp == 'zero-data') & SB.init.isin(STRU) & (SB.subset == 'all')]
+add('SBZsGemmaSig', int((zg.p_cluster < .05).sum()), str(int((zg.p_cluster < .05).sum())), 'structure_bounds.csv'); add('SBZsGemmaCells', len(zg), str(len(zg)), 'structure_bounds.csv')
+f_ = SB[(SB.exp == 'few-shot') & SB.init.isin(STRU)]
+add('SBFewCells', len(f_), str(len(f_)), 'structure_bounds.csv'); add('SBFewSigRaw', int((f_.p_cluster < .05).sum()), str(int((f_.p_cluster < .05).sum())), 'structure_bounds.csv (uncorrected)')
+fs_ = f_[f_.p_cluster < .05]
+add('SBFewSigMax', fs_.delta.max(), f1(100 * fs_.delta.max()), 'structure_bounds.csv'); add('SBFewSigMin', fs_.delta.min(), f1(100 * fs_.delta.min()), 'structure_bounds.csv')
+add('SBFewExpected', 0.05 * len(f_), f1(0.05 * len(f_)), 'structure_bounds.csv (alpha x cells)')
+add('SBFewSigPositive', int((fs_.delta > 0).sum()), str(int((fs_.delta > 0).sum())), 'structure_bounds.csv')
+add('SBClusterSeRatio', float((SB.se_cluster / SB.se_sent).median()), f2(float((SB.se_cluster / SB.se_sent).median())), 'structure_bounds.csv')
+def zs_bound_table():
+    rows_ = [('radical (components)', 'radical'), ('predicted: components', 'pred_struct'), ('predicted: strokes', 'pred_stroke'),
+             ('predicted: glyph', 'pred_glyph'), ('pinyin (sound)', 'pinyin')]
+    L = [r'\begin{table}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\resizebox{\columnwidth}{!}{%', r'\begin{tabular}{lrrr}', r'\toprule',
+         r'vs.\ mean init & NLLB-600M & NLLB-1.3B & NLLB-3.3B \\', r'\midrule']
+    for lab, i in rows_:
+        cells = []
+        for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B']:
+            q = SB[(SB.judge == 'qwen') & (SB.exp == 'zero-data') & (SB.model == m) & (SB.split == '_s0') & (SB.init == i) & (SB.subset == 'all')]
+            if q.empty: cells.append('--'); continue
+            q = q.iloc[0]; k = f'SBT{V4M[m]}{ZI[i]}'
+            add(k, q.delta, sgn(100 * q.delta, f1), 'structure_bounds.csv'); add(k + 'Lo', q.ci95_lo, sgn(100 * q.ci95_lo, f1), 'structure_bounds.csv')
+            add(k + 'Hi', q.ci95_hi, sgn(100 * q.ci95_hi, f1), 'structure_bounds.csv'); add(k + 'Eq', bool(q.equivalent), r'$^{\dagger}$' if q.equivalent else '', 'structure_bounds.csv')
+            cells.append(f'\\{k}{{}} [\\{k}Lo, \\{k}Hi]\\{k}Eq')
+        L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}}', r'\caption{Characters with no training data: change in sentences judged correct (points) when held-out characters start '
+          r'from each prior instead of the mean, with 95\% CIs from a character-clustered bootstrap. $^{\dagger}$equivalent to the mean within '
+          r'$\pm$\SBMargin{} points (90\% CI inside the margin). Pinyin trades names for words (\S\ref{sec:structure}).}', r'\label{tab:zsbounds}', r'\end{table}']
+    return '\n'.join(L)
+(ROOT / 'latex' / 'table_zsbounds.tex').write_text('% AUTO-GENERATED\n' + zs_bound_table() + '\n')
+def gemma_table():
+    rows_ = [('untouched', 'Unk'), ('LoRA alone', 'LoraUnk'), ('pinyin input', 'SelPinyin'), ('pinyin input + LoRA', 'LoraSelPinyin'),
+             ('decomposed input + LoRA', 'LoraSelRad'), (r'component emb.\ + LoRA', 'LoraCompEmb'), ('new embeddings (frozen)', 'Emb'),
+             ('new embeddings + LoRA', 'LoraEmb'), (r'\textit{Qwen2.5-7B, zero-shot}', 'Qwen')]
+    L = [r'\begin{table}[t]', r'\centering\small', r'\setlength{\tabcolsep}{4pt}', r'\resizebox{\columnwidth}{!}{%', r'\begin{tabular}{lrrrr}', r'\toprule',
+         r'& \multicolumn{2}{c}{NLLB-3.3B} & \multicolumn{2}{c}{NLLB-600M} \\', r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
+         r'& Qwen & Gemma & Qwen & Gemma \\', r'\midrule']
+    for lab, C in rows_:
+        cells = [f'\\JM{M}{C}' if f'JM{M}{C}' in SSOT else '--' for M in []]
+        cells = []
+        for M in ['NllbBig', 'Nllb']:
+            cells += [f'\\JM{M}{C}' if f'JM{M}{C}' in SSOT else '--', f'\\JG{M}{C}' if f'JG{M}{C}' in SSOT else '--']
+        L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}}', r'\caption{Table~\ref{tab:remedies} judged by two LLM judges from different model families: sentences judged '
+          r'correct (\%) by Qwen2.5-32B-Instruct and Gemma-2-27B-it. Per-item agreement \GAgreeMin--\GAgreeMax{} ($\kappa$ \GKappaMin--\GKappaMax); '
+          r'the two agree on significance in \GSigAgree{} of \GTests{} comparisons, with no significant effect reversed.}', r'\label{tab:gemma}', r'\end{table}']
+    return '\n'.join(L)
+(ROOT / 'latex' / 'table_gemma.tex').write_text('% AUTO-GENERATED\n' + gemma_table() + '\n')
+CK = json.load(open(R / 'paperA_checks.json'))
+add('UnaffectedIdentical', min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B']), pct(min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B'])), 'paperA_checks.json')
+add('UnaffectedN', CK['newstest_unaffected_n'], comma(CK['newstest_unaffected_n']), 'paperA_checks.json'); add('NewsSampleN', CK['newstest_n'], comma(CK['newstest_n']), 'paperA_checks.json')
+add('RowsAdded', CK['rows_added'], comma(CK['rows_added']), 'paperA_checks.json'); add('RowsTrained', CK['rows_trained'], comma(CK['rows_trained']), 'paperA_checks.json')
+add('MineMinFreq', 5, '5', 'mine_unk_pairs.py MIN_FREQ')
+for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]:
+    add(f'ParamsAdded{M}', CK[f'params_added_{m}'], f"{CK[f'params_added_{m}'] / 1e6:.0f}M", 'paperA_checks.json')
+    add(f'ParamsAddedPct{M}', CK[f'params_added_{m}'] / CK[f'params_total_{m}'], pct(CK[f'params_added_{m}'] / CK[f'params_total_{m}'], 1), 'paperA_checks.json (vs nominal size)')
+add('YueOnly', CK['hant_yue_only'], str(CK['hant_yue_only']), 'paperA_checks.json'); add('YueOnlyTrained', CK['hant_yue_only_trained'], str(CK['hant_yue_only_trained']), 'paperA_checks.json')
+add('YueAffectedByOnly', CK['hant_yue_affected_by_only'], str(CK['hant_yue_affected_by_only']), 'paperA_checks.json'); add('YueUnknown', CK['hant_yue_unknown'], str(CK['hant_yue_unknown']), 'paperA_checks.json')
+add('NameFP', CK['name_fp_removed'], str(CK['name_fp_removed']), 'paperA_checks.json'); add('NameEnglishWords', CK['name_targets_english_words'], str(CK['name_targets_english_words']), 'paperA_checks.json')
+mx = max(abs(a - b) for a, b in CK['name_rates_with_without_fp'].values())
+add('NameFPMaxShift', mx, f1(100 * mx), 'paperA_checks.json (max change in name rate, points)')
+add('BenchAnyModel', CK['bench_n'], comma(CK['bench_n']), 'paperA_checks.json'); add('BenchNllb', CK['bench_nllb_affected'], comma(CK['bench_nllb_affected']), 'paperA_checks.json')
+add('BenchNModels', len(CK['bench_models']), str(len(CK['bench_models'])), 'paperA_checks.json')
 
 # ── write ────────────────────────────────────────────────────────────────────
 json.dump(SSOT, open(R / 'ssot.json', 'w'), indent=1, ensure_ascii=False)

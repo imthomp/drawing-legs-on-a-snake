@@ -31049,5 +31049,650 @@
   "raw": 1989,
   "display": "1,989",
   "source": "release/oov_benchmark_zh_en.jsonl"
+ },
+ "GKappaMin": {
+  "raw": 0.3972886114889509,
+  "display": "0.40",
+  "source": "judge_agreement.csv"
+ },
+ "GKappaMax": {
+  "raw": 0.5191468734852155,
+  "display": "0.52",
+  "source": "judge_agreement.csv"
+ },
+ "GAgreeMin": {
+  "raw": 0.7001795332136446,
+  "display": "70\\%",
+  "source": "judge_agreement.csv"
+ },
+ "GAgreeMax": {
+  "raw": 0.896774193548387,
+  "display": "90\\%",
+  "source": "judge_agreement.csv"
+ },
+ "GLenientRatio": {
+  "raw": 2.007408192496986,
+  "display": "2.0",
+  "source": "judge_agreement.csv (main sets, mean ratio)"
+ },
+ "JGNllbLoraCompEmb": {
+  "raw": 0.2549634273772205,
+  "display": "25.5\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbLoraEmb": {
+  "raw": 0.3756530825496342,
+  "display": "37.6\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbLoraSelPinyin": {
+  "raw": 0.2617554858934169,
+  "display": "26.2\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbLoraSelRad": {
+  "raw": 0.2089864158829676,
+  "display": "20.9\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbLoraUnk": {
+  "raw": 0.2204806687565308,
+  "display": "22.0\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbEmb": {
+  "raw": 0.3349007314524556,
+  "display": "33.5\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbSelPinyin": {
+  "raw": 0.1457680250783699,
+  "display": "14.6\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbUnk": {
+  "raw": 0.2199582027168234,
+  "display": "22.0\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigLoraCompEmb": {
+  "raw": 0.3939393939393939,
+  "display": "39.4\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigLoraEmb": {
+  "raw": 0.4733542319749216,
+  "display": "47.3\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigLoraSelPinyin": {
+  "raw": 0.3934169278996865,
+  "display": "39.3\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigLoraSelRad": {
+  "raw": 0.3155694879832811,
+  "display": "31.6\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigLoraUnk": {
+  "raw": 0.325496342737722,
+  "display": "32.5\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigEmb": {
+  "raw": 0.4566353187042842,
+  "display": "45.7\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigQwen": {
+  "raw": 0.7816091954022989,
+  "display": "78.2\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigSelPinyin": {
+  "raw": 0.2607105538140021,
+  "display": "26.1\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigUnk": {
+  "raw": 0.319226750261233,
+  "display": "31.9\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGWNllbBigEmb": {
+  "raw": 0.3994082840236686,
+  "display": "39.9\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGWNllbBigUnk": {
+  "raw": 0.3284023668639053,
+  "display": "32.8\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGWNllbEmb": {
+  "raw": 0.2899408284023668,
+  "display": "29.0\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGWNllbUnk": {
+  "raw": 0.1834319526627219,
+  "display": "18.3\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGWQwen": {
+  "raw": 0.7455621301775148,
+  "display": "74.6\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "SelfPrefGemmaWmtLead": {
+  "raw": 0.3461538461538461,
+  "display": "$+$34.6",
+  "source": "judge_compare.csv"
+ },
+ "SelfPrefQwenWmtLead": {
+  "raw": 0.2100591715976331,
+  "display": "$+$21.0",
+  "source": "judge_compare.csv"
+ },
+ "GSigAgree": {
+  "raw": 65,
+  "display": "65",
+  "source": "judge_compare.csv (same p<.05 status, permutation, uncorrected)"
+ },
+ "GTests": {
+  "raw": 68,
+  "display": "68",
+  "source": "judge_compare.csv"
+ },
+ "GSigFlip": {
+  "raw": 0,
+  "display": "0",
+  "source": "judge_compare.csv (significant under both judges, opposite sign)"
+ },
+ "SBMargin": {
+  "raw": 3,
+  "display": "3",
+  "source": "structure_bounds.py MARGIN"
+ },
+ "SBZsCells": {
+  "raw": 19,
+  "display": "19",
+  "source": "structure_bounds.csv"
+ },
+ "SBZsEquiv": {
+  "raw": 17,
+  "display": "17",
+  "source": "structure_bounds.csv"
+ },
+ "SBZsSig": {
+  "raw": 0,
+  "display": "0",
+  "source": "structure_bounds.csv"
+ },
+ "SBZsMaxHi": {
+  "raw": 0.0490018452943657,
+  "display": "4.9",
+  "source": "structure_bounds.csv (max upper 95% CI, points)"
+ },
+ "SBZsMinLo": {
+  "raw": -0.0298711009406718,
+  "display": "$-$3.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBZsMdeMed": {
+  "raw": 0.0178298118779667,
+  "display": "1.8",
+  "source": "structure_bounds.csv"
+ },
+ "SBZsNameMdeMed": {
+  "raw": 0.028126531591705,
+  "display": "2.8",
+  "source": "structure_bounds.csv"
+ },
+ "SBZsGemmaSig": {
+  "raw": 0,
+  "display": "0",
+  "source": "structure_bounds.csv"
+ },
+ "SBZsGemmaCells": {
+  "raw": 6,
+  "display": "6",
+  "source": "structure_bounds.csv"
+ },
+ "SBFewCells": {
+  "raw": 54,
+  "display": "54",
+  "source": "structure_bounds.csv"
+ },
+ "SBFewSigRaw": {
+  "raw": 6,
+  "display": "6",
+  "source": "structure_bounds.csv (uncorrected)"
+ },
+ "SBFewSigMax": {
+  "raw": 0.0629370629370629,
+  "display": "6.3",
+  "source": "structure_bounds.csv"
+ },
+ "SBFewSigMin": {
+  "raw": 0.0198511166253101,
+  "display": "2.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBFewExpected": {
+  "raw": 2.7,
+  "display": "2.7",
+  "source": "structure_bounds.csv (alpha x cells)"
+ },
+ "SBFewSigPositive": {
+  "raw": 6,
+  "display": "6",
+  "source": "structure_bounds.csv"
+ },
+ "SBClusterSeRatio": {
+  "raw": 1.1695709201338285,
+  "display": "1.17",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbRad": {
+  "raw": 0.0136476426799007,
+  "display": "$+$1.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbRadLo": {
+  "raw": -0.005256971048998,
+  "display": "$-$0.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbRadHi": {
+  "raw": 0.0338000922414676,
+  "display": "$+$3.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbRadEq": {
+  "raw": false,
+  "display": "",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidRad": {
+  "raw": 0.0086848635235732,
+  "display": "$+$0.9",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidRadLo": {
+  "raw": -0.0298711009406718,
+  "display": "$-$3.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidRadHi": {
+  "raw": 0.0490018452943657,
+  "display": "$+$4.9",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidRadEq": {
+  "raw": false,
+  "display": "",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigRad": {
+  "raw": 0.0049627791563275,
+  "display": "$+$0.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigRadLo": {
+  "raw": -0.0199751004917548,
+  "display": "$-$2.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigRadHi": {
+  "raw": 0.0309052997934914,
+  "display": "$+$3.1",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigRadEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredStruct": {
+  "raw": 0.0049627791563275,
+  "display": "$+$0.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredStructLo": {
+  "raw": -0.0052431546647741,
+  "display": "$-$0.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredStructHi": {
+  "raw": 0.0157283512214704,
+  "display": "$+$1.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredStructEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredStruct": {
+  "raw": 0.0037220843672456,
+  "display": "$+$0.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredStructLo": {
+  "raw": -0.0069938258462848,
+  "display": "$-$0.7",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredStructHi": {
+  "raw": 0.0155647076658749,
+  "display": "$+$1.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredStructEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredStruct": {
+  "raw": -0.0012406947890818,
+  "display": "$-$0.1",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredStructLo": {
+  "raw": -0.013624287837503,
+  "display": "$-$1.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredStructHi": {
+  "raw": 0.0114657002708836,
+  "display": "$+$1.1",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredStructEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredStroke": {
+  "raw": 0.0049627791563275,
+  "display": "$+$0.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredStrokeLo": {
+  "raw": -0.0049205047606031,
+  "display": "$-$0.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredStrokeHi": {
+  "raw": 0.0153305656758191,
+  "display": "$+$1.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredStrokeEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredStroke": {
+  "raw": 0.009925558312655,
+  "display": "$+$1.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredStrokeLo": {
+  "raw": -0.0022889916518349,
+  "display": "$-$0.2",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredStrokeHi": {
+  "raw": 0.0236912512999231,
+  "display": "$+$2.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredStrokeEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredStroke": {
+  "raw": 0.0037220843672456,
+  "display": "$+$0.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredStrokeLo": {
+  "raw": -0.0094469329351748,
+  "display": "$-$0.9",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredStrokeHi": {
+  "raw": 0.0167873463195808,
+  "display": "$+$1.7",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredStrokeEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredGlyph": {
+  "raw": 0.0037220843672456,
+  "display": "$+$0.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredGlyphLo": {
+  "raw": -0.0076805407223399,
+  "display": "$-$0.8",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredGlyphHi": {
+  "raw": 0.0154441148519418,
+  "display": "$+$1.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredGlyphEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredGlyph": {
+  "raw": 0.0074441687344913,
+  "display": "$+$0.7",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredGlyphLo": {
+  "raw": -0.0037977093105442,
+  "display": "$-$0.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredGlyphHi": {
+  "raw": 0.0196084847551585,
+  "display": "$+$2.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredGlyphEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredGlyph": {
+  "raw": -0.0074441687344913,
+  "display": "$-$0.7",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredGlyphLo": {
+  "raw": -0.0193567190372722,
+  "display": "$-$1.9",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredGlyphHi": {
+  "raw": 0.0042028709500797,
+  "display": "$+$0.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredGlyphEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPy": {
+  "raw": 0.0012406947890818,
+  "display": "$+$0.1",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPyLo": {
+  "raw": -0.0287287540055843,
+  "display": "$-$2.9",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPyHi": {
+  "raw": 0.0455658858214096,
+  "display": "$+$4.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPyEq": {
+  "raw": false,
+  "display": "",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPy": {
+  "raw": -0.0161290322580645,
+  "display": "$-$1.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPyLo": {
+  "raw": -0.0439176241729196,
+  "display": "$-$4.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPyHi": {
+  "raw": 0.0109144245894184,
+  "display": "$+$1.1",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPyEq": {
+  "raw": false,
+  "display": "",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPy": {
+  "raw": -0.0111662531017369,
+  "display": "$-$1.1",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPyLo": {
+  "raw": -0.0434192672998643,
+  "display": "$-$4.3",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPyHi": {
+  "raw": 0.0235755869440732,
+  "display": "$+$2.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPyEq": {
+  "raw": false,
+  "display": "",
+  "source": "structure_bounds.csv"
+ },
+ "UnaffectedIdentical": {
+  "raw": 1.0,
+  "display": "100\\%",
+  "source": "paperA_checks.json"
+ },
+ "UnaffectedN": {
+  "raw": 378,
+  "display": "378",
+  "source": "paperA_checks.json"
+ },
+ "NewsSampleN": {
+  "raw": 500,
+  "display": "500",
+  "source": "paperA_checks.json"
+ },
+ "RowsAdded": {
+  "raw": 23865,
+  "display": "23,865",
+  "source": "paperA_checks.json"
+ },
+ "RowsTrained": {
+  "raw": 4971,
+  "display": "4,971",
+  "source": "paperA_checks.json"
+ },
+ "MineMinFreq": {
+  "raw": 5,
+  "display": "5",
+  "source": "mine_unk_pairs.py MIN_FREQ"
+ },
+ "ParamsAddedNllb": {
+  "raw": 24437760,
+  "display": "24M",
+  "source": "paperA_checks.json"
+ },
+ "ParamsAddedPctNllb": {
+  "raw": 0.03973619512195122,
+  "display": "4.0\\%",
+  "source": "paperA_checks.json (vs nominal size)"
+ },
+ "ParamsAddedNllbBig": {
+  "raw": 48875520,
+  "display": "49M",
+  "source": "paperA_checks.json"
+ },
+ "ParamsAddedPctNllbBig": {
+  "raw": 0.014810763636363636,
+  "display": "1.5\\%",
+  "source": "paperA_checks.json (vs nominal size)"
+ },
+ "YueOnly": {
+  "raw": 136,
+  "display": "136",
+  "source": "paperA_checks.json"
+ },
+ "YueOnlyTrained": {
+  "raw": 109,
+  "display": "109",
+  "source": "paperA_checks.json"
+ },
+ "YueAffectedByOnly": {
+  "raw": 197,
+  "display": "197",
+  "source": "paperA_checks.json"
+ },
+ "YueUnknown": {
+  "raw": 368,
+  "display": "368",
+  "source": "paperA_checks.json"
+ },
+ "NameFP": {
+  "raw": 16,
+  "display": "16",
+  "source": "paperA_checks.json"
+ },
+ "NameEnglishWords": {
+  "raw": 206,
+  "display": "206",
+  "source": "paperA_checks.json"
+ },
+ "NameFPMaxShift": {
+  "raw": 0.011999999999999997,
+  "display": "1.2",
+  "source": "paperA_checks.json (max change in name rate, points)"
+ },
+ "BenchAnyModel": {
+  "raw": 1989,
+  "display": "1,989",
+  "source": "paperA_checks.json"
+ },
+ "BenchNllb": {
+  "raw": 1914,
+  "display": "1,914",
+  "source": "paperA_checks.json"
+ },
+ "BenchNModels": {
+  "raw": 4,
+  "display": "4",
+  "source": "paperA_checks.json"
  }
 }

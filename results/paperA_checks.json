@@ -1,0 +1,138 @@
+{
+ "unaffected_identical_nllb-600M": 1.0,
+ "affected_identical_nllb-600M": 0.09016393442622951,
+ "newstest_n": 500,
+ "newstest_unaffected_n": 378,
+ "unaffected_identical_nllb-3.3B": 1.0,
+ "affected_identical_nllb-3.3B": 0.11475409836065574,
+ "rows_added": 23865,
+ "rows_trained": 4971,
+ "mined_pairs": 163651,
+ "params_added_nllb-600M": 24437760,
+ "d_model_nllb-600M": 1024,
+ "params_total_nllb-600M": 615000000,
+ "params_added_nllb-3.3B": 48875520,
+ "d_model_nllb-3.3B": 2048,
+ "params_total_nllb-3.3B": 3300000000,
+ "hant_cmn_unknown": 375,
+ "hant_yue_unknown": 368,
+ "hant_yue_only": 136,
+ "hant_yue_only_trained": 109,
+ "hant_yue_only_chars": "㤿乍佬侈俬俸傢兇兜冚冧凈凑凳刨剷剿勛勳勻呻咆咔咸哮唙啪喐喱嗌嗒嗮嘈噏噚囄囓囡墻壺妳婭媚孥孭屙屹巔彿慳憸抆拱掀掣揈揸搏搓摼撈撠撳撻攰敍枱楷樖櫥欬欽氈渠澈炒煌煲熄燶瑕甩疇疵癲盞矚砌窿竣篡篷籬糝綵繚罐翱脷膊艷芒葱蒲蓬蕃蜎褥訥詬謦跣踭踱轆遨鈎鈕鉤錘鑲闆韞駁騮鬍魷鮑鯭鹹麾黐鼆鼎齜齣",
+ "hant_yue_affected": 570,
+ "hant_yue_affected_by_only": 197,
+ "name_targets": 753,
+ "name_targets_english_words": 206,
+ "name_targets_english_word_examples": [
+  "American",
+  "Basin",
+  "Bin",
+  "Buying",
+  "Cai",
+  "China",
+  "Chinese",
+  "Cong",
+  "Ding",
+  "Dingdong",
+  "Dong",
+  "Fan",
+  "Fu",
+  "Galilei",
+  "Galileo",
+  "Gama",
+  "Gang",
+  "Hailing",
+  "Hao",
+  "He",
+  "Jin",
+  "Jing",
+  "Lei",
+  "Li",
+  "Lin",
+  "Ling",
+  "Lu",
+  "Lv",
+  "Mi",
+  "Minning",
+  "Mozambique",
+  "Mu",
+  "Ni",
+  "One",
+  "Peng",
+  "Police",
+  "Run",
+  "Shanghai",
+  "Si",
+  "Song"
+ ],
+ "bench_n": 1989,
+ "bench_nllb_affected": 1914,
+ "bench_models": [
+  "m2m100-1.2B",
+  "nllb-3.3B",
+  "nllb-600M",
+  "opus-mt"
+ ],
+ "name_fp_removed": 16,
+ "name_fp_words": [
+  "American",
+  "Basin",
+  "Buying",
+  "China",
+  "Chinese",
+  "Mozambique",
+  "One",
+  "Police",
+  "Shanghai"
+ ],
+ "name_rates_with_without_fp": {
+  "nllb-3.3B|unk": [
+   0.165,
+   0.155
+  ],
+  "nllb-3.3B|lora_unk": [
+   0.162,
+   0.153
+  ],
+  "nllb-3.3B|lora_selpinyin": [
+   0.541,
+   0.536
+  ],
+  "nllb-3.3B|lora_compemb": [
+   0.335,
+   0.328
+  ],
+  "nllb-3.3B|mean_cjk": [
+   0.467,
+   0.46
+  ],
+  "nllb-3.3B|lora_mean_cjk": [
+   0.526,
+   0.521
+  ],
+  "nllb-600M|unk": [
+   0.118,
+   0.109
+  ],
+  "nllb-600M|lora_unk": [
+   0.11,
+   0.098
+  ],
+  "nllb-600M|lora_selpinyin": [
+   0.422,
+   0.417
+  ],
+  "nllb-600M|lora_compemb": [
+   0.252,
+   0.243
+  ],
+  "nllb-600M|mean_cjk": [
+   0.452,
+   0.445
+  ],
+  "nllb-600M|lora_mean_cjk": [
+   0.485,
+   0.479
+  ]
+ }
+}

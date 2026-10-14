@@ -25,69 +25,7 @@ Random index & \MTNllbZeroRandIdx\MTNllbZeroRandIdxSig & \MTNllbFiftyRandIdx\MTN
 \label{tab:gridnews}
 \end{table*}
 
-\begin{table}[h]
-\centering\small
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{llrrrr}
-\toprule
-& & \multicolumn{2}{c}{vs.\ SentencePiece} & \multicolumn{2}{c}{vs.\ morphemes} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Judge & MT & base:alt & $p$ & base:alt & $p$ \\
-\midrule
-Llama & NLLB & \JudgeLlamaNllbSpBase:\JudgeLlamaNllbSpRep & \JudgeLlamaNllbSpP & \JudgeLlamaNllbMorphBase:\JudgeLlamaNllbMorphRep & \JudgeLlamaNllbMorphP \\
-Llama & opus & \JudgeLlamaOpusSpBase:\JudgeLlamaOpusSpRep & \JudgeLlamaOpusSpP & \JudgeLlamaOpusMorphBase:\JudgeLlamaOpusMorphRep & \JudgeLlamaOpusMorphP \\
-Aya & NLLB & \JudgeAyaNllbSpBase:\JudgeAyaNllbSpRep & \JudgeAyaNllbSpP & \JudgeAyaNllbMorphBase:\JudgeAyaNllbMorphRep & \JudgeAyaNllbMorphP \\
-Aya & opus & \JudgeAyaOpusSpBase:\JudgeAyaOpusSpRep & \JudgeAyaOpusSpP & \JudgeAyaOpusMorphBase:\JudgeAyaOpusMorphRep & \JudgeAyaOpusMorphP \\
-Qwen & NLLB & \JudgeQwenNllbSpBase:\JudgeQwenNllbSpRep & \JudgeQwenNllbSpP & \JudgeQwenNllbMorphBase:\JudgeQwenNllbMorphRep & \JudgeQwenNllbMorphP \\
-Qwen & opus & \JudgeQwenOpusSpBase:\JudgeQwenOpusSpRep & \JudgeQwenOpusSpP & \JudgeQwenOpusMorphBase:\JudgeQwenOpusMorphRep & \JudgeQwenOpusMorphP \\
-\bottomrule
-\end{tabular}
-\caption{Pairwise LLM judgments at \MTMaxSizeWord{} training pairs (wins baseline:alternative; ties and unparsed responses omitted; two-sided sign test). Translation order randomized. Caveats: items pool seeds (fewer distinct sentences than items); Llama-3.1-8B often picks a winner between identical translations.}
-\label{tab:judges}
-\end{table}
-
 \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/v2_erasure.pdf}\caption{Newstest COMET when one encoder hidden state is projected onto the nullspace of a probe fit at that state: radical probe, probe fit to shuffled radical labels, or a random subspace of equal rank.}\label{fig:erasure}\end{figure*}
-
-\begin{table}[h]
-\centering\small
-\begin{tabular}{lrrr}
-\toprule
-Training pairs & 50 & 250 & 500 \\
-\midrule
-Raw characters (COMET) & \ZJFiftyBase & \ZJTwoFiftyBase & \ZJFiveHundredBase \\
-Morphemes & \ZJFiftyMorph\ZJFiftyMorphSig & \ZJTwoFiftyMorph\ZJTwoFiftyMorphSig & \ZJFiveHundredMorph\ZJFiveHundredMorphSig \\
-SentencePiece & \ZJFiftySp\ZJFiftySpSig & \ZJTwoFiftySp\ZJTwoFiftySpSig & \ZJFiveHundredSp\ZJFiveHundredSpSig \\
-Radicals & \ZJFiftyRad\ZJFiftyRadSig & \ZJTwoFiftyRad\ZJTwoFiftyRadSig & \ZJFiveHundredRad\ZJFiveHundredRadSig \\
-\bottomrule
-\end{tabular}
-\caption{Zh$\to$Ja, NLLB-600M on FLORES+ (mean of \NSeeds{} seeds; $^{*}$ Holm $p<\AlphaLevel$). The opus-mt Zh$\to$Ja checkpoint was excluded: its released tokenizer lacks the source vocabulary and maps a large share of Chinese input to \texttt{<unk>}.}
-\label{tab:zhja}
-\end{table}
-
-\begin{table*}[t]
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llrrrrrrrrrrr}
-\toprule
-& & \multicolumn{5}{c}{all characters} & \multicolumn{3}{c}{known characters} & \multicolumn{3}{c}{transfer (known)} \\
-\cmidrule(lr){3-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
-Enc. & Set & $n$ & \texttt{[UNK]} & acc & maj & shuf. & acc & maj & shuf. & acc & maj & shuf. \\
-\midrule
-mBERT & Chinese & \CSMbertZhN & \CSMbertZhUnk & \CSMbertZhAcc & \CSMbertZhMaj & \CSMbertZhScr & \CSMbertZhKnownAcc & \CSMbertZhKnownMaj & \CSMbertZhKnownScr & -- & -- & -- \\
-mBERT & Japanese-all & \CSMbertJaAllN & \CSMbertJaAllUnk & \CSMbertJaAllAcc & \CSMbertJaAllMaj & \CSMbertJaAllScr & \CSMbertJaAllKnownAcc & \CSMbertJaAllKnownMaj & \CSMbertJaAllKnownScr & \CSMbertJaAllTrAcc & \CSMbertJaAllTrMaj & \CSMbertJaAllTrScr \\
-mBERT & Japanese-excl & \CSMbertJaExclN & \CSMbertJaExclUnk & \CSMbertJaExclAcc & \CSMbertJaExclMaj & \CSMbertJaExclScr & \CSMbertJaExclKnownAcc & \CSMbertJaExclKnownMaj & \CSMbertJaExclKnownScr & \CSMbertJaExclTrAcc & \CSMbertJaExclTrMaj & \CSMbertJaExclTrScr \\
-mBERT & Korean-all & \CSMbertKoAllN & \CSMbertKoAllUnk & \CSMbertKoAllAcc & \CSMbertKoAllMaj & \CSMbertKoAllScr & \CSMbertKoAllKnownAcc & \CSMbertKoAllKnownMaj & \CSMbertKoAllKnownScr & \CSMbertKoAllTrAcc & \CSMbertKoAllTrMaj & \CSMbertKoAllTrScr \\
-mBERT & Korean-excl & \CSMbertKoExclN & \CSMbertKoExclUnk & \CSMbertKoExclAcc & \CSMbertKoExclMaj & \CSMbertKoExclScr & \CSMbertKoExclKnownAcc & \CSMbertKoExclKnownMaj & \CSMbertKoExclKnownScr & \CSMbertKoExclTrAcc & \CSMbertKoExclTrMaj & \CSMbertKoExclTrScr \\
-XLM-R-L & Chinese & \CSXlmrZhN & \CSXlmrZhUnk & \CSXlmrZhAcc & \CSXlmrZhMaj & \CSXlmrZhScr & \CSXlmrZhKnownAcc & \CSXlmrZhKnownMaj & \CSXlmrZhKnownScr & -- & -- & -- \\
-XLM-R-L & Japanese-all & \CSXlmrJaAllN & \CSXlmrJaAllUnk & \CSXlmrJaAllAcc & \CSXlmrJaAllMaj & \CSXlmrJaAllScr & \CSXlmrJaAllKnownAcc & \CSXlmrJaAllKnownMaj & \CSXlmrJaAllKnownScr & \CSXlmrJaAllTrAcc & \CSXlmrJaAllTrMaj & \CSXlmrJaAllTrScr \\
-XLM-R-L & Japanese-excl & \CSXlmrJaExclN & \CSXlmrJaExclUnk & \CSXlmrJaExclAcc & \CSXlmrJaExclMaj & \CSXlmrJaExclScr & \CSXlmrJaExclKnownAcc & \CSXlmrJaExclKnownMaj & \CSXlmrJaExclKnownScr & \CSXlmrJaExclTrAcc & \CSXlmrJaExclTrMaj & \CSXlmrJaExclTrScr \\
-XLM-R-L & Korean-all & \CSXlmrKoAllN & \CSXlmrKoAllUnk & \CSXlmrKoAllAcc & \CSXlmrKoAllMaj & \CSXlmrKoAllScr & \CSXlmrKoAllKnownAcc & \CSXlmrKoAllKnownMaj & \CSXlmrKoAllKnownScr & \CSXlmrKoAllTrAcc & \CSXlmrKoAllTrMaj & \CSXlmrKoAllTrScr \\
-XLM-R-L & Korean-excl & \CSXlmrKoExclN & \CSXlmrKoExclUnk & \CSXlmrKoExclAcc & \CSXlmrKoExclMaj & \CSXlmrKoExclScr & \CSXlmrKoExclKnownAcc & \CSXlmrKoExclKnownMaj & \CSXlmrKoExclKnownScr & \CSXlmrKoExclTrAcc & \CSXlmrKoExclTrMaj & \CSXlmrKoExclTrScr \\
-\bottomrule
-\end{tabular}
-\caption{Kangxi radical probes (logistic regression, 5-fold CV) on mBERT and XLM-R-large, with majority and shuffled-label baselines. Transfer: probe trained on the Chinese set, tested on known characters of each set. -all: all Japanese/Korean characters in the frequency list; -excl: only those not in the Chinese set (disjoint). \texttt{[UNK]}: share of characters the encoder maps to \texttt{[UNK]}.}
-\label{tab:probefull}
-\end{table*}
 
 \begin{table}[h]
 \centering\small
@@ -142,10 +80,13 @@ $p$-values (coverage) & two-sided, from the bootstrap standard error (normal app
 \midrule
 $p$-values (other) & percentile bootstrap \\
 \midrule
-Holm family 1 & the \NComparisons{} decomposition-grid comparisons \\
-Holm family 2 & zero-shot comparisons, within each model \\
-Holm family 3 & coverage-fix contrasts, all models; COMET, MetricX-24, and name recovery separately \\
-Holm family 4 & erasure tests across positions, within each model \\
+Holm: remedies & each remedy vs.\ untouched (and stated pairs), all models; COMET, MetricX-24, names, and content words separately \\
+Holm: judge & each system vs.\ untouched, within model, over all/name-only/other subsets (Table~\ref{tab:remedies}, Table~\ref{tab:breadth}) \\
+Holm: initialization & each initialization vs.\ mean, within model and budget (Table~\ref{tab:init}) \\
+Holm: zero data / few pairs & each initialization vs.\ mean at the same budget, within model and split, over subsets \\
+Holm: input grid / erasure & the \NComparisons{} decomposition-grid comparisons; erasure positions within model \\
+\midrule
+Clustered bootstrap & zero-data and few-pair bounds resample held-out characters (each sentence assigned to its first held-out character); equivalence = 90\% CI within $\pm$\SBMargin{} points \\
 \midrule
 Probe test split & \CEProbeNTest{} held-out characters; lowest Wilson \CILevel\% lower bound \CEProbeCILoMin \\
 \bottomrule
@@ -154,35 +95,28 @@ Probe test split & \CEProbeNTest{} held-out characters; lowest Wilson \CILevel\%
 \label{tab:stats}
 \end{table}
 
-\paragraph{Judge prompt.} System prompt and user template, verbatim from \texttt{src/llm\_eval\_v2.py}; greedy decoding; the baseline is shown as A or B at random (seeded).
+\paragraph{Judge prompt.} System prompt and user template, verbatim from \texttt{src/llm\_word\_judge.py}. The unknown characters of the source (for zero-data experiments: the held-out ones) are marked with 【】. One forward pass per (sentence, system); the score is $P(\textit{yes})/(P(\textit{yes})+P(\textit{no}))$ from the next-token distribution (\textit{yes}/\textit{Yes}, \textit{no}/\textit{No} summed), and a sentence is judged correct if it exceeds 0.5, so a sentence with several marked characters is correct only if the judge accepts all of them. Systems are judged independently. Gemma-2, which has no system role, receives the system text at the start of the user turn.
 \begin{footnotesize}\begin{verbatim}
-You are an expert evaluator of machine
-  translation quality.
-You will be shown a Chinese source
-  sentence, an English reference
-  translation, and two candidate English
-  translations (A and B). Your job is to
-  judge which translation is better.
+You are a careful bilingual Chinese-
+English translation evaluator. You judge
+ONE thing only: whether the  Chinese
+word or name marked with 【】 is
+translated correctly in the candidate
+English translation.
 
-Evaluate on two dimensions:
-- Adequacy: how well the translation
-  preserves the meaning of the source
-  (use the reference as a guide to the
-  intended meaning)
-- Fluency: how natural and grammatical
-  the English is
+Chinese source (marked word in 【】):
+{src}
 
-Respond ONLY in this exact format (no
-  other text):
-A_adequacy: [1-5]
-A_fluency: [1-5]
-B_adequacy: [1-5]
-B_fluency: [1-5]
-Winner: [A/B/Equal]
-Reason: [one sentence]
+English reference translation:
+{ref}
 
-Source (Chinese): {source}
-Reference: {reference}
-Translation A: {trans_a}
-Translation B: {trans_b}
+Candidate translation:
+{hyp}
+
+Is the marked word or name translated
+correctly in the candidate (correct
+meaning, or an acceptable
+romanization/English name for a name)?
+Ignore every other part of the sentence.
+Answer yes or no.
 \end{verbatim}\end{footnotesize}

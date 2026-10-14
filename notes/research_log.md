@@ -2204,3 +2204,8 @@ Review (Claude web, ~2.5–3 as-is) → actions:
 - **Matched n=50 few-shot runs:** the mean init reaches only 23.0% overall on 3.3B (weighted 23.3, n.s.) and 8.4% on 600M name-only vs 19.6%* for the weighted prior. The prior helps names on 600M at every budget.
   - The old n=50 point (main fix, 21.7% on 600M names) is higher because the main data keeps pairs mined for OTHER chars that incidentally contain held-out chars. The few-shot sets remove those (30,347) and add back only the chosen ones (12,281 at n=50): 145,585 vs 163,651 pairs.
   - The paper text discloses this. Figure and table updated.
+- **Independent audit v4** (audit/audit_v4.py, fresh code reading raw files; report audit/audit_v4_report.md): 0 flags.
+  - Checked: no test/train leakage, no zero-data leakage (9 splits), few-shot sets correct, predictions aligned, seeds differ, every judge/COMET macro reproduced exactly.
+  - Reimplemented name/content metrics: same conclusions on both NLLB models; absolute name rates about 5 pts higher under the looser reimplementation.
+  - Significance agrees under a permutation test.
+  - Next: persona review round.

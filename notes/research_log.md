@@ -2231,3 +2231,17 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   - Settings: zh-nllb (validates against real-OOV), zh-madlad (other family), ja-nllb (KANJIDIC2).
   - Japanese natural OOV is too small for its own setting: 41 unknown kanji, 46 FLORES sentences.
   - Jobs: prep 14141294 (ja) / 14141295 (zh) on m9 -> GPU 14141297–99 (train, eval, judge).
+- **Paper A rewritten** (latex/main.tex; v4 long kept as main_v4_long.tex). Gap + remedies + bounded structure null; correct judge prompt in the appendix; M2M cited to Fan et al. 2021; overclaims fixed; zero-data dictionary priors removed (moved to Paper B). Body about 6 pages; scanner 0.
+- **Paper A checks** (src/paperA_checks.py -> results/paperA_checks.json):
+  - unaffected sentences 100% byte-identical (378/500 newstest);
+  - 23,865 rows added (24M params on 600M, ~4%), 4,971 trained;
+  - Cantonese: 136 unknown chars only in yue (109 with converted pairs);
+  - name targets: 206/753 are English words, 16 false positives (China, Police, ...); removing them shifts rates ≤1.2 pts.
+- **Human eval amendment 3:** Qwen-7B added as output D; zero-data items moved to human_eval/word_eval_paperB/; judges re-run on the exact human-marked spans (src/judge_human_items.py, both judges, done).
+  - Send to annotators: INSTRUCTIONS.md, items.csv, proficiency.md (NOT key.csv).
+- **Paper B pilot, ja-nllb** (results/forget_pilot.csv): 920 sentences, 161 held-out kanji.
+  - Judged correct: mean 4.1%, mapped gloss 8.6% (+4.5 [2.8, 6.2], clustered; closes 37% of the mean->oracle gap), weighted 7.3%, oracle 16.1%.
+  - Radical +0.3 (n.s.), shuffled gloss +0.5 (n.s.), reading -1.0 (n.s.).
+  - Meaning generalizes to Japanese; sound does not (kanji readings are ambiguous).
+- Queued: small Qwen 0.5B/1.5B/3B (job 14141848) -> Table 1 re-judge on 3.3B with both judges.
+- Queued: compositional structure on unseen chars (lora_compemb vs lora_mean_cjk trained on the zs data; unk_v3_zscomp/; jobs 14141851–54).

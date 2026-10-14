@@ -19,7 +19,7 @@ from analyze_v8 import holm
 from llm_word_judge import JTAG, JUDGE, SYS, TMPL, mark, messages, name_only
 
 ROOT = Path(__file__).resolve().parent.parent
-CONDS = ['unk', 'lora_unk', 'selpinyin', 'lora_selpinyin', 'lora_selrad', 'lora_compemb', 'mean_cjk', 'lora_mean_cjk', 'qwen']
+CONDS = ['unk', 'lora_unk', 'selpinyin', 'lora_selpinyin', 'lora_selrad', 'lora_compemb', 'mean_cjk', 'lora_mean_cjk', 'qwen', 'qwen05', 'qwen15', 'qwen3']
 
 
 def main():

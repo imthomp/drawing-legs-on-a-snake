@@ -886,7 +886,7 @@ if fp.exists():
 # LLM judge, main split (NLLB-3.3B: llm_word_judge.csv; NLLB-600M: judge_extra.csv set main600)
 JSYS = {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'lora_selpinyin': 'LoraSelPinyin', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb'}
 JE = pd.read_csv(R / 'judge_extra.csv')
-JSYS.update({'selpinyin': 'SelPinyin', 'lora_selrad': 'LoraSelRad', 'lora_compemb': 'LoraCompEmb', 'qwen': 'Qwen'})
+JSYS.update({'selpinyin': 'SelPinyin', 'lora_selrad': 'LoraSelRad', 'lora_compemb': 'LoraCompEmb', 'qwen': 'Qwen', 'qwen05': 'QwenHalfB', 'qwen15': 'QwenOneHalfB', 'qwen3': 'QwenThreeB'})
 JMF = {M: R / f'judge_main_{m}.csv' for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]}
 if all(f.exists() for f in JMF.values()):  # one judge run over every Table 1 remedy per model (src/judge_main.py)
     for M, f in JMF.items():
@@ -1132,7 +1132,7 @@ for (st, m, sy), r in rates.set_index(['set', 'model', 'system']).iterrows():
     if st == 'main':
         M = V4M[m]; C = JSYS_ALL.get(sy) if 'JSYS_ALL' in globals() else None
         C = C or {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'selpinyin': 'SelPinyin', 'lora_selpinyin': 'LoraSelPinyin', 'lora_selrad': 'LoraSelRad',
-                  'lora_compemb': 'LoraCompEmb', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'qwen': 'Qwen'}[sy]
+                  'lora_compemb': 'LoraCompEmb', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'qwen': 'Qwen', 'qwen05': 'QwenHalfB', 'qwen15': 'QwenOneHalfB', 'qwen3': 'QwenThreeB'}[sy]
         add(f'JG{M}{C}', r.gemma, p1(r.gemma), 'judge_compare.csv (Gemma-2-27B)')
     if st == 'wmt24pp':
         add(f'JGW{WS[sy]}', r.gemma, p1(r.gemma), 'judge_compare.csv (Gemma-2-27B)')

@@ -38,10 +38,12 @@ def main(model_id='Qwen/Qwen2.5-7B-Instruct'):
     comet = load_from_checkpoint(download_model('Unbabel/wmt22-comet-da'))
     sc = comet.predict([{'src': s, 'mt': p, 'ref': r} for s, p, r in zip(h['zh'], preds, h['en'])],
                        batch_size=64, gpus=1, progress_bar=False).scores
+    tag = 'qwen' if model_id.endswith('7B-Instruct') else 'qwen' + re.search(r'-([0-9.]+)B-', model_id).group(1).replace('.', '')  # qwen05, qwen15, qwen3
     json.dump({'predictions': preds, 'comet_scores': list(map(float, sc)), 'model': model_id},
-              open(ROOT / 'results' / 'unk_v3' / 'nllb-3.3B' / 'qwen_heldout_affected_step0.json', 'w'), ensure_ascii=False)
+              open(ROOT / 'results' / 'unk_v3' / 'nllb-3.3B' / f'{tag}_heldout_affected_step0.json', 'w'), ensure_ascii=False)
     print(len(preds), 'COMET', np.mean(sc), '|', preds[0][:100])
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    main(*sys.argv[1:2])  # optional model id: size-matched byte-fallback references (Qwen2.5-0.5B/1.5B/3B-Instruct)

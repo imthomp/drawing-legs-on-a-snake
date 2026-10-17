@@ -1043,7 +1043,7 @@ def zs_rob_table():
 
 def breadth_table():
     sysc = [('Unk', 'untouched'), ('LoraUnk', 'LoRA'), ('LoraSelPinyin', 'pinyin+L'), ('Emb', 'emb.'), ('LoraEmb', 'emb.+L')]
-    L = [r'\begin{table}[t]', r'\centering\small', r'\setlength{\tabcolsep}{2.5pt}', r'\resizebox{\columnwidth}{!}{%', r'\begin{tabular}{ll' + 'r' * len(sysc) + '}', r'\toprule',
+    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{2.5pt}', r'\begin{tabular}{ll' + 'r' * len(sysc) + '}', r'\toprule',
          r'test set & model & ' + ' & '.join(n for _, n in sysc) + r' \\', r'\midrule']
     for Vv, vn in [('Cmn', r'Trad.\ Mandarin'), ('Yue', 'Cantonese')]:
         for k, (M, mn) in enumerate([('Nllb', '600M'), ('NllbBig', '3.3B')]):
@@ -1055,12 +1055,12 @@ def breadth_table():
     for k, (M, mn) in enumerate([('Nllb', '600M'), ('NllbBig', '3.3B')]):
         cells = [f'\\JW{M}Unk', '--', '--', f'\\JW{M}Emb\\JW{M}EmbVs{M}UnkSig', '--']
         L.append(('WMT24++' if k == 0 else '') + f' & {mn} & ' + ' & '.join(cells) + r' \\')
-    L += [r'& \textit{Qwen2.5-7B} & \multicolumn{%d}{c}{\JWQwen{} (zero-shot)} \\' % len(sysc), r'\bottomrule', r'\end{tabular}}',
+    L += [r'& \textit{Qwen2.5-7B} & \multicolumn{%d}{c}{\JWQwen{} (zero-shot)} \\' % len(sysc), r'\bottomrule', r'\end{tabular}',
           r'\caption{Breadth: sentences judged correct (\%). FLORES+ in Traditional script (Mandarin, \JHNllbCmnN{} affected sentences; '
           r'Cantonese, \JHNllbYueN) with fixes trained on WMT19 converted to Traditional, and WMT24++ (\JWN{} affected segments, '
           r'released after Qwen2.5) with the frozen Simplified-script fix. L = with LoRA; emb.\ = new embeddings. '
           r'$^{*}$differs from untouched (paired bootstrap, Holm).}',
-          r'\label{tab:breadth}', r'\end{table}']
+          r'\label{tab:breadth}', r'\end{table*}']
     return '\n'.join(L)
 (ROOT / 'latex' / 'table_breadth.tex').write_text('% AUTO-GENERATED\n' + breadth_table() + '\n')
 
@@ -1171,7 +1171,7 @@ add('SBClusterSeRatio', float((SB.se_cluster / SB.se_sent).median()), f2(float((
 def zs_bound_table():
     rows_ = [('radical (components)', 'radical'), ('predicted: components', 'pred_struct'), ('predicted: strokes', 'pred_stroke'),
              ('predicted: glyph', 'pred_glyph'), ('pinyin (sound)', 'pinyin')]
-    L = [r'\begin{table}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\resizebox{\columnwidth}{!}{%', r'\begin{tabular}{lrrr}', r'\toprule',
+    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{lrrr}', r'\toprule',
          r'vs.\ mean init & NLLB-600M & NLLB-1.3B & NLLB-3.3B \\', r'\midrule']
     for lab, i in rows_:
         cells = []
@@ -1183,9 +1183,9 @@ def zs_bound_table():
             add(k + 'Hi', q.ci95_hi, sgn(100 * q.ci95_hi, f1), 'structure_bounds.csv'); add(k + 'Eq', bool(q.equivalent), r'$^{\dagger}$' if q.equivalent else '', 'structure_bounds.csv')
             cells.append(f'\\{k}{{}} [\\{k}Lo, \\{k}Hi]\\{k}Eq')
         L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
-    L += [r'\bottomrule', r'\end{tabular}}', r'\caption{Characters with no training data: change in sentences judged correct (points) when held-out characters start '
+    L += [r'\bottomrule', r'\end{tabular}', r'\caption{Characters with no training data: change in sentences judged correct (points) when held-out characters start '
           r'from each prior instead of the mean, with 95\% CIs from a character-clustered bootstrap. $^{\dagger}$equivalent to the mean within '
-          r'$\pm$\SBMargin{} points (90\% CI inside the margin). Pinyin trades names for words (\S\ref{sec:structure}).}', r'\label{tab:zsbounds}', r'\end{table}']
+          r'$\pm$\SBMargin{} points (90\% CI inside the margin). Pinyin trades names for words (\S\ref{sec:structure}).}', r'\label{tab:zsbounds}', r'\end{table*}']
     return '\n'.join(L)
 (ROOT / 'latex' / 'table_zsbounds.tex').write_text('% AUTO-GENERATED\n' + zs_bound_table() + '\n')
 def gemma_table():

@@ -18,7 +18,7 @@ ALLOW = [
     r'XLM-R', r'mBERT', r'\b(?:one|two|three|four)\b',
     r'NLLB-3\.3B', r'NLLB-200', r'Qwen2\.5-(?:0\.5|1\.5|3|7)B(?:-Instruct)?', r'M2M-100(?: 1\.2B)?', r'M2M-1\.2B', r'WMT20/21', r'WMT20', r'WMT21',
     r'\((?:1|2|3)\)~', r'\\PENDING(?:NOTE)?\{.*\}',
-    r'WMT24\+\+', r'\bWMT24\b', r'Gemma-2-27B-it', r'\$p<0\.05\$', r'MADLAD-400(?: 3B)?', r'mBART-50', r'NLLB-1\.3B',  # model / dataset names (v4)
+    r'CC BY-SA 4\.0', r'WMT24\+\+', r'\bWMT24\b', r'Gemma-2-27B-it', r'\$p<0\.05\$', r'MADLAD-400(?: 3B)?', r'mBART-50', r'NLLB-1\.3B',  # model / dataset names (v4)
     r'P\(\\textit\{yes\}\)>0\.5', r'95\\% CI', r'\b2:1\b',  # method settings: judge threshold, CI level, prior weight
     r'\bM2M\b', r'MetricX-24', r'Qwen2\.5', r'(?<=& )3\.3B', r'(?<=& )7B', r'(?<=& )600M',  # model names (split table header)
 ]

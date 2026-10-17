@@ -15090,6 +15090,51 @@
   "display": "45.2\\%",
   "source": "judge_main_nllb-3.3B.csv"
  },
+ "JMNllbBigQwenHalfB": {
+  "raw": 0.1347962382445141,
+  "display": "13.5\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenHalfBName": {
+  "raw": 0.125,
+  "display": "12.5\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenHalfBOther": {
+  "raw": 0.1368821292775665,
+  "display": "13.7\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOneHalfB": {
+  "raw": 0.3113897596656217,
+  "display": "31.1\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOneHalfBName": {
+  "raw": 0.375,
+  "display": "37.5\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOneHalfBOther": {
+  "raw": 0.2978453738910012,
+  "display": "29.8\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenThreeB": {
+  "raw": 0.3772204806687565,
+  "display": "37.7\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenThreeBName": {
+  "raw": 0.4285714285714285,
+  "display": "42.9\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenThreeBOther": {
+  "raw": 0.3662864385297845,
+  "display": "36.6\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
  "JMNllbBigLoraUnkVsUnk": {
   "raw": -0.002612330198537,
   "display": "$-$0.3",
@@ -15141,12 +15186,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigSelPinyinVsUnkP": {
-  "raw": 9.736483934457005e-07,
+  "raw": 1.2657429114794106e-06,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigSelPinyinVsUnkSig": {
-  "raw": 9.736483934457005e-07,
+  "raw": 1.2657429114794106e-06,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15156,12 +15201,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigSelPinyinVsUnkNameP": {
-  "raw": 2.7538806632271727e-11,
+  "raw": 3.3439979482044236e-11,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigSelPinyinVsUnkNameSig": {
-  "raw": 2.7538806632271727e-11,
+  "raw": 3.3439979482044236e-11,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15171,12 +15216,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigSelPinyinVsUnkOtherP": {
-  "raw": 3.5737244060476075e-25,
+  "raw": 4.46715550755951e-25,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigSelPinyinVsUnkOtherSig": {
-  "raw": 3.5737244060476075e-25,
+  "raw": 4.46715550755951e-25,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15186,12 +15231,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraSelPinyinVsUnkP": {
-  "raw": 2.3727777614446277e-08,
+  "raw": 2.9659722018057845e-08,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraSelPinyinVsUnkSig": {
-  "raw": 2.3727777614446277e-08,
+  "raw": 2.9659722018057845e-08,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15201,12 +15246,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraSelPinyinVsUnkNameP": {
-  "raw": 3.980635479049191e-16,
+  "raw": 4.727004631370914e-16,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraSelPinyinVsUnkNameSig": {
-  "raw": 3.980635479049191e-16,
+  "raw": 4.727004631370914e-16,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15216,12 +15261,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraSelPinyinVsUnkOtherP": {
-  "raw": 0.5776658743925999,
-  "display": "$p=0.578$",
+  "raw": 0.6601895707343999,
+  "display": "$p=0.660$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraSelPinyinVsUnkOtherSig": {
-  "raw": 0.5776658743925999,
+  "raw": 0.6601895707343999,
   "display": "",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15276,12 +15321,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraCompEmbVsUnkP": {
-  "raw": 8.360344294717086e-07,
+  "raw": 1.064043819327629e-06,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraCompEmbVsUnkSig": {
-  "raw": 8.360344294717086e-07,
+  "raw": 1.064043819327629e-06,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15291,12 +15336,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraCompEmbVsUnkNameP": {
-  "raw": 0.0201069904062144,
-  "display": "$p=0.020$",
+  "raw": 0.0236111192729242,
+  "display": "$p=0.024$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraCompEmbVsUnkNameSig": {
-  "raw": 0.0201069904062144,
+  "raw": 0.0236111192729242,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15306,12 +15351,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraCompEmbVsUnkOtherP": {
-  "raw": 4.498457148596621e-05,
+  "raw": 5.997942864795494e-05,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraCompEmbVsUnkOtherSig": {
-  "raw": 4.498457148596621e-05,
+  "raw": 5.997942864795494e-05,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15321,12 +15366,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigEmbVsUnkP": {
-  "raw": 8.693976454015448e-21,
+  "raw": 1.0066709578333678e-20,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigEmbVsUnkSig": {
-  "raw": 8.693976454015448e-21,
+  "raw": 1.0066709578333678e-20,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15336,12 +15381,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigEmbVsUnkNameP": {
-  "raw": 5.852265777119168e-11,
+  "raw": 7.202788648762053e-11,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigEmbVsUnkNameSig": {
-  "raw": 5.852265777119168e-11,
+  "raw": 7.202788648762053e-11,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15351,12 +15396,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigEmbVsUnkOtherP": {
-  "raw": 7.156004825694191e-12,
+  "raw": 8.58720579083303e-12,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigEmbVsUnkOtherSig": {
-  "raw": 7.156004825694191e-12,
+  "raw": 8.58720579083303e-12,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15366,12 +15411,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraEmbVsUnkP": {
-  "raw": 2.5562203988623405e-29,
+  "raw": 3.1648443033533746e-29,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraEmbVsUnkSig": {
-  "raw": 2.5562203988623405e-29,
+  "raw": 3.1648443033533746e-29,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15381,12 +15426,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraEmbVsUnkNameP": {
-  "raw": 3.3442884617697476e-17,
+  "raw": 3.901669872064706e-17,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraEmbVsUnkNameSig": {
-  "raw": 3.3442884617697476e-17,
+  "raw": 3.901669872064706e-17,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15396,12 +15441,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraEmbVsUnkOtherP": {
-  "raw": 1.4479102874694202e-16,
+  "raw": 1.7034238676110832e-16,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraEmbVsUnkOtherSig": {
-  "raw": 1.4479102874694202e-16,
+  "raw": 1.7034238676110832e-16,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15411,12 +15456,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenVsUnkP": {
-  "raw": 7.854149326348401e-153,
+  "raw": 1.0799455323729049e-152,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenVsUnkSig": {
-  "raw": 7.854149326348401e-153,
+  "raw": 1.0799455323729049e-152,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15426,12 +15471,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenVsUnkNameP": {
-  "raw": 1.2612425626436725e-59,
+  "raw": 1.719876221786826e-59,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenVsUnkNameSig": {
-  "raw": 1.2612425626436725e-59,
+  "raw": 1.719876221786826e-59,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15441,12 +15486,147 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenVsUnkOtherP": {
-  "raw": 3.5303929247289674e-104,
+  "raw": 4.911851025709867e-104,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenVsUnkOtherSig": {
-  "raw": 3.5303929247289674e-104,
+  "raw": 4.911851025709867e-104,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenHalfBVsUnk": {
+  "raw": -0.028735632183908,
+  "display": "$-$2.9",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenHalfBVsUnkP": {
+  "raw": 0.0236111192729242,
+  "display": "$p=0.024$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenHalfBVsUnkSig": {
+  "raw": 0.0236111192729242,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenHalfBVsUnkName": {
+  "raw": 0.0208333333333333,
+  "display": "$+$2.1",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenHalfBVsUnkNameP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenHalfBVsUnkNameSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenHalfBVsUnkOther": {
+  "raw": -0.0392902408111533,
+  "display": "$-$3.9",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenHalfBVsUnkOtherP": {
+  "raw": 0.002867617774298,
+  "display": "$p=0.003$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenHalfBVsUnkOtherSig": {
+  "raw": 0.002867617774298,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOneHalfBVsUnk": {
+  "raw": 0.1478578892371995,
+  "display": "$+$14.8",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOneHalfBVsUnkP": {
+  "raw": 1.2065714839309373e-42,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOneHalfBVsUnkSig": {
+  "raw": 1.2065714839309373e-42,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOneHalfBVsUnkName": {
+  "raw": 0.2708333333333333,
+  "display": "$+$27.1",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOneHalfBVsUnkNameP": {
+  "raw": 4.183853077176697e-24,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOneHalfBVsUnkNameSig": {
+  "raw": 4.183853077176697e-24,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOneHalfBVsUnkOther": {
+  "raw": 0.1216730038022813,
+  "display": "$+$12.2",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOneHalfBVsUnkOtherP": {
+  "raw": 1.198580209415096e-24,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenOneHalfBVsUnkOtherSig": {
+  "raw": 1.198580209415096e-24,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenThreeBVsUnk": {
+  "raw": 0.2136886102403343,
+  "display": "$+$21.4",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenThreeBVsUnkP": {
+  "raw": 5.3919542055461964e-80,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenThreeBVsUnkSig": {
+  "raw": 5.3919542055461964e-80,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenThreeBVsUnkName": {
+  "raw": 0.3244047619047619,
+  "display": "$+$32.4",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenThreeBVsUnkNameP": {
+  "raw": 2.3274316953843665e-31,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenThreeBVsUnkNameSig": {
+  "raw": 2.3274316953843665e-31,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenThreeBVsUnkOther": {
+  "raw": 0.1901140684410646,
+  "display": "$+$19.0",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenThreeBVsUnkOtherP": {
+  "raw": 3.6717185765444236e-53,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigQwenThreeBVsUnkOtherSig": {
+  "raw": 3.6717185765444236e-53,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -31071,7 +31251,7 @@
   "source": "judge_agreement.csv"
  },
  "GLenientRatio": {
-  "raw": 2.007408192496986,
+  "raw": 2.0142714367258288,
   "display": "2.0",
   "source": "judge_agreement.csv (main sets, mean ratio)"
  },
@@ -31148,6 +31328,21 @@
  "JGNllbBigQwen": {
   "raw": 0.7816091954022989,
   "display": "78.2\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigQwenHalfB": {
+  "raw": 0.2889237199582027,
+  "display": "28.9\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigQwenOneHalfB": {
+  "raw": 0.5851619644723093,
+  "display": "58.5\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigQwenThreeB": {
+  "raw": 0.6938349007314525,
+  "display": "69.4\\%",
   "source": "judge_compare.csv (Gemma-2-27B)"
  },
  "JGNllbBigSelPinyin": {

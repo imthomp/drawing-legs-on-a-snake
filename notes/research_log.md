@@ -2245,3 +2245,23 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   - Meaning generalizes to Japanese; sound does not (kanji readings are ambiguous).
 - Queued: small Qwen 0.5B/1.5B/3B (job 14141848) -> Table 1 re-judge on 3.3B with both judges.
 - Queued: compositional structure on unseen chars (lora_compemb vs lora_mean_cjk trained on the zs data; unk_v3_zscomp/; jobs 14141851–54).
+
+## 2026-10-17 — Paper B pilot complete; compositional structure; small LLMs
+- **Paper B pilot, all 3 settings** (results/forget_pilot.csv; Qwen judge; character-clustered CIs). Mapped gloss is best everywhere:
+  - zh-nllb +2.7 [1.7, 3.8], closes 22% of the mean->oracle gap;
+  - zh-madlad +3.4 [2.2, 4.7], 24%;
+  - ja-nllb +4.5 [2.8, 6.2], 37%.
+  - Radical and shuffled gloss are null in all three. Reading (sound) is null or harmful overall.
+  - Forgetting gives only 4% name-only sentences (forgotten chars are known, mid-frequency), so it can't test sound-for-names.
+  - Protocol check: the forgetting effect on non-name sentences (NLLB +2.9) matches real OOV (+3.6).
+  - **Checkpoint: GO for Paper B** (meaning prior generalizes across 2 model families and 2 languages).
+- **Compositional structure on unseen chars** (unk_v3_zscomp; judge files llm_word_judge_zscomp_*): LoRA + component rows trained inside other chars beats LoRA + untrained char rows on held-out-char sentences.
+  - 3.3B +2.5 (Holm .032; Gemma +6.1, p<.001); 600M +1.9 (.067; Gemma +4.5, .001). The gain is on ordinary words, not names.
+  - BUT LoRA + untrained rows (9.4%) is below the frozen fix with mean rows (11.9%), and compemb (11.9%) is below the frozen weighted prior (17.9%).
+  - Fair 6-arm comparison queued: frozen compemb; LoRA with weighted-init held-out rows; jobs 14271280–83 -> judges 14271288–91.
+  - Paper A's structure claim must be revised once these are in.
+- **Size-matched byte-fallback LLMs** (judge_main 3.3B, both judges):
+  - Qwen2.5-0.5B 13.5% (below untouched NLLB-3.3B 16.4%);
+  - 1.5B 31.1% (above the best remedy, 26.9%);
+  - 3B 37.7%; 7B 47.3%.
+  - Same ordering under Gemma. The LLM lead is not just scale: a 1.5B byte-fallback model beats the 3.3B NLLB fix.

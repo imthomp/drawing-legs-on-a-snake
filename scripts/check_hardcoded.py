@@ -16,7 +16,7 @@ ALLOW = [
     r'COMET-22', r'kJapaneseOn', r'L\$k\$', r'Zh\$\\to\$Ja', r'Zh\$\\to\$En', r'\b0\b(?= \(zero-shot\))',
     r'(?<=Training pairs & )0', r'& 0 &', r'\\section\*?\{[^}]*\}', r'12 layers', r'6 layers', r'opus-mt (6 layers)',
     r'XLM-R', r'mBERT', r'\b(?:one|two|three|four)\b',
-    r'NLLB-3\.3B', r'NLLB-200', r'Qwen2\.5-7B(?:-Instruct)?', r'M2M-100(?: 1\.2B)?', r'M2M-1\.2B', r'WMT20/21', r'WMT20', r'WMT21',
+    r'NLLB-3\.3B', r'NLLB-200', r'Qwen2\.5-(?:0\.5|1\.5|3|7)B(?:-Instruct)?', r'M2M-100(?: 1\.2B)?', r'M2M-1\.2B', r'WMT20/21', r'WMT20', r'WMT21',
     r'\((?:1|2|3)\)~', r'\\PENDING(?:NOTE)?\{.*\}',
     r'WMT24\+\+', r'\bWMT24\b', r'Gemma-2-27B-it', r'\$p<0\.05\$', r'MADLAD-400(?: 3B)?', r'mBART-50', r'NLLB-1\.3B',  # model / dataset names (v4)
     r'P\(\\textit\{yes\}\)>0\.5', r'95\\% CI', r'\b2:1\b',  # method settings: judge threshold, CI level, prior weight

@@ -1,0 +1,10 @@
+set,system,subset,n,correct,p,p_holm
+zs,lora_mean_cjk,all,806,0.19230769230769232,,
+zs,lora_mean_cjk,name_only,143,0.08391608391608392,,
+zs,lora_mean_cjk,other,663,0.21568627450980393,,
+zs,lora_compemb,all,806,0.2531017369727047,,
+zs,lora_compemb,name_only,143,0.0979020979020979,,
+zs,lora_compemb,other,663,0.2865761689291101,,
+zs,lora_compemb-lora_mean_cjk,all,806,0.060794044665012405,8.151403696557982e-06,1.6302807393115965e-05
+zs,lora_compemb-lora_mean_cjk,name_only,143,0.013986013986013986,0.5967388536981449,0.5967388536981449
+zs,lora_compemb-lora_mean_cjk,other,663,0.07088989441930618,4.11892924087169e-06,1.235678772261507e-05

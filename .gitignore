@@ -46,3 +46,18 @@ v3_results_intermediate*.csv
 v4_results_intermediate*.csv
 zhja_results_intermediate*.csv
 core.*
+
+# Generated research artifacts. Files already tracked as compact paper
+# evidence remain tracked; add any new evidence explicitly with `git add -f`.
+results/
+data/
+models_zhja_v2/
+
+# LaTeX build products
+*.log
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.xdv

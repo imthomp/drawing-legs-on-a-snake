@@ -1347,6 +1347,10 @@ for m_, M_ in [('nllb-3.3B', 'NllbBig'), ('nllb-600M', 'Nllb')]:
         k_ = f'content_single_{m_}_{c_}'
         if k_ in CK: add(f'CWSingle{M_}{C_}', CK[k_], pct(CK[k_]), 'paperA_checks.json (content_floor.py)')
 add('VarTestCov', CK['variant_test_covered'] / CK['variant_test_unknown'], pct(CK['variant_test_covered'] / CK['variant_test_unknown']), 'paperA_checks.json (test-pool NLLB-unknown chars with a known Unihan variant)')
+add('TierOneSize', CK['tier_sizes']['1'], comma(CK['tier_sizes']['1']), 'paperA_checks.json (kTGH tier 1)')
+for m_, M_ in [('nllb-600M', 'Nllb'), ('m2m100-1.2B', 'Mtm'), ('opus-mt', 'Opus'), ('madlad-3b', 'Madlad')]:
+    add(f'TierOneUnk{M_}', CK[f'tier_unknown_{m_}']['1'], comma(CK[f'tier_unknown_{m_}']['1']), 'paperA_checks.json (coverage_tiers.py)')
+add('TierOneTestUnk', CK['tier_test_unknown_nllb']['1'], comma(CK['tier_test_unknown_nllb']['1']), 'paperA_checks.json (coverage_tiers.py)')
 add('BenchNModels', len(CK['bench_models']), str(len(CK['bench_models'])), 'paperA_checks.json')
 
 # ── write ────────────────────────────────────────────────────────────────────

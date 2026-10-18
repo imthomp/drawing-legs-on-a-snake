@@ -35790,6 +35790,36 @@
   "display": "13\\%",
   "source": "paperA_checks.json (test-pool NLLB-unknown chars with a known Unihan variant)"
  },
+ "TierOneSize": {
+  "raw": 3500,
+  "display": "3,500",
+  "source": "paperA_checks.json (kTGH tier 1)"
+ },
+ "TierOneUnkNllb": {
+  "raw": 1048,
+  "display": "1,048",
+  "source": "paperA_checks.json (coverage_tiers.py)"
+ },
+ "TierOneUnkMtm": {
+  "raw": 282,
+  "display": "282",
+  "source": "paperA_checks.json (coverage_tiers.py)"
+ },
+ "TierOneUnkOpus": {
+  "raw": 64,
+  "display": "64",
+  "source": "paperA_checks.json (coverage_tiers.py)"
+ },
+ "TierOneUnkMadlad": {
+  "raw": 42,
+  "display": "42",
+  "source": "paperA_checks.json (coverage_tiers.py)"
+ },
+ "TierOneTestUnk": {
+  "raw": 571,
+  "display": "571",
+  "source": "paperA_checks.json (coverage_tiers.py)"
+ },
  "BenchNModels": {
   "raw": 4,
   "display": "4",

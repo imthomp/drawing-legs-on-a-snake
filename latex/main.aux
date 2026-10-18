@@ -2,14 +2,8 @@
 \bibstyle{acl_natbib}
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand*\HyPL@Entry[1]{}
-\citation{shi-etal-2015-radical,zhao-etal-2019-subchar}
-\citation{yang-etal-2016-toward}
-\citation{cao-etal-2018-cw2vec}
-\citation{su-etal-2017-lattice}
-\citation{callison-burch-etal-2006-reevaluation,freitag-etal-2022-results}
-\citation{papineni-etal-2002-bleu}
-\citation{hu-etal-2022-lora}
-\citation{rei-etal-2022-comet}
+\citation{nllb-2022}
+\citation{sun-etal-2014-radical,zhang-komachi-2018-neural,zhang-etal-2019-wubi,han-etal-2021-chinese}
 \HyPL@Entry{0<</S/D>>}
 \@LN@col{1}
 \@LN{0}{0}
@@ -44,8 +38,6 @@
 \@LN{29}{0}
 \@LN{30}{0}
 \@LN{31}{0}
-\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
-\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
 \@LN{32}{0}
 \@LN{33}{0}
 \@LN{34}{0}
@@ -54,10 +46,11 @@
 \@LN{37}{0}
 \@LN{38}{0}
 \@LN{39}{0}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
 \@LN{40}{0}
 \@LN{41}{0}
-\@LN@col{2}
 \@LN{42}{0}
+\@LN@col{2}
 \@LN{43}{0}
 \@LN{44}{0}
 \@LN{45}{0}
@@ -97,20 +90,26 @@
 \@LN{79}{0}
 \@LN{80}{0}
 \@LN{81}{0}
-\citation{dubey-etal-2024-llama3,ustun-etal-2024-aya,qwen-team-2025-qwen25}
-\citation{shi-etal-2015-radical}
-\citation{zhao-etal-2019-subchar}
-\citation{cherry-foster-2018-revisiting}
-\citation{saunders-etal-2020-subchar}
-\citation{han-etal-2025-decomposition}
-\citation{cherry-foster-2018-revisiting}
-\citation{callison-burch-etal-2006-reevaluation}
-\citation{freitag-etal-2022-results}
-\citation{post-2018-call}
-\citation{kocmi-etal-2021-ship}
-\citation{costa-jussa-etal-2022-no}
+\citation{zhang-komachi-2018-neural,han-etal-2021-chinese,han-etal-2025-empirical}
+\citation{zhang-etal-2019-wubi}
+\citation{wang-etal-2022-breaking}
+\citation{si-etal-2023-sub}
+\citation{meng-etal-2019-glyce,sun-etal-2021-chinesebert}
+\citation{saunders-etal-2020-inference}
+\citation{luong-etal-2015-addressing,gulcehre-etal-2016-pointing}
+\citation{sennrich-etal-2016-neural}
+\citation{artetxe-etal-2020-cross}
+\citation{wang-etal-2019-improving,garcia-etal-2021-towards,cui-etal-2023-efficient}
+\citation{hewitt-2021-initializing,minixhofer-etal-2022-wechsel,dobler-de-melo-2023-focus,minixhofer-etal-2024-zero}
+\citation{wang-etal-2019-neural,xue-etal-2022-byt5,clark-etal-2022-canine,salesky-etal-2021-robust}
+\citation{fan-etal-2021-beyond}
 \citation{tiedemann-thottingal-2020-opus}
-\citation{cao-etal-2018-cw2vec,zhao-etal-2019-subchar}
+\citation{barrault-etal-2020-findings,akhbardeh-etal-2021-findings}
+\citation{goyal-etal-2022-flores}
+\citation{barrault-etal-2019-findings}
+\citation{kudugunta-etal-2023-madlad}
+\citation{qwen-2024-qwen25}
+\citation{hu-etal-2022-lora}
 \@LN@col{1}
 \@LN{82}{1}
 \@LN{83}{1}
@@ -125,6 +124,8 @@
 \@LN{92}{1}
 \@LN{93}{1}
 \@LN{94}{1}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Sub-character input.}{2}{section*.1}\protected@file@percent }
 \@LN{95}{1}
 \@LN{96}{1}
 \@LN{97}{1}
@@ -138,10 +139,8 @@
 \@LN{105}{1}
 \@LN{106}{1}
 \@LN{107}{1}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Background and Related Work}{2}{section.2}\protected@file@percent }
-\newlabel{sec:background}{{2}{2}{Background and Related Work}{section.2}{}}
-\@writefile{toc}{\contentsline {paragraph}{Sub-character Chinese NLP.}{2}{section*.1}\protected@file@percent }
 \@LN{108}{1}
+\@writefile{toc}{\contentsline {paragraph}{Unknown words.}{2}{section*.2}\protected@file@percent }
 \@LN{109}{1}
 \@LN{110}{1}
 \@LN{111}{1}
@@ -150,6 +149,7 @@
 \@LN{114}{1}
 \@LN{115}{1}
 \@LN{116}{1}
+\@writefile{toc}{\contentsline {paragraph}{Vocabulary extension.}{2}{section*.3}\protected@file@percent }
 \@LN{117}{1}
 \@LN{118}{1}
 \@LN{119}{1}
@@ -159,14 +159,15 @@
 \@LN{123}{1}
 \@LN{124}{1}
 \@LN{125}{1}
-\@writefile{toc}{\contentsline {paragraph}{Non-linguistic controls as a diagnostic.}{2}{section*.2}\protected@file@percent }
 \@LN{126}{1}
 \@LN{127}{1}
 \@LN{128}{1}
-\@LN@col{2}
 \@LN{129}{1}
 \@LN{130}{1}
+\@LN@col{2}
 \@LN{131}{1}
+\@writefile{toc}{\contentsline {section}{\numberline {3}The Coverage Gap and a Benchmark}{2}{section.3}\protected@file@percent }
+\newlabel{sec:gap}{{3}{2}{The Coverage Gap and a Benchmark}{section.3}{}}
 \@LN{132}{1}
 \@LN{133}{1}
 \@LN{134}{1}
@@ -178,20 +179,19 @@
 \@LN{140}{1}
 \@LN{141}{1}
 \@LN{142}{1}
-\@writefile{toc}{\contentsline {paragraph}{The BLEU artifact.}{2}{section*.3}\protected@file@percent }
 \@LN{143}{1}
 \@LN{144}{1}
 \@LN{145}{1}
 \@LN{146}{1}
 \@LN{147}{1}
 \@LN{148}{1}
+\@writefile{toc}{\contentsline {paragraph}{Benchmark.}{2}{section*.4}\protected@file@percent }
 \@LN{149}{1}
 \@LN{150}{1}
 \@LN{151}{1}
 \@LN{152}{1}
 \@LN{153}{1}
 \@LN{154}{1}
-\@writefile{toc}{\contentsline {paragraph}{Pretraining mismatch.}{2}{section*.4}\protected@file@percent }
 \@LN{155}{1}
 \@LN{156}{1}
 \@LN{157}{1}
@@ -199,47 +199,42 @@
 \@LN{159}{1}
 \@LN{160}{1}
 \@LN{161}{1}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Setup}{2}{section.4}\protected@file@percent }
+\newlabel{sec:setup}{{4}{2}{Setup}{section.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Models.}{2}{section*.5}\protected@file@percent }
 \@LN{162}{1}
 \@LN{163}{1}
 \@LN{164}{1}
 \@LN{165}{1}
 \@LN{166}{1}
 \@LN{167}{1}
+\@writefile{toc}{\contentsline {paragraph}{Remedies.}{2}{section*.6}\protected@file@percent }
 \@LN{168}{1}
 \@LN{169}{1}
 \@LN{170}{1}
 \@LN{171}{1}
 \@LN{172}{1}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Experimental Setup}{2}{section.3}\protected@file@percent }
-\newlabel{sec:setup}{{3}{2}{Experimental Setup}{section.3}{}}
 \@LN{173}{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Data}{2}{subsection.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Zh$\to $En.}{2}{section*.5}\protected@file@percent }
 \@LN{174}{1}
 \@LN{175}{1}
 \@LN{176}{1}
 \@LN{177}{1}
-\citation{nllb-team-2022-flores}
-\citation{tiedemann-thottingal-2020-opus}
-\citation{costa-jussa-etal-2022-no}
-\citation{papineni-etal-2002-bleu}
-\citation{post-2018-call}
+\@LN{178}{1}
+\@LN{179}{1}
+\citation{gemma-2024-gemma2}
 \citation{rei-etal-2022-comet}
-\citation{popovic-2015-chrf}
+\citation{juraska-etal-2024-metricx}
 \@LN@col{1}
-\@LN{178}{2}
-\@LN{179}{2}
 \@LN{180}{2}
 \@LN{181}{2}
 \@LN{182}{2}
 \@LN{183}{2}
-\@writefile{toc}{\contentsline {paragraph}{Zh$\to $Ja.}{3}{section*.6}\protected@file@percent }
 \@LN{184}{2}
 \@LN{185}{2}
 \@LN{186}{2}
+\@writefile{toc}{\contentsline {paragraph}{Targets.}{3}{section*.7}\protected@file@percent }
 \@LN{187}{2}
 \@LN{188}{2}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Models}{3}{subsection.3.2}\protected@file@percent }
 \@LN{189}{2}
 \@LN{190}{2}
 \@LN{191}{2}
@@ -251,6 +246,7 @@
 \@LN{197}{2}
 \@LN{198}{2}
 \@LN{199}{2}
+\@writefile{toc}{\contentsline {paragraph}{LLM judges.}{3}{section*.8}\protected@file@percent }
 \@LN{200}{2}
 \@LN{201}{2}
 \@LN{202}{2}
@@ -260,35 +256,31 @@
 \@LN{206}{2}
 \@LN{207}{2}
 \@LN{208}{2}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Representations}{3}{subsection.3.3}\protected@file@percent }
 \@LN{209}{2}
 \@LN{210}{2}
 \@LN{211}{2}
 \@LN{212}{2}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Metrics}{3}{subsection.3.4}\protected@file@percent }
 \@LN{213}{2}
 \@LN{214}{2}
 \@LN{215}{2}
 \@LN{216}{2}
 \@LN{217}{2}
 \@LN{218}{2}
+\@writefile{toc}{\contentsline {paragraph}{Metrics and statistics.}{3}{section*.9}\protected@file@percent }
 \@LN{219}{2}
 \@LN{220}{2}
 \@LN{221}{2}
-\@LN@col{2}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Input representations evaluated. ``Baseline'' denotes the raw-character system against which all others are compared.}}{3}{table.caption.7}\protected@file@percent }
-\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{tab:reps}{{1}{3}{Input representations evaluated. ``Baseline'' denotes the raw-character system against which all others are compared}{table.caption.7}{}}
 \@LN{222}{2}
 \@LN{223}{2}
 \@LN{224}{2}
 \@LN{225}{2}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Which Remedy Works?}{3}{section.5}\protected@file@percent }
+\newlabel{sec:remedies}{{5}{3}{Which Remedy Works?}{section.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{A new embedding lets the model use the data.}{3}{section*.11}\protected@file@percent }
 \@LN{226}{2}
 \@LN{227}{2}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Results}{3}{section.4}\protected@file@percent }
-\newlabel{sec:results}{{4}{3}{Results}{section.4}{}}
 \@LN{228}{2}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Main Zh$\to $En Results}{3}{subsection.4.1}\protected@file@percent }
+\@LN@col{2}
 \@LN{229}{2}
 \@LN{230}{2}
 \@LN{231}{2}
@@ -306,115 +298,109 @@
 \@LN{243}{2}
 \@LN{244}{2}
 \@LN{245}{2}
+\@writefile{toc}{\contentsline {paragraph}{Pinyin gets names, not words.}{3}{section*.12}\protected@file@percent }
 \@LN{246}{2}
 \@LN{247}{2}
-\@writefile{toc}{\contentsline {paragraph}{The corpus BLEU inflation artifact.}{3}{section*.10}\protected@file@percent }
 \@LN{248}{2}
 \@LN{249}{2}
 \@LN{250}{2}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Main Zh$\to $En results at $n=1000$, averaged over 5 seeds. COMET (wmt22-comet-da) scores are typically in the range 0--1 for reasonable translations; higher is better. The raw-character baseline achieves the best COMET in every condition. Bootstrap $p$-values for COMET differences are all $>0.46$ for morphemes/SP, indicating the small improvements are not statistically significant; for radicals, $p<0.001$ (not shown---differences are $>$10$\sigma $ in absolute terms).}}{4}{table.caption.8}\protected@file@percent }
-\newlabel{tab:main}{{2}{4}{Main Zh$\to $En results at $n=1000$, averaged over 5 seeds. COMET (wmt22-comet-da) scores are typically in the range 0--1 for reasonable translations; higher is better. The raw-character baseline achieves the best COMET in every condition. Bootstrap $p$-values for COMET differences are all $>0.46$ for morphemes/SP, indicating the small improvements are not statistically significant; for radicals, $p<0.001$ (not shown---differences are $>$10$\sigma $ in absolute terms)}{table.caption.8}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces $\Delta $BLEU vs.\ $\Delta $COMET relative to the raw-character baseline, across all training sizes (circles: $n=50$, squares: $n=250$, triangles: $n=1000$). Every point lies in the lower-left quadrant or below the $x$-axis: BLEU and COMET move in the same direction (both decline), but BLEU declines \textit  {less} than COMET for morphemes and SentencePiece, consistent with the token-count inflation artifact. Radicals (red) fall far below the $x$-axis with COMET collapsing by up to $-0.55$.}}{4}{figure.caption.9}\protected@file@percent }
-\newlabel{fig:delta_scatter}{{1}{4}{$\Delta $BLEU vs.\ $\Delta $COMET relative to the raw-character baseline, across all training sizes (circles: $n=50$, squares: $n=250$, triangles: $n=1000$). Every point lies in the lower-left quadrant or below the $x$-axis: BLEU and COMET move in the same direction (both decline), but BLEU declines \textit {less} than COMET for morphemes and SentencePiece, consistent with the token-count inflation artifact. Radicals (red) fall far below the $x$-axis with COMET collapsing by up to $-0.55$}{figure.caption.9}{}}
+\@LN{251}{2}
+\@LN{252}{2}
+\@LN{253}{2}
+\@LN{254}{2}
+\@LN{255}{2}
+\@LN{256}{2}
+\@LN{257}{2}
+\@writefile{toc}{\contentsline {paragraph}{Robust across seeds and scripts.}{3}{section*.13}\protected@file@percent }
+\@LN{258}{2}
+\@LN{259}{2}
+\@LN{260}{2}
+\@LN{261}{2}
+\@LN{262}{2}
+\@LN{263}{2}
+\@LN{264}{2}
+\@LN{265}{2}
+\@LN{266}{2}
+\@LN{267}{2}
+\@LN{268}{2}
+\@LN{269}{2}
+\@LN{270}{2}
+\@LN{271}{2}
+\@LN{272}{2}
+\@LN{273}{2}
+\@LN{274}{2}
+\@LN{275}{2}
+\@LN{276}{2}
+\@LN{277}{2}
+\@LN{278}{2}
+\citation{deutsch-etal-2025-wmt24pp}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Remedies for out-of-vocabulary characters on the test sentences that contain one. Names: name targets recovered (753{} for NLLB). Words: content-word targets translated (1,080{} for NLLB). Judge: sentences whose unknown words the LLM judge accepts, without a dictionary (1,914{} sentences). $\Delta $COMET vs.\ the untouched model ($^{*}$paired bootstrap, Holm). LoRA rows are trained on the same mined pairs.}}{4}{table.caption.10}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:remedies}{{1}{4}{Remedies for out-of-vocabulary characters on the test sentences that contain one. Names: name targets recovered (\NRNllbBigTargets {} for NLLB). Words: content-word targets translated (\CWNllbBigN {} for NLLB). Judge: sentences whose unknown words the LLM judge accepts, without a dictionary (\JMNllbBigN {} sentences). $\Delta $COMET vs.\ the untouched model ($^{*}$paired bootstrap, Holm). LoRA rows are trained on the same mined pairs}{table.caption.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Breadth: sentences judged correct (\%). FLORES+ in Traditional script (Mandarin, 557{} affected sentences; Cantonese, 570) with fixes trained on WMT19 converted to Traditional, and WMT24++ (338{} affected segments, released after Qwen2.5) with the frozen Simplified-script fix. L = with LoRA; emb.\ = new embeddings. $^{*}$differs from untouched (paired bootstrap, Holm).}}{4}{table.caption.14}\protected@file@percent }
+\newlabel{tab:breadth}{{2}{4}{Breadth: sentences judged correct (\%). FLORES+ in Traditional script (Mandarin, \JHNllbCmnN {} affected sentences; Cantonese, \JHNllbYueN ) with fixes trained on WMT19 converted to Traditional, and WMT24++ (\JWN {} affected segments, released after Qwen2.5) with the frozen Simplified-script fix. L = with LoRA; emb.\ = new embeddings. $^{*}$differs from untouched (paired bootstrap, Holm)}{table.caption.14}{}}
 \@LN@col{1}
-\@LN{251}{3}
-\@LN{252}{3}
-\@LN{253}{3}
-\@LN{254}{3}
-\@LN{255}{3}
-\@LN{256}{3}
-\@LN{257}{3}
-\@LN{258}{3}
-\@LN{259}{3}
-\@LN{260}{3}
-\@LN{261}{3}
-\@LN{262}{3}
-\@LN{263}{3}
-\@LN{264}{3}
-\@LN{265}{3}
-\@LN{266}{3}
-\@LN@col{2}
-\@LN{267}{3}
-\@LN{268}{3}
-\@LN{269}{3}
-\@LN{270}{3}
-\@LN{271}{3}
-\@LN{272}{3}
-\@LN{273}{3}
-\@LN{274}{3}
-\@LN{275}{3}
-\@LN{276}{3}
-\@LN{277}{3}
-\@LN{278}{3}
+\@writefile{toc}{\contentsline {paragraph}{What it costs.}{4}{section*.15}\protected@file@percent }
 \@LN{279}{3}
-\@writefile{toc}{\contentsline {paragraph}{Training size does not rescue alternatives.}{4}{section*.11}\protected@file@percent }
 \@LN{280}{3}
 \@LN{281}{3}
 \@LN{282}{3}
-\citation{conneau-etal-2018-cram}
-\citation{su-yum-lau-2022-hkccpn}
-\@LN@col{1}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Results on the unseen-character test set ($n=1000$ training, 5-seed average). The baseline still leads on COMET despite the presence of characters rare in training.}}{5}{table.caption.12}\protected@file@percent }
-\newlabel{tab:unseen}{{3}{5}{Results on the unseen-character test set ($n=1000$ training, 5-seed average). The baseline still leads on COMET despite the presence of characters rare in training}{table.caption.12}{}}
-\@LN{283}{4}
-\@LN{284}{4}
-\@LN{285}{4}
-\@LN{286}{4}
-\@LN{287}{4}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Unseen-Character Test Set}{5}{subsection.4.2}\protected@file@percent }
-\@LN{288}{4}
-\@LN{289}{4}
-\@LN{290}{4}
-\@LN{291}{4}
-\@LN{292}{4}
-\@LN{293}{4}
-\@LN{294}{4}
-\@LN{295}{4}
-\@LN{296}{4}
-\@LN{297}{4}
-\@LN{298}{4}
-\@LN{299}{4}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Analysis}{5}{section.5}\protected@file@percent }
-\newlabel{sec:analysis}{{5}{5}{Analysis}{section.5}{}}
-\@LN{300}{4}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Probing Encoder Representations}{5}{subsection.5.1}\protected@file@percent }
-\newlabel{sec:probing}{{5.1}{5}{Probing Encoder Representations}{subsection.5.1}{}}
-\@LN{301}{4}
-\@LN{302}{4}
-\@LN{303}{4}
-\@LN{304}{4}
-\@LN{305}{4}
-\@LN{306}{4}
-\@LN{307}{4}
-\@LN{308}{4}
-\@LN{309}{4}
-\@LN{310}{4}
-\@LN{311}{4}
-\@LN{312}{4}
-\@LN{313}{4}
-\@LN{314}{4}
-\@LN{315}{4}
-\@LN{316}{4}
-\@LN{317}{4}
+\@LN{283}{3}
+\@LN{284}{3}
+\@LN{285}{3}
+\@LN{286}{3}
+\@LN{287}{3}
+\@LN{288}{3}
+\@LN{289}{3}
+\@LN{290}{3}
+\@writefile{toc}{\contentsline {paragraph}{What the gains rest on.}{4}{section*.16}\protected@file@percent }
+\@LN{291}{3}
+\@LN{292}{3}
+\@LN{293}{3}
+\@LN{294}{3}
+\@LN{295}{3}
+\@writefile{toc}{\contentsline {paragraph}{The byte-fallback reference.}{4}{section*.17}\protected@file@percent }
+\@LN{296}{3}
+\@LN{297}{3}
+\@LN{298}{3}
+\@LN{299}{3}
+\@LN{300}{3}
+\@LN{301}{3}
 \@LN@col{2}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Probing classifier results on encoder hidden states. Majority-class baseline is 0.333 (freq, 3 balanced bins) and 0.727 (POS---NOUN dominates news text in Universal Dependencies, accounting for 73\% of tokens in our test set). Bold marks the only condition where a representation exceeds its majority baseline on POS.}}{5}{table.caption.13}\protected@file@percent }
-\newlabel{tab:probing}{{4}{5}{Probing classifier results on encoder hidden states. Majority-class baseline is 0.333 (freq, 3 balanced bins) and 0.727 (POS---NOUN dominates news text in Universal Dependencies, accounting for 73\% of tokens in our test set). Bold marks the only condition where a representation exceeds its majority baseline on POS}{table.caption.13}{}}
-\@LN{318}{4}
-\@LN{319}{4}
-\@LN{320}{4}
-\@LN{321}{4}
-\@LN{322}{4}
-\@LN{323}{4}
-\@LN{324}{4}
+\@LN{302}{3}
+\@LN{303}{3}
+\@LN{304}{3}
+\@LN{305}{3}
+\@LN{306}{3}
+\@LN{307}{3}
+\@LN{308}{3}
+\@LN{309}{3}
+\@LN{310}{3}
+\@LN{311}{3}
+\@LN{312}{3}
+\@LN{313}{3}
+\@LN{314}{3}
+\@LN{315}{3}
+\@LN{316}{3}
+\@LN{317}{3}
+\@LN{318}{3}
+\@LN{319}{3}
+\@LN{320}{3}
+\@LN{321}{3}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Does Character Structure Help?}{4}{section.6}\protected@file@percent }
+\newlabel{sec:structure}{{6}{4}{Does Character Structure Help?}{section.6}{}}
+\@LN{322}{3}
+\@LN{323}{3}
+\@LN{324}{3}
+\@LN@col{1}
 \@LN{325}{4}
 \@LN{326}{4}
 \@LN{327}{4}
 \@LN{328}{4}
 \@LN{329}{4}
+\@writefile{toc}{\contentsline {paragraph}{As a prior for trained embeddings.}{5}{section*.19}\protected@file@percent }
 \@LN{330}{4}
 \@LN{331}{4}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Transparency Stratification}{5}{subsection.5.2}\protected@file@percent }
-\newlabel{sec:transparency}{{5.2}{5}{Transparency Stratification}{subsection.5.2}{}}
 \@LN{332}{4}
 \@LN{333}{4}
 \@LN{334}{4}
@@ -424,155 +410,150 @@
 \@LN{338}{4}
 \@LN{339}{4}
 \@LN{340}{4}
+\@writefile{toc}{\contentsline {paragraph}{As components with their own embeddings.}{5}{section*.20}\protected@file@percent }
 \@LN{341}{4}
 \@LN{342}{4}
 \@LN{343}{4}
-\citation{han-etal-2025-decomposition}
-\citation{saunders-etal-2020-subchar}
-\citation{cc-cedict}
-\citation{dubey-etal-2024-llama3}
-\citation{ustun-etal-2024-aya}
-\citation{qwen-team-2025-qwen25}
-\@LN@col{1}
-\@LN{344}{5}
-\@LN{345}{5}
-\@LN{346}{5}
-\@LN{347}{5}
-\@LN{348}{5}
-\@LN{349}{5}
-\@LN{350}{5}
-\@LN{351}{5}
-\@LN{352}{5}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Decomposition Depth Ablation}{6}{subsection.5.3}\protected@file@percent }
-\@LN{353}{5}
-\@LN{354}{5}
-\@LN{355}{5}
-\@LN{356}{5}
-\@LN{357}{5}
-\@LN{358}{5}
-\@LN{359}{5}
-\@LN{360}{5}
-\@LN{361}{5}
-\@LN{362}{5}
-\@LN{363}{5}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Selective Decomposition}{6}{subsection.5.4}\protected@file@percent }
-\@LN{364}{5}
-\@LN{365}{5}
-\@LN{366}{5}
-\@LN{367}{5}
-\@LN{368}{5}
-\@LN{369}{5}
-\@LN{370}{5}
-\@LN{371}{5}
-\@LN{372}{5}
-\@LN{373}{5}
-\@LN{374}{5}
-\@LN{375}{5}
-\@LN{376}{5}
-\@LN{377}{5}
-\@LN{378}{5}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Cross-Lingual Generalization: Zh$\to $Ja}{6}{subsection.5.5}\protected@file@percent }
-\newlabel{sec:zhja}{{5.5}{6}{Cross-Lingual Generalization: Zh$\to $Ja}{subsection.5.5}{}}
-\@LN{379}{5}
-\@LN{380}{5}
-\@LN{381}{5}
-\@LN{382}{5}
-\@LN{383}{5}
-\@LN{384}{5}
-\@LN{385}{5}
-\@LN{386}{5}
-\@LN{387}{5}
-\@LN{388}{5}
-\@LN{389}{5}
-\@LN{390}{5}
-\@LN{391}{5}
-\@LN{392}{5}
+\@LN{344}{4}
+\@LN{345}{4}
+\@LN{346}{4}
+\@LN{347}{4}
+\@LN{348}{4}
+\@LN{349}{4}
+\@writefile{toc}{\contentsline {paragraph}{As the whole input.}{5}{section*.21}\protected@file@percent }
+\@LN{350}{4}
+\@LN{351}{4}
+\@LN{352}{4}
+\@LN{353}{4}
+\@LN{354}{4}
+\@LN{355}{4}
+\@LN{356}{4}
+\@LN{357}{4}
+\@LN{358}{4}
+\@writefile{toc}{\contentsline {paragraph}{What trained embeddings encode.}{5}{section*.22}\protected@file@percent }
+\@LN{359}{4}
+\@LN{360}{4}
+\@LN{361}{4}
+\@LN{362}{4}
+\@LN{363}{4}
+\@LN{364}{4}
+\@LN{365}{4}
+\@LN{366}{4}
+\@LN{367}{4}
+\@LN{368}{4}
+\@LN{369}{4}
+\@LN{370}{4}
+\@LN{371}{4}
 \@LN@col{2}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Zero-shot gloss injection at inference. Glosses consistently hurt COMET regardless of transparency filtering. BLEU and chrF are unchanged (the model ignores the gloss prefix in its lexical choices).}}{6}{table.caption.14}\protected@file@percent }
-\newlabel{tab:gloss}{{5}{6}{Zero-shot gloss injection at inference. Glosses consistently hurt COMET regardless of transparency filtering. BLEU and chrF are unchanged (the model ignores the gloss prefix in its lexical choices)}{table.caption.14}{}}
-\@LN{393}{5}
-\@LN{394}{5}
-\@LN{395}{5}
-\@LN{396}{5}
-\@LN{397}{5}
-\@LN{398}{5}
-\@LN{399}{5}
-\@LN{400}{5}
-\@LN{401}{5}
-\@LN{402}{5}
-\@LN{403}{5}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Zero-Shot Gloss Injection}{6}{section.6}\protected@file@percent }
-\newlabel{sec:gloss}{{6}{6}{Zero-Shot Gloss Injection}{section.6}{}}
-\@LN{404}{5}
-\@LN{405}{5}
-\@LN{406}{5}
-\@LN{407}{5}
-\@LN{408}{5}
-\@LN{409}{5}
-\@LN{410}{5}
-\@LN{411}{5}
-\@LN{412}{5}
-\@LN{413}{5}
-\@LN{414}{5}
-\@LN{415}{5}
-\@LN{416}{5}
-\@LN{417}{5}
-\@LN{418}{5}
-\@LN{419}{5}
-\@LN{420}{5}
-\@LN{421}{5}
+\@LN{372}{4}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Characters with No Training Data}{5}{section.7}\protected@file@percent }
+\newlabel{sec:zerodata}{{7}{5}{Characters with No Training Data}{section.7}{}}
+\@LN{373}{4}
+\@LN{374}{4}
+\@LN{375}{4}
+\@LN{376}{4}
+\@LN{377}{4}
+\@LN{378}{4}
+\@LN{379}{4}
+\@LN{380}{4}
+\@LN{381}{4}
+\@LN{382}{4}
+\@LN{383}{4}
+\@LN{384}{4}
+\@LN{385}{4}
+\@writefile{toc}{\contentsline {paragraph}{Priors.}{5}{section*.23}\protected@file@percent }
+\@LN{386}{4}
+\@LN{387}{4}
+\@LN{388}{4}
+\@LN{389}{4}
+\@LN{390}{4}
+\@LN{391}{4}
+\@LN{392}{4}
+\@LN{393}{4}
+\@LN{394}{4}
+\@LN{395}{4}
+\@LN{396}{4}
+\@LN{397}{4}
+\@LN{398}{4}
+\@LN{399}{4}
+\@LN{400}{4}
+\@LN{401}{4}
+\@LN{402}{4}
+\@LN{403}{4}
+\@LN{404}{4}
+\@LN{405}{4}
+\@LN{406}{4}
+\@LN{407}{4}
+\@LN{408}{4}
+\@writefile{toc}{\contentsline {paragraph}{Sound helps names, meaning helps words, structure helps neither.}{5}{section*.25}\protected@file@percent }
+\@LN{409}{4}
+\@LN{410}{4}
+\@LN{411}{4}
+\@LN{412}{4}
+\@LN{413}{4}
+\@LN{414}{4}
+\@LN{415}{4}
+\@LN{416}{4}
+\@LN{417}{4}
+\@LN{418}{4}
+\@LN{419}{4}
+\@LN{420}{4}
+\@LN{421}{4}
+\citation{saunders-etal-2020-inference}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Initializing the new embeddings, with LoRA, at two data budgets. 5{} pairs per character: mean of 3{} seeds; unseen = names absent from that budget\textquotesingle s training pairs (242{} for NLLB). $^{*}$differs from mean initialization (paired bootstrap, Holm within model).}}{6}{table.caption.18}\protected@file@percent }
+\newlabel{tab:init}{{3}{6}{Initializing the new embeddings, with LoRA, at two data budgets. \KLow {} pairs per character: mean of \KFiveSeeds {} seeds; unseen = names absent from that budget\textquotesingle s training pairs (\KFiveNllbBigUnseenN {} for NLLB). $^{*}$differs from mean initialization (paired bootstrap, Holm within model)}{table.caption.18}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Characters with no training data: held-out characters (258{} of the 861{} test-set characters with mined pairs) have every pair removed and keep their initialization. Sentences judged correct by the LLM judge on the unknown words (806{} sentences: 143{} with only name targets, 663{} others). $^{*}$differs from the mean initialization (paired bootstrap, Holm within model).}}{6}{table.caption.24}\protected@file@percent }
+\newlabel{tab:zs}{{4}{6}{Characters with no training data: held-out characters (\ZsHeldNllb {} of the \ZsCandNllb {} test-set characters with mined pairs) have every pair removed and keep their initialization. Sentences judged correct by the LLM judge on the unknown words (\ZsJNllbNAll {} sentences: \ZsJNllbNName {} with only name targets, \ZsJNllbNOther {} others). $^{*}$differs from the mean initialization (paired bootstrap, Holm within model)}{table.caption.24}{}}
+\@LN@col{1}
 \@LN{422}{5}
 \@LN{423}{5}
 \@LN{424}{5}
 \@LN{425}{5}
-\@writefile{toc}{\contentsline {section}{\numberline {7}LLM-as-Judge Evaluation}{6}{section.7}\protected@file@percent }
-\newlabel{sec:llm_judge}{{7}{6}{LLM-as-Judge Evaluation}{section.7}{}}
 \@LN{426}{5}
 \@LN{427}{5}
 \@LN{428}{5}
 \@LN{429}{5}
-\@LN@col{1}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces LLM-as-judge pairwise results. A = baseline (raw chars), B = alternative. Bold marks the winner where the margin exceeds 5 percentage points. Each cell pools 100 sentence-level judgments.}}{7}{table.caption.15}\protected@file@percent }
-\newlabel{tab:llm_judge}{{6}{7}{LLM-as-judge pairwise results. A = baseline (raw chars), B = alternative. Bold marks the winner where the margin exceeds 5 percentage points. Each cell pools 100 sentence-level judgments}{table.caption.15}{}}
-\@LN{430}{6}
-\@LN{431}{6}
-\@LN{432}{6}
-\@LN{433}{6}
-\@LN{434}{6}
-\@LN{435}{6}
-\@LN{436}{6}
-\@LN{437}{6}
-\@LN{438}{6}
-\@LN{439}{6}
-\@LN{440}{6}
-\@LN{441}{6}
-\@LN{442}{6}
-\@LN{443}{6}
-\@LN{444}{6}
-\@LN{445}{6}
-\@LN{446}{6}
-\@LN{447}{6}
-\@LN{448}{6}
-\@LN{449}{6}
-\@LN{450}{6}
-\@LN{451}{6}
-\@LN{452}{6}
-\@LN{453}{6}
-\@LN{454}{6}
-\@LN{455}{6}
-\@LN{456}{6}
-\@LN{457}{6}
-\@LN{458}{6}
-\@LN{459}{6}
-\@LN{460}{6}
-\@LN{461}{6}
-\@LN{462}{6}
+\@LN{430}{5}
+\@LN{431}{5}
+\@writefile{toc}{\contentsline {paragraph}{Structure as components.}{6}{section*.26}\protected@file@percent }
+\@LN{432}{5}
+\@LN{433}{5}
+\@LN{434}{5}
+\@LN{435}{5}
+\@LN{436}{5}
+\@LN{437}{5}
+\@LN{438}{5}
+\@LN{439}{5}
+\@LN{440}{5}
+\@LN{441}{5}
+\@LN{442}{5}
 \@LN@col{2}
-\@LN{463}{6}
+\@LN{443}{5}
+\@LN{444}{5}
+\@LN{445}{5}
+\@LN{446}{5}
+\@LN{447}{5}
+\@LN{448}{5}
+\@LN{449}{5}
+\@LN{450}{5}
+\@writefile{toc}{\contentsline {paragraph}{A few pairs.}{6}{section*.28}\protected@file@percent }
+\@LN{451}{5}
+\@LN{452}{5}
+\@LN{453}{5}
+\@LN{454}{5}
+\@LN{455}{5}
+\@LN{456}{5}
+\@LN{457}{5}
+\@LN{458}{5}
+\@LN{459}{5}
+\@LN{460}{5}
+\@LN{461}{5}
+\@LN{462}{5}
+\@LN{463}{5}
+\@LN@col{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Sentences judged correct as training pairs per held-out character grow. Filled prior markers: differs from the mean initialization at the same budget (paired bootstrap, Holm within model); hollow: not significant. The radical prior was run up to five pairs; fifty pairs is every mined pair of the character. Full results in Appendix Table~\ref {tab:fewshot}.}}{7}{figure.caption.27}\protected@file@percent }
+\newlabel{fig:fewshot}{{1}{7}{Sentences judged correct as training pairs per held-out character grow. Filled prior markers: differs from the mean initialization at the same budget (paired bootstrap, Holm within model); hollow: not significant. The radical prior was run up to five pairs; fifty pairs is every mined pair of the character. Full results in Appendix Table~\ref {tab:fewshot}}{figure.caption.27}{}}
 \@LN{464}{6}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Discussion}{7}{section.8}\protected@file@percent }
-\newlabel{sec:discussion}{{8}{7}{Discussion}{section.8}{}}
-\@writefile{toc}{\contentsline {paragraph}{Why does the baseline win?}{7}{section*.16}\protected@file@percent }
 \@LN{465}{6}
 \@LN{466}{6}
 \@LN{467}{6}
@@ -581,6 +562,7 @@
 \@LN{470}{6}
 \@LN{471}{6}
 \@LN{472}{6}
+\@writefile{toc}{\contentsline {paragraph}{Beyond NLLB and Chinese.}{7}{section*.30}\protected@file@percent }
 \@LN{473}{6}
 \@LN{474}{6}
 \@LN{475}{6}
@@ -595,21 +577,21 @@
 \@LN{484}{6}
 \@LN{485}{6}
 \@LN{486}{6}
-\@writefile{toc}{\contentsline {paragraph}{The LoRA specificity hypothesis.}{7}{section*.17}\protected@file@percent }
 \@LN{487}{6}
 \@LN{488}{6}
 \@LN{489}{6}
 \@LN{490}{6}
+\@LN@col{2}
 \@LN{491}{6}
 \@LN{492}{6}
 \@LN{493}{6}
+\@writefile{toc}{\contentsline {paragraph}{Why structure predictors fail.}{7}{section*.31}\protected@file@percent }
 \@LN{494}{6}
 \@LN{495}{6}
 \@LN{496}{6}
 \@LN{497}{6}
 \@LN{498}{6}
 \@LN{499}{6}
-\@writefile{toc}{\contentsline {paragraph}{Practitioner implications.}{7}{section*.18}\protected@file@percent }
 \@LN{500}{6}
 \@LN{501}{6}
 \@LN{502}{6}
@@ -621,39 +603,49 @@
 \@LN{508}{6}
 \@LN{509}{6}
 \@LN{510}{6}
+\@LN{511}{6}
+\@LN{512}{6}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Human Evaluation}{7}{section.8}\protected@file@percent }
+\newlabel{sec:human}{{8}{7}{Human Evaluation}{section.8}{}}
+\@LN{513}{6}
+\@LN{514}{6}
+\@LN{515}{6}
+\@LN{516}{6}
+\@LN{517}{6}
+\@LN{518}{6}
+\@LN{519}{6}
+\@LN{520}{6}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{7}{section.9}\protected@file@percent }
+\@LN{521}{6}
+\@LN{522}{6}
+\@LN{523}{6}
+\@LN{524}{6}
+\@LN{525}{6}
+\@LN{526}{6}
+\@LN{527}{6}
+\@LN{528}{6}
+\@LN{529}{6}
+\@LN{530}{6}
+\@LN{531}{6}
+\@LN{532}{6}
+\@LN{533}{6}
+\@LN{534}{6}
+\@LN{535}{6}
+\@LN{536}{6}
+\@LN{537}{6}
 \bibdata{custom}
-\bibcite{callison-burch-etal-2006-reevaluation}{{1}{2006}{{Callison-Burch et~al.}}{{Callison-Burch, Osborne, and Koehn}}}
-\bibcite{cao-etal-2018-cw2vec}{{2}{2018}{{Cao et~al.}}{{Cao, Lu, Zhou, and Li}}}
-\bibcite{cherry-foster-2018-revisiting}{{3}{2018}{{Cherry and Foster}}{{}}}
+\bibcite{akhbardeh-etal-2021-findings}{{1}{2021}{{Akhbardeh et~al.}}{{Akhbardeh, Arkhangorodsky, Biesialska, Bojar, Chatterjee, Chaudhary, Costa-jussa, Espa{\~n}a-Bonet, Fan, Federmann, Freitag, Graham, Grundkiewicz, Haddow, Harter, Heafield, Homan, Huck, Amponsah-Kaakyire, Kasai, Khashabi, Knight, Kocmi, Koehn, Lourie, Monz, Morishita, Nagata, Nagesh, Nakazawa, Negri, Pal, Tapo, Turchi, Vydrin, and Zampieri}}}
+\bibcite{artetxe-etal-2020-cross}{{2}{2020}{{Artetxe et~al.}}{{Artetxe, Ruder, and Yogatama}}}
+\bibcite{barrault-etal-2020-findings}{{3}{2020}{{Barrault et~al.}}{{Barrault, Biesialska, Bojar, Costa-juss{\`a}, Federmann, Graham, Grundkiewicz, Haddow, Huck, Joanis, Kocmi, Koehn, Lo, Ljube{\v {s}}i{\'c}, Monz, Morishita, Nagata, Nakazawa, Pal, Post, and Zampieri}}}
+\bibcite{barrault-etal-2019-findings}{{4}{2019}{{Barrault et~al.}}{{Barrault, Bojar, Costa-juss{\`a}, Federmann, Fishel, Graham, Haddow, Huck, Koehn, Malmasi, Monz, M{\"u}ller, Pal, Post, and Zampieri}}}
+\bibcite{clark-etal-2022-canine}{{5}{2022}{{Clark et~al.}}{{Clark, Garrette, Turc, and Wieting}}}
+\bibcite{cui-etal-2023-efficient}{{6}{2023}{{Cui et~al.}}{{Cui, Yang, and Yao}}}
+\bibcite{deutsch-etal-2025-wmt24pp}{{7}{2025}{{Deutsch et~al.}}{{Deutsch, Briakou, Caswell, Finkelstein, Galor, Juraska, Kovacs, Lui, Rei, Riesa, Rijhwani, Riley, Salesky, Trabelsi, Winkler, Zhang, and Freitag}}}
+\bibcite{dobler-de-melo-2023-focus}{{8}{2023}{{Dobler and de~Melo}}{{}}}
+\bibcite{fan-etal-2021-beyond}{{9}{2021}{{Fan et~al.}}{{Fan, Bhosale, Schwenk, Ma, El-Kishky, Goyal, Baines, Celebi, Wenzek, Chaudhary, Goyal, Birch, Liptchinsky, Edunov, Grave, Auli, and Joulin}}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Generalization by forgetting: 600{} characters each model knows are replaced by placeholders the model maps to \texttt  {<unk>}; 180{} of them get no training data and start from each prior. Mean: sentences judged correct with the mean initialization; other columns: change in points ($^{*}$character-clustered 95\% CI excludes 0); true emb.: the model\textquotesingle s original embedding of the character; gap closed: share of the mean-to-true-embedding gap closed by the mapped gloss. Japanese uses KANJIDIC2 meanings and on readings.}}{8}{table.caption.29}\protected@file@percent }
+\newlabel{tab:forget}{{5}{8}{Generalization by forgetting: \FPZhNllbForgot {} characters each model knows are replaced by placeholders the model maps to \texttt {<unk>}; \FPZhNllbHeld {} of them get no training data and start from each prior. Mean: sentences judged correct with the mean initialization; other columns: change in points ($^{*}$character-clustered 95\% CI excludes 0); true emb.: the model\textquotesingle s original embedding of the character; gap closed: share of the mean-to-true-embedding gap closed by the mapped gloss. Japanese uses KANJIDIC2 meanings and on readings}{table.caption.29}{}}
 \@LN@col{1}
-\@LN{511}{7}
-\@writefile{toc}{\contentsline {paragraph}{Open questions: meaning-grounded character knowledge.}{8}{section*.19}\protected@file@percent }
-\@LN{512}{7}
-\@LN{513}{7}
-\@LN{514}{7}
-\@LN{515}{7}
-\@LN{516}{7}
-\@LN{517}{7}
-\@LN{518}{7}
-\@LN{519}{7}
-\@LN{520}{7}
-\@LN{521}{7}
-\@LN{522}{7}
-\@LN{523}{7}
-\@LN{524}{7}
-\@LN{525}{7}
-\@LN{526}{7}
-\@LN{527}{7}
-\@LN{528}{7}
-\@LN{529}{7}
-\@LN{530}{7}
-\@LN{531}{7}
-\@LN{532}{7}
-\@LN{533}{7}
-\@LN{534}{7}
-\@LN{535}{7}
-\@LN{536}{7}
-\@LN{537}{7}
 \@LN{538}{7}
 \@LN{539}{7}
 \@LN{540}{7}
@@ -665,8 +657,6 @@
 \@LN{546}{7}
 \@LN{547}{7}
 \@LN{548}{7}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{8}{section.9}\protected@file@percent }
-\newlabel{sec:conclusion}{{9}{8}{Conclusion}{section.9}{}}
 \@LN{549}{7}
 \@LN{550}{7}
 \@LN{551}{7}
@@ -679,7 +669,6 @@
 \@LN{558}{7}
 \@LN{559}{7}
 \@LN{560}{7}
-\@LN@col{2}
 \@LN{561}{7}
 \@LN{562}{7}
 \@LN{563}{7}
@@ -697,6 +686,7 @@
 \@LN{575}{7}
 \@LN{576}{7}
 \@LN{577}{7}
+\@LN@col{2}
 \@LN{578}{7}
 \@LN{579}{7}
 \@LN{580}{7}
@@ -729,42 +719,39 @@
 \@LN{607}{7}
 \@LN{608}{7}
 \@LN{609}{7}
-\bibcite{conneau-etal-2018-cram}{{4}{2018}{{Conneau et~al.}}{{Conneau, Kruszewski, Lample, Barrault, and Baroni}}}
-\bibcite{costa-jussa-etal-2022-no}{{5}{2022}{{Costa-juss{\`a} et~al.}}{{Costa-juss{\`a}, Cross, {\c {C}}elebi, Elbayad, Heafield, Heffernan, Kalbassi, Lam, Licht, Maillard et~al.}}}
-\bibcite{dubey-etal-2024-llama3}{{6}{2024}{{Dubey et~al.}}{{}}}
-\bibcite{freitag-etal-2022-results}{{7}{2022}{{Freitag et~al.}}{{Freitag, Rei, Mathur, Lo, Stewart, Avramidis, Kocmi, Foster, Lavie, and Martins}}}
-\bibcite{nllb-team-2022-flores}{{8}{2019}{{Guzm{\'a}n et~al.}}{{Guzm{\'a}n, Chen, Ott, Pino, Lample, Koehn, Chaudhary, and Ranzato}}}
-\bibcite{han-etal-2025-decomposition}{{9}{2025}{{Han et~al.}}{{}}}
-\bibcite{hu-etal-2022-lora}{{10}{2022}{{Hu et~al.}}{{Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and Chen}}}
-\bibcite{kocmi-etal-2021-ship}{{11}{2021}{{Kocmi et~al.}}{{Kocmi, Bawden, Bogoychev, Dvorkovich, Federmann, Fishel, Graham, Grundkiewicz, Haddow, Knowles et~al.}}}
-\bibcite{cc-cedict}{{12}{2024}{{MDBG}}{{}}}
-\bibcite{papineni-etal-2002-bleu}{{13}{2002}{{Papineni et~al.}}{{Papineni, Roukos, Ward, and Zhu}}}
-\bibcite{popovic-2015-chrf}{{14}{2015}{{Popovi{\'c}}}{{}}}
-\bibcite{post-2018-call}{{15}{2018}{{Post}}{{}}}
-\bibcite{qwen-team-2025-qwen25}{{16}{2025}{{Qwen Team}}{{}}}
-\bibcite{rei-etal-2022-comet}{{17}{2022}{{Rei et~al.}}{{Rei, C.~de Souza, Alves, Zerva, Farinha, Glushkova, Lavie, Coheur, and Martins}}}
-\bibcite{saunders-etal-2020-subchar}{{18}{2020}{{Saunders et~al.}}{{Saunders, Feely, and Byrne}}}
-\bibcite{shi-etal-2015-radical}{{19}{2015}{{Shi et~al.}}{{Shi, Wei, Chen, Xue et~al.}}}
-\bibcite{su-yum-lau-2022-hkccpn}{{20}{2022}{{Su et~al.}}{{Su, Yum, and Lau}}}
-\bibcite{su-etal-2017-lattice}{{21}{2017}{{Su et~al.}}{{Su, Tan, Xiong, Ji et~al.}}}
-\bibcite{tiedemann-thottingal-2020-opus}{{22}{2020}{{Tiedemann and Thottingal}}{{}}}
-\bibcite{ustun-etal-2024-aya}{{23}{2024}{{{\"U}st{\"u}n et~al.}}{{}}}
-\bibcite{yang-etal-2016-toward}{{24}{2016}{{Yang et~al.}}{{}}}
-\bibcite{zhao-etal-2019-subchar}{{25}{2019}{{Zhao et~al.}}{{}}}
+\@LN{610}{7}
+\@LN{611}{7}
+\@LN{612}{7}
+\@LN{613}{7}
+\@LN{614}{7}
+\@LN{615}{7}
+\@LN{616}{7}
+\@LN{617}{7}
+\@LN{618}{7}
+\@LN{619}{7}
+\@LN{620}{7}
+\@LN{621}{7}
+\@LN{622}{7}
+\bibcite{garcia-etal-2021-towards}{{10}{2021}{{Garcia et~al.}}{{Garcia, Constant, Parikh, and Firat}}}
+\bibcite{gemma-2024-gemma2}{{11}{2024}{{Gemma Team}}{{}}}
+\bibcite{goyal-etal-2022-flores}{{12}{2022}{{Goyal et~al.}}{{Goyal, Gao, Chaudhary, Chen, Wenzek, Ju, Krishnan, Ranzato, Guzm{\'a}n, and Fan}}}
+\bibcite{gulcehre-etal-2016-pointing}{{13}{2016}{{Gulcehre et~al.}}{{Gulcehre, Ahn, Nallapati, Zhou, and Bengio}}}
+\bibcite{han-etal-2025-empirical}{{14}{2025}{{Han et~al.}}{{Han, Jones, and Smeaton}}}
+\bibcite{han-etal-2021-chinese}{{15}{2021}{{Han et~al.}}{{Han, Jones, Smeaton, and Bolzoni}}}
+\bibcite{hewitt-2021-initializing}{{16}{2021}{{Hewitt}}{{}}}
+\bibcite{hewitt-liang-2019-designing}{{17}{2019}{{Hewitt and Liang}}{{}}}
+\bibcite{hu-etal-2022-lora}{{18}{2022}{{Hu et~al.}}{{Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and Chen}}}
+\bibcite{juraska-etal-2024-metricx}{{19}{2024}{{Juraska et~al.}}{{Juraska, Deutsch, Finkelstein, and Freitag}}}
+\bibcite{kudugunta-etal-2023-madlad}{{20}{2023}{{Kudugunta et~al.}}{{Kudugunta, Caswell, Zhang, Garcia, Choquette-Choo, Lee, Xin, Kusupati, Stella, Bapna, and Firat}}}
+\bibcite{luong-etal-2015-addressing}{{21}{2015}{{Luong et~al.}}{{Luong, Sutskever, Le, Vinyals, and Zaremba}}}
+\bibcite{meng-etal-2019-glyce}{{22}{2019}{{Meng et~al.}}{{Meng, Wu, Wang, Li, Nie, Yin, Li, Wang, Han, Sun, and Li}}}
+\bibcite{minixhofer-etal-2022-wechsel}{{23}{2022}{{Minixhofer et~al.}}{{Minixhofer, Paischer, and Rekabsaz}}}
+\bibcite{minixhofer-etal-2024-zero}{{24}{2024}{{Minixhofer et~al.}}{{Minixhofer, Ponti, and Vuli{\'c}}}}
+\bibcite{nllb-2022}{{25}{2022}{{{NLLB Team} et~al.}}{{{NLLB Team}, Costa-jussà, Cross, Çelebi, Elbayad, Heafield, Heffernan, Kalbassi, Lam, Licht, Maillard, Sun, Wang, Wenzek, Youngblood, Akula, Barrault, Gonzalez, Hansanti, Hoffman, Jarrett, Sadagopan, Rowe, Spruit, Tran, Andrews, Ayan, Bhosale, Edunov, Fan, Gao, Goswami, Guzmán, Koehn, Mourachko, Ropers, Saleem, Schwenk, and Wang}}}
+\bibcite{qwen-2024-qwen25}{{26}{2024}{{Qwen Team}}{{}}}
+\bibcite{ravfogel-etal-2020-null}{{27}{2020}{{Ravfogel et~al.}}{{Ravfogel, Elazar, Gonen, Twiton, and Goldberg}}}
+\bibcite{rei-etal-2022-comet}{{28}{2022}{{Rei et~al.}}{{Rei, C.~de Souza, Alves, Zerva, Farinha, Glushkova, Lavie, Coheur, and Martins}}}
 \@LN@col{1}
-\@LN{610}{8}
-\@LN{611}{8}
-\@LN{612}{8}
-\@LN{613}{8}
-\@LN{614}{8}
-\@LN{615}{8}
-\@LN{616}{8}
-\@LN{617}{8}
-\@LN{618}{8}
-\@LN{619}{8}
-\@LN{620}{8}
-\@LN{621}{8}
-\@LN{622}{8}
 \@LN{623}{8}
 \@LN{624}{8}
 \@LN{625}{8}
@@ -808,7 +795,6 @@
 \@LN{663}{8}
 \@LN{664}{8}
 \@LN{665}{8}
-\@LN@col{2}
 \@LN{666}{8}
 \@LN{667}{8}
 \@LN{668}{8}
@@ -822,6 +808,7 @@
 \@LN{676}{8}
 \@LN{677}{8}
 \@LN{678}{8}
+\@LN@col{2}
 \@LN{679}{8}
 \@LN{680}{8}
 \@LN{681}{8}
@@ -862,22 +849,224 @@
 \@LN{716}{8}
 \@LN{717}{8}
 \@LN{718}{8}
+\@LN{719}{8}
+\@LN{720}{8}
+\@LN{721}{8}
+\@LN{722}{8}
+\@LN{723}{8}
+\@LN{724}{8}
+\@LN{725}{8}
+\@LN{726}{8}
+\@LN{727}{8}
+\@LN{728}{8}
+\@LN{729}{8}
+\@LN{730}{8}
+\@LN{731}{8}
+\@LN{732}{8}
+\@LN{733}{8}
+\@LN{734}{8}
+\@LN{735}{8}
+\bibcite{salesky-etal-2021-robust}{{29}{2021}{{Salesky et~al.}}{{Salesky, Etter, and Post}}}
+\bibcite{saunders-etal-2020-inference}{{30}{2020}{{Saunders et~al.}}{{Saunders, Feely, and Byrne}}}
+\bibcite{sennrich-etal-2016-neural}{{31}{2016}{{Sennrich et~al.}}{{Sennrich, Haddow, and Birch}}}
+\bibcite{si-etal-2023-sub}{{32}{2023}{{Si et~al.}}{{Si, Zhang, Chen, Qi, Wang, Liu, Wang, Liu, and Sun}}}
+\bibcite{sun-etal-2014-radical}{{33}{2014}{{Sun et~al.}}{{Sun, Lin, Tang, Yang, Ji, and Wang}}}
+\bibcite{sun-etal-2021-chinesebert}{{34}{2021}{{Sun et~al.}}{{Sun, Li, Sun, Meng, Ao, He, Wu, and Li}}}
+\bibcite{tiedemann-thottingal-2020-opus}{{35}{2020}{{Tiedemann and Thottingal}}{{}}}
+\bibcite{wang-etal-2019-neural}{{36}{2019{a}}{{Wang et~al.}}{{Wang, Cho, and Gu}}}
+\bibcite{wang-etal-2019-improving}{{37}{2019{b}}{{Wang et~al.}}{{Wang, Yu, Sun, Chen, and Yu}}}
+\bibcite{wang-etal-2022-breaking}{{38}{2022}{{Wang et~al.}}{{Wang, Liu, and Zhang}}}
+\bibcite{xue-etal-2022-byt5}{{39}{2022}{{Xue et~al.}}{{Xue, Barua, Constant, Al-Rfou, Narang, Kale, Roberts, and Raffel}}}
+\bibcite{zhang-komachi-2018-neural}{{40}{2018}{{Zhang and Komachi}}{{}}}
+\bibcite{zhang-etal-2019-wubi}{{41}{2019}{{Zhang et~al.}}{{Zhang, Lin, Wang, Liang, and Huang}}}
+\citation{ravfogel-etal-2020-null}
+\citation{hewitt-liang-2019-designing}
 \@LN@col{1}
-\@LN{719}{9}
-\@LN{720}{9}
-\@LN{721}{9}
-\@LN{722}{9}
-\@LN{723}{9}
-\@LN{724}{9}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Full Results Across Training Sizes}{10}{appendix.A}\protected@file@percent }
-\newlabel{app:full_results}{{A}{10}{Full Results Across Training Sizes}{appendix.A}{}}
-\@LN{725}{9}
-\@LN{726}{9}
-\@LN{727}{9}
-\@LN{728}{9}
-\@LN{729}{9}
-\@LN{730}{9}
+\@LN{736}{9}
+\@LN{737}{9}
+\@LN{738}{9}
+\@LN{739}{9}
+\@LN{740}{9}
+\@LN{741}{9}
+\@LN{742}{9}
+\@LN{743}{9}
+\@LN{744}{9}
+\@LN{745}{9}
+\@LN{746}{9}
+\@LN{747}{9}
+\@LN{748}{9}
+\@LN{749}{9}
+\@LN{750}{9}
+\@LN{751}{9}
+\@LN{752}{9}
+\@LN{753}{9}
+\@LN{754}{9}
+\@LN{755}{9}
+\@LN{756}{9}
+\@LN{757}{9}
+\@LN{758}{9}
+\@LN{759}{9}
+\@LN{760}{9}
+\@LN{761}{9}
+\@LN{762}{9}
+\@LN{763}{9}
+\@LN{764}{9}
+\@LN{765}{9}
+\@LN{766}{9}
+\@LN{767}{9}
+\@LN{768}{9}
+\@LN{769}{9}
+\@LN{770}{9}
+\@LN{771}{9}
+\@LN{772}{9}
+\@LN{773}{9}
+\@LN{774}{9}
+\@LN{775}{9}
+\@LN{776}{9}
+\@LN{777}{9}
+\@LN{778}{9}
+\@LN{779}{9}
+\@LN{780}{9}
+\@LN{781}{9}
+\@LN{782}{9}
+\@LN{783}{9}
+\@LN{784}{9}
+\@LN{785}{9}
+\@LN{786}{9}
+\@LN{787}{9}
+\@LN{788}{9}
+\@LN{789}{9}
+\@LN{790}{9}
 \@LN@col{2}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Full bootstrap results (regular test set). Baseline BLEU for NLLB: 21.67/22.00/22.75 at $n=50/250/1000$. Baseline COMET for NLLB: 0.836/0.838/0.835. Baseline BLEU for opus-mt: 23.35/22.10/12.34. Baseline COMET for opus-mt: 0.846/0.831/0.586. All bootstrap $p$-values $>0.45$ for morphemes and SP; radicals are all $>3\sigma $ from zero.}}{11}{table.caption.23}\protected@file@percent }
-\newlabel{tab:full_bootstrap}{{7}{11}{Full bootstrap results (regular test set). Baseline BLEU for NLLB: 21.67/22.00/22.75 at $n=50/250/1000$. Baseline COMET for NLLB: 0.836/0.838/0.835. Baseline BLEU for opus-mt: 23.35/22.10/12.34. Baseline COMET for opus-mt: 0.846/0.831/0.586. All bootstrap $p$-values $>0.45$ for morphemes and SP; radicals are all $>3\sigma $ from zero}{table.caption.23}{}}
-\gdef \@abspage@last{11}
+\@LN{791}{9}
+\@LN{792}{9}
+\@LN{793}{9}
+\@LN{794}{9}
+\@LN{795}{9}
+\@LN{796}{9}
+\@LN{797}{9}
+\@LN{798}{9}
+\@LN{799}{9}
+\@LN{800}{9}
+\@LN{801}{9}
+\@LN{802}{9}
+\@LN{803}{9}
+\@LN{804}{9}
+\@LN{805}{9}
+\@LN{806}{9}
+\@LN{807}{9}
+\@LN{808}{9}
+\@LN{809}{9}
+\@LN{810}{9}
+\@LN{811}{9}
+\@LN{812}{9}
+\@LN{813}{9}
+\@LN{814}{9}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Probing and Erasure}{10}{appendix.A}\protected@file@percent }
+\newlabel{app:probing}{{A}{10}{Probing and Erasure}{appendix.A}{}}
+\@LN{815}{9}
+\@LN{816}{9}
+\@LN{817}{9}
+\@LN{818}{9}
+\@LN{819}{9}
+\@LN{820}{9}
+\@LN{821}{9}
+\@LN{822}{9}
+\@LN{823}{9}
+\@LN{824}{9}
+\@LN{825}{9}
+\@LN{826}{9}
+\@LN{827}{9}
+\@LN{828}{9}
+\@LN{829}{9}
+\@LN{830}{9}
+\@LN{831}{9}
+\@LN{832}{9}
+\@LN{833}{9}
+\@LN{834}{9}
+\@LN{835}{9}
+\@LN{836}{9}
+\@LN{837}{9}
+\@LN{838}{9}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Additional Tables}{10}{appendix.B}\protected@file@percent }
+\newlabel{app:grid}{{B}{10}{Additional Tables}{appendix.B}{}}
+\newlabel{app:probe}{{B}{10}{Additional Tables}{appendix.B}{}}
+\@writefile{toc}{\contentsline {paragraph}{Truncation.}{10}{section*.34}\protected@file@percent }
+\@LN{839}{9}
+\@LN{840}{9}
+\@LN{841}{9}
+\citation{saunders-etal-2020-inference}
+\citation{saunders-etal-2020-inference}
+\@LN@col{1}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Table~\ref {tab:remedies} judged by two LLM judges from different model families: sentences judged correct (\%) by Qwen2.5-32B-Instruct and Gemma-2-27B-it. Per-item agreement 70\%--90\%{} ($\kappa $ 0.40--0.52); the two agree on significance in 65{} of 68{} comparisons, with no significant effect reversed.}}{11}{table.caption.35}\protected@file@percent }
+\newlabel{tab:gemma}{{6}{11}{Table~\ref {tab:remedies} judged by two LLM judges from different model families: sentences judged correct (\%) by Qwen2.5-32B-Instruct and Gemma-2-27B-it. Per-item agreement \GAgreeMin --\GAgreeMax {} ($\kappa $ \GKappaMin --\GKappaMax ); the two agree on significance in \GSigAgree {} of \GTests {} comparisons, with no significant effect reversed}{table.caption.35}{}}
+\@LN{842}{10}
+\@LN{843}{10}
+\@LN{844}{10}
+\@writefile{toc}{\contentsline {paragraph}{Judge prompt.}{11}{section*.49}\protected@file@percent }
+\@LN{845}{10}
+\@LN{846}{10}
+\@LN{847}{10}
+\@LN{848}{10}
+\@LN{849}{10}
+\@LN{850}{10}
+\@LN{851}{10}
+\@LN{852}{10}
+\@LN{853}{10}
+\@LN{854}{10}
+\@LN{855}{10}
+\@LN{856}{10}
+\@LN{857}{10}
+\@LN{858}{10}
+\@LN{859}{10}
+\@LN{860}{10}
+\@LN{861}{10}
+\@LN{862}{10}
+\@LN{863}{10}
+\@LN{864}{10}
+\@LN{865}{10}
+\@LN{866}{10}
+\@LN{867}{10}
+\@LN{868}{10}
+\@LN{869}{10}
+\@LN{870}{10}
+\@LN{871}{10}
+\@LN{872}{10}
+\@LN{873}{10}
+\@LN{874}{10}
+\@LN{875}{10}
+\@LN{876}{10}
+\@LN{877}{10}
+\@LN{878}{10}
+\@LN{879}{10}
+\@LN{880}{10}
+\@LN@col{2}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Characters with no training data: change in sentences judged correct (points) when held-out characters start from each prior instead of the mean, with 95\% CIs from a character-clustered bootstrap. $^{\dagger }$equivalent to the mean within $\pm $3{} points (90\% CI inside the margin). Pinyin trades names for words (\S  \ref {sec:zerodata}).}}{12}{table.caption.36}\protected@file@percent }
+\newlabel{tab:zsbounds}{{7}{12}{Characters with no training data: change in sentences judged correct (points) when held-out characters start from each prior instead of the mean, with 95\% CIs from a character-clustered bootstrap. $^{\dagger }$equivalent to the mean within $\pm $\SBMargin {} points (90\% CI inside the margin). Pinyin trades names for words (\S \ref {sec:zerodata})}{table.caption.36}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Newstest COMET when one encoder hidden state is projected onto the nullspace of a probe fit at that state: radical probe, probe fit to shuffled radical labels, or a random subspace of equal rank.}}{12}{figure.caption.45}\protected@file@percent }
+\newlabel{fig:erasure}{{2}{12}{Newstest COMET when one encoder hidden state is projected onto the nullspace of a probe fit at that state: radical probe, probe fit to shuffled radical labels, or a random subspace of equal rank}{figure.caption.45}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces The weighted prior across held-out splits, models, and script. Judged-correct rates (\%) and differences in points; $^{*}$Holm $p<0.05$ within run. Traditional: FLORES+ \texttt  {cmn\_Hant}/\texttt  {yue\_Hant}, almost no name-only sentences.}}{12}{table.caption.37}\protected@file@percent }
+\newlabel{tab:zs-rob}{{8}{12}{The weighted prior across held-out splits, models, and script. Judged-correct rates (\%) and differences in points; $^{*}$Holm $p<0.05$ within run. Traditional: FLORES+ \texttt {cmn\_Hant}/\texttt {yue\_Hant}, almost no name-only sentences}{table.caption.37}{}}
+\@LN@col{2}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Few-shot curve (Figure~\ref {fig:fewshot}): sentences judged correct (\%) with held-out characters given a fixed number of training pairs. $^{*}$differs from the mean initialization at the same budget (paired bootstrap, Holm within model).}}{13}{table.caption.38}\protected@file@percent }
+\newlabel{tab:fewshot}{{9}{13}{Few-shot curve (Figure~\ref {fig:fewshot}): sentences judged correct (\%) with held-out characters given a fixed number of training pairs. $^{*}$differs from the mean initialization at the same budget (paired bootstrap, Holm within model)}{table.caption.38}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Table~\ref {tab:remedies} for opus-mt and M2M-100 (name targets: 97{} and 125; content words: 118{} and 237).}}{13}{table.caption.39}\protected@file@percent }
+\newlabel{tab:remedies-app}{{10}{13}{Table~\ref {tab:remedies} for opus-mt and M2M-100 (name targets: \NROpusTargets {} and \NRMtmTargets ; content words: \CWOpusN {} and \CWMtmN )}{table.caption.39}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Table~\ref {tab:init} for opus-mt and M2M-100.}}{14}{table.caption.40}\protected@file@percent }
+\newlabel{tab:init-app}{{11}{14}{Table~\ref {tab:init} for opus-mt and M2M-100}{table.caption.40}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces The coverage fix on WMT20/21 + FLORES+ test sentences that contain a character the model maps to \texttt  {<unk>} (1,914, 1,914, 226, 459{} sentences, in column order). Unknown chars $\to $ radicals: each \texttt  {<unk>}-mapped character is replaced by its components, at inference only \citep  {saunders-etal-2020-inference} or also in LoRA training on the mined data. Name recovery counts reference words that romanize the unknown character and are reproduced exactly (753{} targets for NLLB). MetricX-24 is an error score (lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model. Differences are computed before rounding. $^{*}$paired bootstrap, Holm-corrected within each metric, $p<0.05$.}}{14}{table.caption.41}\protected@file@percent }
+\newlabel{tab:unk}{{12}{14}{The coverage fix on WMT20/21 + FLORES+ test sentences that contain a character the model maps to \texttt {<unk>} (\VNllbBigHeldN , \VNllbHeldN , \VOpusHeldN , \VMtmHeldN {} sentences, in column order). Unknown chars $\to $ radicals: each \texttt {<unk>}-mapped character is replaced by its components, at inference only \citep {saunders-etal-2020-inference} or also in LoRA training on the mined data. Name recovery counts reference words that romanize the unknown character and are reproduced exactly (\NRNllbBigTargets {} targets for NLLB). MetricX-24 is an error score (lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model. Differences are computed before rounding. $^{*}$paired bootstrap, Holm-corrected within each metric, $p<\AlphaLevel $}{table.caption.41}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces $\Delta $COMET vs.\ raw characters on held-out newstest. LoRA columns: 1,000{} training pairs, mean of 5{} seeds. Byte and random index carry no linguistic information. Selective radicals decompose only characters the model maps to \texttt  {<unk>} (Qwen has none). $^{*}$Holm $p<0.05$, over the grid for LoRA columns and within model for zero-shot. All sizes: Appendix Table~\ref {tab:gridnews}.}}{15}{table.caption.42}\protected@file@percent }
+\newlabel{tab:decomp}{{13}{15}{$\Delta $COMET vs.\ raw characters on held-out newstest. LoRA columns: \MTMaxSizeWord {} training pairs, mean of \NSeeds {} seeds. Byte and random index carry no linguistic information. Selective radicals decompose only characters the model maps to \texttt {<unk>} (Qwen has none). $^{*}$Holm $p<\AlphaLevel $, over the grid for LoRA columns and within model for zero-shot. All sizes: Appendix Table~\ref {tab:gridnews}}{table.caption.42}{}}
+\@LN@col{2}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces NLLB-3.3B outputs for three held-out sentences drawn at random (seed 0) from those where the untouched model and LoRA + new embeddings differ on a name target. Underlined characters are mapped to \texttt  {<unk>} by NLLB. Across all such sentences, 279{} name targets are recovered only with the new embeddings and 7{} only without.}}{16}{table.caption.43}\protected@file@percent }
+\newlabel{tab:examples}{{14}{16}{NLLB-3.3B outputs for three held-out sentences drawn at random (seed 0) from those where the untouched model and LoRA + new embeddings differ on a name target. Underlined characters are mapped to \texttt {<unk>} by NLLB. Across all such sentences, \NEFixOnly {} name targets are recovered only with the new embeddings and \NEUntouchedOnly {} only without}{table.caption.43}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Full grid, held-out newstest: COMET of raw characters and $\Delta $COMET of each representation (mean of 5{} seeds; $^{*}$ Holm-corrected $p<0.05$). Inputs are truncated at 128{} source tokens.}}{16}{table.caption.44}\protected@file@percent }
+\newlabel{tab:gridnews}{{15}{16}{Full grid, held-out newstest: COMET of raw characters and $\Delta $COMET of each representation (mean of \NSeeds {} seeds; $^{*}$ Holm-corrected $p<\AlphaLevel $). Inputs are truncated at \MaxLen {} source tokens}{table.caption.44}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Kangxi radical probes on MT encoder states (held-out characters), before and after projecting out the probe subspace at that position. Dashes: opus-mt has only 6{} encoder layers. Majority baseline: 5.6\%{} (opus-mt), 5.6\%{} (NLLB).}}{17}{table.caption.46}\protected@file@percent }
+\newlabel{tab:probemt}{{16}{17}{Kangxi radical probes on MT encoder states (held-out characters), before and after projecting out the probe subspace at that position. Dashes: opus-mt has only \CEOpusNLayers {} encoder layers. Majority baseline: \CEOpusMaj {} (opus-mt), \CENllbMaj {} (NLLB)}{table.caption.46}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Fine-tuning and evaluation settings.}}{17}{table.caption.47}\protected@file@percent }
+\newlabel{tab:hyper}{{17}{17}{Fine-tuning and evaluation settings}{table.caption.47}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Statistical testing.}}{17}{table.caption.48}\protected@file@percent }
+\newlabel{tab:stats}{{18}{17}{Statistical testing}{table.caption.48}{}}
+\gdef \@abspage@last{17}

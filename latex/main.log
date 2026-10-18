@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.3.22)  7 JUN 2026 21:44
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.3.22)  18 OCT 2026 12:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -468,16 +468,26 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@lastruleclass=\count307
 \@thisrulewidth=\dimen184
 )
+(/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/tools/array.sty
+Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen185
+\ar@mcellbox=\box55
+\extrarowheight=\dimen186
+\NC@list=\toks22
+\extratabsurround=\skip54
+\backup@length=\skip55
+\ar@cellbox=\box56
+)
 (/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/multirow/multirow.sty
 Package: multirow 2021/03/15 v2.8 Span multiple rows of a table
-\multirow@colwidth=\skip54
+\multirow@colwidth=\skip56
 \multirow@cntb=\count308
-\multirow@dima=\skip55
-\bigstrutjot=\dimen185
+\multirow@dima=\skip57
+\bigstrutjot=\dimen187
 )
 (/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2023/05/13 v2.17o AMS math features
-\@mathmargin=\skip56
+\@mathmargin=\skip58
 
 For additional information on amsmath, use the `?' option.
 (/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/amsmath/amstext.sty
@@ -485,12 +495,12 @@ Package: amstext 2021/08/26 v2.01 AMS text
 
 (/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
-\@emptytoks=\toks22
-\ex@=\dimen186
+\@emptytoks=\toks23
+\ex@=\dimen188
 ))
 (/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen187
+\pmbraise@=\dimen189
 )
 (/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
@@ -506,13 +516,13 @@ LaTeX Info: Redefining \colon on input line 410.
 LaTeX Info: Redefining \ldots on input line 496.
 LaTeX Info: Redefining \dots on input line 499.
 LaTeX Info: Redefining \cdots on input line 620.
-\Mathstrutbox@=\box55
-\strutbox@=\box56
+\Mathstrutbox@=\box57
+\strutbox@=\box58
 LaTeX Info: Redefining \big on input line 722.
 LaTeX Info: Redefining \Big on input line 723.
 LaTeX Info: Redefining \bigg on input line 724.
 LaTeX Info: Redefining \Bigg on input line 725.
-\big@size=\dimen188
+\big@size=\dimen190
 LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
 \macc@depth=\count314
@@ -525,26 +535,37 @@ LaTeX Info: Redefining \Relbar on input line 971.
 \dotsspace@=\muskip17
 \c@parentequation=\count316
 \dspbrk@lvl=\count317
-\tag@help=\toks23
+\tag@help=\toks24
 \row@=\count318
 \column@=\count319
 \maxfields@=\count320
-\andhelp@=\toks24
-\eqnshift@=\dimen189
-\alignsep@=\dimen190
-\tagshift@=\dimen191
-\tagwidth@=\dimen192
-\totwidth@=\dimen193
-\lineht@=\dimen194
-\@envbody=\toks25
-\multlinegap=\skip57
-\multlinetaggap=\skip58
-\mathdisplay@stack=\toks26
+\andhelp@=\toks25
+\eqnshift@=\dimen191
+\alignsep@=\dimen192
+\tagshift@=\dimen193
+\tagwidth@=\dimen194
+\totwidth@=\dimen195
+\lineht@=\dimen196
+\@envbody=\toks26
+\multlinegap=\skip59
+\multlinetaggap=\skip60
+\mathdisplay@stack=\toks27
 LaTeX Info: Redefining \[ on input line 2953.
 LaTeX Info: Redefining \] on input line 2954.
 )
 \linenoamsmath@ams@eqpen=\count321
 
+(/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup5
+\symAMSb=\mathgroup6
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
 (/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/xelatex/xecjk/xeCJK.sty
 Package: xeCJK 2022/08/05 v3.9.1 Typesetting CJK scripts with XeLaTeX
 
@@ -556,15 +577,15 @@ mplate.sty
 (/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/l3packages/xtemplate/xte
 mplate-2023-10-10.sty
 Package: xtemplate 2023-10-10 L3 Experimental prototype document functions
-\l__xtemplate_tmp_dim=\dimen195
+\l__xtemplate_tmp_dim=\dimen197
 \l__xtemplate_tmp_int=\count322
 \l__xtemplate_tmp_muskip=\muskip18
-\l__xtemplate_tmp_skip=\skip59
+\l__xtemplate_tmp_skip=\skip61
 ))
 \l__xeCJK_tmp_int=\count323
-\l__xeCJK_tmp_box=\box57
-\l__xeCJK_tmp_dim=\dimen196
-\l__xeCJK_tmp_skip=\skip60
+\l__xeCJK_tmp_box=\box59
+\l__xeCJK_tmp_dim=\dimen198
+\l__xeCJK_tmp_skip=\skip62
 \g__xeCJK_space_factor_int=\count324
 \l__xeCJK_begin_int=\count325
 \l__xeCJK_end_int=\count326
@@ -576,192 +597,103 @@ Package: xtemplate 2023-10-10 L3 Experimental prototype document functions
 \c__xeCJK_NormalSpace_class_int=\XeTeXcharclass6
 \c__xeCJK_CM_class_int=\XeTeXcharclass7
 \c__xeCJK_HangulJamo_class_int=\XeTeXcharclass8
-\l__xeCJK_last_skip=\skip61
+\l__xeCJK_last_skip=\skip63
 \c__xeCJK_none_node=\count327
 \g__xeCJK_node_int=\count328
-\c__xeCJK_CJK_node_dim=\dimen197
-\c__xeCJK_CJK-space_node_dim=\dimen198
-\c__xeCJK_default_node_dim=\dimen199
-\c__xeCJK_CJK-widow_node_dim=\dimen256
-\c__xeCJK_normalspace_node_dim=\dimen257
-\c__xeCJK_default-space_node_skip=\skip62
-\l__xeCJK_ccglue_skip=\skip63
-\l__xeCJK_ecglue_skip=\skip64
-\l__xeCJK_punct_kern_skip=\skip65
-\l__xeCJK_indent_box=\box58
+\c__xeCJK_CJK_node_dim=\dimen199
+\c__xeCJK_CJK-space_node_dim=\dimen256
+\c__xeCJK_default_node_dim=\dimen257
+\c__xeCJK_CJK-widow_node_dim=\dimen258
+\c__xeCJK_normalspace_node_dim=\dimen259
+\c__xeCJK_default-space_node_skip=\skip64
+\l__xeCJK_ccglue_skip=\skip65
+\l__xeCJK_ecglue_skip=\skip66
+\l__xeCJK_punct_kern_skip=\skip67
+\l__xeCJK_indent_box=\box60
 \l__xeCJK_last_penalty_int=\count329
-\l__xeCJK_last_bound_dim=\dimen258
-\l__xeCJK_last_kern_dim=\dimen259
+\l__xeCJK_last_bound_dim=\dimen260
+\l__xeCJK_last_kern_dim=\dimen261
 \l__xeCJK_widow_penalty_int=\count330
 
 Package xtemplate Info: Declaring object type 'xeCJK/punctuation' taking 0
 (xtemplate)             argument(s) on line 2396.
 
-\l__xeCJK_fixed_punct_width_dim=\dimen260
-\l__xeCJK_mixed_punct_width_dim=\dimen261
-\l__xeCJK_middle_punct_width_dim=\dimen262
-\l__xeCJK_fixed_margin_width_dim=\dimen263
-\l__xeCJK_mixed_margin_width_dim=\dimen264
-\l__xeCJK_middle_margin_width_dim=\dimen265
-\l__xeCJK_bound_punct_width_dim=\dimen266
-\l__xeCJK_bound_margin_width_dim=\dimen267
-\l__xeCJK_margin_minimum_dim=\dimen268
-\l__xeCJK_kerning_total_width_dim=\dimen269
-\l__xeCJK_same_align_margin_dim=\dimen270
-\l__xeCJK_different_align_margin_dim=\dimen271
-\l__xeCJK_kerning_margin_width_dim=\dimen272
-\l__xeCJK_kerning_margin_minimum_dim=\dimen273
-\l__xeCJK_bound_dim=\dimen274
-\l__xeCJK_reverse_bound_dim=\dimen275
-\l__xeCJK_margin_dim=\dimen276
-\l__xeCJK_minimum_bound_dim=\dimen277
-\l__xeCJK_kerning_margin_dim=\dimen278
+\l__xeCJK_fixed_punct_width_dim=\dimen262
+\l__xeCJK_mixed_punct_width_dim=\dimen263
+\l__xeCJK_middle_punct_width_dim=\dimen264
+\l__xeCJK_fixed_margin_width_dim=\dimen265
+\l__xeCJK_mixed_margin_width_dim=\dimen266
+\l__xeCJK_middle_margin_width_dim=\dimen267
+\l__xeCJK_bound_punct_width_dim=\dimen268
+\l__xeCJK_bound_margin_width_dim=\dimen269
+\l__xeCJK_margin_minimum_dim=\dimen270
+\l__xeCJK_kerning_total_width_dim=\dimen271
+\l__xeCJK_same_align_margin_dim=\dimen272
+\l__xeCJK_different_align_margin_dim=\dimen273
+\l__xeCJK_kerning_margin_width_dim=\dimen274
+\l__xeCJK_kerning_margin_minimum_dim=\dimen275
+\l__xeCJK_bound_dim=\dimen276
+\l__xeCJK_reverse_bound_dim=\dimen277
+\l__xeCJK_margin_dim=\dimen278
+\l__xeCJK_minimum_bound_dim=\dimen279
+\l__xeCJK_kerning_margin_dim=\dimen280
 \g__xeCJK_family_int=\count331
 \l__xeCJK_fam_int=\count332
 \g__xeCJK_fam_allocation_int=\count333
 \l__xeCJK_verb_case_int=\count334
-\l__xeCJK_verb_exspace_skip=\skip66
+\l__xeCJK_verb_exspace_skip=\skip68
 
 (/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/xelatex/xecjk/xeCJK.cfg
 File: xeCJK.cfg 2022/08/05 v3.9.1 Configuration file for xeCJK package
 ))
 
-! Package fontspec Error: The font "Noto Serif CJK SC" cannot be found.
-
-For immediate help type H <return>.
- ...                                              
-                                                  
-l.23 ...oto Serif CJK SC Bold}]{Noto Serif CJK SC}
-                                                  
-
-A font might not be found for many reasons.
- Check the spelling, where the font is installed etc. etc.
-
- When in doubt, ask someone for help!
-
-
-
-Package fontspec Warning: Font "Noto Serif CJK SC" does not contain requested
+Package fontspec Warning: Font "FandolSong-Regular" does not contain requested
 (fontspec)                Script "CJK".
 
 
-Package fontspec Info: Could not resolve font "Noto Serif CJK SC Bold/I" (it
-(fontspec)             probably doesn't exist).
-
-
-Package fontspec Info: Could not resolve font "Noto Serif CJK SC/BI" (it
-(fontspec)             probably doesn't exist).
-
-
-Package fontspec Info: Could not resolve font "Noto Serif CJK SC/I" (it
-(fontspec)             probably doesn't exist).
-
-
-! Package fontspec Error: The font "Noto Serif CJK SC" cannot be found.
-
-For immediate help type H <return>.
- ...                                              
-                                                  
-l.23 ...oto Serif CJK SC Bold}]{Noto Serif CJK SC}
-                                                  
-
-A font might not be found for many reasons.
- Check the spelling, where the font is installed etc. etc.
-
- When in doubt, ask someone for help!
-
-
-
-! Package fontspec Error: The font "Noto Serif CJK SC" cannot be found.
-
-For immediate help type H <return>.
- ...                                              
-                                                  
-l.23 ...oto Serif CJK SC Bold}]{Noto Serif CJK SC}
-                                                  
-
-A font might not be found for many reasons.
- Check the spelling, where the font is installed etc. etc.
-
- When in doubt, ask someone for help!
-
-
-
-! Package fontspec Error: The font "Noto Serif CJK SC Bold" cannot be found.
-
-For immediate help type H <return>.
- ...                                              
-                                                  
-l.23 ...oto Serif CJK SC Bold}]{Noto Serif CJK SC}
-                                                  
-
-A font might not be found for many reasons.
- Check the spelling, where the font is installed etc. etc.
-
- When in doubt, ask someone for help!
-
-
-
-! Package fontspec Error: The font "Noto Serif CJK SC Bold" cannot be found.
-
-For immediate help type H <return>.
- ...                                              
-                                                  
-l.23 ...oto Serif CJK SC Bold}]{Noto Serif CJK SC}
-                                                  
-
-A font might not be found for many reasons.
- Check the spelling, where the font is installed etc. etc.
-
- When in doubt, ask someone for help!
-
-
-
-Package fontspec Info: Font family 'NotoSerifCJKSC(0)' created for font 'Noto
-(fontspec)             Serif CJK SC' with options [Script={CJK},BoldFont={Noto
-(fontspec)             Serif CJK SC Bold}].
+Package fontspec Info: Font family 'FandolSong-Regular.otf(0)' created for
+(fontspec)             font 'FandolSong-Regular.otf' with options
+(fontspec)             [Script={CJK},BoldFont={FandolSong-Bold.otf}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
-(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"Noto Serif CJK
-(fontspec)             SC/OT"
-(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: <->"Noto Serif
-(fontspec)             CJK SC/OT"
-(fontspec)             - 'bold' (b/n) with NFSS spec.: <->"Noto Serif CJK SC
-(fontspec)             Bold/OT"
-(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: <->"Noto
-(fontspec)             Serif CJK SC Bold/OT"
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"[FandolSong-Regular.otf]/OT:language=dflt;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"[FandolSong-Bold.otf]/OT:language=dflt;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
 
-(./main.aux)
+(./macros.tex) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 38.
-LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 3
-8.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 44.
+LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 4
+4.
 
 (/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/base/ts1cmr.fd
 File: ts1cmr.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -800,7 +732,7 @@ LaTeX Font Info:    ... okay on input line 38.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 38.
+Package hyperref Info: Link coloring ON on input line 44.
 (./main.out) (./main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
@@ -809,75 +741,75 @@ Package hyperref Info: Link coloring ON on input line 38.
 Package fontspec Info: Adjusting the maths setup (use [no-math] to avoid
 (fontspec)             this).
 
-\symlegacymaths=\mathgroup5
+\symlegacymaths=\mathgroup7
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 38.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 38.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 38.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 38.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 38.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 38.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 38.
-LaTeX Font Info:    Redeclaring math accent \check on input line 38.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 38.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 38.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 38.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 38.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 38.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 38.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 38.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 38.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 38.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 38.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 38.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 38.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 38.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 38.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 38.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 38.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 44.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 44.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 44.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 44.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 44.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 44.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 44.
+LaTeX Font Info:    Redeclaring math accent \check on input line 44.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 44.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 44.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 44.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 44.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 38.
+(Font)              `operators' in the math version `normal' on input line 44.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  OT1/cmr/m/n --> TU/texgyretermes-regular.otf(0)/m/n on 
-input line 38.
+input line 44.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 38.
+(Font)              `operators' in the math version `bold' on input line 44.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  OT1/cmr/bx/n --> TU/texgyretermes-regular.otf(0)/m/n on
- input line 38.
+ input line 44.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/texgyretermes-regular.otf(0)/m/n --> TU/texgyreterme
-s-regular.otf(0)/m/n on input line 38.
+s-regular.otf(0)/m/n on input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
 (Font)                  OT1/cmr/m/it --> TU/texgyretermes-regular.otf(0)/m/it o
-n input line 38.
+n input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
 (Font)                  OT1/cmr/bx/n --> TU/texgyretermes-regular.otf(0)/b/n on
- input line 38.
+ input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
 (Font)                  OT1/cmss/m/n --> TU/texgyreheros-regular.otf(0)/m/n on 
-input line 38.
+input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
 (Font)                  OT1/cmtt/m/n --> TU/texgyrecursor-regular.otf(0)/m/n on
- input line 38.
+ input line 44.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  TU/texgyretermes-regular.otf(0)/m/n --> TU/texgyreterme
-s-regular.otf(0)/b/n on input line 38.
+s-regular.otf(0)/b/n on input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  OT1/cmr/bx/it --> TU/texgyretermes-regular.otf(0)/b/it 
-on input line 38.
+on input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
 (Font)                  OT1/cmss/bx/n --> TU/texgyreheros-regular.otf(0)/b/n on
- input line 38.
+ input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  OT1/cmtt/m/n --> TU/texgyrecursor-regular.otf(0)/b/n on
- input line 38.
-LaTeX Info: Redefining \microtypecontext on input line 38.
-Package microtype Info: Applying patch `item' on input line 38.
-Package microtype Info: Applying patch `toc' on input line 38.
-Package microtype Info: Applying patch `eqnum' on input line 38.
-Package microtype Info: Applying patch `footnote' on input line 38.
-Package microtype Info: Applying patch `verbatim' on input line 38.
+ input line 44.
+LaTeX Info: Redefining \microtypecontext on input line 44.
+Package microtype Info: Applying patch `item' on input line 44.
+Package microtype Info: Applying patch `toc' on input line 44.
+Package microtype Info: Applying patch `eqnum' on input line 44.
+Package microtype Info: Applying patch `footnote' on input line 44.
+Package microtype Info: Applying patch `verbatim' on input line 44.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -887,154 +819,34 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `texgyretermes-regular.otf' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Trying to load font information for U+lasy on input line 39
+LaTeX Font Info:    Trying to load font information for U+lasy on input line 45
 .
 
 (/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/base/ulasy.fd
 File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
 )
+LaTeX Font Info:    Trying to load font information for U+msa on input line 45.
+
+
+(/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+(/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 45.
+
+
+(/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+(/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
 (/vapps/rhel9/x86_64/texlive/2024/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-! Font TU/NotoSerifCJKSC(0)/m/n/10="Noto Serif CJK SC/OT" at 10.0pt not loadabl
-e: Metric (TFM) file or installed font not found.
-<to be read again> 
-                   relax 
-l.42 ... elaboration that ruins what it touches: 画
-                                                  蛇添足 (\textit{huà shé tiān ...
-I wasn't able to read the size data for this font,
-so I will ignore the font specification.
-[Wizards can fix TFM files using TFtoPL/PLtoTF.]
-You might try inserting a different font spec;
-e.g., type `I\font<same font id>=<substitute font name>'.
-
-Missing character: There is no 画 (U+753B) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 蛇 (U+86C7) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 添 (U+6DFB) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 足 (U+8DB3) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-
-Underfull \hbox (badness 1655) in paragraph at lines 42--43
-\TU/texgyretermes-regular.otf(0)/m/n/10 a length artifact while consistently hu
-rting
- []
-
-! Font TU/NotoSerifCJKSC(0)/m/n/10.95="Noto Serif CJK SC/OT" at 10.95pt not loa
-dable: Metric (TFM) file or installed font not found.
-<to be read again> 
-                   relax 
-l.50 ... scripts do not. A single character like 明
-                                                   (\textit{míng}, ``bright'...
-I wasn't able to read the size data for this font,
-so I will ignore the font specification.
-[Wizards can fix TFM files using TFtoPL/PLtoTF.]
-You might try inserting a different font spec;
-e.g., type `I\font<same font id>=<substitute font name>'.
-
-Missing character: There is no 明 (U+660E) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 日 (U+65E5) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 月 (U+6708) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 氵 (U+6C35) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 河 (U+6CB3) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 湖 (U+6E56) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 海 (U+6D77) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 画 (U+753B) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 蛇 (U+86C7) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 添 (U+6DFB) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 足 (U+8DB3) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-[1
-
-
-
-]
-Underfull \hbox (badness 1178) in paragraph at lines 60--61
-[]\TU/texgyretermes-regular.otf(0)/m/n/10.95 We provide a mechanistic explanati
-on via
- []
-
-
-Underfull \hbox (badness 3229) in paragraph at lines 60--61
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 and part-of-speech encodings; morphe
-me
- []
-
-
-Underfull \hbox (badness 2285) in paragraph at lines 61--62
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 families, training sizes (50–1000), 
-and a
- []
-
-
-Underfull \hbox (badness 2799) in paragraph at lines 62--63
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 transparency modulates performance, 
-that
- []
-
-
-Underfull \hbox (badness 2600) in paragraph at lines 62--63
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 OOV-only decomposition recovers qual
-ity,
- []
-
-
-Underfull \hbox (badness 4765) in paragraph at lines 72--73
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 eling and word segmentation. [][]Zha
-o et al.[][]
- []
-
-
-Underfull \hbox (badness 1558) in paragraph at lines 72--73
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 ders et al.[][] ([][]2020[][]) showe
-d that wholesale sub-
- []
-
-
-Underfull \hbox (badness 1286) in paragraph at lines 72--73
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 translation; decomposing \TU/texgyre
-termes-regular.otf(0)/m/it/10.95 only \TU/texgyretermes-regular.otf(0)/m/n/10.9
-5 OOV characters
- []
-
-
-Underfull \hbox (badness 1259) in paragraph at lines 75--76
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 profile is qualitatively identical t
-o cangjie and
- []
-
-
-Underfull \hbox (badness 1052) in paragraph at lines 75--76
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 signal survives sub-character decomp
-osition re-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 78--79
- []\TU/texgyretermes-regular.otf(0)/b/n/10.95 The BLEU artifact.[] [][]\TU/texg
-yretermes-regular.otf(0)/m/n/10.95 Callison-Burch et al.[][]
- []
-
-
-Underfull \hbox (badness 1097) in paragraph at lines 78--79
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 et al.[][] ([][]2021[][]); our contr
-ibution is a systematic
- []
-
-[2]
 
 Package xeCJK Warning: Unknown CJK family `\CJKttdefault' is being ignored.
 (xeCJK)                
@@ -1046,367 +858,403 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 2726) in paragraph at lines 92--93
- []\TU/texgyretermes-regular.otf(0)/b/n/10.95 Zh$\OMS/cmsy/m/n/10.95 !$\TU/texg
-yretermes-regular.otf(0)/b/n/10.95 Ja.[] \TU/texgyretermes-regular.otf(0)/m/n/1
-0.95 For cross-lingual generalization, we
+Underfull \hbox (badness 1308) in paragraph at lines 48--49
+[]\TU/texgyretermes-regular.otf(0)/m/n/10 Closed-vocabulary MT models cannot re
+ad
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 99--100
-[]\TU/texgyretermes-regular.otf(0)/b/n/10.95 NLLB-200-distilled-600M \TU/texgyr
-etermes-regular.otf(0)/m/n/10.95 ([][]Costa-jussà
+Underfull \hbox (badness 1082) in paragraph at lines 48--49
+\TU/texgyretermes-regular.otf(0)/m/n/10 based targets and two dictionary-free L
+LM
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 102--103
-[]\TU/texgyretermes-regular.otf(0)/m/n/10.95 For Zh$\OMS/cmsy/m/n/10.95 !$\TU/t
-exgyretermes-regular.otf(0)/m/n/10.95 Ja, we use Helsinki-NLP’s
+Underfull \hbox (badness 1424) in paragraph at lines 48--49
+\TU/texgyretermes-regular.otf(0)/m/n/10 new embedding per missing character han
+-
+ []
+
+[1
+
+
+
+]
+Underfull \hbox (badness 1102) in paragraph at lines 67--68
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 ([][]Zhang and Komachi[][], [][]2018
+[][]; [][]Han et al.[][], [][]2021[][],
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 102--103
-[] \TU/texgyretermes-regular.otf(0)/m/n/10.95 and NLLB-200
+Underfull \hbox (badness 7415) in paragraph at lines 71--72
+ []\TU/texgyretermes-regular.otf(0)/b/n/10.95 Vocabulary extension.[] \TU/texgy
+retermes-regular.otf(0)/m/n/10.95 New tokens can be
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 102--103
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 with the \TU/texgyrecursor-regular.o
-tf(0)/m/n/10.95 zho_Hans$\OMS/cmsy/m/n/10.95 !$\TU/texgyrecursor-regular.otf(0)
-/m/n/10.95 jpn_Jpan \TU/texgyretermes-regular.otf(0)/m/n/10.95 language
+Underfull \hbox (badness 1635) in paragraph at lines 83--84
+ []\TU/texgyretermes-regular.otf(0)/b/n/10.95 Models.[] \TU/texgyretermes-regul
+ar.otf(0)/m/n/10.95 NLLB-600M and NLLB-3.3B, opus-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 120--121
-[]\TU/texgyretermes-regular.otf(0)/m/n/9 CHISE IDS direct components
+Underfull \hbox (badness 3168) in paragraph at lines 83--84
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 characters without data); Qwen2.5-7B
+-Instruct
+ []
+
+[2] (./table_remedies.tex) (./table_breadth.tex)
+Underfull \hbox (badness 1776) in paragraph at lines 106--107
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 character unchanged: on a 500-senten
+ce new-
  []
 
 
-Underfull \hbox (badness 3965) in paragraph at lines 126--127
-[]\TU/texgyretermes-regular.otf(0)/m/n/9 Unigram SentencePiece, 8k vocab,
+Underfull \hbox (badness 1292) in paragraph at lines 106--107
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 that shares these characters, such a
+s Japanese,
  []
 
-
-Underfull \hbox (badness 2818) in paragraph at lines 129--130
-[]\TU/texgyretermes-regular.otf(0)/m/n/9 Radicals only for OOV characters;
- []
-
-
-Overfull \hbox (9.4822pt too wide) in paragraph at lines 113--133
- [][] 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 144--145
-[]\TU/texgyretermes-regular.otf(0)/b/n/10.95 chrF \TU/texgyretermes-regular.otf
-(0)/m/n/10.95 ([][]Popović[][], [][]2015[][]) as an additional
- []
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 154.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\to' on input line 154.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 154.
-
-
-Underfull \hbox (badness 1184) in paragraph at lines 182--183
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 pus BLEU drops for morphemes and SP 
-rela-
- []
-
-
-Underfull \hbox (badness 2027) in paragraph at lines 182--183
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 ducing longer hypotheses that are no
-netheless
- []
-
-File: figures/delta_bleu_comet.pdf Graphic file (type pdf)
-<use figures/delta_bleu_comet.pdf>
-Missing character: There is no 买 (U+4E70) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 椟 (U+691F) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 还 (U+8FD8) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 珠 (U+73E0) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
 [3]
-Underfull \hbox (badness 1400) in paragraph at lines 194--195
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 than baseline despite COMET being ma
-rkedly
+Underfull \hbox (badness 10000) in paragraph at lines 110--111
+ []\TU/texgyretermes-regular.otf(0)/b/n/10.95 The byte-fallback reference.[] \T
+U/texgyretermes-regular.otf(0)/m/n/10.95 Qwen2.5-7B,
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [4]
-Underfull \hbox (badness 1043) in paragraph at lines 278--279
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 drops $\OMS/cmsy/m/n/10.95 ^^@$\TU/t
-exgyretermes-regular.otf(0)/m/n/10.95 0.12 below baseline on frequency and
- []
-
-Missing character: There is no 明 (U+660E) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 日 (U+65E5) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 月 (U+6708) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-
-Underfull \hbox (badness 1072) in paragraph at lines 285--286
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 ($\OML/cmm/m/it/10.95 >$\TU/texgyret
-ermes-regular.otf(0)/m/n/10.95 0.6) and \TU/texgyretermes-regular.otf(0)/m/it/1
-0.95 low-transparency \TU/texgyretermes-regular.otf(0)/m/n/10.95 ($\OML/cmm/m/i
-t/10.95 <$\TU/texgyretermes-regular.otf(0)/m/n/10.95 0.4) strata and
- []
-
-[5]
-Underfull \hbox (badness 1472) in paragraph at lines 293--294
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 OOV tokens, leaving in-vocabulary to
-kens un-
+Underfull \hbox (badness 2384) in paragraph at lines 110--111
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 words zero-shot, and 47.3% of senten
+ces are
  []
 
 
-Underfull \hbox (badness 1365) in paragraph at lines 293--294
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 sition. Under COMET, selective radic
-als per-
+Underfull \hbox (badness 2503) in paragraph at lines 110--111
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 judged correct (Gemma: 78.2%). The l
+ead
  []
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 295.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\to' on input line 295.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 295.
-
-Missing character: There is no 明 (U+660E) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 日 (U+65E5) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 月 (U+6708) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 稀 (U+7A00) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-
-Underfull \hbox (badness 1112) in paragraph at lines 309--310
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 (only high-transparency characters, 
-$\OMS/cmsy/m/n/10.95 ^^U$\TU/texgyretermes-regular.otf(0)/m/n/10.95 0.6 HKC-
+Underfull \hbox (badness 4316) in paragraph at lines 110--111
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 the size of NLLB-3.3B, already beats
+ every
  []
 
-[6]
-Overfull \hbox (20.81497pt too wide) in paragraph at lines 345--366
+[4] (./table_init.tex)
+Underfull \hbox (badness 1400) in paragraph at lines 121--122
+ []\TU/texgyretermes-regular.otf(0)/b/n/10.95 As components with their own embe
+ddings.[]
+ []
+
+
+Underfull \hbox (badness 2237) in paragraph at lines 125--126
+ []\TU/texgyretermes-regular.otf(0)/b/n/10.95 What trained embeddings encode.[]
+ \TU/texgyretermes-regular.otf(0)/m/n/10.95 Training
+ []
+
+
+Underfull \vbox (badness 2126) has occurred while \output is active []
+
+
+Underfull \hbox (badness 4429) in paragraph at lines 132--133
+ []\TU/texgyretermes-regular.otf(0)/b/n/10.95 Priors.[] \TU/texgyretermes-regul
+ar.otf(0)/m/it/10.95 Structure\TU/texgyretermes-regular.otf(0)/m/n/10.95 : the 
+IDF-weighted radical
+ []
+
+
+Underfull \hbox (badness 1325) in paragraph at lines 132--133
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 prior of §[][]6[][], and ridge regre
+ssions from struc-
+ []
+
+(./table_zs.tex) [5]
+Underfull \hbox (badness 1092) in paragraph at lines 138--139
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 its best case here: components whose
+ embed-
+ []
+
+File: figures/fewshot_judge.pdf Graphic file (type pdf)
+<use figures/fewshot_judge.pdf>
+[6] (./table_forget.tex
+Overfull \hbox (35.85805pt too wide) in paragraph at lines 5--14
  [][] 
  []
 
+)
+Underfull \hbox (badness 2799) in paragraph at lines 162--163
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 For pretrained closed-vocabulary MT,
+ a miss-
+ []
 
-Underfull \vbox (badness 2717) has occurred while \output is active []
-
-
-Missing character: There is no 明 (U+660E) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-
-Underfull \hbox (badness 1205) in paragraph at lines 380--381
- []\TU/texgyretermes-regular.otf(0)/b/n/10.95 Why does the baseline win?[] \TU/
-texgyretermes-regular.otf(0)/m/n/10.95 Pretrained MT
+[7] (./main.bbl
+Underfull \hbox (badness 2165) in paragraph at lines 10--20
+[]\TU/texgyretermes-regular.otf(0)/m/n/10 Farhad Akhbardeh, Arkady Arkhangorods
+ky, Mag-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 386--387
- []\TU/texgyretermes-regular.otf(0)/b/n/10.95 Practitioner implications.[] \TU/
-texgyretermes-regular.otf(0)/m/n/10.95 For low-resource
+Underfull \hbox (badness 1789) in paragraph at lines 10--20
+\TU/texgyretermes-regular.otf(0)/m/n/10 Markus Freitag, Yvette Graham, Roman Gr
+und-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 386--387
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 Chinese MT practitioners using pretr
-ained
+Underfull \hbox (badness 3547) in paragraph at lines 34--43
+\TU/texgyretermes-regular.otf(0)/m/n/10 Graham, Roman Grundkiewicz, Barry Haddo
+w,
  []
 
 
-Underfull \hbox (badness 6412) in paragraph at lines 386--387
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 multilingual models, our results str
-ongly fa-
+Underfull \hbox (badness 4673) in paragraph at lines 34--43
+\TU/texgyretermes-regular.otf(0)/m/n/10 Koehn, Chi-kiu Lo, Nikola Ljubešić, Chr
+istof
  []
 
 
-Underfull \hbox (badness 1769) in paragraph at lines 386--387
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 vor the raw-character baseline. Sub-
-character
+Underfull \hbox (badness 1019) in paragraph at lines 47--56
+[]\TU/texgyretermes-regular.otf(0)/m/n/10 Loïc Barrault, Ondřej Bojar, Marta R.
+ Costa-jussà,
  []
 
 
-Underfull \hbox (badness 4132) in paragraph at lines 386--387
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 schemes carry no reward and introduc
-e real
+Underfull \hbox (badness 3078) in paragraph at lines 47--56
+\TU/texgyretermes-regular.otf(0)/m/n/10 Barry Haddow, Matthias Huck, Philipp Ko
+ehn,
  []
 
 
-Underfull \hbox (badness 4779) in paragraph at lines 386--387
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 risk—especially radical decompositio
-n, which
- []
-
-Missing character: There is no 木 (U+6728) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 森 (U+68EE) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-
-Underfull \hbox (badness 10000) in paragraph at lines 389--390
- []\TU/texgyretermes-regular.otf(0)/b/n/10.95 Open questions: meaning-grounded 
-char-
+Underfull \hbox (badness 1466) in paragraph at lines 73--81
+[]\TU/texgyretermes-regular.otf(0)/m/n/10 Daniel Deutsch, Eleftheria Briakou, I
+saac Caswell,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 389--390
-\TU/texgyretermes-regular.otf(0)/b/n/10.95 acter knowledge.[] \TU/texgyretermes
--regular.otf(0)/m/n/10.95 Our results close one
+Underfull \hbox (badness 2158) in paragraph at lines 73--81
+\TU/texgyretermes-regular.otf(0)/m/n/10 Mara Finkelstein, Rebecca Galor, Juraj 
+Juraska,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 389--390
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 specific intervention—input-level ch
-arac-
+Underfull \hbox (badness 3000) in paragraph at lines 73--81
+\TU/texgyretermes-regular.otf(0)/m/n/10 Firas Trabelsi, Stephanie Winkler, Biao
+ Zhang,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 389--390
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 ter decomposition—but leave open whe
-ther
+Underfull \hbox (badness 2875) in paragraph at lines 92--99
+\TU/texgyretermes-regular.otf(0)/m/n/10 Ma, Ahmed El-Kishky, Siddharth Goyal, M
+an-
  []
 
 
-Underfull \hbox (badness 1199) in paragraph at lines 389--390
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 is tested here. Two directions follo
-w directly
+Underfull \hbox (badness 3428) in paragraph at lines 92--99
+\TU/texgyretermes-regular.otf(0)/m/n/10 deep Baines, Onur Celebi, Guillaume Wen
+zek,
  []
 
 
-Underfull \hbox (badness 4168) in paragraph at lines 389--390
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 interaction (§[][]5.2[][]) establish
-es that the current
+Underfull \hbox (badness 1924) in paragraph at lines 92--99
+\TU/texgyretermes-regular.otf(0)/m/n/10 Michael Auli, and Armand Joulin. 2021. 
+ [][]Be-
  []
 
 
-Underfull \hbox (badness 2189) in paragraph at lines 389--390
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 encoder cannot exploit the meaning s
-ignal in
+Underfull \hbox (badness 1968) in paragraph at lines 92--99
+\TU/texgyretermes-regular.otf(0)/m/n/10 yond English-centric multilingual machi
+ne trans-
  []
 
 
-Underfull \hbox (badness 2351) in paragraph at lines 389--390
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 definition prediction—using dictiona
-ry data to
- []
-
-
-Underfull \hbox (badness 1314) in paragraph at lines 389--390
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 targets alone. Both directions would
- need to
- []
-
-
-Underfull \hbox (badness 2744) in paragraph at lines 389--390
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 demonstrate gains specifically on se
-mantically
- []
-
-[7]
-Underfull \hbox (badness 1406) in paragraph at lines 396--397
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 as-judge preference, and bootstrap s
-ignificance
- []
-
-
-Underfull \hbox (badness 1552) in paragraph at lines 396--397
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 resentation increasing token count r
-educes the
- []
-
-Missing character: There is no 画 (U+753B) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 蛇 (U+86C7) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 添 (U+6DFB) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 足 (U+8DB3) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 买 (U+4E70) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 椟 (U+691F) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 还 (U+8FD8) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 珠 (U+73E0) in font [texgyretermes-regular.otf]/O
-T:script=latn;language=dflt;mapping=tex-text;!
-
-Underfull \hbox (badness 1189) in paragraph at lines 404--405
-\TU/texgyretermes-regular.otf(0)/m/n/10.95 ing corpora, or training-from-scratc
-h scenarios.
- []
-
-(./main.bbl
-Underfull \hbox (badness 1960) in paragraph at lines 6--10
-[]\TU/texgyretermes-regular.otf(0)/m/n/10 Chris Callison-Burch, Miles Osborne, 
-and Philipp
+Underfull \hbox (badness 1052) in paragraph at lines 92--99
+\TU/texgyretermes-regular.otf(0)/m/n/10 lation[][].  \TU/texgyretermes-regular.
+otf(0)/m/it/10 Journal of Machine Learning Research\TU/texgyretermes-regular.ot
+f(0)/m/n/10 ,
  []
 
 [8]
-Underfull \hbox (badness 1796) in paragraph at lines 50--57
-[]\TU/texgyretermes-regular.otf(0)/m/n/10 Markus Freitag, Ricardo Rei, Nitika M
-athur, Chi-
+Underfull \hbox (badness 1308) in paragraph at lines 102--110
+[]\TU/texgyretermes-regular.otf(0)/m/n/10 Xavier Garcia, Noah Constant, Ankur P
+arikh, and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 60--66
-\TU/texgyretermes-regular.otf(0)/m/n/10 Chaudhary, and Marc’Aurelio Ranzato. 20
-19.
+Underfull \hbox (badness 2478) in paragraph at lines 130--137
+[]\TU/texgyretermes-regular.otf(0)/m/n/10 Caglar Gulcehre, Sungjin Ahn, Ramesh 
+Nallapati,
  []
 
 
-Underfull \hbox (badness 1715) in paragraph at lines 122--128
+Underfull \hbox (badness 4120) in paragraph at lines 139--143
+\TU/texgyretermes-regular.otf(0)/m/n/10 2025.  An empirical study on Chinese ch
+ar-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 139--143
+\TU/texgyretermes-regular.otf(0)/m/n/10 acter decomposition in multiword expres
+sion-
+ []
+
+
+Underfull \hbox (badness 4291) in paragraph at lines 153--156
+[]\TU/texgyretermes-regular.otf(0)/m/n/10 John Hewitt. 2021.  Initializing new 
+word em-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--156
+\TU/texgyretermes-regular.otf(0)/m/n/10 beddings for pretrained language models
+.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--156
+[][]$[][][][][] [] [] [] [][] [] [][][][][][][][] [] [][][] [] [][][][][][][][]
+ []
+ []
+
+
+Underfull \hbox (badness 3930) in paragraph at lines 181--188
+\TU/texgyretermes-regular.otf(0)/m/n/10 400: A multilingual and document-level 
+large
+ []
+
+
+Underfull \hbox (badness 2088) in paragraph at lines 181--188
+\TU/texgyretermes-regular.otf(0)/m/n/10 audited dataset[][].  arXiv:2309.04662.
+  \TU/texgyretermes-regular.otf(0)/m/it/10 Preprint\TU/texgyretermes-regular.ot
+f(0)/m/n/10 ,
+ []
+
+
+Underfull \hbox (badness 1715) in paragraph at lines 250--257
 []\TU/texgyretermes-regular.otf(0)/m/n/10 Ricardo Rei, José G. C. de Souza, Dua
 rte Alves,
  []
 
-
-Underfull \hbox (badness 2894) in paragraph at lines 131--136
-[]\TU/texgyretermes-regular.otf(0)/m/n/10 Danielle Saunders, Wenda Feely, and B
-ill Byrne.
+[9]
+Underfull \hbox (badness 2229) in paragraph at lines 269--274
+[]\TU/texgyretermes-regular.otf(0)/m/n/10 Danielle Saunders, Weston Feely, and 
+Bill Byrne.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 177--182
-\TU/texgyretermes-regular.otf(0)/m/n/10 English neural machine translation with
- sub-
+Underfull \hbox (badness 2495) in paragraph at lines 301--310
+[][]\TU/texgyretermes-regular.otf(0)/m/n/10 ChineseBERT: Chinese pretraining en
+hanced by
  []
 
-[9]) [10
 
-] [11] (./main.aux)
+Underfull \hbox (badness 1975) in paragraph at lines 319--322
+[]\TU/texgyretermes-regular.otf(0)/m/n/10 Changhan Wang, Kyunghyun Cho, and Jia
+tao Gu.
+ []
+
+
+Underfull \hbox (badness 1117) in paragraph at lines 325--331
+[]\TU/texgyretermes-regular.otf(0)/m/n/10 Hai Wang, Dian Yu, Kai Sun, Jianshu C
+hen, and
+ []
+
+
+Underfull \hbox (badness 2856) in paragraph at lines 359--363
+\TU/texgyretermes-regular.otf(0)/m/n/10 Liang, and Zhen Huang. 2019.  Subcharac
+ter
+ []
+
+
+Underfull \hbox (badness 1881) in paragraph at lines 359--363
+\TU/texgyretermes-regular.otf(0)/m/n/10 Chinese-English neural machine translat
+ion with
+ []
+
+)
+Underfull \hbox (badness 1210) in paragraph at lines 180--181
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 Re-running zero-shot with 512 tokens
+ changes
+ []
+
+
+Underfull \hbox (badness 1490) in paragraph at lines 180--181
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 each representation’s $\OT1/cmr/m/n/
+10.95 ^^A$\TU/texgyretermes-regular.otf(0)/m/n/10.95 COMET by $\OMS/cmsy/m/n/10
+.95 ^^@$\TU/texgyretermes-regular.otf(0)/m/n/10.95 0.030 to
+ []
+
+[10] (./table_gemma.tex) (./table_zsbounds.tex) (./table_zs_rob.tex)
+(./table_fewshot.tex) (./table_remedies_app.tex) (./table_init_app.tex)
+(./table_unk.tex) (./table_decomp.tex) (./examples_table.tex
+Overfull \hbox (1.23639pt too wide) in paragraph at lines 4--22
+ [][] 
+ []
+
+) (./appendix_tables.tex
+File: figures/v2_erasure.pdf Graphic file (type pdf)
+<use figures/v2_erasure.pdf>
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+Overfull \hbox (17.2306pt too wide) in paragraph at lines 75--94
+ [][] 
+ []
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 98--99
+ []\TU/texgyretermes-regular.otf(0)/b/n/10.95 Judge prompt.[] \TU/texgyretermes
+-regular.otf(0)/m/n/10.95 System prompt
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 98--99
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 and user template, verbatim from
+ []
+
+
+Underfull \hbox (badness 1888) in paragraph at lines 98--99
+\TU/texgyrecursor-regular.otf(0)/m/n/10.95 src/llm_word_judge.py\TU/texgyreterm
+es-regular.otf(0)/m/n/10.95 . The unknown
+ []
+
+
+Underfull \hbox (badness 4429) in paragraph at lines 98--99
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 distribution (\TU/texgyretermes-regu
+lar.otf(0)/m/it/10.95 yes\TU/texgyretermes-regular.otf(0)/m/n/10.95 /\TU/texgyr
+etermes-regular.otf(0)/m/it/10.95 Yes\TU/texgyretermes-regular.otf(0)/m/n/10.95
+ , \TU/texgyretermes-regular.otf(0)/m/it/10.95 no\TU/texgyretermes-regular.otf(
+0)/m/n/10.95 /\TU/texgyretermes-regular.otf(0)/m/it/10.95 No \TU/texgyretermes-
+regular.otf(0)/m/n/10.95 summed), and a
+ []
+
+) [11
+
+] [12
+
+] [13] [14] [15
+
+
+] [16] [17] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2022/08/05>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: D97C8D70BF4084474048303E088DA060;3094.
+(rerunfilecheck)             Checksum: 052D9E1E1C83C34307A0D0DEB7B105D6;1554.
  ) 
 Here is how much of TeX's memory you used:
- 18009 strings out of 474761
- 370550 string characters out of 5755729
- 1965145 words of memory out of 5000000
- 39933 multiletter control sequences out of 15000+600000
- 566799 words of font info for 104 fonts, out of 8000000 for 9000
+ 25584 strings out of 474761
+ 546218 string characters out of 5755729
+ 2028145 words of memory out of 5000000
+ 47423 multiletter control sequences out of 15000+600000
+ 570167 words of font info for 129 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 84i,11n,93p,1794b,559s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,13n,93p,1768b,622s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (11 pages).
+Output written on main.xdv (17 pages, 708368 bytes).

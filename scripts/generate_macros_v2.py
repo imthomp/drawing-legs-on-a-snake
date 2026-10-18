@@ -1185,7 +1185,7 @@ def zs_bound_table():
         L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
     L += [r'\bottomrule', r'\end{tabular}', r'\caption{Characters with no training data: change in sentences judged correct (points) when held-out characters start '
           r'from each prior instead of the mean, with 95\% CIs from a character-clustered bootstrap. $^{\dagger}$equivalent to the mean within '
-          r'$\pm$\SBMargin{} points (90\% CI inside the margin). Pinyin trades names for words (\S\ref{sec:structure}).}', r'\label{tab:zsbounds}', r'\end{table*}']
+          r'$\pm$\SBMargin{} points (90\% CI inside the margin). Pinyin trades names for words (\S\ref{sec:zerodata}).}', r'\label{tab:zsbounds}', r'\end{table*}']
     return '\n'.join(L)
 (ROOT / 'latex' / 'table_zsbounds.tex').write_text('% AUTO-GENERATED\n' + zs_bound_table() + '\n')
 def gemma_table():

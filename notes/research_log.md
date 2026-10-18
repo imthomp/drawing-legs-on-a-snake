@@ -2271,3 +2271,28 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   - The dictionary prior is +4.6 to +8.6 in both frozen and LoRA setups (Paper B material).
   - Paper A §6 now has "as components for characters with no data". The structure null holds; title unchanged.
 - **Few-shot structure seeds** (results/fewseed.csv; 24 runs, fresh pair samples + training seeds): seed-averaged structure-vs-mean at 1–2 pairs is at most +1.4 (Qwen, 3 seeds) / +2.1 (Gemma, 2 seeds). 0/8 significant after Holm under either judge, but all 16 averages are positive. Wording: 'a point or two at 1–2 pairs, gone by five'.
+
+## 2026-10-18 — merge + review resolution
+- **Merged the dictionary prior back into Paper A** (user decision). New §7 "Characters with no training data" covers structure/sound/meaning priors, components, few pairs, forgetting generalization (MADLAD-400, Japanese), and fidelity (in the appendix).
+- **New structure priors are all null:**
+  - phonetic series / phonetic component / semantic radical;
+  - structure predictors fit on KNOWN chars: CV R² ≈ -0.005 (gloss +0.026), translation n.s.
+  - 37 structure comparisons: 0 significant, 31 equivalent within ±3; upper CI ≤ 5 pts.
+- **New positive results:**
+  - variant copy +2.9–3.7 (significant, 13% coverage);
+  - FOCUS-style gloss neighbours weaker than mapped gloss (3.3B +2.5* vs +3.0*; 600M +1.2 n.s. vs +2.5*).
+- **Baselines:**
+  - gloss-in-input + LoRA: 20.1% judged vs 26.9% for the fix; without training below untouched. Content metric inflated (gloss in input).
+  - variant-input ≈ untouched (13% coverage).
+  - No existing significance flipped.
+- **Cost (A100, batch 32):** NLLB-600M+fix 22.3 sent/s at 2.1 GiB, 2.1x Qwen2.5-1.5B. NLLB-3.3B+fix ≈ Qwen-1.5B speed.
+- **Coverage tiers:** NLLB lacks 1,048 of 3,500 tier-1 common characters; 571/865 test unknowns are tier 1.
+- **Content-metric floor:** single-char entries (127 of 1,080): untouched 39% (600M 23%), fix 72–76%.
+- **Human eval amendment 4:** added a 60-item zero-data block (mean/radical/mapped gloss/pinyin), 160 rows total; framed as judge calibration + sign check. Packet ready (send INSTRUCTIONS.md, items.csv, items_zerodata.csv, proficiency.md; NOT key files).
+- **Neutral reviews:** #1 and #2 both Soundness 3.5 / Overall 3 (Findings). All flagged errors fixed, including:
+  - the drift-sentence contradiction;
+  - a tab-character bug in a table label;
+  - the structure claim matched to its bounds;
+  - simulation scope stated in the abstract;
+  - raw-vs-mapped gloss on the judge.
+- Next: human eval (blocking), then pre-registered analysis, final audit, arXiv.

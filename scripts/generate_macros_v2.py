@@ -1222,6 +1222,21 @@ for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]:
                     add(k + 'Sig', r.p_holm, star(r.p_holm), fp.name)
             elif r.system in ZCA:
                 add(f'ZC{J_}{M}{ZCA[r.system]}', r.correct, p1(r.correct), fp.name)
+
+# few-shot structure across seeds (fewseed_analyze.py): seed-averaged structure-vs-mean at 1-2 pairs
+FSD = pd.read_csv(R / 'fewseed.csv')
+def holm(ps):
+    o = np.argsort(ps); out = np.empty(len(ps)); run = 0
+    for r_, i in enumerate(o):
+        run = max(run, min(1, (len(ps) - r_) * ps[i])); out[i] = run
+    return out
+for j, J_ in [('qwen', 'Qwen'), ('gemma', 'Gemma')]:
+    q = FSD[FSD.judge == j]
+    if q.empty: continue
+    add(f'FSeed{J_}Max', q.delta_avg.max(), f1(100 * q.delta_avg.max()), 'fewseed.csv'); add(f'FSeed{J_}Cells', len(q), str(len(q)), 'fewseed.csv')
+    add(f'FSeed{J_}Seeds', int(q.seeds.max()), str(int(q.seeds.max())), 'fewseed.csv')
+    hp = holm(q.p.values); add(f'FSeed{J_}SigHolm', int((hp < .05).sum()), str(int((hp < .05).sum())), 'fewseed.csv (Holm over cells)')
+add('FSeedPositive', int((FSD.delta_avg > 0).sum()), str(int((FSD.delta_avg > 0).sum())), 'fewseed.csv'); add('FSeedAll', len(FSD), str(len(FSD)), 'fewseed.csv')
 CK = json.load(open(R / 'paperA_checks.json'))
 add('UnaffectedIdentical', min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B']), pct(min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B'])), 'paperA_checks.json')
 add('UnaffectedN', CK['newstest_unaffected_n'], comma(CK['newstest_unaffected_n']), 'paperA_checks.json'); add('NewsSampleN', CK['newstest_n'], comma(CK['newstest_n']), 'paperA_checks.json')

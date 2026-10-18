@@ -2270,3 +2270,4 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   - LoRA + untrained rows is below frozen (LoRA adapts to trained rows). LoRA + components only restores the frozen level: +0.6 / 0.0, n.s.
   - The dictionary prior is +4.6 to +8.6 in both frozen and LoRA setups (Paper B material).
   - Paper A §6 now has "as components for characters with no data". The structure null holds; title unchanged.
+- **Few-shot structure seeds** (results/fewseed.csv; 24 runs, fresh pair samples + training seeds): seed-averaged structure-vs-mean at 1–2 pairs is at most +1.4 (Qwen, 3 seeds) / +2.1 (Gemma, 2 seeds). 0/8 significant after Holm under either judge, but all 16 averages are positive. Wording: 'a point or two at 1–2 pairs, gone by five'.

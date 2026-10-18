@@ -32050,6 +32050,56 @@
   "display": "",
   "source": "llm_word_judge_zscomp6_nllb-3.3B_gemma-2-27b-it.csv"
  },
+ "FSeedQwenMax": {
+  "raw": 0.0144747725392886,
+  "display": "1.4",
+  "source": "fewseed.csv"
+ },
+ "FSeedQwenCells": {
+  "raw": 8,
+  "display": "8",
+  "source": "fewseed.csv"
+ },
+ "FSeedQwenSeeds": {
+  "raw": 3,
+  "display": "3",
+  "source": "fewseed.csv"
+ },
+ "FSeedQwenSigHolm": {
+  "raw": 0,
+  "display": "0",
+  "source": "fewseed.csv (Holm over cells)"
+ },
+ "FSeedGemmaMax": {
+  "raw": 0.021091811414392,
+  "display": "2.1",
+  "source": "fewseed.csv"
+ },
+ "FSeedGemmaCells": {
+  "raw": 8,
+  "display": "8",
+  "source": "fewseed.csv"
+ },
+ "FSeedGemmaSeeds": {
+  "raw": 2,
+  "display": "2",
+  "source": "fewseed.csv"
+ },
+ "FSeedGemmaSigHolm": {
+  "raw": 0,
+  "display": "0",
+  "source": "fewseed.csv (Holm over cells)"
+ },
+ "FSeedPositive": {
+  "raw": 16,
+  "display": "16",
+  "source": "fewseed.csv"
+ },
+ "FSeedAll": {
+  "raw": 16,
+  "display": "16",
+  "source": "fewseed.csv"
+ },
  "UnaffectedIdentical": {
   "raw": 1.0,
   "display": "100\\%",

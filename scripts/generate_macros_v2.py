@@ -1206,6 +1206,22 @@ def gemma_table():
           r'the two agree on significance in \GSigAgree{} of \GTests{} comparisons, with no significant effect reversed.}', r'\label{tab:gemma}', r'\end{table}']
     return '\n'.join(L)
 (ROOT / 'latex' / 'table_gemma.tex').write_text('% AUTO-GENERATED\n' + gemma_table() + '\n')
+
+# compositional structure for characters without data (zero-data split; llm_word_judge_zscomp6_*): frozen vs LoRA, mean vs components
+ZCA = {'frozen_mean': 'FrozenMean', 'compemb': 'FrozenComp', 'lora_mean_cjk': 'LoraMean', 'lora_compemb': 'LoraComp'}
+for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]:
+    for jt, J_ in [('', ''), ('_gemma-2-27b-it', 'G')]:
+        fp = R / f'llm_word_judge_zscomp6_{m}{jt}.csv'
+        if not fp.exists(): continue
+        Z = pd.read_csv(fp); Z = Z[Z.subset == 'all']
+        for _, r in Z.iterrows():
+            if '-' in r.system:
+                a_ = r.system.split('-')[0]
+                if a_ in ZCA:
+                    k = f'ZC{J_}{M}{ZCA[a_]}Delta'; add(k, r.correct, pts(r.correct), fp.name); add(k + 'P', r.p_holm, pval(r.p_holm), fp.name)
+                    add(k + 'Sig', r.p_holm, star(r.p_holm), fp.name)
+            elif r.system in ZCA:
+                add(f'ZC{J_}{M}{ZCA[r.system]}', r.correct, p1(r.correct), fp.name)
 CK = json.load(open(R / 'paperA_checks.json'))
 add('UnaffectedIdentical', min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B']), pct(min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B'])), 'paperA_checks.json')
 add('UnaffectedN', CK['newstest_unaffected_n'], comma(CK['newstest_unaffected_n']), 'paperA_checks.json'); add('NewsSampleN', CK['newstest_n'], comma(CK['newstest_n']), 'paperA_checks.json')

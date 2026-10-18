@@ -2265,3 +2265,8 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   - 1.5B 31.1% (above the best remedy, 26.9%);
   - 3B 37.7%; 7B 47.3%.
   - Same ordering under Gemma. The LLM lead is not just scale: a 1.5B byte-fallback model beats the 3.3B NLLB fix.
+- **Six-arm compositional comparison (2026-10-18; llm_word_judge_zscomp6_*, both judges).** Held-out-char sentences, vs frozen mean rows. Components never beat a plain row:
+  - Frozen components are below frozen mean: 600M 6.6 -> 4.5 (Gemma -3.5, p=.04); 3.3B 11.9 -> 10.4.
+  - LoRA + untrained rows is below frozen (LoRA adapts to trained rows). LoRA + components only restores the frozen level: +0.6 / 0.0, n.s.
+  - The dictionary prior is +4.6 to +8.6 in both frozen and LoRA setups (Paper B material).
+  - Paper A §6 now has "as components for characters with no data". The structure null holds; title unchanged.

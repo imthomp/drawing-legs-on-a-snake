@@ -1,0 +1,16 @@
+% AUTO-GENERATED
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+setting & sentences & mean & radical & reading & shuffled gloss & mapped gloss & weighted & true emb. & gap closed \\
+\midrule
+Chinese, NLLB-600M & \FPZhNllbN & \FPZhNllbMean & \FPZhNllbRadDelta\FPZhNllbRadSig & \FPZhNllbReadingDelta\FPZhNllbReadingSig & \FPZhNllbGlossMapShufDelta\FPZhNllbGlossMapShufSig & \FPZhNllbGlossMapDelta\FPZhNllbGlossMapSig & \FPZhNllbWeightedDelta\FPZhNllbWeightedSig & \FPZhNllbOracle & \FPZhNllbGlossMapGap \\
+Chinese, MADLAD-400 3B & \FPZhMadladN & \FPZhMadladMean & \FPZhMadladRadDelta\FPZhMadladRadSig & \FPZhMadladReadingDelta\FPZhMadladReadingSig & \FPZhMadladGlossMapShufDelta\FPZhMadladGlossMapShufSig & \FPZhMadladGlossMapDelta\FPZhMadladGlossMapSig & \FPZhMadladWeightedDelta\FPZhMadladWeightedSig & \FPZhMadladOracle & \FPZhMadladGlossMapGap \\
+Japanese, NLLB-600M & \FPJaNllbN & \FPJaNllbMean & \FPJaNllbRadDelta\FPJaNllbRadSig & \FPJaNllbReadingDelta\FPJaNllbReadingSig & \FPJaNllbGlossMapShufDelta\FPJaNllbGlossMapShufSig & \FPJaNllbGlossMapDelta\FPJaNllbGlossMapSig & \FPJaNllbWeightedDelta\FPJaNllbWeightedSig & \FPJaNllbOracle & \FPJaNllbGlossMapGap \\
+\bottomrule
+\end{tabular}
+\caption{Generalization by forgetting: \FPZhNllbForgot{} characters each model knows are replaced by placeholders the model maps to \texttt{<unk>}; \FPZhNllbHeld{} of them get no training data and start from each prior. Mean: sentences judged correct with the mean initialization; other columns: change in points ($^{*}$character-clustered 95\% CI excludes 0); true emb.: the model\textquotesingle s original embedding of the character; gap closed: share of the mean-to-true-embedding gap closed by the mapped gloss. Japanese uses KANJIDIC2 meanings and on readings.}
+\label{tab:forget}
+\end{table*}

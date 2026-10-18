@@ -1237,6 +1237,53 @@ for j, J_ in [('qwen', 'Qwen'), ('gemma', 'Gemma')]:
     add(f'FSeed{J_}Seeds', int(q.seeds.max()), str(int(q.seeds.max())), 'fewseed.csv')
     hp = holm(q.p.values); add(f'FSeed{J_}SigHolm', int((hp < .05).sum()), str(int((hp < .05).sum())), 'fewseed.csv (Holm over cells)')
 add('FSeedPositive', int((FSD.delta_avg > 0).sum()), str(int((FSD.delta_avg > 0).sum())), 'fewseed.csv'); add('FSeedAll', len(FSD), str(len(FSD)), 'fewseed.csv')
+
+# generalization: forgetting pilot (forget_pilot.py / forget_analyze.py) and init fidelity (init_fidelity.py)
+FPL = pd.read_csv(R / 'forget_pilot.csv'); FPL = FPL[(FPL.judge == 'qwen') & (FPL.subset == 'all')]
+FS_ = {'zh-nllb': 'ZhNllb', 'zh-madlad': 'ZhMadlad', 'ja-nllb': 'JaNllb'}
+FI_ = {'mean': 'Mean', 'oracle': 'Oracle', 'radical': 'Rad', 'reading': 'Reading', 'gloss_mapped': 'GlossMap', 'weighted': 'Weighted',
+       'shuffled_gloss_mapped': 'GlossMapShuf', 'gloss_mapped_reading': 'GlossMapReading'}
+for _, r in FPL.iterrows():
+    if r.init not in FI_: continue
+    k = f'FP{FS_[r.setting]}{FI_[r.init]}'
+    add(k, r.correct, p1(r.correct), 'forget_pilot.csv')
+    if r.init != 'mean':
+        add(k + 'Delta', r.delta, pts(r.delta), 'forget_pilot.csv'); add(k + 'Lo', r.ci_lo, sgn(100 * r.ci_lo, f1), 'forget_pilot.csv')
+        add(k + 'Hi', r.ci_hi, sgn(100 * r.ci_hi, f1), 'forget_pilot.csv')
+        add(k + 'Sig', r.ci_lo > 0 or r.ci_hi < 0, '$^{*}$' if (r.ci_lo > 0 or r.ci_hi < 0) else '', 'forget_pilot.csv (clustered 95% CI excludes 0)')
+        if r.init != 'oracle': add(k + 'Gap', r.gap_closed, pct(r.gap_closed), 'forget_pilot.csv (share of mean-to-oracle gap)')
+    if pd.notna(r.cos_to_oracle) and r.init != 'oracle': add(k + 'Cos', r.cos_to_oracle, f2(r.cos_to_oracle), 'forget_pilot.csv (mean cosine to the original embedding)')
+for st in FS_:
+    q = FPL[FPL.setting == st]
+    if len(q):
+        add(f'FP{FS_[st]}N', int(q.n.iloc[0]), comma(q.n.iloc[0]), 'forget_pilot.csv'); add(f'FP{FS_[st]}Chars', int(q.n_chars.iloc[0]), str(int(q.n_chars.iloc[0])), 'forget_pilot.csv')
+for st in FS_:
+    mt = json.load(open(ROOT / 'data' / 'forget' / st / 'meta.json'))
+    add(f'FP{FS_[st]}Forgot', len(mt['F']), str(len(mt['F'])), f'data/forget/{st}/meta.json'); add(f'FP{FS_[st]}Held', len(mt['H']), str(len(mt['H'])), f'data/forget/{st}/meta.json')
+FPS = pd.read_csv(R / 'forget_pilot.csv'); nm = FPS[(FPS.judge == 'qwen') & (FPS.setting == 'zh-nllb') & (FPS.subset == 'name_only')]
+if len(nm): add('FPNameOnlyShare', nm.n.iloc[0] / FPL[FPL.setting == 'zh-nllb'].n.iloc[0], pct(nm.n.iloc[0] / FPL[FPL.setting == 'zh-nllb'].n.iloc[0]), 'forget_pilot.csv')
+def forget_table():
+    cols = [('Rad', 'radical'), ('Reading', 'reading'), ('GlossMapShuf', 'shuffled gloss'), ('GlossMap', 'mapped gloss'), ('Weighted', 'weighted')]
+    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{lrr' + 'r' * len(cols) + 'rr}', r'\toprule',
+         r'setting & sentences & mean & ' + ' & '.join(c for _, c in cols) + r' & true emb. & gap closed \\', r'\midrule']
+    for st, lab in [('ZhNllb', 'Chinese, NLLB-600M'), ('ZhMadlad', 'Chinese, MADLAD-400 3B'), ('JaNllb', 'Japanese, NLLB-600M')]:
+        if f'FP{st}Mean' not in SSOT: continue
+        cells = [f'\\FP{st}N', f'\\FP{st}Mean'] + [f'\\FP{st}{c}Delta\\FP{st}{c}Sig' for c, _ in cols] + [f'\\FP{st}Oracle', f'\\FP{st}GlossMapGap']
+        L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}', r'\caption{Generalization by forgetting: \FPZhNllbForgot{} characters each model knows are replaced by placeholders the '
+          r'model maps to \texttt{<unk>}; \FPZhNllbHeld{} of them get no training data and start from each prior. Mean: sentences judged correct with the mean '
+          r'initialization; other columns: change in points ($^{*}$character-clustered 95\% CI excludes 0); true emb.: the model\textquotesingle s original '
+          r'embedding of the character; gap closed: share of the mean-to-true-embedding gap closed by the mapped gloss. Japanese uses KANJIDIC2 meanings '
+          r'and on readings.}', r'\label{tab:forget}', r'\end{table*}']
+    return '\n'.join(L)
+(ROOT / 'latex' / 'table_forget.tex').write_text('% AUTO-GENERATED\n' + forget_table() + '\n')
+IFD = pd.read_csv(R / 'init_fidelity_drift.csv')
+for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]:
+    q = IFD[IFD.model == m].set_index('init')
+    add(f'IF{M}Centroid', q.loc['trained_centroid (control)', 'cos_offset'], f2(q.loc['trained_centroid (control)', 'cos_offset']), 'init_fidelity_drift.csv')
+    for i, I in [('pred_struct', 'PredStruct'), ('gloss_mapped', 'GlossMap'), ('radical', 'Rad'), ('shuffled_gloss_mapped', 'GlossMapShuf')]:
+        add(f'IF{M}{I}Offset', q.loc[i, 'cos_offset'], f2(q.loc[i, 'cos_offset']), 'init_fidelity_drift.csv')
+        add(f'IF{M}{I}Specific', q.loc[i, 'cos_specific'], f2(q.loc[i, 'cos_specific']), 'init_fidelity_drift.csv')
 CK = json.load(open(R / 'paperA_checks.json'))
 add('UnaffectedIdentical', min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B']), pct(min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B'])), 'paperA_checks.json')
 add('UnaffectedN', CK['newstest_unaffected_n'], comma(CK['newstest_unaffected_n']), 'paperA_checks.json'); add('NewsSampleN', CK['newstest_n'], comma(CK['newstest_n']), 'paperA_checks.json')

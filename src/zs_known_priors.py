@@ -4,7 +4,8 @@ structure-feature ridge regressions on KNOWN characters' pretrained embeddings, 
   struct  depth-1 IDS components + Kangxi radical (multi-hot)
   stroke  total strokes, residual strokes, Kangxi radical
   glyph   32x32 FandolSong rendering, PCA-64 (fit on known chars)
-Also variant_copy: the pretrained row of a Unihan variant the model knows (traditional/simplified/semantic/z-variant),
+Also gloss_nbrs (FOCUS-style: softmax(sim/0.1)-weighted mean of the 10 known characters whose gloss embeddings are
+closest to the held-out character's gloss embedding) and variant_copy: the pretrained row of a Unihan variant the model knows (traditional/simplified/semantic/z-variant),
 else the mean. Each prior is rescaled to the mean known-CJK norm. Reports 5-fold cross-validated R^2 on known characters
 (for the mapped gloss too, for comparison). Held-out rows are swapped in the trained zero-data fix; predictions go to
 results/unk_v3_zs/<model>/zs_preds_<prior>.json; stats to zs_known_priors.json.
@@ -26,11 +27,13 @@ import content_words as CW
 import unk_embedding_init as U
 
 ROOT = Path(__file__).resolve().parent.parent
+ONLY = None
 FONT = re.search(r"^FONT = (.+)$", (ROOT / 'src' / 'zero_shot_inits.py').read_text(), re.M)
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); ap.add_argument('--bf16', action='store_true'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); ap.add_argument('--bf16', action='store_true'); ap.add_argument('--only', nargs='*', default=None); a = ap.parse_args()
+    global ONLY; ONLY = a.only
     out = ROOT / 'results' / 'unk_v3_zs' / a.model
     cfg = U.MODELS[a.model]; tok = AutoTokenizer.from_pretrained(cfg['id'], **cfg['tok_kw'])
     model = AutoModelForSeq2SeqLM.from_pretrained(cfg['id']).cuda().eval()
@@ -82,6 +85,16 @@ def main():
         stats[name] = dict(alpha=float(rr.alpha_), cv_r2=float(np.mean(cross_val_score(RidgeCV(alphas=alphas), X[:len(kc)], Yk - mu, cv=5, scoring='r2'))))
         I[f'{name}_known'] = torch.stack([scale(v) for v in rr.predict(X[len(kc):]) + mu])
     stats['gloss'] = dict(cv_r2=float(np.mean(cross_val_score(RidgeCV(alphas=alphas), F_gloss_X, F_gloss_Y - F_gloss_Y.mean(0), cv=5, scoring='r2'))))
+    # FOCUS-style: similarity-weighted mean of known characters whose glosses are closest to the held-out character's gloss
+    gkc = [kc[k] for k, _ in gk]; GK = torch.tensor(F_gloss_X); GKn = torch.nn.functional.normalize(GK, dim=1)
+    gn = []
+    for c in H:
+        x = str_vec(ced[c][0]) if ced.get(c) else None
+        if x is None: gn.append(scale(mu)); continue
+        sim = GKn @ torch.nn.functional.normalize(torch.tensor(x), dim=0)
+        top = sim.topk(10); w = torch.softmax(top.values / 0.1, 0)
+        gn.append(scale((w[:, None] * E0[[known[gkc[i]] for i in top.indices.tolist()]]).sum(0).numpy()))
+    I['gloss_nbrs'] = torch.stack(gn)
     var = U.load_variants(); mean = scale(mu); vc = []; cov = 0
     for c in H:
         k = [v for v in var.get(c, []) if v != c and v in known]
@@ -100,6 +113,7 @@ def main():
     nrep = sum(x == y for x, y in zip(chk, ref[:50])); print('mean-init reproduction', nrep, '/ 50', flush=True)
     assert nrep >= 45, 'precision does not match the original zero-data evaluation (use --bf16 iff the original run did)'
     for v, rows in I.items():
+        if ONLY and v not in ONLY: continue
         with torch.no_grad(): W[hid] = rows.to(W)
         with torch.autocast('cuda', dtype=torch.bfloat16, enabled=a.bf16): preds = U.translate(model, tok, list(df.zh), cfg['bos'], newmap)
         json.dump({'variant': v, 'predictions': preds}, open(out / f'zs_preds_{v}.json', 'w'), ensure_ascii=False); print(v, 'done', flush=True)

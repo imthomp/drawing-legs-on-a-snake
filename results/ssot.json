@@ -29325,6 +29325,16 @@
   "display": "$p=0.854$",
   "source": "unk_v3_zs/nllb-3.3B/zs_eval.csv (uncorrected)"
  },
+ "ZsCircGlossPyJudgeName": {
+  "raw": 0.1188811188811188,
+  "display": "$+$11.9",
+  "source": "llm_word_judge.csv"
+ },
+ "ZsCircGlossPyJudgeNameP": {
+  "raw": 0.0001547417859832,
+  "display": "$p<0.001$",
+  "source": "llm_word_judge.csv"
+ },
  "ZsCircGlossPyJudgeOther": {
   "raw": 0.0256410256410256,
   "display": "$+$2.6",
@@ -29333,6 +29343,16 @@
  "ZsCircGlossPyJudgeOtherP": {
   "raw": 0.2321898459792444,
   "display": "$p=0.232$",
+  "source": "llm_word_judge.csv"
+ },
+ "ZsCircGlossJudgeName": {
+  "raw": -0.0419580419580419,
+  "display": "$-$4.2",
+  "source": "llm_word_judge.csv"
+ },
+ "ZsCircGlossJudgeNameP": {
+  "raw": 0.0912458880297799,
+  "display": "$p=0.091$",
   "source": "llm_word_judge.csv"
  },
  "ZsCircGlossJudgeOther": {
@@ -33980,6 +34000,11 @@
   "display": "4.8",
   "source": "structure_bounds.csv (max upper 95% CI, points)"
  },
+ "SBZsMaxHiRound": {
+  "raw": 0.0482100145843461,
+  "display": "5",
+  "source": "structure_bounds.csv (max upper 95% CI, points, rounded up)"
+ },
  "SBZsMinLo": {
   "raw": -0.0346750359702904,
   "display": "$-$3.5",
@@ -34160,6 +34185,66 @@
   "display": "$^{\\dagger}$",
   "source": "structure_bounds.csv"
  },
+ "SBTNllbPredStructB": {
+  "raw": 0.0049627791563275,
+  "display": "$+$0.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredStructBLo": {
+  "raw": -0.0038661040904556,
+  "display": "$-$0.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredStructBHi": {
+  "raw": 0.0140664961636828,
+  "display": "$+$1.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPredStructBEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredStructB": {
+  "raw": 0.0062034739454094,
+  "display": "$+$0.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredStructBLo": {
+  "raw": -0.004778972520908,
+  "display": "$-$0.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredStructBHi": {
+  "raw": 0.0175904180767784,
+  "display": "$+$1.8",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPredStructBEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredStructB": {
+  "raw": -0.0012406947890818,
+  "display": "$-$0.1",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredStructBLo": {
+  "raw": -0.0138369136447887,
+  "display": "$-$1.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredStructBHi": {
+  "raw": 0.0101401688470709,
+  "display": "$+$1.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPredStructBEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
  "SBTNllbPredStroke": {
   "raw": 0.0049627791563275,
   "display": "$+$0.5",
@@ -34280,64 +34365,364 @@
   "display": "$^{\\dagger}$",
   "source": "structure_bounds.csv"
  },
- "SBTNllbPy": {
+ "SBTNllbPhonSeries": {
   "raw": 0.0012406947890818,
   "display": "$+$0.1",
   "source": "structure_bounds.csv"
  },
- "SBTNllbPyLo": {
-  "raw": -0.0287287540055843,
-  "display": "$-$2.9",
+ "SBTNllbPhonSeriesLo": {
+  "raw": -0.0114294813466787,
+  "display": "$-$1.1",
   "source": "structure_bounds.csv"
  },
- "SBTNllbPyHi": {
-  "raw": 0.0455658858214096,
-  "display": "$+$4.6",
+ "SBTNllbPhonSeriesHi": {
+  "raw": 0.0136151297583174,
+  "display": "$+$1.4",
   "source": "structure_bounds.csv"
  },
- "SBTNllbPyEq": {
-  "raw": false,
-  "display": "",
+ "SBTNllbPhonSeriesEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
   "source": "structure_bounds.csv"
  },
- "SBTNllbMidPy": {
-  "raw": -0.0161290322580645,
-  "display": "$-$1.6",
-  "source": "structure_bounds.csv"
- },
- "SBTNllbMidPyLo": {
-  "raw": -0.0442615744500106,
-  "display": "$-$4.4",
-  "source": "structure_bounds.csv"
- },
- "SBTNllbMidPyHi": {
-  "raw": 0.0111801242236024,
+ "SBTNllbMidPhonSeries": {
+  "raw": 0.0111662531017369,
   "display": "$+$1.1",
   "source": "structure_bounds.csv"
  },
- "SBTNllbMidPyEq": {
-  "raw": false,
-  "display": "",
+ "SBTNllbMidPhonSeriesLo": {
+  "raw": -0.0037129863079244,
+  "display": "$-$0.4",
   "source": "structure_bounds.csv"
  },
- "SBTNllbBigPy": {
+ "SBTNllbMidPhonSeriesHi": {
+  "raw": 0.0285383047392559,
+  "display": "$+$2.9",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPhonSeriesEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPhonSeries": {
+  "raw": 0.0062034739454094,
+  "display": "$+$0.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPhonSeriesLo": {
+  "raw": -0.0063536448174556,
+  "display": "$-$0.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPhonSeriesHi": {
+  "raw": 0.0191226865084487,
+  "display": "$+$1.9",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPhonSeriesEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPhonComp": {
+  "raw": -0.0037220843672456,
+  "display": "$-$0.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPhonCompLo": {
+  "raw": -0.0188425725532101,
+  "display": "$-$1.9",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPhonCompHi": {
+  "raw": 0.0100131437823,
+  "display": "$+$1.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbPhonCompEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPhonComp": {
+  "raw": -0.0062034739454094,
+  "display": "$-$0.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPhonCompLo": {
+  "raw": -0.0253496535648111,
+  "display": "$-$2.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPhonCompHi": {
+  "raw": 0.0103929100642112,
+  "display": "$+$1.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidPhonCompEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPhonComp": {
   "raw": -0.0111662531017369,
   "display": "$-$1.1",
   "source": "structure_bounds.csv"
  },
- "SBTNllbBigPyLo": {
-  "raw": -0.0432506516628946,
-  "display": "$-$4.3",
+ "SBTNllbBigPhonCompLo": {
+  "raw": -0.0292399305349989,
+  "display": "$-$2.9",
   "source": "structure_bounds.csv"
  },
- "SBTNllbBigPyHi": {
-  "raw": 0.0235309536658699,
+ "SBTNllbBigPhonCompHi": {
+  "raw": 0.006410462130937,
+  "display": "$+$0.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigPhonCompEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbSemRad": {
+  "raw": 0.0037220843672456,
+  "display": "$+$0.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbSemRadLo": {
+  "raw": -0.0158910676076585,
+  "display": "$-$1.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbSemRadHi": {
+  "raw": 0.0240123915195992,
   "display": "$+$2.4",
   "source": "structure_bounds.csv"
  },
- "SBTNllbBigPyEq": {
+ "SBTNllbSemRadEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidSemRad": {
+  "raw": 0.0062034739454094,
+  "display": "$+$0.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidSemRadLo": {
+  "raw": -0.0335068543103661,
+  "display": "$-$3.4",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidSemRadHi": {
+  "raw": 0.0459252225419985,
+  "display": "$+$4.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidSemRadEq": {
   "raw": false,
   "display": "",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigSemRad": {
+  "raw": -0.0074441687344913,
+  "display": "$-$0.7",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigSemRadLo": {
+  "raw": -0.0346750359702904,
+  "display": "$-$3.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigSemRadHi": {
+  "raw": 0.0210538656136237,
+  "display": "$+$2.1",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigSemRadEq": {
+  "raw": false,
+  "display": "",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbStructKnown": {
+  "raw": 0.0148883374689826,
+  "display": "$+$1.5",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbStructKnownLo": {
+  "raw": -0.0063694267515923,
+  "display": "$-$0.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbStructKnownHi": {
+  "raw": 0.0372771851700083,
+  "display": "$+$3.7",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbStructKnownEq": {
+  "raw": false,
+  "display": "",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidStructKnown": {
+  "raw": 0.0074441687344913,
+  "display": "$+$0.7",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidStructKnownLo": {
+  "raw": -0.0303038510784989,
+  "display": "$-$3.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidStructKnownHi": {
+  "raw": 0.0482100145843461,
+  "display": "$+$4.8",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidStructKnownEq": {
+  "raw": false,
+  "display": "",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigStructKnown": {
+  "raw": 0.0086848635235732,
+  "display": "$+$0.9",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigStructKnownLo": {
+  "raw": -0.0121792714258467,
+  "display": "$-$1.2",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigStructKnownHi": {
+  "raw": 0.0328518196344074,
+  "display": "$+$3.3",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigStructKnownEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbStrokeKnown": {
+  "raw": 0.009925558312655,
+  "display": "$+$1.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbStrokeKnownLo": {
+  "raw": -0.006544502617801,
+  "display": "$-$0.7",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbStrokeKnownHi": {
+  "raw": 0.0265708515149921,
+  "display": "$+$2.7",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbStrokeKnownEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidStrokeKnown": {
+  "raw": 0.0086848635235732,
+  "display": "$+$0.9",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidStrokeKnownLo": {
+  "raw": -0.0176588799844103,
+  "display": "$-$1.8",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidStrokeKnownHi": {
+  "raw": 0.0314215799580384,
+  "display": "$+$3.1",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidStrokeKnownEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigStrokeKnown": {
+  "raw": 0.0086848635235732,
+  "display": "$+$0.9",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigStrokeKnownLo": {
+  "raw": -0.0100379564068775,
+  "display": "$-$1.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigStrokeKnownHi": {
+  "raw": 0.0283363396483817,
+  "display": "$+$2.8",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigStrokeKnownEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbGlyphKnown": {
+  "raw": 0.0,
+  "display": "0.0",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbGlyphKnownLo": {
+  "raw": -0.0082425700776764,
+  "display": "$-$0.8",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbGlyphKnownHi": {
+  "raw": 0.0088495575221238,
+  "display": "$+$0.9",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbGlyphKnownEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidGlyphKnown": {
+  "raw": 0.0062034739454094,
+  "display": "$+$0.6",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidGlyphKnownLo": {
+  "raw": -0.003029203828243,
+  "display": "$-$0.3",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidGlyphKnownHi": {
+  "raw": 0.0165184243964421,
+  "display": "$+$1.7",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbMidGlyphKnownEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigGlyphKnown": {
+  "raw": -0.0012406947890818,
+  "display": "$-$0.1",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigGlyphKnownLo": {
+  "raw": -0.0109094218887908,
+  "display": "$-$1.1",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigGlyphKnownHi": {
+  "raw": 0.008086526184838,
+  "display": "$+$0.8",
+  "source": "structure_bounds.csv"
+ },
+ "SBTNllbBigGlyphKnownEq": {
+  "raw": true,
+  "display": "$^{\\dagger}$",
   "source": "structure_bounds.csv"
  },
  "ZCNllbFrozenMean": {

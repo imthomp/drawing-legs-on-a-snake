@@ -820,7 +820,7 @@ def remedy_table(models, label, caption, star_ok=True, judge=False):
                 cells += ['--', '--'] + (['--'] if judge else []) + ['--']; continue
             cells += [f'\\NR{M}{C}', f'\\CW{M}{C}'] + jc + [('0' if C == 'Unk' else f'\\{v}\\{v}Sig' if v in SSOT else '--')]
         L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
-    L += [r'\midrule', r'\textit{Qwen2.5-7B (no gap), zero-shot} & \NRNllbBigQwen & \CWNllbBigQwen & ' + (('\\JMNllbBigQwen\\JMNllbBigQwenVsUnkSig & ' if 'JMNllbBigQwen' in SSOT else '-- & ') if judge else '') + r'\VNllbBigHeldQwen\VNllbBigHeldQwenSig' + (' &' * w if len(models) > 1 else '') + r' \\'] if models[0][0] == 'NllbBig' else [r'\midrule']
+    L += [r'\midrule', r'\textit{Qwen2.5-7B (no gap), zero-shot} & \NRNllbBigQwen & \CWNllbBigQwen & ' + (('\\JMNllbBigQwen\\JMNllbBigQwenVsUnkSig & ' if 'JMNllbBigQwen' in SSOT else '-- & ') if judge else '') + r'\VNllbBigHeldQwen\VNllbBigHeldQwenSig' + (' &' * w if len(models) > 1 else '') + r' \\'] if models[0][0] == 'NllbBig' else []
     L += [r'\bottomrule', r'\end{tabular}', r'\caption{' + caption + '}', r'\label{' + label + '}', r'\end{table*}']
     return '\n'.join(x for x in L if x)
 cap1 = (r'Remedies for out-of-vocabulary characters on the test sentences that contain one. Names: name targets recovered '
@@ -846,17 +846,17 @@ def init_table(models, label, caption):
         for M, _ in models:
             for MT in ['Names', 'Unseen', 'Content']:
                 k = f'KFive{M}{A}{MT}'; sk = f'KFive{M}{A}VsMean{MT}Sig'
-                cells.append((f'\\{k}' + (f'\\{sk}' if sk in SSOT else '')) if k in SSOT else '--')
+                cells.append((f'\\{k}' + (f'\\{sk}' if sk in SSOT and A != 'LoraUnk' else '')) if k in SSOT else '--')
             nr = f'NR{M}{C}'; cw = f'CW{M}{C}'
-            nsig = f'NR{M}{C}VsLoraEmbSig'
-            cells.append((f'\\{nr}' + (f'\\{nsig}' if nsig in SSOT else '')) if nr in SSOT and SSOT[nr]['raw'] is not None else '--')
+            nsig = f'NR{M}{C}VsLoraEmbSig' if A != 'LoraUnk' else None
+            cells.append((f'\\{nr}' + (f'\\{nsig}' if nsig and nsig in SSOT else '')) if nr in SSOT and SSOT[nr]['raw'] is not None else '--')
             cells.append(f'\\{cw}' if cw in SSOT else '--')
         L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
     L += [r'\bottomrule', r'\end{tabular}', r'\caption{' + caption + '}', r'\label{' + label + '}', r'\end{table*}']
     return '\n'.join(L)
 cap2 = (r'Initializing the new embeddings, with LoRA, at two data budgets. \KLow{} pairs per character: mean of \KFiveSeeds{} seeds; '
         r'unseen = names absent from that budget\textquotesingle s training pairs (\KFiveNllbBigUnseenN{} for NLLB). '
-        r'$^{*}$differs from mean initialization (paired bootstrap, Holm within model).')
+        r'$^{*}$differs from mean initialization (paired bootstrap, Holm within model); the LoRA-alone row is a reference and is not tested.')
 (ROOT / 'latex' / 'table_init.tex').write_text('% AUTO-GENERATED\n' + init_table([('NllbBig', 'NLLB-3.3B'), ('Nllb', 'NLLB-600M')], 'tab:init', cap2) + '\n')
 (ROOT / 'latex' / 'table_init_app.tex').write_text('% AUTO-GENERATED\n' + init_table([('Opus', 'opus-mt'), ('Mtm', 'M2M-100 1.2B')], 'tab:init-app',
     r'Table~\ref{tab:init} for opus-mt and M2M-100.') + '\n')
@@ -869,7 +869,7 @@ ZI = {'mean': 'Mean', 'radical': 'Rad', 'pred_struct': 'PredStruct', 'pred_struc
       'gloss_mapped_pinyin': 'GlossMapPy', 'gloss_mapped2_pinyin1': 'Weighted', 'perchar': 'PerChar', 'gloss': 'Gloss',
       'gloss_pinyin': 'GlossPy', 'shuffled_gloss': 'GlossShuf', 'pinyin_mapped': 'PyMap', 'pred_sound': 'PredSound',
       'pred_all': 'PredAll', 'shuffled_pinyin': 'PyShuf', 'phon_series': 'PhonSeries', 'phon_comp': 'PhonComp', 'sem_radical': 'SemRad',
-      'struct_known': 'StructKnown', 'stroke_known': 'StrokeKnown', 'glyph_known': 'GlyphKnown', 'variant_copy': 'VariantCopy'}
+      'struct_known': 'StructKnown', 'stroke_known': 'StrokeKnown', 'glyph_known': 'GlyphKnown', 'variant_copy': 'VariantCopy', 'gloss_nbrs': 'GlossNbrs'}
 SUB = {'all': 'All', 'name_only': 'Name', 'other': 'Other'}
 SPL = {'': '', '_s1': 'SplitB', '_s2': 'SplitC', '_hant': 'Hant'}
 NW = {0: 'Zero', 1: 'One', 2: 'Two', 5: 'Five', 10: 'Ten', 20: 'Twenty', 50: 'Fifty'}
@@ -978,7 +978,7 @@ for fp in sorted(R.glob('llm_word_judge_zs_*.csv')):
         else:
             add(f'ZsJ{M}{ZI[r.system]}{sub}', r.correct, p1(r.correct), fp.name)
             if r.system == 'mean': add(f'ZsJ{M}N{sub}', int(r.n), comma(r.n), fp.name)
-for run, newv in [('zsextra', ['phon_series', 'phon_comp', 'sem_radical']), ('zsknown', ['struct_known', 'stroke_known', 'glyph_known', 'variant_copy'])]:
+for run, newv in [('zsextra', ['phon_series', 'phon_comp', 'sem_radical']), ('zsknown', ['struct_known', 'stroke_known', 'glyph_known', 'variant_copy']), ('zsfocus', ['gloss_nbrs'])]:
     for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B']:
         fp = R / f'llm_word_judge_{run}_{m}.csv'
         if not fp.exists(): continue
@@ -1014,16 +1014,17 @@ for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B']:
             add(f'ZsD{M}{ZI[r.variant]}{mt}', r.value, fmt(r.value), S_)
 # raw-gloss circularity: dictionary metric vs judge on the first zero-data judge run (NLLB-3.3B)
 J1 = pd.read_csv(R / 'llm_word_judge.csv'); J1 = J1[J1.set == 'zs']
-for _, r in J1[J1.system.isin(['gloss-mean', 'gloss_pinyin-mean']) & (J1.subset == 'other')].iterrows():
-    k = f'ZsCirc{ZI[r.system[:-5]]}JudgeOther'
+for _, r in J1[J1.system.isin(['gloss-mean', 'gloss_pinyin-mean']) & J1.subset.isin(['other', 'name_only'])].iterrows():
+    k = f'ZsCirc{ZI[r.system[:-5]]}Judge' + ('Other' if r.subset == 'other' else 'Name')
     add(k, r.correct, pts(r.correct), 'llm_word_judge.csv'); add(k + 'P', r.p_holm, pval(r.p_holm), 'llm_word_judge.csv')
 
 def zs_table():
     rows = [('mean (baseline)', 'mean'), None, ('radical', 'radical'), ('predicted from structure', 'pred_struct'),
             ('predicted from strokes', 'pred_stroke'), ('predicted from glyph', 'pred_glyph'), ('phonetic series', 'phon_series'),
             ('phonetic component', 'phon_comp'), ('meaning radical only', 'sem_radical'), ('predicted from components, known chars', 'struct_known'),
-            ('predicted from glyph, known chars', 'glyph_known'), ('known variant\textquotesingle s row', 'variant_copy'), None,
-            ('pinyin (sound)', 'pinyin'), ('mapped gloss (meaning)', 'gloss_mapped'), ('shuffled mapped gloss', 'shuffled_gloss_mapped'), None,
+            ('predicted from glyph, known chars', 'glyph_known'), None,
+            ('pinyin (sound)', 'pinyin'), ('mapped gloss (meaning)', 'gloss_mapped'), ('gloss neighbours (FOCUS-style)', 'gloss_nbrs'),
+            ("known variant's row", 'variant_copy'), ('shuffled mapped gloss', 'shuffled_gloss_mapped'), None,
             ('mapped gloss + pinyin', 'gloss_mapped_pinyin'), ('weighted 2:1', 'gloss_mapped2_pinyin1'), ('per character', 'perchar')]
     cols = [('Nllb', 'All'), ('Nllb', 'Name'), ('Nllb', 'Other'), ('NllbMid', 'All'), ('NllbBig', 'All'), ('NllbBig', 'Name'), ('NllbBig', 'Other')]
     L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{5pt}', r'\begin{tabular}{lrrrrrrr}', r'\toprule',
@@ -1178,6 +1179,7 @@ z = SB[(SB.judge == 'qwen') & (SB.exp == 'zero-data') & SB.init.isin(STRU) & (SB
 add('SBZsCells', len(z), str(len(z)), 'structure_bounds.csv'); add('SBZsEquiv', int(z.equivalent.sum()), str(int(z.equivalent.sum())), 'structure_bounds.csv')
 add('SBZsSig', int((z.p_cluster < .05).sum()), str(int((z.p_cluster < .05).sum())), 'structure_bounds.csv')
 add('SBZsMaxHi', z.ci95_hi.max(), f1(100 * z.ci95_hi.max()), 'structure_bounds.csv (max upper 95% CI, points)')
+add('SBZsMaxHiRound', z.ci95_hi.max(), str(int(np.ceil(100 * z.ci95_hi.max()))), 'structure_bounds.csv (max upper 95% CI, points, rounded up)')
 add('SBZsMinLo', z.ci95_lo.min(), sgn(100 * z.ci95_lo.min(), f1), 'structure_bounds.csv')
 add('SBZsMdeMed', z.mde.median(), f1(100 * z.mde.median()), 'structure_bounds.csv')
 zn = SB[(SB.judge == 'qwen') & (SB.exp == 'zero-data') & SB.init.isin(STRU) & (SB.subset == 'name_only')]
@@ -1192,14 +1194,17 @@ add('SBFewExpected', 0.05 * len(f_), f1(0.05 * len(f_)), 'structure_bounds.csv (
 add('SBFewSigPositive', int((fs_.delta > 0).sum()), str(int((fs_.delta > 0).sum())), 'structure_bounds.csv')
 add('SBClusterSeRatio', float((SB.se_cluster / SB.se_sent).median()), f2(float((SB.se_cluster / SB.se_sent).median())), 'structure_bounds.csv')
 def zs_bound_table():
-    rows_ = [('radical (components)', 'radical'), ('predicted: components', 'pred_struct'), ('predicted: strokes', 'pred_stroke'),
-             ('predicted: glyph', 'pred_glyph'), ('pinyin (sound)', 'pinyin')]
+    rows_ = [('radical (components)', 'radical'), ('predicted: components', 'pred_struct'), ('predicted: components, depth 2', 'pred_struct2'),
+             ('predicted: strokes', 'pred_stroke'), ('predicted: glyph', 'pred_glyph'), ('phonetic series', 'phon_series'),
+             ('phonetic component', 'phon_comp'), ('semantic radical only', 'sem_radical'), ('known chars: components', 'struct_known'),
+             ('known chars: strokes', 'stroke_known'), ('known chars: glyph', 'glyph_known')]
     L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{lrrr}', r'\toprule',
          r'vs.\ mean init & NLLB-600M & NLLB-1.3B & NLLB-3.3B \\', r'\midrule']
     for lab, i in rows_:
         cells = []
         for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B']:
             q = SB[(SB.judge == 'qwen') & (SB.exp == 'zero-data') & (SB.model == m) & (SB.split == '_s0') & (SB.init == i) & (SB.subset == 'all')]
+            if 'run' in SB: q = q.drop_duplicates('init')
             if q.empty: cells.append('--'); continue
             q = q.iloc[0]; k = f'SBT{V4M[m]}{ZI[i]}'
             add(k, q.delta, sgn(100 * q.delta, f1), 'structure_bounds.csv'); add(k + 'Lo', q.ci95_lo, sgn(100 * q.ci95_lo, f1), 'structure_bounds.csv')
@@ -1207,8 +1212,9 @@ def zs_bound_table():
             cells.append(f'\\{k}{{}} [\\{k}Lo, \\{k}Hi]\\{k}Eq')
         L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
     L += [r'\bottomrule', r'\end{tabular}', r'\caption{Characters with no training data: change in sentences judged correct (points) when held-out characters start '
-          r'from each prior instead of the mean, with 95\% CIs from a character-clustered bootstrap. $^{\dagger}$equivalent to the mean within '
-          r'$\pm$\SBMargin{} points (90\% CI inside the margin). Pinyin trades names for words (\S\ref{sec:zerodata}).}', r'\label{tab:zsbounds}', r'\end{table*}']
+          r'from each structure prior instead of the mean, with 95\% CIs from a character-clustered bootstrap (Qwen judge). $^{\dagger}$equivalent to the mean '
+          r'within $\pm$\SBMargin{} points (90\% CI inside the margin). The \SBZsCells{} comparisons counted in \S\ref{sec:zerodata} are these cells plus the '
+          r'radical prior on the second and third held-out splits of NLLB-600M and NLLB-3.3B.}', r'\label{tab:zsbounds}', r'\end{table*}']
     return '\n'.join(L)
 (ROOT / 'latex' / 'table_zsbounds.tex').write_text('% AUTO-GENERATED\n' + zs_bound_table() + '\n')
 def gemma_table():

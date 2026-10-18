@@ -87,19 +87,25 @@ def ckappa(a, b):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('files', nargs=3); ap.add_argument('--roles', default='native,l2,l2')
+    ap = argparse.ArgumentParser(); ap.add_argument('files', nargs=3); ap.add_argument('--zs_files', nargs=3, default=None,
+                                                                                    help="annotators' filled items_zerodata.csv (same order)")
+    ap.add_argument('--roles', default='native,l2,l2')
     ap.add_argument('--out', default=str(ROOT / 'results' / 'human_eval.json'))
     a = ap.parse_args(); roles = a.roles.split(',')
     key = {r['item']: r for r in csv.DictReader(open(D / 'key.csv', encoding='utf-8'))}
     items = {r['item']: r for r in csv.DictReader(open(D / 'items.csv', encoding='utf-8'))}
     ann = [{r['item']: r for r in csv.DictReader(open(f, encoding='utf-8'))} for f in a.files]
+    if a.zs_files:  # amendment 4: rows 101-160 (zero-data block)
+        key |= {r['item']: dict(r, seen='zerodata') for r in csv.DictReader(open(D / 'key_zerodata.csv', encoding='utf-8'))}
+        items |= {r['item']: r for r in csv.DictReader(open(D / 'items_zerodata.csv', encoding='utf-8'))}
+        for A, f in zip(ann, a.zs_files): A |= {r['item']: r for r in csv.DictReader(open(f, encoding='utf-8'))}
     for A in ann:
         assert set(A) == set(key), 'annotator file must contain every item'
         for it, r in A.items():  # the blinded outputs must be unchanged (guards against shuffled or edited files)
             assert all(r[f'output_{p}'] == items[it][f'output_{p}'] for p in 'ABCD'), f'item {it} outputs differ from items.csv'
     cells = []  # one row per item x system
     for it, k in key.items():
-        for p in 'ABCD':
+        for p in ('ABCD' if 'D' in k else 'ABC'):
             labs = [norm_label(A[it][f'{p}_correct' if p != 'A' else 'A_correct (yes/partly/no)']) for A in ann]
             assert all(l in VAL for l in labs), f'item {it} {p}: bad labels {labs}'
             top = max(set(labs), key=labs.count)
@@ -112,7 +118,7 @@ def main():
     for kind in ['name', 'content']:
         for seen in ['seen', 'unseen', 'all']:
             for s in S:
-                cs = [c for c in cells if c['kind'] == kind and c['system'] == s and (seen == 'all' or c['seen'] == seen)]
+                cs = [c for c in cells if c['kind'] == kind and c['system'] == s and c['seen'] != 'zerodata' and (seen == 'all' or c['seen'] == seen)]
                 res[f'score_{kind}_{seen}_{s}'] = float(np.mean([score(c) for c in cs]))
                 res[f'strict_{kind}_{seen}_{s}'] = float(np.mean([score(c, True) for c in cs]))
                 res[f'n_{kind}_{seen}'] = len(cs)
@@ -126,6 +132,16 @@ def main():
             tests.append(dict(kind=kind, comparison=f'lora_mean_cjk_vs_{other}', fix_better=pos, other_better=neg, ties=int((d == 0).sum()), p=p))
     for t, ph in zip(tests, holm(np.array([t['p'] for t in tests]))):
         t['p_holm'] = float(ph); res[f"test_{t['kind']}_{t['comparison']}"] = t
+    if a.zs_files:  # sign check (amendment 4): gloss vs mean (content), pinyin vs mean (names), radical vs mean (all)
+        zt = []
+        for kinds, sysx in [(['content'], 'gloss_mapped'), (['name'], 'pinyin'), (['name', 'content'], 'radical')]:
+            by = {s_: {c['item']: score(c) for c in cells if c['seen'] == 'zerodata' and c['kind'] in kinds and c['system'] == s_} for s_ in [sysx, 'mean']}
+            d = np.array([by[sysx][i] - by['mean'][i] for i in by['mean']]); pos, neg = int((d > 0).sum()), int((d < 0).sum())
+            zt.append(dict(kinds='+'.join(kinds), comparison=f'{sysx}_vs_mean', better=pos, worse=neg, ties=int((d == 0).sum()),
+                           p=binomtest(pos, pos + neg, 0.5).pvalue if pos + neg else 1.0,
+                           mean_sys=float(np.mean(list(by[sysx].values()))), mean_mean=float(np.mean(list(by['mean'].values())))))
+        for t, ph in zip(zt, holm(np.array([t['p'] for t in zt]))):
+            t['p_holm'] = float(ph); res[f"zstest_{t['kinds']}_{t['comparison']}"] = t
     # agreement
     Lab = np.array([[CAT[c['labels'][j]] for c in cells] for j in range(3)])
     M = np.stack([(Lab == k).sum(0) for k in range(3)], 1)
@@ -136,7 +152,8 @@ def main():
         idx = [j for j, r in enumerate(roles) if r == role]
         for kind in ['name', 'content']:
             for s in S:
-                v = [np.mean([VAL[c['labels'][j]] for j in idx]) for c in cells if c['kind'] == kind and c['system'] == s]
+                v = [np.mean([VAL[c['labels'][j]] for j in idx]) for c in cells if c['kind'] == kind and c['system'] == s and c['seen'] != 'zerodata']
+                if not v: continue
                 res[f'role_{role}_{kind}_{s}'] = float(np.mean(v))
     # metric validity
     tok = [l for c in cells if c['kind'] == 'content' and c['system'] == 'lora_mean_cjk' for l in c['target_ok']]
@@ -158,7 +175,7 @@ def main():
             rr = [r for r in rows if r['system'] == s]
             res[f'rate_{jn}_{s}'] = dict(judge=float(np.mean([float(r['p_yes']) > .5 for r in rr])),
                                          human_strict=float(np.mean([hum[(int(r['item']), s)] == 'yes' for r in rr])))
-        it_ = sorted({int(r['item']) for r in rows}); jx = {(int(r['item']), r['system']): float(r['p_yes']) > .5 for r in rows}
+        it_ = sorted({int(r['item']) for r in rows if (int(r['item']), 'qwen') in hum}); jx = {(int(r['item']), r['system']): float(r['p_yes']) > .5 for r in rows}
         dq = np.array([jx[(i, 'qwen')] - (hum[(i, 'qwen')] == 'yes') for i in it_], float)
         df = np.array([jx[(i, 'lora_mean_cjk')] - (hum[(i, 'lora_mean_cjk')] == 'yes') for i in it_], float)
         diff = dq - df; bs = np.random.default_rng(0).integers(0, len(diff), (10000, len(diff)))

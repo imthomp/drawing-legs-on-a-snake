@@ -50,3 +50,17 @@ Amendment 3 (2026-10-14, before any annotation; the packet had not been sent):
   - Reported per judge: agreement, Cohen's kappa, judge precision and recall against the human label. Calibration is shown separately for name and content items.
   - Per-system human vs judge rates. Self-preference check: for Qwen vs the NLLB fix, (judge rate - human rate) compared with a paired bootstrap over items.
 - **Tests:** the four pre-registered tests (fix vs pinyin+LoRA, fix vs untouched; names and content separately; Holm over 4) are unchanged. Qwen vs fix is reported descriptively, without a test.
+
+Amendment 4 (2026-10-18, before any annotation; the packet had not been sent):
+- **Zero-data block (rows 101–160, items_zerodata.csv / key_zerodata.csv).** NLLB-3.3B, held-out characters with no training data (split seed 0).
+  - 30 name items and 30 content-word items, on sentences not used in rows 1–100.
+  - Four systems, shuffled A/B/C/D per row: mean, radical (structure), mapped gloss (meaning) and pinyin (sound) initializations.
+  - Same labels, majority vote and scoring as rows 1–100. Annotators are asked to do both files.
+- **Purpose, stated before annotation.** The block is too small to test the 3–6 point differences of the paper's zero-data section, so its primary use is judge calibration on zero-data outputs.
+  - Calibration: the LLM judges are re-run on exactly these marked spans; per-system judge-vs-human agreement, precision and recall.
+  - Secondary, a sign check with three paired sign tests on per-item majority scores, Holm over the three:
+    - mapped gloss vs mean on content items;
+    - pinyin vs mean on name items;
+    - radical vs mean on all items.
+  - A null here is reported with its counts and never as a tie.
+- Script: src/analyze_human_eval.py (zero-data block added); judges on these spans: src/judge_human_items.py.

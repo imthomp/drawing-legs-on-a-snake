@@ -14,8 +14,9 @@ import llm_word_judge as J
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / 'human_eval' / 'word_eval'
-items = list(csv.DictReader(open(D / 'items.csv', encoding='utf-8')))
+items = list(csv.DictReader(open(D / 'items.csv', encoding='utf-8'))) + list(csv.DictReader(open(D / 'items_zerodata.csv', encoding='utf-8')))
 key = {r['item']: r for r in csv.DictReader(open(D / 'key.csv', encoding='utf-8'))}
+key |= {r['item']: dict(r, seen='zerodata') for r in csv.DictReader(open(D / 'key_zerodata.csv', encoding='utf-8'))}  # rows 101-160
 tok = AutoTokenizer.from_pretrained(J.JUDGE, padding_side='left')
 model = AutoModelForCausalLM.from_pretrained(J.JUDGE, torch_dtype=torch.bfloat16, device_map='cuda').eval()
 yes = [tok.encode(w, add_special_tokens=False)[0] for w in ['yes', 'Yes']]; no = [tok.encode(w, add_special_tokens=False)[0] for w in ['no', 'No']]

@@ -19,4 +19,7 @@ You may use a dictionary (e.g. Pleco or MDBG) for unfamiliar characters: the que
 correct, not whether you knew the character. Please do all rows.
 
 Before starting, please fill in `proficiency.md` (first language, years of Chinese, which script you read).
-Please don't try to find out which system is which. About 100 rows; roughly 2–2.5 hours.
+There are two files with the same columns: `items.csv` (rows 1–100) and `items_zerodata.csv` (rows 101–160). Please do
+both, in either order, the same way.
+
+Please don't try to find out which system is which. About 160 rows; roughly 3–3.5 hours, fine to split across sittings.

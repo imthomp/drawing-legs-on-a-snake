@@ -1,7 +1,7 @@
 """make_word_eval_zs.py — Zero-data extension of the blinded word-level human evaluation (same annotators, same
-instructions). NLLB-3.3B, held-out characters with NO training data (heldout_chars.py split, seed 0): 25 name items +
-25 content-word items on held-out chars, distinct sentences, excluding sentences already in human_eval/word_eval.
-Systems (shuffled A/B/C per row): mean init, weighted mapped gloss:pinyin 2:1 (gloss_mapped2_pinyin1), pinyin init.
+instructions). NLLB-3.3B, held-out characters with NO training data (heldout_chars.py split, seed 0): 30 name items +
+30 content-word items on held-out chars, distinct sentences, excluding sentences already in human_eval/word_eval.
+Systems (shuffled A/B/C/D per row, amendment 4): mean, radical, mapped gloss, pinyin initializations.
 Writes human_eval/word_eval/items_zerodata.csv and key_zerodata.csv (same columns as items.csv / key.csv)."""
 import csv
 import json
@@ -17,7 +17,7 @@ import unk_embedding_init as U
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'human_eval' / 'word_eval'
-SYS = ['mean', 'gloss_mapped2_pinyin1', 'pinyin']
+SYS = ['mean', 'radical', 'gloss_mapped', 'pinyin']  # amendment 4: one prior per claim (structure, meaning, sound)
 
 
 def main():
@@ -42,23 +42,23 @@ def main():
             if c['i'] in taken:
                 continue
             pick.append(c); taken.add(c['i']); k += 1
-            if k == 25:
+            if k == 30:
                 break
     rng.shuffle(pick)
     s2t = opencc.OpenCC('s2tw')
     with open(OUT / 'items_zerodata.csv', 'w', newline='', encoding='utf-8') as fi, open(OUT / 'key_zerodata.csv', 'w', newline='', encoding='utf-8') as fk:
         wi, wk = csv.writer(fi), csv.writer(fk)
-        wi.writerow(['item', 'chinese (word in 【】)', 'traditional (Taiwan)', 'word', 'reference', 'output_A', 'output_B', 'output_C',
-                     'A_correct (yes/partly/no)', 'B_correct', 'C_correct', 'dictionary_target (content items)', 'target_ok (yes/no)', 'notes'])
-        wk.writerow(['item', 'sentence_index', 'kind', 'word', 'auto_target', 'A', 'B', 'C'])
+        wi.writerow(['item', 'chinese (word in 【】)', 'traditional (Taiwan)', 'word', 'reference', 'output_A', 'output_B', 'output_C', 'output_D',
+                     'A_correct (yes/partly/no)', 'B_correct', 'C_correct', 'D_correct', 'dictionary_target (content items)', 'target_ok (yes/no)', 'notes'])
+        wk.writerow(['item', 'sentence_index', 'kind', 'word', 'auto_target', 'A', 'B', 'C', 'D'])
         for n, it in enumerate(pick, 101):
             z = df.zh[it['i']]
             z_m = z.replace(it['word'], '【' + it['word'] + '】', 1) if it['kind'] == 'content' else ''.join('【' + c + '】' if c in H else c for c in z)
             order = SYS[:]; rng.shuffle(order)
             wi.writerow([n, z_m, s2t.convert(z_m), it['word'] if it['kind'] == 'content' else '(name: see 【】)', df.en[it['i']]]
-                        + [P[s][it['i']] for s in order] + ['', '', '', it['target'] if it['kind'] == 'content' else '', '', ''])
+                        + [P[s][it['i']] for s in order] + ['', '', '', '', it['target'] if it['kind'] == 'content' else '', '', ''])
             wk.writerow([n, it['i'], it['kind'], it['word'], it['target']] + order)
-    print(len(pick), {k: sum(1 for p in pick if p['kind'] == k) for k in ['name', 'content']}, 'items numbered 101-150')
+    print(len(pick), {k: sum(1 for p in pick if p['kind'] == k) for k in ['name', 'content']}, 'items numbered 101-160')
 
 
 if __name__ == '__main__':

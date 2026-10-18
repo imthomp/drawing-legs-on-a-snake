@@ -1,4 +1,4 @@
-\begin{thebibliography}{41}
+\begin{thebibliography}{42}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Akhbardeh et~al.(2021)Akhbardeh, Arkhangorodsky, Biesialska, Bojar,
@@ -230,6 +230,15 @@ Benjamin Minixhofer, Edoardo~M. Ponti, and Ivan Vuli{\'c}. 2024.
   others. 2022.
 \newblock No language left behind: Scaling human-centered machine translation.
 \newblock \emph{arXiv preprint arXiv:2207.04672}.
+
+\bibitem[{Pfeiffer et~al.(2021)Pfeiffer, Vuli{\'c}, Gurevych, and
+  Ruder}]{pfeiffer-etal-2021-unks}
+Jonas Pfeiffer, Ivan Vuli{\'c}, Iryna Gurevych, and Sebastian Ruder. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.emnlp-main.800} {{UNK}s
+  everywhere: {A}dapting multilingual language models to new scripts}.
+\newblock In \emph{Proceedings of the 2021 Conference on Empirical Methods in
+  Natural Language Processing}, pages 10186--10203, Online and Punta Cana,
+  Dominican Republic. Association for Computational Linguistics.
 
 \bibitem[{{Qwen Team}(2024)}]{qwen-2024-qwen25}
 {Qwen Team}. 2024.

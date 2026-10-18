@@ -4431,12 +4431,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraUnkP": {
-  "raw": 0.166584789859939,
-  "display": "$p=0.167$",
+  "raw": 0.1824500079418379,
+  "display": "$p=0.182$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraUnkSig": {
-  "raw": 0.166584789859939,
+  "raw": 0.1824500079418379,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -4446,12 +4446,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbP": {
-  "raw": 3.488255007924536e-17,
+  "raw": 3.908526695626287e-17,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbSig": {
-  "raw": 3.488255007924536e-17,
+  "raw": 3.908526695626287e-17,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4461,12 +4461,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbP": {
-  "raw": 2.0467980632239581e-22,
+  "raw": 2.282062208422114e-22,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbSig": {
-  "raw": 2.0467980632239581e-22,
+  "raw": 2.282062208422114e-22,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4476,12 +4476,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraRadP": {
-  "raw": 1.6425281020525686e-29,
+  "raw": 1.821063765319152e-29,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraRadSig": {
-  "raw": 1.6425281020525686e-29,
+  "raw": 1.821063765319152e-29,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4491,12 +4491,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraUnkP": {
-  "raw": 1.9458407885836602e-20,
+  "raw": 2.1774885015102863e-20,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraUnkSig": {
-  "raw": 1.9458407885836602e-20,
+  "raw": 2.1774885015102863e-20,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4506,12 +4506,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbVsLoraUnkP": {
-  "raw": 1.761815958038246e-05,
+  "raw": 1.926986204104332e-05,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbVsLoraUnkSig": {
-  "raw": 1.761815958038246e-05,
+  "raw": 1.926986204104332e-05,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4536,12 +4536,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelRadP": {
-  "raw": 3.632523449098779e-50,
+  "raw": 4.048750094308014e-50,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelRadSig": {
-  "raw": 3.632523449098779e-50,
+  "raw": 4.048750094308014e-50,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4551,12 +4551,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbVsSelRadP": {
-  "raw": 2.4714088186104606e-99,
+  "raw": 2.762162797270515e-99,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldEmbVsSelRadSig": {
-  "raw": 2.4714088186104606e-99,
+  "raw": 2.762162797270515e-99,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4566,12 +4566,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelRadKnownP": {
-  "raw": 1.1510415161951034e-28,
+  "raw": 1.277529594897862e-28,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelRadKnownSig": {
-  "raw": 1.1510415161951034e-28,
+  "raw": 1.277529594897862e-28,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4581,12 +4581,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraSelRadP": {
-  "raw": 0.0029392306784903,
+  "raw": 0.0032783726798546,
   "display": "$p=0.003$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraSelRadSig": {
-  "raw": 0.0029392306784903,
+  "raw": 0.0032783726798546,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4596,12 +4596,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraSelRadP": {
-  "raw": 2.025679323989045e-15,
+  "raw": 2.253568247937813e-15,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraSelRadSig": {
-  "raw": 2.025679323989045e-15,
+  "raw": 2.253568247937813e-15,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4626,12 +4626,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelPinyinP": {
-  "raw": 1.3574795164588066e-22,
+  "raw": 1.5117385524200348e-22,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldSelPinyinSig": {
-  "raw": 1.3574795164588066e-22,
+  "raw": 1.5117385524200348e-22,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4641,12 +4641,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraSelPinyinP": {
-  "raw": 2.839927021739245e-05,
+  "raw": 3.110396261904888e-05,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraSelPinyinSig": {
-  "raw": 2.839927021739245e-05,
+  "raw": 3.110396261904888e-05,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4656,12 +4656,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraSelPinyinP": {
-  "raw": 2.9832650041351026e-12,
+  "raw": 3.3319583163067378e-12,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraSelPinyinSig": {
-  "raw": 2.9832650041351026e-12,
+  "raw": 3.3319583163067378e-12,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4671,12 +4671,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraCompEmbP": {
-  "raw": 1.1511938672611387e-10,
+  "raw": 1.289337131332475e-10,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraCompEmbSig": {
-  "raw": 1.1511938672611387e-10,
+  "raw": 1.289337131332475e-10,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4686,12 +4686,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraCompEmbP": {
-  "raw": 9.174917482605972e-06,
+  "raw": 1.0119394282285998e-05,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraEmbVsLoraCompEmbSig": {
-  "raw": 9.174917482605972e-06,
+  "raw": 1.0119394282285998e-05,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4701,12 +4701,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraPyP": {
-  "raw": 1.2591782540064501e-23,
+  "raw": 1.4006589567038037e-23,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraPySig": {
-  "raw": 1.2591782540064501e-23,
+  "raw": 1.4006589567038037e-23,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4716,12 +4716,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraPyShufP": {
-  "raw": 9.168338552785108e-22,
+  "raw": 1.0234424431015934e-21,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraPyShufSig": {
-  "raw": 9.168338552785108e-22,
+  "raw": 1.0234424431015934e-21,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4731,12 +4731,72 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraMeanPyP": {
-  "raw": 4.993838541096258e-34,
+  "raw": 5.53081042723564e-34,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbHeldLoraMeanPySig": {
-  "raw": 4.993838541096258e-34,
+  "raw": 5.53081042723564e-34,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldSelGloss": {
+  "raw": -0.0300125114175966,
+  "display": "$-$0.030",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldSelGlossP": {
+  "raw": 2.401284377332413e-49,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldSelGlossSig": {
+  "raw": 2.401284377332413e-49,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldLoraSelGloss": {
+  "raw": 0.0110109834041341,
+  "display": "$+$0.011",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldLoraSelGlossP": {
+  "raw": 3.4393794875040984e-06,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldLoraSelGlossSig": {
+  "raw": 3.4393794875040984e-06,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldSelVariant": {
+  "raw": 0.0020642055504125,
+  "display": "$+$0.002",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldSelVariantP": {
+  "raw": 0.4215052563271739,
+  "display": "$p=0.422$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldSelVariantSig": {
+  "raw": 0.4215052563271739,
+  "display": "",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldLoraSelVariant": {
+  "raw": 0.0073811971702172,
+  "display": "$+$0.007",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldLoraSelVariantP": {
+  "raw": 0.033456750428786,
+  "display": "$p=0.033$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbHeldLoraSelVariantSig": {
+  "raw": 0.033456750428786,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4886,12 +4946,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbP": {
-  "raw": 1.0379750798289505e-05,
+  "raw": 1.1480633458714149e-05,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbSig": {
-  "raw": 1.0379750798289505e-05,
+  "raw": 1.1480633458714149e-05,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4901,12 +4961,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbP": {
-  "raw": 5.862555260766829e-05,
+  "raw": 6.429899318260394e-05,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbSig": {
-  "raw": 5.862555260766829e-05,
+  "raw": 6.429899318260394e-05,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4916,12 +4976,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraRadP": {
-  "raw": 0.0004436140729759,
+  "raw": 0.0004895051839734,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraRadSig": {
-  "raw": 0.0004436140729759,
+  "raw": 0.0004895051839734,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4931,12 +4991,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsLoraUnkP": {
-  "raw": 4.00539697216396e-08,
+  "raw": 4.444344585551791e-08,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsLoraUnkSig": {
-  "raw": 4.00539697216396e-08,
+  "raw": 4.444344585551791e-08,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4946,12 +5006,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbVsLoraUnkP": {
-  "raw": 0.0022569885315442,
-  "display": "$p=0.002$",
+  "raw": 0.0025077650350491,
+  "display": "$p=0.003$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbVsLoraUnkSig": {
-  "raw": 0.0022569885315442,
+  "raw": 0.0025077650350491,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4976,12 +5036,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelRadP": {
-  "raw": 2.292022609325788e-57,
+  "raw": 2.551942699043145e-57,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelRadSig": {
-  "raw": 2.292022609325788e-57,
+  "raw": 2.551942699043145e-57,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -4991,12 +5051,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbVsSelRadP": {
-  "raw": 6.928979525956114e-77,
+  "raw": 7.777425998522169e-77,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldEmbVsSelRadSig": {
-  "raw": 6.928979525956114e-77,
+  "raw": 7.777425998522169e-77,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5006,12 +5066,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelRadKnownP": {
-  "raw": 1.0686010239074123e-47,
+  "raw": 1.181085342213456e-47,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelRadKnownSig": {
-  "raw": 1.0686010239074123e-47,
+  "raw": 1.181085342213456e-47,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5036,12 +5096,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsLoraSelRadP": {
-  "raw": 0.0006828807950327,
+  "raw": 0.0007547629839835,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsLoraSelRadSig": {
-  "raw": 0.0006828807950327,
+  "raw": 0.0007547629839835,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5066,12 +5126,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelPinyinP": {
-  "raw": 2.543178416527931e-24,
+  "raw": 2.8257537961421453e-24,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldSelPinyinSig": {
-  "raw": 2.543178416527931e-24,
+  "raw": 2.8257537961421453e-24,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5081,12 +5141,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraSelPinyinP": {
-  "raw": 0.4444976252068253,
-  "display": "$p=0.444$",
+  "raw": 0.4786897502227349,
+  "display": "$p=0.479$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraSelPinyinSig": {
-  "raw": 0.4444976252068253,
+  "raw": 0.4786897502227349,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -5096,12 +5156,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsLoraSelPinyinP": {
-  "raw": 0.0419577770132489,
-  "display": "$p=0.042$",
+  "raw": 0.0456062793622271,
+  "display": "$p=0.046$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsLoraSelPinyinSig": {
-  "raw": 0.0419577770132489,
+  "raw": 0.0456062793622271,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5111,12 +5171,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraCompEmbP": {
-  "raw": 1.0146438772565907e-05,
+  "raw": 1.1206514465222048e-05,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraCompEmbSig": {
-  "raw": 1.0146438772565907e-05,
+  "raw": 1.1206514465222048e-05,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5141,12 +5201,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraPyP": {
-  "raw": 3.6340726657204713e-06,
+  "raw": 3.992361520087278e-06,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraPySig": {
-  "raw": 3.6340726657204713e-06,
+  "raw": 3.992361520087278e-06,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5156,12 +5216,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraPyShufP": {
-  "raw": 6.275926018780712e-06,
+  "raw": 6.903518620658784e-06,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraPyShufSig": {
-  "raw": 6.275926018780712e-06,
+  "raw": 6.903518620658784e-06,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5171,13 +5231,73 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraMeanPyP": {
-  "raw": 1.681483830910545e-05,
+  "raw": 1.8366977229945954e-05,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraMeanPySig": {
-  "raw": 1.681483830910545e-05,
+  "raw": 1.8366977229945954e-05,
   "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbBigHeldSelGloss": {
+  "raw": -0.0325195044201245,
+  "display": "$-$0.033",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbBigHeldSelGlossP": {
+  "raw": 2.5232001087906176e-67,
+  "display": "$p<0.001$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbBigHeldSelGlossSig": {
+  "raw": 2.5232001087906176e-67,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbBigHeldLoraSelGloss": {
+  "raw": 0.0062093826686202,
+  "display": "$+$0.006",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbBigHeldLoraSelGlossP": {
+  "raw": 0.0100077501088485,
+  "display": "$p=0.010$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbBigHeldLoraSelGlossSig": {
+  "raw": 0.0100077501088485,
+  "display": "$^{*}$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbBigHeldSelVariant": {
+  "raw": 0.0019870455393347,
+  "display": "$+$0.002",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbBigHeldSelVariantP": {
+  "raw": 0.7484291243183048,
+  "display": "$p=0.748$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbBigHeldSelVariantSig": {
+  "raw": 0.7484291243183048,
+  "display": "",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbBigHeldLoraSelVariant": {
+  "raw": 0.0019479270483383,
+  "display": "$+$0.002",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbBigHeldLoraSelVariantP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "unk_v3_stats.csv"
+ },
+ "VNllbBigHeldLoraSelVariantSig": {
+  "raw": 1.0,
+  "display": "",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldQwen": {
@@ -5186,12 +5306,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldQwenP": {
-  "raw": 3.0585648764631193e-97,
+  "raw": 3.4219587231716085e-97,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldQwenSig": {
-  "raw": 3.0585648764631193e-97,
+  "raw": 3.4219587231716085e-97,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5201,12 +5321,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsQwenP": {
-  "raw": 3.1307837327976055e-82,
+  "raw": 3.510272670106407e-82,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VNllbBigHeldLoraEmbVsQwenSig": {
-  "raw": 3.1307837327976055e-82,
+  "raw": 3.510272670106407e-82,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5416,12 +5536,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldEmbVsLoraUnkP": {
-  "raw": 0.7794539349934468,
-  "display": "$p=0.779$",
+  "raw": 0.8204778263088914,
+  "display": "$p=0.820$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldEmbVsLoraUnkSig": {
-  "raw": 0.7794539349934468,
+  "raw": 0.8204778263088914,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -5446,12 +5566,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelRadP": {
-  "raw": 2.7532026341125577e-15,
+  "raw": 3.066858630403862e-15,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelRadSig": {
-  "raw": 2.7532026341125577e-15,
+  "raw": 3.066858630403862e-15,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5461,12 +5581,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldEmbVsSelRadP": {
-  "raw": 4.596198613216249e-17,
+  "raw": 5.15671063921823e-17,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldEmbVsSelRadSig": {
-  "raw": 4.596198613216249e-17,
+  "raw": 5.15671063921823e-17,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5476,12 +5596,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelRadKnownP": {
-  "raw": 2.7833421856503617e-12,
+  "raw": 3.1044970532254037e-12,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelRadKnownSig": {
-  "raw": 2.7833421856503617e-12,
+  "raw": 3.1044970532254037e-12,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5491,12 +5611,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadP": {
-  "raw": 0.0008280718929019,
+  "raw": 0.0009167938814271,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadSig": {
-  "raw": 0.0008280718929019,
+  "raw": 0.0009167938814271,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5506,12 +5626,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraSelRadP": {
-  "raw": 0.0002833847441704,
+  "raw": 0.0003122035317131,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraSelRadSig": {
-  "raw": 0.0002833847441704,
+  "raw": 0.0003122035317131,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5521,12 +5641,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadVsLoraUnkP": {
-  "raw": 0.0352329305400867,
-  "display": "$p=0.035$",
+  "raw": 0.038231477820094,
+  "display": "$p=0.038$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelRadVsLoraUnkSig": {
-  "raw": 0.0352329305400867,
+  "raw": 0.038231477820094,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5536,12 +5656,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelPinyinP": {
-  "raw": 4.070175673614415e-10,
+  "raw": 4.5651970393242764e-10,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldSelPinyinSig": {
-  "raw": 4.070175673614415e-10,
+  "raw": 4.5651970393242764e-10,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5551,12 +5671,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelPinyinP": {
-  "raw": 0.0011253639671885,
+  "raw": 0.0012481309454272,
   "display": "$p=0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraSelPinyinSig": {
-  "raw": 0.0011253639671885,
+  "raw": 0.0012481309454272,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5566,12 +5686,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraSelPinyinP": {
-  "raw": 0.0002186130557165,
+  "raw": 0.0002404743612881,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraSelPinyinSig": {
-  "raw": 0.0002186130557165,
+  "raw": 0.0002404743612881,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5581,12 +5701,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraCompEmbP": {
-  "raw": 0.0419577770132489,
-  "display": "$p=0.042$",
+  "raw": 0.0456062793622271,
+  "display": "$p=0.046$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraCompEmbSig": {
-  "raw": 0.0419577770132489,
+  "raw": 0.0456062793622271,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5596,12 +5716,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraCompEmbP": {
-  "raw": 0.0079449259423527,
-  "display": "$p=0.008$",
+  "raw": 0.008898317055435,
+  "display": "$p=0.009$",
   "source": "unk_v3_stats.csv"
  },
  "VOpusHeldLoraEmbVsLoraCompEmbSig": {
-  "raw": 0.0079449259423527,
+  "raw": 0.008898317055435,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5649,6 +5769,66 @@
   "raw": 1.0,
   "display": "",
   "source": "unk_v3_stats.csv"
+ },
+ "VOpusHeldSelGloss": {
+  "raw": null,
+  "display": "\\PENDING{opus-mt}",
+  "source": "PENDING"
+ },
+ "VOpusHeldSelGlossP": {
+  "raw": null,
+  "display": "\\PENDING{opus-mt}",
+  "source": "PENDING"
+ },
+ "VOpusHeldSelGlossSig": {
+  "raw": null,
+  "display": "",
+  "source": "PENDING"
+ },
+ "VOpusHeldLoraSelGloss": {
+  "raw": null,
+  "display": "\\PENDING{opus-mt}",
+  "source": "PENDING"
+ },
+ "VOpusHeldLoraSelGlossP": {
+  "raw": null,
+  "display": "\\PENDING{opus-mt}",
+  "source": "PENDING"
+ },
+ "VOpusHeldLoraSelGlossSig": {
+  "raw": null,
+  "display": "",
+  "source": "PENDING"
+ },
+ "VOpusHeldSelVariant": {
+  "raw": null,
+  "display": "\\PENDING{opus-mt}",
+  "source": "PENDING"
+ },
+ "VOpusHeldSelVariantP": {
+  "raw": null,
+  "display": "\\PENDING{opus-mt}",
+  "source": "PENDING"
+ },
+ "VOpusHeldSelVariantSig": {
+  "raw": null,
+  "display": "",
+  "source": "PENDING"
+ },
+ "VOpusHeldLoraSelVariant": {
+  "raw": null,
+  "display": "\\PENDING{opus-mt}",
+  "source": "PENDING"
+ },
+ "VOpusHeldLoraSelVariantP": {
+  "raw": null,
+  "display": "\\PENDING{opus-mt}",
+  "source": "PENDING"
+ },
+ "VOpusHeldLoraSelVariantSig": {
+  "raw": null,
+  "display": "",
+  "source": "PENDING"
  },
  "VOpusNewsAllN": {
   "raw": 500,
@@ -5796,12 +5976,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldEmbP": {
-  "raw": 0.0024721683240147,
-  "display": "$p=0.002$",
+  "raw": 0.0027520364361673,
+  "display": "$p=0.003$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldEmbSig": {
-  "raw": 0.0024721683240147,
+  "raw": 0.0027520364361673,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5826,12 +6006,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraRadP": {
-  "raw": 0.0317142782876315,
-  "display": "$p=0.032$",
+  "raw": 0.0343571348116008,
+  "display": "$p=0.034$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraRadSig": {
-  "raw": 0.0317142782876315,
+  "raw": 0.0343571348116008,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5856,12 +6036,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldEmbVsLoraUnkP": {
-  "raw": 0.18846349751264,
-  "display": "$p=0.188$",
+  "raw": 0.2068501801968,
+  "display": "$p=0.207$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldEmbVsLoraUnkSig": {
-  "raw": 0.18846349751264,
+  "raw": 0.2068501801968,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -5886,12 +6066,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelRadP": {
-  "raw": 6.759553586776303e-06,
+  "raw": 7.445305399927522e-06,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelRadSig": {
-  "raw": 6.759553586776303e-06,
+  "raw": 7.445305399927522e-06,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5901,12 +6081,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldEmbVsSelRadP": {
-  "raw": 4.645027286302814e-17,
+  "raw": 5.21848744510563e-17,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldEmbVsSelRadSig": {
-  "raw": 4.645027286302814e-17,
+  "raw": 5.21848744510563e-17,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5916,12 +6096,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelRadKnownP": {
-  "raw": 7.889620111795169e-07,
+  "raw": 8.766244568661299e-07,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelRadKnownSig": {
-  "raw": 7.889620111795169e-07,
+  "raw": 8.766244568661299e-07,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -5946,12 +6126,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraEmbVsLoraSelRadP": {
-  "raw": 0.3426051341714317,
-  "display": "$p=0.343$",
+  "raw": 0.3768656475885748,
+  "display": "$p=0.377$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraEmbVsLoraSelRadSig": {
-  "raw": 0.3426051341714317,
+  "raw": 0.3768656475885748,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -5976,12 +6156,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelPinyinP": {
-  "raw": 8.982088025145571e-05,
+  "raw": 9.865572093192676e-05,
   "display": "$p<0.001$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldSelPinyinSig": {
-  "raw": 8.982088025145571e-05,
+  "raw": 9.865572093192676e-05,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -6006,12 +6186,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraEmbVsLoraSelPinyinP": {
-  "raw": 0.1394932753431439,
-  "display": "$p=0.139$",
+  "raw": 0.1524693939797154,
+  "display": "$p=0.152$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraEmbVsLoraSelPinyinSig": {
-  "raw": 0.1394932753431439,
+  "raw": 0.1524693939797154,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -6036,12 +6216,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraEmbVsLoraCompEmbP": {
-  "raw": 0.0194304189017157,
-  "display": "$p=0.019$",
+  "raw": 0.0214131147080133,
+  "display": "$p=0.021$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraEmbVsLoraCompEmbSig": {
-  "raw": 0.0194304189017157,
+  "raw": 0.0214131147080133,
   "display": "$^{*}$",
   "source": "unk_v3_stats.csv"
  },
@@ -6066,12 +6246,12 @@
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraPyShufP": {
-  "raw": 0.1161709228158319,
-  "display": "$p=0.116$",
+  "raw": 0.1267319157990893,
+  "display": "$p=0.127$",
   "source": "unk_v3_stats.csv"
  },
  "VMtmHeldLoraPyShufSig": {
-  "raw": 0.1161709228158319,
+  "raw": 0.1267319157990893,
   "display": "",
   "source": "unk_v3_stats.csv"
  },
@@ -6089,6 +6269,66 @@
   "raw": 1.0,
   "display": "",
   "source": "unk_v3_stats.csv"
+ },
+ "VMtmHeldSelGloss": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "VMtmHeldSelGlossP": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "VMtmHeldSelGlossSig": {
+  "raw": null,
+  "display": "",
+  "source": "PENDING"
+ },
+ "VMtmHeldLoraSelGloss": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "VMtmHeldLoraSelGlossP": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "VMtmHeldLoraSelGlossSig": {
+  "raw": null,
+  "display": "",
+  "source": "PENDING"
+ },
+ "VMtmHeldSelVariant": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "VMtmHeldSelVariantP": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "VMtmHeldSelVariantSig": {
+  "raw": null,
+  "display": "",
+  "source": "PENDING"
+ },
+ "VMtmHeldLoraSelVariant": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "VMtmHeldLoraSelVariantP": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "VMtmHeldLoraSelVariantSig": {
+  "raw": null,
+  "display": "",
+  "source": "PENDING"
  },
  "VMtmNewsAllN": {
   "raw": 500,
@@ -7046,7 +7286,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbEmbP": {
-  "raw": 1.9197470278095515e-67,
+  "raw": 2.179422954276544e-67,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7056,7 +7296,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraEmbP": {
-  "raw": 2.4266735402980995e-79,
+  "raw": 2.782731734698498e-79,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7066,7 +7306,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraRadP": {
-  "raw": 2.2315612526405802e-76,
+  "raw": 2.553273744440024e-76,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7076,8 +7316,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadP": {
-  "raw": 0.2917640986354463,
-  "display": "$p=0.292$",
+  "raw": 0.3191169828825193,
+  "display": "$p=0.319$",
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadKnown": {
@@ -7086,8 +7326,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadKnownP": {
-  "raw": 0.0235166558998645,
-  "display": "$p=0.024$",
+  "raw": 0.0257445496166937,
+  "display": "$p=0.026$",
   "source": "name_recovery.csv"
  },
  "NRNllbLoraSelRad": {
@@ -7106,7 +7346,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbSelPinyinP": {
-  "raw": 1.1239389667435295e-47,
+  "raw": 1.2611471003459863e-47,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7116,7 +7356,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraSelPinyinP": {
-  "raw": 6.378685744641633e-52,
+  "raw": 7.20280534989249e-52,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7126,7 +7366,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraCompEmbP": {
-  "raw": 1.1049654382113691e-16,
+  "raw": 1.2207552296407042e-16,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7141,7 +7381,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraPyP": {
-  "raw": 6.535731383359853e-78,
+  "raw": 7.490724096910151e-78,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7151,7 +7391,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraPyShufP": {
-  "raw": 3.67740402766827e-53,
+  "raw": 4.148866082497536e-53,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7161,8 +7401,48 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraMeanPyP": {
-  "raw": 3.642741560965988e-99,
+  "raw": 4.182117457332196e-99,
   "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbSelGloss": {
+  "raw": 0.0677290836653386,
+  "display": "7\\%",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbSelGlossP": {
+  "raw": 8.036936056793618e-06,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbLoraSelGloss": {
+  "raw": 0.098273572377158,
+  "display": "10\\%",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbLoraSelGlossP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbSelVariant": {
+  "raw": 0.1460823373173971,
+  "display": "15\\%",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbSelVariantP": {
+  "raw": 0.0071896438581074,
+  "display": "$p=0.007$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbLoraSelVariant": {
+  "raw": 0.1434262948207171,
+  "display": "14\\%",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbLoraSelVariantP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
  "NRNllbRadVsEmb": {
@@ -7206,7 +7486,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigEmbP": {
-  "raw": 3.591278926060256e-57,
+  "raw": 4.051467934173504e-57,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7216,7 +7496,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbP": {
-  "raw": 8.16990394444331e-75,
+  "raw": 9.33703307936378e-75,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7226,7 +7506,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraRadP": {
-  "raw": 4.3485684243860336e-70,
+  "raw": 4.9565436306390576e-70,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7236,7 +7516,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelRadP": {
-  "raw": 5.294869518740528e-06,
+  "raw": 5.83473856771015e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7246,7 +7526,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelRadKnownP": {
-  "raw": 0.0001819525281934,
+  "raw": 0.0002002308643589,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7266,7 +7546,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelPinyinP": {
-  "raw": 3.0229177547571884e-44,
+  "raw": 3.3729398105711793e-44,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7276,7 +7556,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraSelPinyinP": {
-  "raw": 9.410896495039e-79,
+  "raw": 1.079799008274316e-78,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7286,7 +7566,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraCompEmbP": {
-  "raw": 5.683013847465563e-22,
+  "raw": 6.2872423312478195e-22,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7296,7 +7576,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigQwenP": {
-  "raw": 4.0581908958947504e-172,
+  "raw": 4.6844549230390025e-172,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7306,7 +7586,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraPyP": {
-  "raw": 4.583467484719712e-102,
+  "raw": 5.254930874200943e-102,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7316,7 +7596,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraPyShufP": {
-  "raw": 5.06341390472607e-69,
+  "raw": 5.750591506081751e-69,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7326,8 +7606,48 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraMeanPyP": {
-  "raw": 4.503301294470193e-78,
+  "raw": 5.159819023048992e-78,
   "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigSelGloss": {
+  "raw": 0.0730411686586985,
+  "display": "7\\%",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigSelGlossP": {
+  "raw": 1.5728622096084406e-12,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigLoraSelGloss": {
+  "raw": 0.1845949535192563,
+  "display": "18\\%",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigLoraSelGlossP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigSelVariant": {
+  "raw": 0.1845949535192563,
+  "display": "18\\%",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigSelVariantP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigLoraSelVariant": {
+  "raw": 0.1952191235059761,
+  "display": "20\\%",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigLoraSelVariantP": {
+  "raw": 0.4814143745102933,
+  "display": "$p=0.481$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigRadVsEmb": {
@@ -7371,7 +7691,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusEmbP": {
-  "raw": 5.3962372458631015e-08,
+  "raw": 5.8547410641390506e-08,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7381,7 +7701,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraEmbP": {
-  "raw": 2.974128082288597e-07,
+  "raw": 3.2435612883495845e-07,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7391,7 +7711,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraRadP": {
-  "raw": 2.9099937168530454e-06,
+  "raw": 3.1998781484169503e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7431,8 +7751,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusSelPinyinP": {
-  "raw": 0.4753138546019259,
-  "display": "$p=0.475$",
+  "raw": 0.5174302720982991,
+  "display": "$p=0.517$",
   "source": "name_recovery.csv"
  },
  "NROpusLoraSelPinyin": {
@@ -7441,7 +7761,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraSelPinyinP": {
-  "raw": 1.833412440074249e-05,
+  "raw": 2.02762985957364e-05,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7451,8 +7771,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraCompEmbP": {
-  "raw": 0.6980664253205124,
-  "display": "$p=0.698$",
+  "raw": 0.7654659422480101,
+  "display": "$p=0.765$",
   "source": "name_recovery.csv"
  },
  "NROpusQwen": {
@@ -7466,7 +7786,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraPyP": {
-  "raw": 8.364367819673456e-08,
+  "raw": 9.094144877765768e-08,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7476,7 +7796,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraPyShufP": {
-  "raw": 1.8252578722695176e-06,
+  "raw": 2.0016768487714045e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7486,9 +7806,29 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraMeanPyP": {
-  "raw": 1.0328838573232497e-06,
+  "raw": 1.1305383311065388e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
+ },
+ "NROpusSelGloss": {
+  "raw": null,
+  "display": "\\PENDING{opus-mt}",
+  "source": "PENDING"
+ },
+ "NROpusLoraSelGloss": {
+  "raw": null,
+  "display": "\\PENDING{opus-mt}",
+  "source": "PENDING"
+ },
+ "NROpusSelVariant": {
+  "raw": null,
+  "display": "\\PENDING{opus-mt}",
+  "source": "PENDING"
+ },
+ "NROpusLoraSelVariant": {
+  "raw": null,
+  "display": "\\PENDING{opus-mt}",
+  "source": "PENDING"
  },
  "NROpusRadVsEmb": {
   "raw": -0.0309278350515463,
@@ -7531,7 +7871,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmEmbP": {
-  "raw": 2.177198630164576e-05,
+  "raw": 2.4098053214214748e-05,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7541,7 +7881,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraEmbP": {
-  "raw": 4.325383684973599e-06,
+  "raw": 4.761275064079465e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7551,7 +7891,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraRadP": {
-  "raw": 1.824059872339765e-05,
+  "raw": 2.016471251278559e-05,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7601,7 +7941,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraSelPinyinP": {
-  "raw": 0.0021900687059765,
+  "raw": 0.0023891658610653,
   "display": "$p=0.002$",
   "source": "name_recovery.csv"
  },
@@ -7626,7 +7966,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraPyP": {
-  "raw": 1.1191313726509637e-05,
+  "raw": 1.2347441177595343e-05,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7636,7 +7976,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraPyShufP": {
-  "raw": 1.0328838573232497e-06,
+  "raw": 1.1305383311065388e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7646,9 +7986,29 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraMeanPyP": {
-  "raw": 2.608643427937819e-05,
+  "raw": 2.8897472456035325e-05,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
+ },
+ "NRMtmSelGloss": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "NRMtmLoraSelGloss": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "NRMtmSelVariant": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
+ },
+ "NRMtmLoraSelVariant": {
+  "raw": null,
+  "display": "\\PENDING{m2m100-1.2B}",
+  "source": "PENDING"
  },
  "NRMtmRadVsEmb": {
   "raw": -0.008,
@@ -7666,7 +8026,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbEmbVsSelRadP": {
-  "raw": 1.0205332958618539e-90,
+  "raw": 1.1708096273404123e-90,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7676,7 +8036,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigEmbVsSelRadP": {
-  "raw": 1.5119818723197054e-84,
+  "raw": 1.7347292017239478e-84,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7686,7 +8046,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusEmbVsSelRadP": {
-  "raw": 2.1189084831835882e-07,
+  "raw": 2.308226766904458e-07,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7696,7 +8056,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmEmbVsSelRadP": {
-  "raw": 4.546139115564689e-07,
+  "raw": 4.965286693595475e-07,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7706,7 +8066,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraEmbVsLoraSelRadP": {
-  "raw": 1.0352914935839752e-93,
+  "raw": 1.1905852176215716e-93,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7716,7 +8076,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbVsLoraSelRadP": {
-  "raw": 7.466864026178058e-62,
+  "raw": 8.448858550712642e-62,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7726,7 +8086,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraEmbVsLoraSelRadP": {
-  "raw": 6.883569260963936e-06,
+  "raw": 7.605233780258541e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7736,7 +8096,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraEmbVsLoraSelRadP": {
-  "raw": 2.289335694893192e-08,
+  "raw": 2.4825913055010593e-08,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7846,8 +8206,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraEmbVsLoraSelPinyinP": {
-  "raw": 0.1818316737909859,
-  "display": "$p=0.182$",
+  "raw": 0.1996801816477698,
+  "display": "$p=0.200$",
   "source": "name_recovery.csv"
  },
  "NRNllbLoraEmbVsLoraCompEmb": {
@@ -7856,7 +8216,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraEmbVsLoraCompEmbP": {
-  "raw": 1.8113760620446704e-39,
+  "raw": 2.0147926251619858e-39,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7876,8 +8236,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraEmbVsSelPinyinP": {
-  "raw": 0.0480856983584023,
-  "display": "$p=0.048$",
+  "raw": 0.0526020346683075,
+  "display": "$p=0.053$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbVsLoraSelPinyin": {
@@ -7896,7 +8256,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbVsLoraCompEmbP": {
-  "raw": 1.4110912495087732e-24,
+  "raw": 1.5625643214899407e-24,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7906,7 +8266,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbVsQwenP": {
-  "raw": 4.5881460937008405e-19,
+  "raw": 5.07682437587016e-19,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7916,8 +8276,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraEmbVsSelPinyinP": {
-  "raw": 0.1478359676702783,
-  "display": "$p=0.148$",
+  "raw": 0.1627955596369136,
+  "display": "$p=0.163$",
   "source": "name_recovery.csv"
  },
  "NROpusLoraEmbVsLoraSelPinyin": {
@@ -7936,7 +8296,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraEmbVsLoraCompEmbP": {
-  "raw": 0.0065630235218503,
+  "raw": 0.0071896438581074,
   "display": "$p=0.007$",
   "source": "name_recovery.csv"
  },
@@ -7956,8 +8316,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraEmbVsSelPinyinP": {
-  "raw": 0.1105371581821459,
-  "display": "$p=0.111$",
+  "raw": 0.1215262323873885,
+  "display": "$p=0.122$",
   "source": "name_recovery.csv"
  },
  "NRMtmLoraEmbVsLoraSelPinyin": {
@@ -7976,7 +8336,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraEmbVsLoraCompEmbP": {
-  "raw": 1.3982962888018087e-05,
+  "raw": 1.54456159097773e-05,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -7996,8 +8356,8 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraEmbVsSelPinyinP": {
-  "raw": 0.6687841958641613,
-  "display": "$p=0.669$",
+  "raw": 0.7324779288036052,
+  "display": "$p=0.732$",
   "source": "name_recovery.csv"
  },
  "SelPinyinCometMin": {
@@ -8031,7 +8391,7 @@
   "source": "name_recovery.csv (|fix - pinyin|)"
  },
  "NRNllbUnkVsLoraEmbSig": {
-  "raw": 2.4266735402980995e-79,
+  "raw": 2.782731734698498e-79,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8041,12 +8401,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbUnkVsLoraEmbP": {
-  "raw": 2.4266735402980995e-79,
+  "raw": 2.782731734698498e-79,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbLoraUnkVsLoraEmbSig": {
-  "raw": 1.6196223765630798e-86,
+  "raw": 1.8561159094240604e-86,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8056,7 +8416,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraUnkVsLoraEmbP": {
-  "raw": 1.6196223765630798e-86,
+  "raw": 1.8561159094240604e-86,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -8091,7 +8451,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadVsLoraEmbSig": {
-  "raw": 3.9639484408453465e-99,
+  "raw": 4.5521472417449785e-99,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8101,12 +8461,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadVsLoraEmbP": {
-  "raw": 3.9639484408453465e-99,
+  "raw": 4.5521472417449785e-99,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadKnownVsLoraEmbSig": {
-  "raw": 1.4958291181829404e-102,
+  "raw": 1.7144990528325649e-102,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8116,12 +8476,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbSelRadKnownVsLoraEmbP": {
-  "raw": 1.4958291181829404e-102,
+  "raw": 1.7144990528325649e-102,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbLoraSelRadVsLoraEmbSig": {
-  "raw": 1.0352914935839752e-93,
+  "raw": 1.1905852176215716e-93,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8131,13 +8491,13 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraSelRadVsLoraEmbP": {
-  "raw": 1.0352914935839752e-93,
+  "raw": 1.1905852176215716e-93,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbSelPinyinVsLoraEmbSig": {
-  "raw": 0.0480856983584023,
-  "display": "$^{*}$",
+  "raw": 0.0526020346683075,
+  "display": "",
   "source": "name_recovery.csv"
  },
  "NRNllbSelPinyinVsLoraEmb": {
@@ -8146,12 +8506,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbSelPinyinVsLoraEmbP": {
-  "raw": 0.0480856983584023,
-  "display": "$p=0.048$",
+  "raw": 0.0526020346683075,
+  "display": "$p=0.053$",
   "source": "name_recovery.csv"
  },
  "NRNllbLoraSelPinyinVsLoraEmbSig": {
-  "raw": 0.1818316737909859,
+  "raw": 0.1996801816477698,
   "display": "",
   "source": "name_recovery.csv"
  },
@@ -8161,12 +8521,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraSelPinyinVsLoraEmbP": {
-  "raw": 0.1818316737909859,
-  "display": "$p=0.182$",
+  "raw": 0.1996801816477698,
+  "display": "$p=0.200$",
   "source": "name_recovery.csv"
  },
  "NRNllbLoraCompEmbVsLoraEmbSig": {
-  "raw": 1.8113760620446704e-39,
+  "raw": 2.0147926251619858e-39,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8176,7 +8536,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraCompEmbVsLoraEmbP": {
-  "raw": 1.8113760620446704e-39,
+  "raw": 2.0147926251619858e-39,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -8196,7 +8556,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraPyShufVsLoraEmbSig": {
-  "raw": 5.443337495751322e-05,
+  "raw": 6.035004614854727e-05,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8206,12 +8566,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraPyShufVsLoraEmbP": {
-  "raw": 5.443337495751322e-05,
+  "raw": 6.035004614854727e-05,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbLoraMeanPyVsLoraEmbSig": {
-  "raw": 0.6165071644578437,
+  "raw": 0.6721916825379071,
   "display": "",
   "source": "name_recovery.csv"
  },
@@ -8221,12 +8581,72 @@
   "source": "name_recovery.csv"
  },
  "NRNllbLoraMeanPyVsLoraEmbP": {
-  "raw": 0.6165071644578437,
-  "display": "$p=0.617$",
+  "raw": 0.6721916825379071,
+  "display": "$p=0.672$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbSelGlossVsLoraEmbSig": {
+  "raw": 5.103436504579767e-106,
+  "display": "$^{*}$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbSelGlossVsLoraEmb": {
+  "raw": -0.4169986719787517,
+  "display": "$-$41.7\\,pt",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbSelGlossVsLoraEmbP": {
+  "raw": 5.103436504579767e-106,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbLoraSelGlossVsLoraEmbSig": {
+  "raw": 2.4793289612251214e-89,
+  "display": "$^{*}$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbLoraSelGlossVsLoraEmb": {
+  "raw": -0.3864541832669322,
+  "display": "$-$38.6\\,pt",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbLoraSelGlossVsLoraEmbP": {
+  "raw": 2.4793289612251214e-89,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbSelVariantVsLoraEmbSig": {
+  "raw": 1.4447870705050604e-69,
+  "display": "$^{*}$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbSelVariantVsLoraEmb": {
+  "raw": -0.3386454183266932,
+  "display": "$-$33.9\\,pt",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbSelVariantVsLoraEmbP": {
+  "raw": 1.4447870705050604e-69,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbLoraSelVariantVsLoraEmbSig": {
+  "raw": 5.255359973460061e-76,
+  "display": "$^{*}$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbLoraSelVariantVsLoraEmb": {
+  "raw": -0.3413014608233731,
+  "display": "$-$34.1\\,pt",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbLoraSelVariantVsLoraEmbP": {
+  "raw": 5.255359973460061e-76,
+  "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigUnkVsLoraEmbSig": {
-  "raw": 8.16990394444331e-75,
+  "raw": 9.33703307936378e-75,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8236,12 +8656,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigUnkVsLoraEmbP": {
-  "raw": 8.16990394444331e-75,
+  "raw": 9.33703307936378e-75,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraUnkVsLoraEmbSig": {
-  "raw": 5.172052398825401e-73,
+  "raw": 5.909190708003788e-73,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8251,12 +8671,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraUnkVsLoraEmbP": {
-  "raw": 5.172052398825401e-73,
+  "raw": 5.909190708003788e-73,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigEmbVsLoraEmbSig": {
-  "raw": 0.1062740177264165,
+  "raw": 0.1167171292949083,
   "display": "",
   "source": "name_recovery.csv"
  },
@@ -8266,8 +8686,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigEmbVsLoraEmbP": {
-  "raw": 0.1062740177264165,
-  "display": "$p=0.106$",
+  "raw": 0.1167171292949083,
+  "display": "$p=0.117$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraRadVsLoraEmbSig": {
@@ -8286,7 +8706,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelRadVsLoraEmbSig": {
-  "raw": 6.78918422854937e-110,
+  "raw": 7.787593673924278e-110,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8296,12 +8716,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelRadVsLoraEmbP": {
-  "raw": 6.78918422854937e-110,
+  "raw": 7.787593673924278e-110,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelRadKnownVsLoraEmbSig": {
-  "raw": 1.1189312256332559e-101,
+  "raw": 1.2835501053106434e-101,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8311,12 +8731,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelRadKnownVsLoraEmbP": {
-  "raw": 1.1189312256332559e-101,
+  "raw": 1.2835501053106434e-101,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraSelRadVsLoraEmbSig": {
-  "raw": 7.466864026178058e-62,
+  "raw": 8.448858550712642e-62,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8326,12 +8746,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraSelRadVsLoraEmbP": {
-  "raw": 7.466864026178058e-62,
+  "raw": 8.448858550712642e-62,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelPinyinVsLoraEmbSig": {
-  "raw": 0.1478359676702783,
+  "raw": 0.1627955596369136,
   "display": "",
   "source": "name_recovery.csv"
  },
@@ -8341,8 +8761,8 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigSelPinyinVsLoraEmbP": {
-  "raw": 0.1478359676702783,
-  "display": "$p=0.148$",
+  "raw": 0.1627955596369136,
+  "display": "$p=0.163$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraSelPinyinVsLoraEmbSig": {
@@ -8361,7 +8781,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraCompEmbVsLoraEmbSig": {
-  "raw": 1.4110912495087732e-24,
+  "raw": 1.5625643214899407e-24,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8371,12 +8791,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraCompEmbVsLoraEmbP": {
-  "raw": 1.4110912495087732e-24,
+  "raw": 1.5625643214899407e-24,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigQwenVsLoraEmbSig": {
-  "raw": 4.5881460937008405e-19,
+  "raw": 5.07682437587016e-19,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8386,12 +8806,12 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigQwenVsLoraEmbP": {
-  "raw": 4.5881460937008405e-19,
+  "raw": 5.07682437587016e-19,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraPyVsLoraEmbSig": {
-  "raw": 0.0005258807502043,
+  "raw": 0.000577008045363,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8401,7 +8821,7 @@
   "source": "name_recovery.csv"
  },
  "NRNllbBigLoraPyVsLoraEmbP": {
-  "raw": 0.0005258807502043,
+  "raw": 0.000577008045363,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -8435,8 +8855,68 @@
   "display": "$p=1.000$",
   "source": "name_recovery.csv"
  },
+ "NRNllbBigSelGlossVsLoraEmbSig": {
+  "raw": 7.085949217812745e-120,
+  "display": "$^{*}$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigSelGlossVsLoraEmb": {
+  "raw": -0.4528552456839309,
+  "display": "$-$45.3\\,pt",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigSelGlossVsLoraEmbP": {
+  "raw": 7.085949217812745e-120,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigLoraSelGlossVsLoraEmbSig": {
+  "raw": 7.19737136730251e-73,
+  "display": "$^{*}$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigLoraSelGlossVsLoraEmb": {
+  "raw": -0.3413014608233731,
+  "display": "$-$34.1\\,pt",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigLoraSelGlossVsLoraEmbP": {
+  "raw": 7.19737136730251e-73,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigSelVariantVsLoraEmbSig": {
+  "raw": 6.901359068621636e-70,
+  "display": "$^{*}$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigSelVariantVsLoraEmb": {
+  "raw": -0.3413014608233731,
+  "display": "$-$34.1\\,pt",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigSelVariantVsLoraEmbP": {
+  "raw": 6.901359068621636e-70,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigLoraSelVariantVsLoraEmbSig": {
+  "raw": 3.3152415577186855e-63,
+  "display": "$^{*}$",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigLoraSelVariantVsLoraEmb": {
+  "raw": -0.3306772908366533,
+  "display": "$-$33.1\\,pt",
+  "source": "name_recovery.csv"
+ },
+ "NRNllbBigLoraSelVariantVsLoraEmbP": {
+  "raw": 3.3152415577186855e-63,
+  "display": "$p<0.001$",
+  "source": "name_recovery.csv"
+ },
  "NROpusUnkVsLoraEmbSig": {
-  "raw": 2.974128082288597e-07,
+  "raw": 3.2435612883495845e-07,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8446,12 +8926,12 @@
   "source": "name_recovery.csv"
  },
  "NROpusUnkVsLoraEmbP": {
-  "raw": 2.974128082288597e-07,
+  "raw": 3.2435612883495845e-07,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NROpusLoraUnkVsLoraEmbSig": {
-  "raw": 1.6608208347381254e-08,
+  "raw": 1.7992225709663025e-08,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8461,7 +8941,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraUnkVsLoraEmbP": {
-  "raw": 1.6608208347381254e-08,
+  "raw": 1.7992225709663025e-08,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -8496,7 +8976,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusSelRadVsLoraEmbSig": {
-  "raw": 1.8894912319888008e-07,
+  "raw": 2.0571593959195478e-07,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8506,12 +8986,12 @@
   "source": "name_recovery.csv"
  },
  "NROpusSelRadVsLoraEmbP": {
-  "raw": 1.8894912319888008e-07,
+  "raw": 2.0571593959195478e-07,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NROpusSelRadKnownVsLoraEmbSig": {
-  "raw": 5.77593537083625e-06,
+  "raw": 6.369509756771991e-06,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8521,12 +9001,12 @@
   "source": "name_recovery.csv"
  },
  "NROpusSelRadKnownVsLoraEmbP": {
-  "raw": 5.77593537083625e-06,
+  "raw": 6.369509756771991e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NROpusLoraSelRadVsLoraEmbSig": {
-  "raw": 6.883569260963936e-06,
+  "raw": 7.605233780258541e-06,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8536,12 +9016,12 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraSelRadVsLoraEmbP": {
-  "raw": 6.883569260963936e-06,
+  "raw": 7.605233780258541e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NROpusSelPinyinVsLoraEmbSig": {
-  "raw": 0.1105371581821459,
+  "raw": 0.1215262323873885,
   "display": "",
   "source": "name_recovery.csv"
  },
@@ -8551,8 +9031,8 @@
   "source": "name_recovery.csv"
  },
  "NROpusSelPinyinVsLoraEmbP": {
-  "raw": 0.1105371581821459,
-  "display": "$p=0.111$",
+  "raw": 0.1215262323873885,
+  "display": "$p=0.122$",
   "source": "name_recovery.csv"
  },
  "NROpusLoraSelPinyinVsLoraEmbSig": {
@@ -8571,7 +9051,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraCompEmbVsLoraEmbSig": {
-  "raw": 0.0065630235218503,
+  "raw": 0.0071896438581074,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8581,7 +9061,7 @@
   "source": "name_recovery.csv"
  },
  "NROpusLoraCompEmbVsLoraEmbP": {
-  "raw": 0.0065630235218503,
+  "raw": 0.0071896438581074,
   "display": "$p=0.007$",
   "source": "name_recovery.csv"
  },
@@ -8631,7 +9111,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmUnkVsLoraEmbSig": {
-  "raw": 4.325383684973599e-06,
+  "raw": 4.761275064079465e-06,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8641,12 +9121,12 @@
   "source": "name_recovery.csv"
  },
  "NRMtmUnkVsLoraEmbP": {
-  "raw": 4.325383684973599e-06,
+  "raw": 4.761275064079465e-06,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRMtmLoraUnkVsLoraEmbSig": {
-  "raw": 8.109973817723895e-08,
+  "raw": 8.812838215259966e-08,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8656,7 +9136,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraUnkVsLoraEmbP": {
-  "raw": 8.109973817723895e-08,
+  "raw": 8.812838215259966e-08,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -8691,7 +9171,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmSelRadVsLoraEmbSig": {
-  "raw": 2.974128082288597e-07,
+  "raw": 3.2435612883495845e-07,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8701,12 +9181,12 @@
   "source": "name_recovery.csv"
  },
  "NRMtmSelRadVsLoraEmbP": {
-  "raw": 2.974128082288597e-07,
+  "raw": 3.2435612883495845e-07,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRMtmSelRadKnownVsLoraEmbSig": {
-  "raw": 6.953481762078885e-07,
+  "raw": 7.606155140468961e-07,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8716,12 +9196,12 @@
   "source": "name_recovery.csv"
  },
  "NRMtmSelRadKnownVsLoraEmbP": {
-  "raw": 6.953481762078885e-07,
+  "raw": 7.606155140468961e-07,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRMtmLoraSelRadVsLoraEmbSig": {
-  "raw": 2.289335694893192e-08,
+  "raw": 2.4825913055010593e-08,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8731,12 +9211,12 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraSelRadVsLoraEmbP": {
-  "raw": 2.289335694893192e-08,
+  "raw": 2.4825913055010593e-08,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
  "NRMtmSelPinyinVsLoraEmbSig": {
-  "raw": 0.6687841958641613,
+  "raw": 0.7324779288036052,
   "display": "",
   "source": "name_recovery.csv"
  },
@@ -8746,8 +9226,8 @@
   "source": "name_recovery.csv"
  },
  "NRMtmSelPinyinVsLoraEmbP": {
-  "raw": 0.6687841958641613,
-  "display": "$p=0.669$",
+  "raw": 0.7324779288036052,
+  "display": "$p=0.732$",
   "source": "name_recovery.csv"
  },
  "NRMtmLoraSelPinyinVsLoraEmbSig": {
@@ -8766,7 +9246,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraCompEmbVsLoraEmbSig": {
-  "raw": 1.3982962888018087e-05,
+  "raw": 1.54456159097773e-05,
   "display": "$^{*}$",
   "source": "name_recovery.csv"
  },
@@ -8776,7 +9256,7 @@
   "source": "name_recovery.csv"
  },
  "NRMtmLoraCompEmbVsLoraEmbP": {
-  "raw": 1.3982962888018087e-05,
+  "raw": 1.54456159097773e-05,
   "display": "$p<0.001$",
   "source": "name_recovery.csv"
  },
@@ -9685,6 +10165,26 @@
   "display": "68\\%",
   "source": "content_words.csv"
  },
+ "CWNllbSelGloss": {
+  "raw": 0.4694444444444444,
+  "display": "47\\%",
+  "source": "content_words.csv"
+ },
+ "CWNllbLoraSelGloss": {
+  "raw": 0.5222222222222223,
+  "display": "52\\%",
+  "source": "content_words.csv"
+ },
+ "CWNllbSelVariant": {
+  "raw": 0.4148148148148148,
+  "display": "41\\%",
+  "source": "content_words.csv"
+ },
+ "CWNllbLoraSelVariant": {
+  "raw": 0.4101851851851852,
+  "display": "41\\%",
+  "source": "content_words.csv"
+ },
  "CWSeenNllbUnk": {
   "raw": 0.4196078431372549,
   "display": "42\\%",
@@ -9748,6 +10248,26 @@
  "CWSeenNllbLoraMeanPy": {
   "raw": 0.7196078431372549,
   "display": "72\\%",
+  "source": "content_words.csv"
+ },
+ "CWSeenNllbSelGloss": {
+  "raw": 0.4941176470588235,
+  "display": "49\\%",
+  "source": "content_words.csv"
+ },
+ "CWSeenNllbLoraSelGloss": {
+  "raw": 0.546078431372549,
+  "display": "55\\%",
+  "source": "content_words.csv"
+ },
+ "CWSeenNllbSelVariant": {
+  "raw": 0.4362745098039216,
+  "display": "44\\%",
+  "source": "content_words.csv"
+ },
+ "CWSeenNllbLoraSelVariant": {
+  "raw": 0.4313725490196078,
+  "display": "43\\%",
   "source": "content_words.csv"
  },
  "CWSeenNllbN": {
@@ -9823,6 +10343,26 @@
  "CWUnseenNllbLoraMeanPy": {
   "raw": 0.0833333333333333,
   "display": "8\\%",
+  "source": "content_words.csv"
+ },
+ "CWUnseenNllbSelGloss": {
+  "raw": 0.05,
+  "display": "5\\%",
+  "source": "content_words.csv"
+ },
+ "CWUnseenNllbLoraSelGloss": {
+  "raw": 0.1166666666666666,
+  "display": "12\\%",
+  "source": "content_words.csv"
+ },
+ "CWUnseenNllbSelVariant": {
+  "raw": 0.05,
+  "display": "5\\%",
+  "source": "content_words.csv"
+ },
+ "CWUnseenNllbLoraSelVariant": {
+  "raw": 0.05,
+  "display": "5\\%",
   "source": "content_words.csv"
  },
  "CWUnseenNllbN": {
@@ -10015,6 +10555,51 @@
   "display": "$^{*}$",
   "source": "content_words.csv"
  },
+ "CWNllbLoraEmbVsLoraSelGloss": {
+  "raw": 0.1537037037037037,
+  "display": "$+$15.4\\,pt",
+  "source": "content_words.csv"
+ },
+ "CWNllbLoraEmbVsLoraSelGlossP": {
+  "raw": 1.4052188223725515e-16,
+  "display": "$p<0.001$",
+  "source": "content_words.csv"
+ },
+ "CWNllbLoraEmbVsLoraSelGlossSig": {
+  "raw": 1.4052188223725515e-16,
+  "display": "$^{*}$",
+  "source": "content_words.csv"
+ },
+ "CWNllbLoraSelGlossVsUnk": {
+  "raw": 0.1222222222222222,
+  "display": "$+$12.2\\,pt",
+  "source": "content_words.csv"
+ },
+ "CWNllbLoraSelGlossVsUnkP": {
+  "raw": 1.445768066075252e-08,
+  "display": "$p<0.001$",
+  "source": "content_words.csv"
+ },
+ "CWNllbLoraSelGlossVsUnkSig": {
+  "raw": 1.445768066075252e-08,
+  "display": "$^{*}$",
+  "source": "content_words.csv"
+ },
+ "CWNllbLoraSelVariantVsUnk": {
+  "raw": 0.0101851851851851,
+  "display": "$+$1.0\\,pt",
+  "source": "content_words.csv"
+ },
+ "CWNllbLoraSelVariantVsUnkP": {
+  "raw": 0.4188869047758203,
+  "display": "$p=0.419$",
+  "source": "content_words.csv"
+ },
+ "CWNllbLoraSelVariantVsUnkSig": {
+  "raw": 0.4188869047758203,
+  "display": "",
+  "source": "content_words.csv"
+ },
  "CWNllbSeenShare": {
   "raw": 0.9444444444444444,
   "display": "94\\%",
@@ -10100,6 +10685,26 @@
   "display": "73\\%",
   "source": "content_words.csv"
  },
+ "CWNllbBigSelGloss": {
+  "raw": 0.5305555555555556,
+  "display": "53\\%",
+  "source": "content_words.csv"
+ },
+ "CWNllbBigLoraSelGloss": {
+  "raw": 0.649074074074074,
+  "display": "65\\%",
+  "source": "content_words.csv"
+ },
+ "CWNllbBigSelVariant": {
+  "raw": 0.5203703703703704,
+  "display": "52\\%",
+  "source": "content_words.csv"
+ },
+ "CWNllbBigLoraSelVariant": {
+  "raw": 0.4861111111111111,
+  "display": "49\\%",
+  "source": "content_words.csv"
+ },
  "CWSeenNllbBigUnk": {
   "raw": 0.5176470588235295,
   "display": "52\\%",
@@ -10168,6 +10773,26 @@
  "CWSeenNllbBigLoraMeanPy": {
   "raw": 0.7323529411764705,
   "display": "73\\%",
+  "source": "content_words.csv"
+ },
+ "CWSeenNllbBigSelGloss": {
+  "raw": 0.557843137254902,
+  "display": "56\\%",
+  "source": "content_words.csv"
+ },
+ "CWSeenNllbBigLoraSelGloss": {
+  "raw": 0.6647058823529411,
+  "display": "66\\%",
+  "source": "content_words.csv"
+ },
+ "CWSeenNllbBigSelVariant": {
+  "raw": 0.5470588235294118,
+  "display": "55\\%",
+  "source": "content_words.csv"
+ },
+ "CWSeenNllbBigLoraSelVariant": {
+  "raw": 0.5107843137254902,
+  "display": "51\\%",
   "source": "content_words.csv"
  },
  "CWSeenNllbBigN": {
@@ -10248,6 +10873,26 @@
  "CWUnseenNllbBigLoraMeanPy": {
   "raw": 0.6166666666666667,
   "display": "62\\%",
+  "source": "content_words.csv"
+ },
+ "CWUnseenNllbBigSelGloss": {
+  "raw": 0.0666666666666666,
+  "display": "7\\%",
+  "source": "content_words.csv"
+ },
+ "CWUnseenNllbBigLoraSelGloss": {
+  "raw": 0.3833333333333333,
+  "display": "38\\%",
+  "source": "content_words.csv"
+ },
+ "CWUnseenNllbBigSelVariant": {
+  "raw": 0.0666666666666666,
+  "display": "7\\%",
+  "source": "content_words.csv"
+ },
+ "CWUnseenNllbBigLoraSelVariant": {
+  "raw": 0.0666666666666666,
+  "display": "7\\%",
   "source": "content_words.csv"
  },
  "CWUnseenNllbBigN": {
@@ -10438,6 +11083,51 @@
  "CWNllbBigLoraCompEmbVsUnkSig": {
   "raw": 1.5562864810597437e-05,
   "display": "$^{*}$",
+  "source": "content_words.csv"
+ },
+ "CWNllbBigLoraEmbVsLoraSelGloss": {
+  "raw": 0.0657407407407407,
+  "display": "$+$6.6\\,pt",
+  "source": "content_words.csv"
+ },
+ "CWNllbBigLoraEmbVsLoraSelGlossP": {
+  "raw": 0.0004667191122524,
+  "display": "$p<0.001$",
+  "source": "content_words.csv"
+ },
+ "CWNllbBigLoraEmbVsLoraSelGlossSig": {
+  "raw": 0.0004667191122524,
+  "display": "$^{*}$",
+  "source": "content_words.csv"
+ },
+ "CWNllbBigLoraSelGlossVsUnk": {
+  "raw": 0.1555555555555555,
+  "display": "$+$15.6\\,pt",
+  "source": "content_words.csv"
+ },
+ "CWNllbBigLoraSelGlossVsUnkP": {
+  "raw": 5.689913627148088e-15,
+  "display": "$p<0.001$",
+  "source": "content_words.csv"
+ },
+ "CWNllbBigLoraSelGlossVsUnkSig": {
+  "raw": 5.689913627148088e-15,
+  "display": "$^{*}$",
+  "source": "content_words.csv"
+ },
+ "CWNllbBigLoraSelVariantVsUnk": {
+  "raw": -0.0074074074074074,
+  "display": "$-$0.7\\,pt",
+  "source": "content_words.csv"
+ },
+ "CWNllbBigLoraSelVariantVsUnkP": {
+  "raw": 0.6044039774786263,
+  "display": "$p=0.604$",
+  "source": "content_words.csv"
+ },
+ "CWNllbBigLoraSelVariantVsUnkSig": {
+  "raw": 0.6044039774786263,
+  "display": "",
   "source": "content_words.csv"
  },
  "CWNllbBigSeenShare": {
@@ -11395,6 +12085,46 @@
   "display": "0.770",
   "source": "content_words_comet.csv"
  },
+ "CCNllbSelGlossNameOnly": {
+  "raw": 0.6537597382973347,
+  "display": "0.654",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbSelGlossOther": {
+  "raw": 0.7223930405346612,
+  "display": "0.722",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbLoraSelGlossNameOnly": {
+  "raw": 0.7234215523071942,
+  "display": "0.723",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbLoraSelGlossOther": {
+  "raw": 0.7573186422973229,
+  "display": "0.757",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbSelVariantNameOnly": {
+  "raw": 0.7060757861250923,
+  "display": "0.706",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbSelVariantOther": {
+  "raw": 0.7501602421865263,
+  "display": "0.750",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbLoraSelVariantNameOnly": {
+  "raw": 0.7330219886664834,
+  "display": "0.733",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbLoraSelVariantOther": {
+  "raw": 0.7508717744466017,
+  "display": "0.751",
+  "source": "content_words_comet.csv"
+ },
  "CCNllbNameOnlyN": {
   "raw": 336,
   "display": "336",
@@ -11538,6 +12268,46 @@
  "CCNllbBigLoraMeanPyOther": {
   "raw": 0.787383821489542,
   "display": "0.787",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbBigSelGlossNameOnly": {
+  "raw": 0.6970191045797297,
+  "display": "0.697",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbBigSelGlossOther": {
+  "raw": 0.7521118897996626,
+  "display": "0.752",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbBigLoraSelGlossNameOnly": {
+  "raw": 0.7557722311466932,
+  "display": "0.756",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbBigLoraSelGlossOther": {
+  "raw": 0.7865770604976079,
+  "display": "0.787",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbBigSelVariantNameOnly": {
+  "raw": 0.7400657380265849,
+  "display": "0.740",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbBigSelVariantOther": {
+  "raw": 0.7848000189405129,
+  "display": "0.785",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbBigLoraSelVariantNameOnly": {
+  "raw": 0.7543219813988322,
+  "display": "0.754",
+  "source": "content_words_comet.csv"
+ },
+ "CCNllbBigLoraSelVariantOther": {
+  "raw": 0.7817170211174189,
+  "display": "0.782",
   "source": "content_words_comet.csv"
  },
  "CCNllbBigNameOnlyN": {
@@ -14635,6 +15405,66 @@
   "display": "17.6\\%",
   "source": "judge_main_nllb-600M.csv"
  },
+ "JMNllbSelGloss": {
+  "raw": 0.067398119122257,
+  "display": "6.7\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelGlossName": {
+  "raw": 0.0267857142857142,
+  "display": "2.7\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelGlossOther": {
+  "raw": 0.0760456273764258,
+  "display": "7.6\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelGloss": {
+  "raw": 0.1170323928944618,
+  "display": "11.7\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelGlossName": {
+  "raw": 0.0476190476190476,
+  "display": "4.8\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelGlossOther": {
+  "raw": 0.1318124207858048,
+  "display": "13.2\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelVariant": {
+  "raw": 0.106060606060606,
+  "display": "10.6\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelVariantName": {
+  "raw": 0.0684523809523809,
+  "display": "6.8\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelVariantOther": {
+  "raw": 0.1140684410646387,
+  "display": "11.4\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelVariant": {
+  "raw": 0.1076280041797283,
+  "display": "10.8\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelVariantName": {
+  "raw": 0.0595238095238095,
+  "display": "6.0\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelVariantOther": {
+  "raw": 0.11787072243346,
+  "display": "11.8\\%",
+  "source": "judge_main_nllb-600M.csv"
+ },
  "JMNllbLoraUnkVsUnk": {
   "raw": -0.0005224660397074,
   "display": "$-$0.1",
@@ -14656,12 +15486,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraUnkVsUnkNameP": {
-  "raw": 0.517993609899555,
-  "display": "$p=0.518$",
+  "raw": 0.69065814653274,
+  "display": "$p=0.691$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraUnkVsUnkNameSig": {
-  "raw": 0.517993609899555,
+  "raw": 0.69065814653274,
   "display": "",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14686,12 +15516,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbSelPinyinVsUnkP": {
-  "raw": 7.207793559834645e-06,
+  "raw": 1.441558711966929e-05,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbSelPinyinVsUnkSig": {
-  "raw": 7.207793559834645e-06,
+  "raw": 1.441558711966929e-05,
   "display": "$^{*}$",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14701,12 +15531,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbSelPinyinVsUnkNameP": {
-  "raw": 4.461103167942863e-07,
+  "raw": 8.28490588332246e-07,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbSelPinyinVsUnkNameSig": {
-  "raw": 4.461103167942863e-07,
+  "raw": 8.28490588332246e-07,
   "display": "$^{*}$",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14716,12 +15546,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbSelPinyinVsUnkOtherP": {
-  "raw": 1.0832413048314682e-18,
+  "raw": 1.7673937078829222e-18,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbSelPinyinVsUnkOtherSig": {
-  "raw": 1.0832413048314682e-18,
+  "raw": 1.7673937078829222e-18,
   "display": "$^{*}$",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14731,12 +15561,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraSelPinyinVsUnkP": {
-  "raw": 0.0023988351120243,
-  "display": "$p=0.002$",
+  "raw": 0.0045795943047738,
+  "display": "$p=0.005$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraSelPinyinVsUnkSig": {
-  "raw": 0.0023988351120243,
+  "raw": 0.0045795943047738,
   "display": "$^{*}$",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14746,12 +15576,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraSelPinyinVsUnkNameP": {
-  "raw": 7.339980022877806e-08,
+  "raw": 1.321196404118005e-07,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraSelPinyinVsUnkNameSig": {
-  "raw": 7.339980022877806e-08,
+  "raw": 1.321196404118005e-07,
   "display": "$^{*}$",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14791,12 +15621,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraSelRadVsUnkNameP": {
-  "raw": 0.3980529699148285,
-  "display": "$p=0.398$",
+  "raw": 0.6098580469007717,
+  "display": "$p=0.610$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraSelRadVsUnkNameSig": {
-  "raw": 0.3980529699148285,
+  "raw": 0.6098580469007717,
   "display": "",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14821,12 +15651,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraCompEmbVsUnkP": {
-  "raw": 0.0023988351120243,
-  "display": "$p=0.002$",
+  "raw": 0.0046580378215153,
+  "display": "$p=0.005$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraCompEmbVsUnkSig": {
-  "raw": 0.0023988351120243,
+  "raw": 0.0046580378215153,
   "display": "$^{*}$",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14836,12 +15666,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraCompEmbVsUnkNameP": {
-  "raw": 0.3980529699148285,
-  "display": "$p=0.398$",
+  "raw": 0.5970794548722428,
+  "display": "$p=0.597$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraCompEmbVsUnkNameSig": {
-  "raw": 0.3980529699148285,
+  "raw": 0.5970794548722428,
   "display": "",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14851,12 +15681,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraCompEmbVsUnkOtherP": {
-  "raw": 0.0139639856502523,
-  "display": "$p=0.014$",
+  "raw": 0.0263764173393655,
+  "display": "$p=0.026$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraCompEmbVsUnkOtherSig": {
-  "raw": 0.0139639856502523,
+  "raw": 0.0263764173393655,
   "display": "$^{*}$",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14866,12 +15696,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbEmbVsUnkP": {
-  "raw": 1.380029651094046e-22,
+  "raw": 2.1686180231477867e-22,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbEmbVsUnkSig": {
-  "raw": 1.380029651094046e-22,
+  "raw": 2.1686180231477867e-22,
   "display": "$^{*}$",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14881,12 +15711,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbEmbVsUnkNameP": {
-  "raw": 6.852257588191869e-08,
+  "raw": 1.199145077933577e-07,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbEmbVsUnkNameSig": {
-  "raw": 6.852257588191869e-08,
+  "raw": 1.199145077933577e-07,
   "display": "$^{*}$",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14896,12 +15726,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbEmbVsUnkOtherP": {
-  "raw": 2.673766557994336e-15,
+  "raw": 4.561131187166808e-15,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbEmbVsUnkOtherSig": {
-  "raw": 2.673766557994336e-15,
+  "raw": 4.561131187166808e-15,
   "display": "$^{*}$",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14911,12 +15741,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraEmbVsUnkP": {
-  "raw": 7.396160562588329e-22,
+  "raw": 1.1833856900141324e-21,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraEmbVsUnkSig": {
-  "raw": 7.396160562588329e-22,
+  "raw": 1.1833856900141324e-21,
   "display": "$^{*}$",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14926,12 +15756,12 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraEmbVsUnkNameP": {
-  "raw": 2.5884993820302924e-06,
+  "raw": 4.977883426981332e-06,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraEmbVsUnkNameSig": {
-  "raw": 2.5884993820302924e-06,
+  "raw": 4.977883426981332e-06,
   "display": "$^{*}$",
   "source": "judge_main_nllb-600M.csv"
  },
@@ -14941,13 +15771,193 @@
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraEmbVsUnkOtherP": {
-  "raw": 3.7724976201087045e-16,
+  "raw": 6.287496033514507e-16,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbLoraEmbVsUnkOtherSig": {
-  "raw": 3.7724976201087045e-16,
+  "raw": 6.287496033514507e-16,
   "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelGlossVsUnk": {
+  "raw": -0.0292580982236154,
+  "display": "$-$2.9",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelGlossVsUnkP": {
+  "raw": 0.000298997710267,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelGlossVsUnkSig": {
+  "raw": 0.000298997710267,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelGlossVsUnkName": {
+  "raw": -0.0446428571428571,
+  "display": "$-$4.5",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelGlossVsUnkNameP": {
+  "raw": 0.0046580378215153,
+  "display": "$p=0.005$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelGlossVsUnkNameSig": {
+  "raw": 0.0046580378215153,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelGlossVsUnkOther": {
+  "raw": -0.0259822560202788,
+  "display": "$-$2.6",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelGlossVsUnkOtherP": {
+  "raw": 0.0135062415883328,
+  "display": "$p=0.014$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelGlossVsUnkOtherSig": {
+  "raw": 0.0135062415883328,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelGlossVsUnk": {
+  "raw": 0.0203761755485893,
+  "display": "$+$2.0",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelGlossVsUnkP": {
+  "raw": 0.0466658056402673,
+  "display": "$p=0.047$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelGlossVsUnkSig": {
+  "raw": 0.0466658056402673,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelGlossVsUnkName": {
+  "raw": -0.0238095238095238,
+  "display": "$-$2.4",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelGlossVsUnkNameP": {
+  "raw": 0.6903192435807698,
+  "display": "$p=0.690$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelGlossVsUnkNameSig": {
+  "raw": 0.6903192435807698,
+  "display": "",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelGlossVsUnkOther": {
+  "raw": 0.0297845373891001,
+  "display": "$+$3.0",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelGlossVsUnkOtherP": {
+  "raw": 0.0027906045354372,
+  "display": "$p=0.003$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelGlossVsUnkOtherSig": {
+  "raw": 0.0027906045354372,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelVariantVsUnk": {
+  "raw": 0.0094043887147335,
+  "display": "$+$0.9",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelVariantVsUnkP": {
+  "raw": 0.0830457190525087,
+  "display": "$p=0.083$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelVariantVsUnkSig": {
+  "raw": 0.0830457190525087,
+  "display": "",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelVariantVsUnkName": {
+  "raw": -0.0029761904761904,
+  "display": "$-$0.3",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelVariantVsUnkNameP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelVariantVsUnkNameSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelVariantVsUnkOther": {
+  "raw": 0.012040557667934,
+  "display": "$+$1.2",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelVariantVsUnkOtherP": {
+  "raw": 0.0497190397488122,
+  "display": "$p=0.050$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbSelVariantVsUnkOtherSig": {
+  "raw": 0.0497190397488122,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelVariantVsUnk": {
+  "raw": 0.0109717868338558,
+  "display": "$+$1.1",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelVariantVsUnkP": {
+  "raw": 0.6903192435807698,
+  "display": "$p=0.690$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelVariantVsUnkSig": {
+  "raw": 0.6903192435807698,
+  "display": "",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelVariantVsUnkName": {
+  "raw": -0.0119047619047619,
+  "display": "$-$1.2",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelVariantVsUnkNameP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelVariantVsUnkNameSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelVariantVsUnkOther": {
+  "raw": 0.0158428390367553,
+  "display": "$+$1.6",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelVariantVsUnkOtherP": {
+  "raw": 0.2795687754503023,
+  "display": "$p=0.280$",
+  "source": "judge_main_nllb-600M.csv"
+ },
+ "JMNllbLoraSelVariantVsUnkOtherSig": {
+  "raw": 0.2795687754503023,
+  "display": "",
   "source": "judge_main_nllb-600M.csv"
  },
  "JMNllbBigUnk": {
@@ -15135,6 +16145,66 @@
   "display": "36.6\\%",
   "source": "judge_main_nllb-3.3B.csv"
  },
+ "JMNllbBigSelGloss": {
+  "raw": 0.109717868338558,
+  "display": "11.0\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelGlossName": {
+  "raw": 0.0267857142857142,
+  "display": "2.7\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelGlossOther": {
+  "raw": 0.1273764258555133,
+  "display": "12.7\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelGloss": {
+  "raw": 0.2006269592476489,
+  "display": "20.1\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelGlossName": {
+  "raw": 0.1011904761904761,
+  "display": "10.1\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelGlossOther": {
+  "raw": 0.2217997465145754,
+  "display": "22.2\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelVariant": {
+  "raw": 0.1729362591431557,
+  "display": "17.3\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelVariantName": {
+  "raw": 0.1130952380952381,
+  "display": "11.3\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelVariantOther": {
+  "raw": 0.1856780735107731,
+  "display": "18.6\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelVariant": {
+  "raw": 0.170846394984326,
+  "display": "17.1\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelVariantName": {
+  "raw": 0.1071428571428571,
+  "display": "10.7\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelVariantOther": {
+  "raw": 0.1844106463878327,
+  "display": "18.4\\%",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
  "JMNllbBigLoraUnkVsUnk": {
   "raw": -0.002612330198537,
   "display": "$-$0.3",
@@ -15186,12 +16256,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigSelPinyinVsUnkP": {
-  "raw": 1.2657429114794106e-06,
+  "raw": 2.239391304925111e-06,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigSelPinyinVsUnkSig": {
-  "raw": 1.2657429114794106e-06,
+  "raw": 2.239391304925111e-06,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15201,12 +16271,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigSelPinyinVsUnkNameP": {
-  "raw": 3.3439979482044236e-11,
+  "raw": 5.704467088113429e-11,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigSelPinyinVsUnkNameSig": {
-  "raw": 3.3439979482044236e-11,
+  "raw": 5.704467088113429e-11,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15216,12 +16286,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigSelPinyinVsUnkOtherP": {
-  "raw": 4.46715550755951e-25,
+  "raw": 6.611390151188074e-25,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigSelPinyinVsUnkOtherSig": {
-  "raw": 4.46715550755951e-25,
+  "raw": 6.611390151188074e-25,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15231,12 +16301,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraSelPinyinVsUnkP": {
-  "raw": 2.9659722018057845e-08,
+  "raw": 5.141018483130026e-08,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraSelPinyinVsUnkSig": {
-  "raw": 2.9659722018057845e-08,
+  "raw": 5.141018483130026e-08,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15246,12 +16316,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraSelPinyinVsUnkNameP": {
-  "raw": 4.727004631370914e-16,
+  "raw": 7.712481240657807e-16,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraSelPinyinVsUnkNameSig": {
-  "raw": 4.727004631370914e-16,
+  "raw": 7.712481240657807e-16,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15261,12 +16331,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraSelPinyinVsUnkOtherP": {
-  "raw": 0.6601895707343999,
-  "display": "$p=0.660$",
+  "raw": 1.0,
+  "display": "$p=1.000$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraSelPinyinVsUnkOtherSig": {
-  "raw": 0.6601895707343999,
+  "raw": 1.0,
   "display": "",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15321,12 +16391,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraCompEmbVsUnkP": {
-  "raw": 1.064043819327629e-06,
+  "raw": 1.8240751188473643e-06,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraCompEmbVsUnkSig": {
-  "raw": 1.064043819327629e-06,
+  "raw": 1.8240751188473643e-06,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15336,12 +16406,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraCompEmbVsUnkNameP": {
-  "raw": 0.0236111192729242,
-  "display": "$p=0.024$",
+  "raw": 0.0402139808124289,
+  "display": "$p=0.040$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraCompEmbVsUnkNameSig": {
-  "raw": 0.0236111192729242,
+  "raw": 0.0402139808124289,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15351,12 +16421,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraCompEmbVsUnkOtherP": {
-  "raw": 5.997942864795494e-05,
+  "raw": 9.996571441325824e-05,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraCompEmbVsUnkOtherSig": {
-  "raw": 5.997942864795494e-05,
+  "raw": 9.996571441325824e-05,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15366,12 +16436,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigEmbVsUnkP": {
-  "raw": 1.0066709578333678e-20,
+  "raw": 1.5557642075606594e-20,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigEmbVsUnkSig": {
-  "raw": 1.0066709578333678e-20,
+  "raw": 1.5557642075606594e-20,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15381,12 +16451,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigEmbVsUnkNameP": {
-  "raw": 7.202788648762053e-11,
+  "raw": 1.260488013533359e-10,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigEmbVsUnkNameSig": {
-  "raw": 7.202788648762053e-11,
+  "raw": 1.260488013533359e-10,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15396,12 +16466,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigEmbVsUnkOtherP": {
-  "raw": 8.58720579083303e-12,
+  "raw": 1.4312009651388384e-11,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigEmbVsUnkOtherSig": {
-  "raw": 8.58720579083303e-12,
+  "raw": 1.4312009651388384e-11,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15411,12 +16481,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraEmbVsUnkP": {
-  "raw": 3.1648443033533746e-29,
+  "raw": 4.6255416741318565e-29,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraEmbVsUnkSig": {
-  "raw": 3.1648443033533746e-29,
+  "raw": 4.6255416741318565e-29,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15426,12 +16496,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraEmbVsUnkNameP": {
-  "raw": 3.901669872064706e-17,
+  "raw": 6.131195513244538e-17,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraEmbVsUnkNameSig": {
-  "raw": 3.901669872064706e-17,
+  "raw": 6.131195513244538e-17,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15441,12 +16511,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraEmbVsUnkOtherP": {
-  "raw": 1.7034238676110832e-16,
+  "raw": 2.7254781881777327e-16,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigLoraEmbVsUnkOtherSig": {
-  "raw": 1.7034238676110832e-16,
+  "raw": 2.7254781881777327e-16,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15456,12 +16526,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenVsUnkP": {
-  "raw": 1.0799455323729049e-152,
+  "raw": 1.4726529986903253e-152,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenVsUnkSig": {
-  "raw": 1.0799455323729049e-152,
+  "raw": 1.4726529986903253e-152,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15471,12 +16541,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenVsUnkNameP": {
-  "raw": 1.719876221786826e-59,
+  "raw": 2.407826710501557e-59,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenVsUnkNameSig": {
-  "raw": 1.719876221786826e-59,
+  "raw": 2.407826710501557e-59,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15486,12 +16556,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenVsUnkOtherP": {
-  "raw": 4.911851025709867e-104,
+  "raw": 6.753795160351067e-104,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenVsUnkOtherSig": {
-  "raw": 4.911851025709867e-104,
+  "raw": 6.753795160351067e-104,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15501,12 +16571,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenHalfBVsUnkP": {
-  "raw": 0.0236111192729242,
-  "display": "$p=0.024$",
+  "raw": 0.0401389027639712,
+  "display": "$p=0.040$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenHalfBVsUnkSig": {
-  "raw": 0.0236111192729242,
+  "raw": 0.0401389027639712,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15531,12 +16601,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenHalfBVsUnkOtherP": {
-  "raw": 0.002867617774298,
-  "display": "$p=0.003$",
+  "raw": 0.0046924654488513,
+  "display": "$p=0.005$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenHalfBVsUnkOtherSig": {
-  "raw": 0.002867617774298,
+  "raw": 0.0046924654488513,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15546,12 +16616,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenOneHalfBVsUnkP": {
-  "raw": 1.2065714839309373e-42,
+  "raw": 1.723673548472767e-42,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenOneHalfBVsUnkSig": {
-  "raw": 1.2065714839309373e-42,
+  "raw": 1.723673548472767e-42,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15561,12 +16631,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenOneHalfBVsUnkNameP": {
-  "raw": 4.183853077176697e-24,
+  "raw": 6.366732943529757e-24,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenOneHalfBVsUnkNameSig": {
-  "raw": 4.183853077176697e-24,
+  "raw": 6.366732943529757e-24,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15576,12 +16646,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenOneHalfBVsUnkOtherP": {
-  "raw": 1.198580209415096e-24,
+  "raw": 1.797870314122644e-24,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenOneHalfBVsUnkOtherSig": {
-  "raw": 1.198580209415096e-24,
+  "raw": 1.797870314122644e-24,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15591,12 +16661,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenThreeBVsUnkP": {
-  "raw": 5.3919542055461964e-80,
+  "raw": 7.479162285112467e-80,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenThreeBVsUnkSig": {
-  "raw": 5.3919542055461964e-80,
+  "raw": 7.479162285112467e-80,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15606,12 +16676,12 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenThreeBVsUnkNameP": {
-  "raw": 2.3274316953843665e-31,
+  "raw": 3.361845782221862e-31,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenThreeBVsUnkNameSig": {
-  "raw": 2.3274316953843665e-31,
+  "raw": 3.361845782221862e-31,
   "display": "$^{*}$",
   "source": "judge_main_nllb-3.3B.csv"
  },
@@ -15621,13 +16691,193 @@
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenThreeBVsUnkOtherP": {
-  "raw": 3.6717185765444236e-53,
+  "raw": 5.191050401321426e-53,
   "display": "$p<0.001$",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JMNllbBigQwenThreeBVsUnkOtherSig": {
-  "raw": 3.6717185765444236e-53,
+  "raw": 5.191050401321426e-53,
   "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelGlossVsUnk": {
+  "raw": -0.0538140020898641,
+  "display": "$-$5.4",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelGlossVsUnkP": {
+  "raw": 2.1690680519882474e-10,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelGlossVsUnkSig": {
+  "raw": 2.1690680519882474e-10,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelGlossVsUnkName": {
+  "raw": -0.0773809523809523,
+  "display": "$-$7.7",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelGlossVsUnkNameP": {
+  "raw": 3.469786741851574e-06,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelGlossVsUnkNameSig": {
+  "raw": 3.469786741851574e-06,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelGlossVsUnkOther": {
+  "raw": -0.0487959442332065,
+  "display": "$-$4.9",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelGlossVsUnkOtherP": {
+  "raw": 1.2846656656331974e-06,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelGlossVsUnkOtherSig": {
+  "raw": 1.2846656656331974e-06,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelGlossVsUnk": {
+  "raw": 0.0370950888192267,
+  "display": "$+$3.7",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelGlossVsUnkP": {
+  "raw": 9.996571441325824e-05,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelGlossVsUnkSig": {
+  "raw": 9.996571441325824e-05,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelGlossVsUnkName": {
+  "raw": -0.0029761904761904,
+  "display": "$-$0.3",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelGlossVsUnkNameP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelGlossVsUnkNameSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelGlossVsUnkOther": {
+  "raw": 0.0456273764258555,
+  "display": "$+$4.6",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelGlossVsUnkOtherP": {
+  "raw": 2.06667298333646e-05,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelGlossVsUnkOtherSig": {
+  "raw": 2.06667298333646e-05,
+  "display": "$^{*}$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelVariantVsUnk": {
+  "raw": 0.0094043887147335,
+  "display": "$+$0.9",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelVariantVsUnkP": {
+  "raw": 0.0792478803833154,
+  "display": "$p=0.079$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelVariantVsUnkSig": {
+  "raw": 0.0792478803833154,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelVariantVsUnkName": {
+  "raw": 0.0089285714285714,
+  "display": "$+$0.9",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelVariantVsUnkNameP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelVariantVsUnkNameSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelVariantVsUnkOther": {
+  "raw": 0.0095057034220532,
+  "display": "$+$1.0",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelVariantVsUnkOtherP": {
+  "raw": 0.1850437911921768,
+  "display": "$p=0.185$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigSelVariantVsUnkOtherSig": {
+  "raw": 0.1850437911921768,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelVariantVsUnk": {
+  "raw": 0.0073145245559038,
+  "display": "$+$0.7",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelVariantVsUnkP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelVariantVsUnkSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelVariantVsUnkName": {
+  "raw": 0.0029761904761904,
+  "display": "$+$0.3",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelVariantVsUnkNameP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelVariantVsUnkNameSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelVariantVsUnkOther": {
+  "raw": 0.0082382762991128,
+  "display": "$+$0.8",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelVariantVsUnkOtherP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "judge_main_nllb-3.3B.csv"
+ },
+ "JMNllbBigLoraSelVariantVsUnkOtherSig": {
+  "raw": 1.0,
+  "display": "",
   "source": "judge_main_nllb-3.3B.csv"
  },
  "JHNllbBigCmnUnk": {
@@ -23229,6 +24479,726 @@
   "raw": 1.0,
   "display": "",
   "source": "llm_word_judge_zsextra_nllb-3.3B.csv"
+ },
+ "ZsJNllbStructKnownAll": {
+  "raw": 0.0806451612903225,
+  "display": "8.1\\%",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStructKnownName": {
+  "raw": 0.0209790209790209,
+  "display": "2.1\\%",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStructKnownOther": {
+  "raw": 0.0935143288084464,
+  "display": "9.4\\%",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStrokeKnownAll": {
+  "raw": 0.075682382133995,
+  "display": "7.6\\%",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStrokeKnownName": {
+  "raw": 0.0069930069930069,
+  "display": "0.7\\%",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStrokeKnownOther": {
+  "raw": 0.090497737556561,
+  "display": "9.0\\%",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbGlyphKnownAll": {
+  "raw": 0.0657568238213399,
+  "display": "6.6\\%",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbGlyphKnownName": {
+  "raw": 0.0419580419580419,
+  "display": "4.2\\%",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbGlyphKnownOther": {
+  "raw": 0.0708898944193061,
+  "display": "7.1\\%",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbVariantCopyAll": {
+  "raw": 0.0942928039702233,
+  "display": "9.4\\%",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbVariantCopyName": {
+  "raw": 0.0349650349650349,
+  "display": "3.5\\%",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbVariantCopyOther": {
+  "raw": 0.1070889894419306,
+  "display": "10.7\\%",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStructKnownAllDelta": {
+  "raw": 0.0148883374689826,
+  "display": "$+$1.5",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStructKnownAllDeltaP": {
+  "raw": 0.6784821545207462,
+  "display": "$p=0.678$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStructKnownAllDeltaSig": {
+  "raw": 0.6784821545207462,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStructKnownNameDelta": {
+  "raw": -0.0139860139860139,
+  "display": "$-$1.4",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStructKnownNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStructKnownNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStructKnownOtherDelta": {
+  "raw": 0.0211161387631975,
+  "display": "$+$2.1",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStructKnownOtherDeltaP": {
+  "raw": 0.1293667299230944,
+  "display": "$p=0.129$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStructKnownOtherDeltaSig": {
+  "raw": 0.1293667299230944,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStrokeKnownAllDelta": {
+  "raw": 0.009925558312655,
+  "display": "$+$1.0",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStrokeKnownAllDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStrokeKnownAllDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStrokeKnownNameDelta": {
+  "raw": -0.0279720279720279,
+  "display": "$-$2.8",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStrokeKnownNameDeltaP": {
+  "raw": 0.7791208068293153,
+  "display": "$p=0.779$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStrokeKnownNameDeltaSig": {
+  "raw": 0.7791208068293153,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStrokeKnownOtherDelta": {
+  "raw": 0.0180995475113122,
+  "display": "$+$1.8",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStrokeKnownOtherDeltaP": {
+  "raw": 0.1584525961379121,
+  "display": "$p=0.158$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbStrokeKnownOtherDeltaSig": {
+  "raw": 0.1584525961379121,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbGlyphKnownAllDelta": {
+  "raw": 0.0,
+  "display": "0.0",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbGlyphKnownAllDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbGlyphKnownAllDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbGlyphKnownNameDelta": {
+  "raw": 0.0069930069930069,
+  "display": "$+$0.7",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbGlyphKnownNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbGlyphKnownNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbGlyphKnownOtherDelta": {
+  "raw": -0.0015082956259426,
+  "display": "$-$0.2",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbGlyphKnownOtherDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbGlyphKnownOtherDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbVariantCopyAllDelta": {
+  "raw": 0.0285359801488833,
+  "display": "$+$2.9",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbVariantCopyAllDeltaP": {
+  "raw": 0.0008282312436571,
+  "display": "$p<0.001$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbVariantCopyAllDeltaSig": {
+  "raw": 0.0008282312436571,
+  "display": "$^{*}$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbVariantCopyNameDelta": {
+  "raw": 0.0,
+  "display": "0.0",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbVariantCopyNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbVariantCopyNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbVariantCopyOtherDelta": {
+  "raw": 0.0346907993966817,
+  "display": "$+$3.5",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbVariantCopyOtherDeltaP": {
+  "raw": 0.0008282312436571,
+  "display": "$p<0.001$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbVariantCopyOtherDeltaSig": {
+  "raw": 0.0008282312436571,
+  "display": "$^{*}$",
+  "source": "llm_word_judge_zsknown_nllb-600M.csv"
+ },
+ "ZsJNllbMidStructKnownAll": {
+  "raw": 0.1104218362282878,
+  "display": "11.0\\%",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStructKnownName": {
+  "raw": 0.0559440559440559,
+  "display": "5.6\\%",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStructKnownOther": {
+  "raw": 0.1221719457013574,
+  "display": "12.2\\%",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStrokeKnownAll": {
+  "raw": 0.1116625310173697,
+  "display": "11.2\\%",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStrokeKnownName": {
+  "raw": 0.0699300699300699,
+  "display": "7.0\\%",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStrokeKnownOther": {
+  "raw": 0.1206636500754147,
+  "display": "12.1\\%",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidGlyphKnownAll": {
+  "raw": 0.1091811414392059,
+  "display": "10.9\\%",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidGlyphKnownName": {
+  "raw": 0.1048951048951049,
+  "display": "10.5\\%",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidGlyphKnownOther": {
+  "raw": 0.1101055806938159,
+  "display": "11.0\\%",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidVariantCopyAll": {
+  "raw": 0.1401985111662531,
+  "display": "14.0\\%",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidVariantCopyName": {
+  "raw": 0.1048951048951049,
+  "display": "10.5\\%",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidVariantCopyOther": {
+  "raw": 0.1478129713423831,
+  "display": "14.8\\%",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStructKnownAllDelta": {
+  "raw": 0.0074441687344913,
+  "display": "$+$0.7",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStructKnownAllDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStructKnownAllDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStructKnownNameDelta": {
+  "raw": -0.0489510489510489,
+  "display": "$-$4.9",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStructKnownNameDeltaP": {
+  "raw": 0.4140190049748557,
+  "display": "$p=0.414$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStructKnownNameDeltaSig": {
+  "raw": 0.4140190049748557,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStructKnownOtherDelta": {
+  "raw": 0.0196078431372549,
+  "display": "$+$2.0",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStructKnownOtherDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStructKnownOtherDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStrokeKnownAllDelta": {
+  "raw": 0.0086848635235732,
+  "display": "$+$0.9",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStrokeKnownAllDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStrokeKnownAllDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStrokeKnownNameDelta": {
+  "raw": -0.0349650349650349,
+  "display": "$-$3.5",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStrokeKnownNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStrokeKnownNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStrokeKnownOtherDelta": {
+  "raw": 0.0180995475113122,
+  "display": "$+$1.8",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStrokeKnownOtherDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidStrokeKnownOtherDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidGlyphKnownAllDelta": {
+  "raw": 0.0062034739454094,
+  "display": "$+$0.6",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidGlyphKnownAllDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidGlyphKnownAllDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidGlyphKnownNameDelta": {
+  "raw": 0.0,
+  "display": "0.0",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidGlyphKnownNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidGlyphKnownNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidGlyphKnownOtherDelta": {
+  "raw": 0.0075414781297134,
+  "display": "$+$0.8",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidGlyphKnownOtherDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidGlyphKnownOtherDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidVariantCopyAllDelta": {
+  "raw": 0.0372208436724565,
+  "display": "$+$3.7",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidVariantCopyAllDeltaP": {
+  "raw": 1.3923263989029776e-05,
+  "display": "$p<0.001$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidVariantCopyAllDeltaSig": {
+  "raw": 1.3923263989029776e-05,
+  "display": "$^{*}$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidVariantCopyNameDelta": {
+  "raw": 0.0,
+  "display": "0.0",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidVariantCopyNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidVariantCopyNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidVariantCopyOtherDelta": {
+  "raw": 0.0452488687782805,
+  "display": "$+$4.5",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidVariantCopyOtherDeltaP": {
+  "raw": 1.325827951882291e-05,
+  "display": "$p<0.001$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbMidVariantCopyOtherDeltaSig": {
+  "raw": 1.325827951882291e-05,
+  "display": "$^{*}$",
+  "source": "llm_word_judge_zsknown_nllb-1.3B.csv"
+ },
+ "ZsJNllbBigStructKnownAll": {
+  "raw": 0.1277915632754342,
+  "display": "12.8\\%",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStructKnownName": {
+  "raw": 0.0769230769230769,
+  "display": "7.7\\%",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStructKnownOther": {
+  "raw": 0.138763197586727,
+  "display": "13.9\\%",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStrokeKnownAll": {
+  "raw": 0.1277915632754342,
+  "display": "12.8\\%",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStrokeKnownName": {
+  "raw": 0.0769230769230769,
+  "display": "7.7\\%",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStrokeKnownOther": {
+  "raw": 0.138763197586727,
+  "display": "13.9\\%",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigGlyphKnownAll": {
+  "raw": 0.1178660049627791,
+  "display": "11.8\\%",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigGlyphKnownName": {
+  "raw": 0.0909090909090909,
+  "display": "9.1\\%",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigGlyphKnownOther": {
+  "raw": 0.1236802413273001,
+  "display": "12.4\\%",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigVariantCopyAll": {
+  "raw": 0.1488833746898263,
+  "display": "14.9\\%",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigVariantCopyName": {
+  "raw": 0.0909090909090909,
+  "display": "9.1\\%",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigVariantCopyOther": {
+  "raw": 0.1613876319758672,
+  "display": "16.1\\%",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStructKnownAllDelta": {
+  "raw": 0.0086848635235732,
+  "display": "$+$0.9",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStructKnownAllDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStructKnownAllDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStructKnownNameDelta": {
+  "raw": -0.0069930069930069,
+  "display": "$-$0.7",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStructKnownNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStructKnownNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStructKnownOtherDelta": {
+  "raw": 0.0120663650075414,
+  "display": "$+$1.2",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStructKnownOtherDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStructKnownOtherDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStrokeKnownAllDelta": {
+  "raw": 0.0086848635235732,
+  "display": "$+$0.9",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStrokeKnownAllDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStrokeKnownAllDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStrokeKnownNameDelta": {
+  "raw": -0.0069930069930069,
+  "display": "$-$0.7",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStrokeKnownNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStrokeKnownNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStrokeKnownOtherDelta": {
+  "raw": 0.0120663650075414,
+  "display": "$+$1.2",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStrokeKnownOtherDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigStrokeKnownOtherDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigGlyphKnownAllDelta": {
+  "raw": -0.0012406947890818,
+  "display": "$-$0.1",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigGlyphKnownAllDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigGlyphKnownAllDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigGlyphKnownNameDelta": {
+  "raw": 0.0069930069930069,
+  "display": "$+$0.7",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigGlyphKnownNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigGlyphKnownNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigGlyphKnownOtherDelta": {
+  "raw": -0.0030165912518853,
+  "display": "$-$0.3",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigGlyphKnownOtherDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigGlyphKnownOtherDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigVariantCopyAllDelta": {
+  "raw": 0.0297766749379652,
+  "display": "$+$3.0",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigVariantCopyAllDeltaP": {
+  "raw": 0.0021351082281508,
+  "display": "$p=0.002$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigVariantCopyAllDeltaSig": {
+  "raw": 0.0021351082281508,
+  "display": "$^{*}$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigVariantCopyNameDelta": {
+  "raw": 0.0069930069930069,
+  "display": "$+$0.7",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigVariantCopyNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigVariantCopyNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigVariantCopyOtherDelta": {
+  "raw": 0.0346907993966817,
+  "display": "$+$3.5",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigVariantCopyOtherDeltaP": {
+  "raw": 0.0033438156545676,
+  "display": "$p=0.003$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
+ },
+ "ZsJNllbBigVariantCopyOtherDeltaSig": {
+  "raw": 0.0033438156545676,
+  "display": "$^{*}$",
+  "source": "llm_word_judge_zsknown_nllb-3.3B.csv"
  },
  "ZsRobWeightedAll": {
   "raw": 6,
@@ -31951,13 +33921,13 @@
   "source": "structure_bounds.py MARGIN"
  },
  "SBZsCells": {
-  "raw": 19,
-  "display": "19",
+  "raw": 37,
+  "display": "37",
   "source": "structure_bounds.csv"
  },
  "SBZsEquiv": {
-  "raw": 17,
-  "display": "17",
+  "raw": 31,
+  "display": "31",
   "source": "structure_bounds.csv"
  },
  "SBZsSig": {
@@ -31966,33 +33936,33 @@
   "source": "structure_bounds.csv"
  },
  "SBZsMaxHi": {
-  "raw": 0.0477341226051673,
+  "raw": 0.0482100145843461,
   "display": "4.8",
   "source": "structure_bounds.csv (max upper 95% CI, points)"
  },
  "SBZsMinLo": {
-  "raw": -0.0304508244866666,
-  "display": "$-$3.0",
+  "raw": -0.0346750359702904,
+  "display": "$-$3.5",
   "source": "structure_bounds.csv"
  },
  "SBZsMdeMed": {
-  "raw": 0.0179780554849846,
-  "display": "1.8",
+  "raw": 0.0207401545589811,
+  "display": "2.1",
   "source": "structure_bounds.csv"
  },
  "SBZsNameMdeMed": {
-  "raw": 0.0277354193957809,
-  "display": "2.8",
+  "raw": 0.0290882867210417,
+  "display": "2.9",
   "source": "structure_bounds.csv"
  },
  "SBZsGemmaSig": {
-  "raw": 0,
-  "display": "0",
+  "raw": 1,
+  "display": "1",
   "source": "structure_bounds.csv"
  },
  "SBZsGemmaCells": {
-  "raw": 6,
-  "display": "6",
+  "raw": 24,
+  "display": "24",
   "source": "structure_bounds.csv"
  },
  "SBFewCells": {
@@ -32001,8 +33971,8 @@
   "source": "structure_bounds.csv"
  },
  "SBFewSigRaw": {
-  "raw": 7,
-  "display": "7",
+  "raw": 6,
+  "display": "6",
   "source": "structure_bounds.csv (uncorrected)"
  },
  "SBFewSigMax": {
@@ -32021,12 +33991,12 @@
   "source": "structure_bounds.csv (alpha x cells)"
  },
  "SBFewSigPositive": {
-  "raw": 7,
-  "display": "7",
+  "raw": 6,
+  "display": "6",
   "source": "structure_bounds.csv"
  },
  "SBClusterSeRatio": {
-  "raw": 1.1762838191711906,
+  "raw": 1.1773258758576994,
   "display": "1.18",
   "source": "structure_bounds.csv"
  },
@@ -32056,13 +34026,13 @@
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidRadLo": {
-  "raw": -0.0304508244866666,
-  "display": "$-$3.0",
+  "raw": -0.0291887444449461,
+  "display": "$-$2.9",
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidRadHi": {
-  "raw": 0.0477341226051673,
-  "display": "$+$4.8",
+  "raw": 0.0463806810427187,
+  "display": "$+$4.6",
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidRadEq": {
@@ -32076,13 +34046,13 @@
   "source": "structure_bounds.csv"
  },
  "SBTNllbBigRadLo": {
-  "raw": -0.0191017375821207,
-  "display": "$-$1.9",
+  "raw": -0.0198019801980198,
+  "display": "$-$2.0",
   "source": "structure_bounds.csv"
  },
  "SBTNllbBigRadHi": {
-  "raw": 0.0329142350718191,
-  "display": "$+$3.3",
+  "raw": 0.0308283365153865,
+  "display": "$+$3.1",
   "source": "structure_bounds.csv"
  },
  "SBTNllbBigRadEq": {
@@ -32116,13 +34086,13 @@
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidPredStructLo": {
-  "raw": -0.0069872271868923,
+  "raw": -0.0069128986631382,
   "display": "$-$0.7",
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidPredStructHi": {
-  "raw": 0.0162297128589263,
-  "display": "$+$1.6",
+  "raw": 0.015385527876631,
+  "display": "$+$1.5",
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidPredStructEq": {
@@ -32136,12 +34106,12 @@
   "source": "structure_bounds.csv"
  },
  "SBTNllbBigPredStructLo": {
-  "raw": -0.0142857142857142,
+  "raw": -0.0143420586803557,
   "display": "$-$1.4",
   "source": "structure_bounds.csv"
  },
  "SBTNllbBigPredStructHi": {
-  "raw": 0.0110294117647058,
+  "raw": 0.0110977531168653,
   "display": "$+$1.1",
   "source": "structure_bounds.csv"
  },
@@ -32176,12 +34146,12 @@
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidPredStrokeLo": {
-  "raw": -0.0023207289838456,
+  "raw": -0.0023150164537359,
   "display": "$-$0.2",
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidPredStrokeHi": {
-  "raw": 0.0233417764667764,
+  "raw": 0.0229741882169939,
   "display": "$+$2.3",
   "source": "structure_bounds.csv"
  },
@@ -32196,12 +34166,12 @@
   "source": "structure_bounds.csv"
  },
  "SBTNllbBigPredStrokeLo": {
-  "raw": -0.009447493140434,
-  "display": "$-$0.9",
+  "raw": -0.01,
+  "display": "$-$1.0",
   "source": "structure_bounds.csv"
  },
  "SBTNllbBigPredStrokeHi": {
-  "raw": 0.0169701431071759,
+  "raw": 0.0171731730839364,
   "display": "$+$1.7",
   "source": "structure_bounds.csv"
  },
@@ -32236,13 +34206,13 @@
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidPredGlyphLo": {
-  "raw": -0.0036721958985064,
+  "raw": -0.0035889480585204,
   "display": "$-$0.4",
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidPredGlyphHi": {
-  "raw": 0.0196084847551585,
-  "display": "$+$2.0",
+  "raw": 0.0192307692307692,
+  "display": "$+$1.9",
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidPredGlyphEq": {
@@ -32256,12 +34226,12 @@
   "source": "structure_bounds.csv"
  },
  "SBTNllbBigPredGlyphLo": {
-  "raw": -0.019585818198247,
+  "raw": -0.0199431975616514,
   "display": "$-$2.0",
   "source": "structure_bounds.csv"
  },
  "SBTNllbBigPredGlyphHi": {
-  "raw": 0.0041442219152854,
+  "raw": 0.0038911769164687,
   "display": "$+$0.4",
   "source": "structure_bounds.csv"
  },
@@ -32296,13 +34266,13 @@
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidPyLo": {
-  "raw": -0.044156473914017,
+  "raw": -0.0442615744500106,
   "display": "$-$4.4",
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidPyHi": {
-  "raw": 0.0115608793854109,
-  "display": "$+$1.2",
+  "raw": 0.0111801242236024,
+  "display": "$+$1.1",
   "source": "structure_bounds.csv"
  },
  "SBTNllbMidPyEq": {
@@ -32316,12 +34286,12 @@
   "source": "structure_bounds.csv"
  },
  "SBTNllbBigPyLo": {
-  "raw": -0.0435866302647124,
-  "display": "$-$4.4",
+  "raw": -0.0432506516628946,
+  "display": "$-$4.3",
   "source": "structure_bounds.csv"
  },
  "SBTNllbBigPyHi": {
-  "raw": 0.0239107128919252,
+  "raw": 0.0235309536658699,
   "display": "$+$2.4",
   "source": "structure_bounds.csv"
  },
@@ -33530,6 +35500,141 @@
   "display": "-0.00",
   "source": "init_fidelity_drift.csv"
  },
+ "KPNllbStructRTwo": {
+  "raw": -0.005452391628506804,
+  "display": "$-$0.005",
+  "source": "unk_v3_zs/nllb-600M/zs_known_priors.json (5-fold CV R^2 on known chars)"
+ },
+ "KPNllbStrokeRTwo": {
+  "raw": -0.004250408932033955,
+  "display": "$-$0.004",
+  "source": "unk_v3_zs/nllb-600M/zs_known_priors.json (5-fold CV R^2 on known chars)"
+ },
+ "KPNllbGlyphRTwo": {
+  "raw": -0.005397764360532164,
+  "display": "$-$0.005",
+  "source": "unk_v3_zs/nllb-600M/zs_known_priors.json (5-fold CV R^2 on known chars)"
+ },
+ "KPNllbGlossRTwo": {
+  "raw": 0.02561538331210613,
+  "display": "0.026",
+  "source": "unk_v3_zs/nllb-600M/zs_known_priors.json (5-fold CV R^2 on known chars)"
+ },
+ "KPNllbVariantCov": {
+  "raw": 0.12790697674418605,
+  "display": "13\\%",
+  "source": "unk_v3_zs/nllb-600M/zs_known_priors.json"
+ },
+ "KPNllbMidStructRTwo": {
+  "raw": -0.004976948479511162,
+  "display": "$-$0.005",
+  "source": "unk_v3_zs/nllb-1.3B/zs_known_priors.json (5-fold CV R^2 on known chars)"
+ },
+ "KPNllbMidStrokeRTwo": {
+  "raw": -0.003842384716376452,
+  "display": "$-$0.004",
+  "source": "unk_v3_zs/nllb-1.3B/zs_known_priors.json (5-fold CV R^2 on known chars)"
+ },
+ "KPNllbMidGlyphRTwo": {
+  "raw": -0.005517553212121129,
+  "display": "$-$0.006",
+  "source": "unk_v3_zs/nllb-1.3B/zs_known_priors.json (5-fold CV R^2 on known chars)"
+ },
+ "KPNllbMidGlossRTwo": {
+  "raw": 0.02909206263720989,
+  "display": "0.029",
+  "source": "unk_v3_zs/nllb-1.3B/zs_known_priors.json (5-fold CV R^2 on known chars)"
+ },
+ "KPNllbMidVariantCov": {
+  "raw": 0.12790697674418605,
+  "display": "13\\%",
+  "source": "unk_v3_zs/nllb-1.3B/zs_known_priors.json"
+ },
+ "KPNllbBigStructRTwo": {
+  "raw": -0.005148057330181414,
+  "display": "$-$0.005",
+  "source": "unk_v3_zs/nllb-3.3B/zs_known_priors.json (5-fold CV R^2 on known chars)"
+ },
+ "KPNllbBigStrokeRTwo": {
+  "raw": -0.0028865706221695166,
+  "display": "$-$0.003",
+  "source": "unk_v3_zs/nllb-3.3B/zs_known_priors.json (5-fold CV R^2 on known chars)"
+ },
+ "KPNllbBigGlyphRTwo": {
+  "raw": -0.004273510631173849,
+  "display": "$-$0.004",
+  "source": "unk_v3_zs/nllb-3.3B/zs_known_priors.json (5-fold CV R^2 on known chars)"
+ },
+ "KPNllbBigGlossRTwo": {
+  "raw": 0.025560585781931877,
+  "display": "0.026",
+  "source": "unk_v3_zs/nllb-3.3B/zs_known_priors.json (5-fold CV R^2 on known chars)"
+ },
+ "KPNllbBigVariantCov": {
+  "raw": 0.12790697674418605,
+  "display": "13\\%",
+  "source": "unk_v3_zs/nllb-3.3B/zs_known_priors.json"
+ },
+ "KPStructRTwoMax": {
+  "raw": -0.0028865706221695166,
+  "display": "$-$0.003",
+  "source": "zs_known_priors.json (max structure CV R^2 over models)"
+ },
+ "CostNllbFixSpeed": {
+  "raw": 22.28184257717335,
+  "display": "22.3",
+  "source": "cost_benchmark.json (sentences/s, A100, batch 32)"
+ },
+ "CostNllbFixMem": {
+  "raw": 2.060849666595459,
+  "display": "2.1",
+  "source": "cost_benchmark.json (peak GiB)"
+ },
+ "CostNllbBigFixSpeed": {
+  "raw": 12.093190461808199,
+  "display": "12.1",
+  "source": "cost_benchmark.json (sentences/s, A100, batch 32)"
+ },
+ "CostNllbBigFixMem": {
+  "raw": 9.15904951095581,
+  "display": "9.2",
+  "source": "cost_benchmark.json (peak GiB)"
+ },
+ "CostQwenOneHalfBSpeed": {
+  "raw": 10.743458581082184,
+  "display": "10.7",
+  "source": "cost_benchmark.json (sentences/s, A100, batch 32)"
+ },
+ "CostQwenOneHalfBMem": {
+  "raw": 3.5749902725219727,
+  "display": "3.6",
+  "source": "cost_benchmark.json (peak GiB)"
+ },
+ "CostQwenSevenBSpeed": {
+  "raw": 9.074836219419486,
+  "display": "9.1",
+  "source": "cost_benchmark.json (sentences/s, A100, batch 32)"
+ },
+ "CostQwenSevenBMem": {
+  "raw": 15.644906044006348,
+  "display": "15.6",
+  "source": "cost_benchmark.json (peak GiB)"
+ },
+ "CostBatch": {
+  "raw": 32,
+  "display": "32",
+  "source": "cost_benchmark.json"
+ },
+ "CostGpu": {
+  "raw": "NVIDIA A100-SXM4-80GB",
+  "display": "A100",
+  "source": "cost_benchmark.json"
+ },
+ "CostSpeedRatio": {
+  "raw": 2.073991574408705,
+  "display": "2.1",
+  "source": "cost_benchmark.json"
+ },
  "UnaffectedIdentical": {
   "raw": 1.0,
   "display": "100\\%",
@@ -33679,6 +35784,11 @@
   "raw": 0.7322834645669292,
   "display": "73\\%",
   "source": "paperA_checks.json (content_floor.py)"
+ },
+ "VarTestCov": {
+  "raw": 0.13410404624277455,
+  "display": "13\\%",
+  "source": "paperA_checks.json (test-pool NLLB-unknown chars with a known Unihan variant)"
  },
  "BenchNModels": {
   "raw": 4,

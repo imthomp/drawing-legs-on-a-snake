@@ -352,7 +352,8 @@ add('LLMMaxUnk', max(lt[k]['cjk_unk'] for k in lt if k != 'nllb_unknown_occurren
 M4 = {'nllb-600M': 'Nllb', 'nllb-3.3B': 'NllbBig', 'opus-mt': 'Opus', 'm2m100-1.2B': 'Mtm'}
 C5 = {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'lora_comp_nbrs': 'LoraRad', 'selrad': 'SelRad', 'selradknown': 'SelRadKnown', 'lora_selrad': 'LoraSelRad', 'selpinyin': 'SelPinyin',
       'lora_selpinyin': 'LoraSelPinyin', 'lora_compemb': 'LoraCompEmb', 'qwen': 'Qwen', 'lora_pinyin_str': 'LoraPy',
-      'lora_pinyin_shuf': 'LoraPyShuf', 'lora_mean_pinyin': 'LoraMeanPy'}
+      'lora_pinyin_shuf': 'LoraPyShuf', 'lora_mean_pinyin': 'LoraMeanPy', 'selgloss': 'SelGloss', 'lora_selgloss': 'LoraSelGloss',
+      'selvariant': 'SelVariant', 'lora_selvariant': 'LoraSelVariant'}
 def pend(name, what):
     add(name, None, r'\PENDING{' + what + '}', 'PENDING')
 v3 = pd.read_csv(R / 'unk_v3_stats.csv')
@@ -371,7 +372,8 @@ for m, M in M4.items():
                         + ([('selrad', 'unk'), ('mean_cjk', 'selrad'), ('selradknown', 'unk'), ('lora_selrad', 'unk'),
                             ('lora_mean_cjk', 'lora_selrad'), ('lora_selrad', 'lora_unk'), ('selpinyin', 'unk'), ('lora_selpinyin', 'unk'),
                             ('lora_mean_cjk', 'lora_selpinyin'), ('lora_compemb', 'unk'), ('lora_mean_cjk', 'lora_compemb'),
-                            ('lora_pinyin_str', 'unk'), ('lora_pinyin_shuf', 'unk'), ('lora_mean_pinyin', 'unk')]
+                            ('lora_pinyin_str', 'unk'), ('lora_pinyin_shuf', 'unk'), ('lora_mean_pinyin', 'unk'),
+                            ('selgloss', 'unk'), ('lora_selgloss', 'unk'), ('selvariant', 'unk'), ('lora_selvariant', 'unk')]
                            + ([('qwen', 'unk'), ('lora_mean_cjk', 'qwen')] if m == 'nllb-3.3B' else []) if ev == 'heldout_affected' else []):
             k = f'V{M}{E}{C5[c]}' + ('' if ref == 'unk' else 'Vs' + C5[ref])
             r = q[(q.cond == c) & (q.ref == ref)]
@@ -797,6 +799,7 @@ for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]:
 
 # Table 1 (remedies): rows x (NLLB-3.3B, NLLB-600M) x (names, content words, dCOMET vs untouched)
 REM = [('untouched', 'Unk'), ('LoRA alone', 'LoraUnk'), ('pinyin input', 'SelPinyin'), ('pinyin input + LoRA', 'LoraSelPinyin'),
+       ('gloss input', 'SelGloss'), ('gloss input + LoRA', 'LoraSelGloss'), ('variant input', 'SelVariant'), ('variant input + LoRA', 'LoraSelVariant'),
        ('decomposed input + LoRA', 'LoraSelRad'), (r'component emb.\ + LoRA', 'LoraCompEmb'), ('new embeddings (frozen)', 'Emb'),
        ('new embeddings + LoRA', 'LoraEmb')]
 def remedy_table(models, label, caption, star_ok=True, judge=False):
@@ -806,11 +809,15 @@ def remedy_table(models, label, caption, star_ok=True, judge=False):
          ''.join(r'\cmidrule(lr){%d-%d}' % (2 + w * k, 1 + w * (k + 1)) for k in range(len(models))),
          '& ' + ' & '.join((['names', 'words'] + (['judge'] if judge else []) + [r'$\Delta$COMET']) * len(models)) + r' \\', r'\midrule']
     for lab, C in REM:
+        have = lambda M_: SSOT.get(f'NR{M_}{C}', {}).get('raw') is not None and f'CW{M_}{C}' in SSOT
+        if not any(have(M) for M, _ in models): continue  # remedy not run for these models
         cells = []
         for M, _ in models:
             v = f'V{M}Held{C}'
             j = f'JM{M}{C}'; js = f'JM{M}{C}VsUnkSig'
             jc = [(f'\\{j}' + (f'\\{js}' if js in SSOT else '')) if j in SSOT else '--'] if judge else []
+            if not have(M):
+                cells += ['--', '--'] + (['--'] if judge else []) + ['--']; continue
             cells += [f'\\NR{M}{C}', f'\\CW{M}{C}'] + jc + [('0' if C == 'Unk' else f'\\{v}\\{v}Sig' if v in SSOT else '--')]
         L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
     L += [r'\midrule', r'\textit{Qwen2.5-7B (no gap), zero-shot} & \NRNllbBigQwen & \CWNllbBigQwen & ' + (('\\JMNllbBigQwen\\JMNllbBigQwenVsUnkSig & ' if 'JMNllbBigQwen' in SSOT else '-- & ') if judge else '') + r'\VNllbBigHeldQwen\VNllbBigHeldQwenSig' + (' &' * w if len(models) > 1 else '') + r' \\'] if models[0][0] == 'NllbBig' else [r'\midrule']
@@ -1165,7 +1172,7 @@ both = (keys['p']['gemma'] < .05) & (keys['p']['qwen'] < .05)
 flip = int((both & (np.sign(keys['delta']['gemma']) != np.sign(keys['delta']['qwen']))).sum())
 add('GSigAgree', sig_same, str(sig_same), 'judge_compare.csv (same p<.05 status, permutation, uncorrected)'); add('GTests', len(keys), str(len(keys)), 'judge_compare.csv')
 add('GSigFlip', flip, str(flip), 'judge_compare.csv (significant under both judges, opposite sign)')
-SB = pd.read_csv(R / 'structure_bounds.csv'); STRU = ['radical', 'pred_struct', 'pred_struct2', 'pred_stroke', 'pred_glyph']
+SB = pd.read_csv(R / 'structure_bounds.csv'); STRU = ['radical', 'pred_struct', 'pred_struct2', 'pred_stroke', 'pred_glyph', 'phon_series', 'phon_comp', 'sem_radical', 'struct_known', 'stroke_known', 'glyph_known']
 add('SBMargin', 3, '3', 'structure_bounds.py MARGIN')
 z = SB[(SB.judge == 'qwen') & (SB.exp == 'zero-data') & SB.init.isin(STRU) & (SB.subset == 'all')]
 add('SBZsCells', len(z), str(len(z)), 'structure_bounds.csv'); add('SBZsEquiv', int(z.equivalent.sum()), str(int(z.equivalent.sum())), 'structure_bounds.csv')
@@ -1206,7 +1213,8 @@ def zs_bound_table():
 (ROOT / 'latex' / 'table_zsbounds.tex').write_text('% AUTO-GENERATED\n' + zs_bound_table() + '\n')
 def gemma_table():
     rows_ = [('untouched', 'Unk'), ('LoRA alone', 'LoraUnk'), ('pinyin input', 'SelPinyin'), ('pinyin input + LoRA', 'LoraSelPinyin'),
-             ('decomposed input + LoRA', 'LoraSelRad'), (r'component emb.\ + LoRA', 'LoraCompEmb'), ('new embeddings (frozen)', 'Emb'),
+             ('gloss input', 'SelGloss'), ('gloss input + LoRA', 'LoraSelGloss'), ('variant input', 'SelVariant'), ('variant input + LoRA', 'LoraSelVariant'),
+       ('decomposed input + LoRA', 'LoraSelRad'), (r'component emb.\ + LoRA', 'LoraCompEmb'), ('new embeddings (frozen)', 'Emb'),
              ('new embeddings + LoRA', 'LoraEmb'), (r'\textit{Qwen2.5-7B, zero-shot}', 'Qwen')]
     L = [r'\begin{table}[t]', r'\centering\small', r'\setlength{\tabcolsep}{4pt}', r'\resizebox{\columnwidth}{!}{%', r'\begin{tabular}{lrrrr}', r'\toprule',
          r'& \multicolumn{2}{c}{NLLB-3.3B} & \multicolumn{2}{c}{NLLB-600M} \\', r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
@@ -1300,6 +1308,25 @@ for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]:
     for i, I in [('pred_struct', 'PredStruct'), ('gloss_mapped', 'GlossMap'), ('radical', 'Rad'), ('shuffled_gloss_mapped', 'GlossMapShuf')]:
         add(f'IF{M}{I}Offset', q.loc[i, 'cos_offset'], f2(q.loc[i, 'cos_offset']), 'init_fidelity_drift.csv')
         add(f'IF{M}{I}Specific', q.loc[i, 'cos_specific'], f2(q.loc[i, 'cos_specific']), 'init_fidelity_drift.csv')
+
+# known-character structure predictors (zs_known_priors.py): cross-validated fit and variant coverage
+for m, M in [('nllb-600M', 'Nllb'), ('nllb-1.3B', 'NllbMid'), ('nllb-3.3B', 'NllbBig')]:
+    fp = R / 'unk_v3_zs' / m / 'zs_known_priors.json'
+    if not fp.exists(): continue
+    kp = json.load(open(fp))
+    for f_, F_ in [('struct', 'Struct'), ('stroke', 'Stroke'), ('glyph', 'Glyph'), ('gloss', 'Gloss')]:
+        add(f'KP{M}{F_}RTwo', kp[f_]['cv_r2'], f'{kp[f_]["cv_r2"]:.3f}'.replace('-', '$-$'), f'unk_v3_zs/{m}/zs_known_priors.json (5-fold CV R^2 on known chars)')
+    add(f'KP{M}VariantCov', kp['variant_coverage'], pct(kp['variant_coverage']), f'unk_v3_zs/{m}/zs_known_priors.json')
+kpv = [json.load(open(R / 'unk_v3_zs' / m / 'zs_known_priors.json')) for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B'] if (R / 'unk_v3_zs' / m / 'zs_known_priors.json').exists()]
+if kpv:
+    mx = max(max(k[f]['cv_r2'] for f in ['struct', 'stroke', 'glyph']) for k in kpv)
+    add('KPStructRTwoMax', mx, f'{mx:.3f}'.replace('-', '$-$'), 'zs_known_priors.json (max structure CV R^2 over models)')
+CB = json.load(open(R / 'cost_benchmark.json'))
+for k_, K_ in [('nllb-600M+fix', 'NllbFix'), ('nllb-3.3B+fix', 'NllbBigFix'), ('Qwen2.5-1.5B-Instruct', 'QwenOneHalfB'), ('Qwen2.5-7B-Instruct', 'QwenSevenB')]:
+    add(f'Cost{K_}Speed', CB[k_]['sent_per_s'], f1(CB[k_]['sent_per_s']), 'cost_benchmark.json (sentences/s, A100, batch 32)')
+    add(f'Cost{K_}Mem', CB[k_]['peak_gib'], f1(CB[k_]['peak_gib']), 'cost_benchmark.json (peak GiB)')
+add('CostBatch', CB['batch'], str(CB['batch']), 'cost_benchmark.json'); add('CostGpu', CB['gpu'], CB['gpu'].replace('NVIDIA ', '').replace('-SXM4-80GB', ''), 'cost_benchmark.json')
+add('CostSpeedRatio', CB['nllb-600M+fix']['sent_per_s'] / CB['Qwen2.5-1.5B-Instruct']['sent_per_s'], f1(CB['nllb-600M+fix']['sent_per_s'] / CB['Qwen2.5-1.5B-Instruct']['sent_per_s']), 'cost_benchmark.json')
 CK = json.load(open(R / 'paperA_checks.json'))
 add('UnaffectedIdentical', min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B']), pct(min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B'])), 'paperA_checks.json')
 add('UnaffectedN', CK['newstest_unaffected_n'], comma(CK['newstest_unaffected_n']), 'paperA_checks.json'); add('NewsSampleN', CK['newstest_n'], comma(CK['newstest_n']), 'paperA_checks.json')
@@ -1319,6 +1346,7 @@ for m_, M_ in [('nllb-3.3B', 'NllbBig'), ('nllb-600M', 'Nllb')]:
     for c_, C_ in [('unk', 'Unk'), ('lora_unk', 'LoraUnk'), ('lora_selpinyin', 'LoraSelPinyin'), ('mean_cjk', 'Emb'), ('lora_mean_cjk', 'LoraEmb')]:
         k_ = f'content_single_{m_}_{c_}'
         if k_ in CK: add(f'CWSingle{M_}{C_}', CK[k_], pct(CK[k_]), 'paperA_checks.json (content_floor.py)')
+add('VarTestCov', CK['variant_test_covered'] / CK['variant_test_unknown'], pct(CK['variant_test_covered'] / CK['variant_test_unknown']), 'paperA_checks.json (test-pool NLLB-unknown chars with a known Unihan variant)')
 add('BenchNModels', len(CK['bench_models']), str(len(CK['bench_models'])), 'paperA_checks.json')
 
 # ── write ────────────────────────────────────────────────────────────────────

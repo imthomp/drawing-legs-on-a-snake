@@ -195,5 +195,7 @@
  "content_single_nllb-600M_mean_cjk": 0.7401574803149606,
  "content_multi_nllb-600M_mean_cjk": 0.6421825813221406,
  "content_single_nllb-600M_lora_mean_cjk": 0.7322834645669292,
- "content_multi_nllb-600M_lora_mean_cjk": 0.6684155299055614
+ "content_multi_nllb-600M_lora_mean_cjk": 0.6684155299055614,
+ "variant_test_unknown": 865,
+ "variant_test_covered": 116
 }

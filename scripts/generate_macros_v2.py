@@ -792,7 +792,7 @@ ID_ = pd.read_csv(R / 'init_distance.csv')
 for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]:
     for i, I in [('comp_nbrs', 'Rad'), ('pinyin_str', 'Py')]:
         r = ID_[(ID_.model == m) & (ID_.init == i)]
-        add(f'ID{M}{I}CosMean', r.cos_to_mean_median.iloc[0], f2(r.cos_to_mean_median.iloc[0]), 'init_distance.csv')
+        add(f'ID{M}{I}CosMean', r.cos_to_mean_median.iloc[0], f2(r.cos_to_mean_median.iloc[0]).replace('-', '$-$'), 'init_distance.csv')
         add(f'ID{M}{I}Pairwise', r.pairwise_cos_mean.iloc[0], f2(r.pairwise_cos_mean.iloc[0]), 'init_distance.csv')
 
 # Table 1 (remedies): rows x (NLLB-3.3B, NLLB-600M) x (names, content words, dCOMET vs untouched)

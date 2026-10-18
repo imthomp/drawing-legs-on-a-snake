@@ -33761,7 +33761,7 @@
   "source": "judge_agreement.csv"
  },
  "GLenientRatio": {
-  "raw": 2.0142714367258288,
+  "raw": 2.0312158064635857,
   "display": "2.0",
   "source": "judge_agreement.csv (main sets, mean ratio)"
  },
@@ -33775,6 +33775,11 @@
   "display": "37.6\\%",
   "source": "judge_compare.csv (Gemma-2-27B)"
  },
+ "JGNllbLoraSelGloss": {
+  "raw": 0.2607105538140021,
+  "display": "26.1\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
  "JGNllbLoraSelPinyin": {
   "raw": 0.2617554858934169,
   "display": "26.2\\%",
@@ -33783,6 +33788,11 @@
  "JGNllbLoraSelRad": {
   "raw": 0.2089864158829676,
   "display": "20.9\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbLoraSelVariant": {
+  "raw": 0.2345872518286311,
+  "display": "23.5\\%",
   "source": "judge_compare.csv (Gemma-2-27B)"
  },
  "JGNllbLoraUnk": {
@@ -33795,9 +33805,19 @@
   "display": "33.5\\%",
   "source": "judge_compare.csv (Gemma-2-27B)"
  },
+ "JGNllbSelGloss": {
+  "raw": 0.1588296760710554,
+  "display": "15.9\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
  "JGNllbSelPinyin": {
   "raw": 0.1457680250783699,
   "display": "14.6\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbSelVariant": {
+  "raw": 0.231974921630094,
+  "display": "23.2\\%",
   "source": "judge_compare.csv (Gemma-2-27B)"
  },
  "JGNllbUnk": {
@@ -33815,6 +33835,11 @@
   "display": "47.3\\%",
   "source": "judge_compare.csv (Gemma-2-27B)"
  },
+ "JGNllbBigLoraSelGloss": {
+  "raw": 0.3777429467084639,
+  "display": "37.8\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
  "JGNllbBigLoraSelPinyin": {
   "raw": 0.3934169278996865,
   "display": "39.3\\%",
@@ -33823,6 +33848,11 @@
  "JGNllbBigLoraSelRad": {
   "raw": 0.3155694879832811,
   "display": "31.6\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigLoraSelVariant": {
+  "raw": 0.3349007314524556,
+  "display": "33.5\\%",
   "source": "judge_compare.csv (Gemma-2-27B)"
  },
  "JGNllbBigLoraUnk": {
@@ -33855,9 +33885,19 @@
   "display": "69.4\\%",
   "source": "judge_compare.csv (Gemma-2-27B)"
  },
+ "JGNllbBigSelGloss": {
+  "raw": 0.2304075235109718,
+  "display": "23.0\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
  "JGNllbBigSelPinyin": {
   "raw": 0.2607105538140021,
   "display": "26.1\\%",
+  "source": "judge_compare.csv (Gemma-2-27B)"
+ },
+ "JGNllbBigSelVariant": {
+  "raw": 0.3281086729362591,
+  "display": "32.8\\%",
   "source": "judge_compare.csv (Gemma-2-27B)"
  },
  "JGNllbBigUnk": {

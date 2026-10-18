@@ -17,7 +17,7 @@ LoRA, unk.\ $\to$ radicals + comp.\ emb. & \NRNllbBigLoraCompEmb & \NRNllbLoraCo
 new embeddings only & \NRNllbBigEmb & \NRNllbEmb & \textbf{\NROpusEmb} & \NRMtmEmb \\
 LoRA + new emb. & \NRNllbBigLoraEmb & \textbf{\NRNllbLoraEmb} & \textbf{\NROpusLoraEmb} & \textbf{\NRMtmLoraEmb} \\
 \midrule
-\multicolumn{5}{l}{\textit{$\Delta$COMET on affected held-out sentences, vs.\ untouched}} \\
+\multicolumn{5}{l}{\textit{$\Delta$COMET on affected test sentences, vs.\ untouched}} \\
 unknown chars $\to$ radicals & \VNllbBigHeldSelRad\VNllbBigHeldSelRadSig & \VNllbHeldSelRad\VNllbHeldSelRadSig & \VOpusHeldSelRad\VOpusHeldSelRadSig & \VMtmHeldSelRad\VMtmHeldSelRadSig \\
 unknown chars $\to$ pinyin & \VNllbBigHeldSelPinyin\VNllbBigHeldSelPinyinSig & \VNllbHeldSelPinyin\VNllbHeldSelPinyinSig & \VOpusHeldSelPinyin\VOpusHeldSelPinyinSig & \VMtmHeldSelPinyin\VMtmHeldSelPinyinSig \\
 LoRA, \texttt{<unk>} kept & \VNllbBigHeldLoraUnk\VNllbBigHeldLoraUnkSig & \VNllbHeldLoraUnk\VNllbHeldLoraUnkSig & \VOpusHeldLoraUnk\VOpusHeldLoraUnkSig & \VMtmHeldLoraUnk\VMtmHeldLoraUnkSig \\
@@ -38,6 +38,6 @@ new embeddings only & \WNllbBigEmb\WNllbBigEmbSig & \WNllbEmb\WNllbEmbSig & \WOp
 LoRA + new emb. & \WNllbBigLoraEmb\WNllbBigLoraEmbSig & \WNllbLoraEmb\WNllbLoraEmbSig & \WOpusLoraEmb\WOpusLoraEmbSig & \WMtmLoraEmb\WMtmLoraEmbSig \\
 \bottomrule
 \end{tabular}
-\caption{The coverage fix on held-out WMT20/21 + FLORES+ sentences that contain a character the model maps to \texttt{<unk>} (\VNllbBigHeldN, \VNllbHeldN, \VOpusHeldN, \VMtmHeldN{} sentences, in column order). Unknown chars $\to$ radicals: each \texttt{<unk>}-mapped character is replaced by its components, at inference only \citep{saunders-etal-2020-inference} or also in LoRA training on the mined data. Name recovery counts reference words that romanize the unknown character and are reproduced exactly (\NRNllbBigTargets{} targets for NLLB). MetricX-24 is an error score (lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model. Differences are computed before rounding. $^{*}$paired bootstrap, Holm-corrected within each metric, $p<\AlphaLevel$.}
+\caption{The coverage fix on WMT20/21 + FLORES+ test sentences that contain a character the model maps to \texttt{<unk>} (\VNllbBigHeldN, \VNllbHeldN, \VOpusHeldN, \VMtmHeldN{} sentences, in column order). Unknown chars $\to$ radicals: each \texttt{<unk>}-mapped character is replaced by its components, at inference only \citep{saunders-etal-2020-inference} or also in LoRA training on the mined data. Name recovery counts reference words that romanize the unknown character and are reproduced exactly (\NRNllbBigTargets{} targets for NLLB). MetricX-24 is an error score (lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model. Differences are computed before rounding. $^{*}$paired bootstrap, Holm-corrected within each metric, $p<\AlphaLevel$.}
 \label{tab:unk}
 \end{table*}

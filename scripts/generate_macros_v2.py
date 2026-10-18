@@ -593,7 +593,7 @@ T1R = [(r'untouched model', 'Unk'), (r'unknown chars $\to$ radicals', 'SelRad'),
 t1 = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{8pt}', r'\begin{tabular}{lrrrr}', r'\toprule',
       '& ' + ' & '.join(n for _, n in T1M) + r' \\']
 blocks = [(r'\textit{Names containing an unknown character translated correctly}', lambda M, C: f'NR{M}{C}', T1R, False, True),
-          (r'\textit{$\Delta$COMET on affected held-out sentences, vs.\ untouched}', lambda M, C: f'V{M}Held{C}', T1R[1:], True, False),
+          (r'\textit{$\Delta$COMET on affected test sentences, vs.\ untouched}', lambda M, C: f'V{M}Held{C}', T1R[1:], True, False),
           (r'\textit{$\Delta$MetricX-24 error reduction on the same sentences, vs.\ untouched (positive = fewer errors)}',
            lambda M, C: f'W{M}{C}', T1R[1:], True, False)]
 for title, nm, rows, sig, bold in blocks:  # bold only where the block is a ranking (name recovery)
@@ -602,7 +602,7 @@ for title, nm, rows, sig, bold in blocks:  # bold only where the block is a rank
     for lab, C in rows:
         t1.append(lab + ' & ' + ' & '.join(cell(nm(M, C), nm(M, C) in bests[M], sig) for M, _ in T1M) + r' \\')
 t1 += [r'\bottomrule', r'\end{tabular}',
-       r'\caption{The coverage fix on held-out WMT20/21 + FLORES+ sentences that contain a character the model maps to \texttt{<unk>} ('
+       r'\caption{The coverage fix on WMT20/21 + FLORES+ test sentences that contain a character the model maps to \texttt{<unk>} ('
        + ', '.join(f'\\V{M}HeldN' for M, _ in T1M) + r'{} sentences, in column order). '
        r'Unknown chars $\to$ radicals: each \texttt{<unk>}-mapped character is replaced by its components, at inference only \citep{saunders-etal-2020-inference} or also in LoRA training on the mined data. '
        r'Name recovery counts reference words that romanize the unknown character and are reproduced exactly (\NRNllbBigTargets{} targets for NLLB). '
@@ -816,7 +816,7 @@ def remedy_table(models, label, caption, star_ok=True, judge=False):
     L += [r'\midrule', r'\textit{Qwen2.5-7B (no gap), zero-shot} & \NRNllbBigQwen & \CWNllbBigQwen & ' + (('\\JMNllbBigQwen\\JMNllbBigQwenVsUnkSig & ' if 'JMNllbBigQwen' in SSOT else '-- & ') if judge else '') + r'\VNllbBigHeldQwen\VNllbBigHeldQwenSig' + (' &' * w if len(models) > 1 else '') + r' \\'] if models[0][0] == 'NllbBig' else [r'\midrule']
     L += [r'\bottomrule', r'\end{tabular}', r'\caption{' + caption + '}', r'\label{' + label + '}', r'\end{table*}']
     return '\n'.join(x for x in L if x)
-cap1 = (r'Remedies for out-of-vocabulary characters on held-out sentences that contain one. Names: name targets recovered '
+cap1 = (r'Remedies for out-of-vocabulary characters on the test sentences that contain one. Names: name targets recovered '
         r'(\NRNllbBigTargets{} for NLLB). Words: content-word targets translated (\CWNllbBigN{} for NLLB). Judge: sentences whose unknown words '
         r'the LLM judge accepts, without a dictionary (\JMNllbBigN{} sentences). $\Delta$COMET vs.\ the '
         r'untouched model ($^{*}$paired bootstrap, Holm). LoRA rows are trained on the same mined pairs.')

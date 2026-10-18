@@ -20,6 +20,6 @@ new embeddings + LoRA & \NRNllbBigLoraEmb & \CWNllbBigLoraEmb & \JMNllbBigLoraEm
 \textit{Qwen2.5-7B (no gap), zero-shot} & \NRNllbBigQwen & \CWNllbBigQwen & \JMNllbBigQwen\JMNllbBigQwenVsUnkSig & \VNllbBigHeldQwen\VNllbBigHeldQwenSig & & & & \\
 \bottomrule
 \end{tabular}
-\caption{Remedies for out-of-vocabulary characters on held-out sentences that contain one. Names: name targets recovered (\NRNllbBigTargets{} for NLLB). Words: content-word targets translated (\CWNllbBigN{} for NLLB). Judge: sentences whose unknown words the LLM judge accepts, without a dictionary (\JMNllbBigN{} sentences). $\Delta$COMET vs.\ the untouched model ($^{*}$paired bootstrap, Holm). LoRA rows are trained on the same mined pairs.}
+\caption{Remedies for out-of-vocabulary characters on the test sentences that contain one. Names: name targets recovered (\NRNllbBigTargets{} for NLLB). Words: content-word targets translated (\CWNllbBigN{} for NLLB). Judge: sentences whose unknown words the LLM judge accepts, without a dictionary (\JMNllbBigN{} sentences). $\Delta$COMET vs.\ the untouched model ($^{*}$paired bootstrap, Holm). LoRA rows are trained on the same mined pairs.}
 \label{tab:remedies}
 \end{table*}

@@ -134,5 +134,66 @@
    0.485,
    0.479
   ]
- }
+ },
+ "tier_sizes": {
+  "1": 3500,
+  "2": 3000,
+  "3": 1605
+ },
+ "tier_unknown_nllb-600M": {
+  "1": 1048,
+  "2": 2882,
+  "3": 1596
+ },
+ "tier_unknown_m2m100-1.2B": {
+  "1": 282,
+  "2": 2662,
+  "3": 1587
+ },
+ "tier_unknown_opus-mt": {
+  "1": 64,
+  "2": 1918,
+  "3": 1533
+ },
+ "tier_unknown_madlad-3b": {
+  "1": 42,
+  "2": 1525,
+  "3": 1463
+ },
+ "tier_test_unknown_nllb": {
+  "1": 571,
+  "2": 283,
+  "3": 7,
+  "none": 4
+ },
+ "content_single_n_nllb-3.3B": 127,
+ "content_all_n_nllb-3.3B": 1080,
+ "content_single_nllb-3.3B_unk": 0.3937007874015748,
+ "content_multi_nllb-3.3B_unk": 0.5068205666316894,
+ "content_single_nllb-3.3B_lora_unk": 0.2992125984251969,
+ "content_multi_nllb-3.3B_lora_unk": 0.4858342077649528,
+ "content_single_nllb-3.3B_lora_selpinyin": 0.3464566929133858,
+ "content_multi_nllb-3.3B_lora_selpinyin": 0.4795383001049318,
+ "content_single_nllb-3.3B_lora_compemb": 0.44881889763779526,
+ "content_multi_nllb-3.3B_lora_compemb": 0.5981112277019937,
+ "content_single_nllb-3.3B_mean_cjk": 0.7559055118110236,
+ "content_multi_nllb-3.3B_mean_cjk": 0.7124868835257083,
+ "content_single_nllb-3.3B_lora_mean_cjk": 0.7165354330708661,
+ "content_multi_nllb-3.3B_lora_mean_cjk": 0.7145855194123819,
+ "content_single_nllb-3.3B_qwen": 0.8503937007874016,
+ "content_multi_nllb-3.3B_qwen": 0.825813221406086,
+ "content_single_n_nllb-600M": 127,
+ "content_all_n_nllb-600M": 1080,
+ "content_single_nllb-600M_unk": 0.2283464566929134,
+ "content_multi_nllb-600M_unk": 0.4228751311647429,
+ "content_single_nllb-600M_lora_unk": 0.23622047244094488,
+ "content_multi_nllb-600M_lora_unk": 0.40083945435466944,
+ "content_single_nllb-600M_lora_selpinyin": 0.2047244094488189,
+ "content_multi_nllb-600M_lora_selpinyin": 0.35991605456453307,
+ "content_single_nllb-600M_lora_compemb": 0.4251968503937008,
+ "content_multi_nllb-600M_lora_compemb": 0.45120671563483733,
+ "content_single_nllb-600M_mean_cjk": 0.7401574803149606,
+ "content_multi_nllb-600M_mean_cjk": 0.6421825813221406,
+ "content_single_nllb-600M_lora_mean_cjk": 0.7322834645669292,
+ "content_multi_nllb-600M_lora_mean_cjk": 0.6684155299055614
 }

@@ -29,7 +29,7 @@ BS, MICRO, LR, MAX_LEN = 16, 8, 5e-4, 128
 
 
 def main(init, lora, decomp=None, seed=0):
-    tag = ('lora_' if lora else '') + ({'all': 'selrad', 'known': 'selradknown', 'pinyin': 'selpinyin'}[decomp] if decomp and init == 'unk'
+    tag = ('lora_' if lora else '') + ({'all': 'selrad', 'known': 'selradknown', 'pinyin': 'selpinyin', 'gloss': 'selgloss', 'variant': 'selvariant'}[decomp] if decomp and init == 'unk'
                                       else 'compemb' if decomp else init) + (f'_s{seed}' if seed else '') + TAG_SUFFIX
     from comet import download_model, load_from_checkpoint
     comet = load_from_checkpoint(download_model('Unbabel/wmt22-comet-da'))
@@ -37,11 +37,22 @@ def main(init, lora, decomp=None, seed=0):
     tok = AutoTokenizer.from_pretrained(CFG['id'], **CFG['tok_kw'])
     new_chars = [c for c in U.cjk_range() if tok.unk_token_id in tok(c, add_special_tokens=False)['input_ids']]
     newset = set(new_chars)
-    assert not decomp or init == 'unk' or decomp == 'all', 'new rows with decomposition = rows for unknown components'
+    assert not decomp or init == 'unk' or decomp == 'all'  # gloss/variant substitution: init unk only, 'new rows with decomposition = rows for unknown components'
     if decomp:  # Saunders-style: <unk>-mapped chars -> components (or pinyin), in training and evaluation sources
         from selective_heldout import decompose, to_pinyin, unknown_components
         oov = newset
-        D = (lambda x: to_pinyin(x, oov)) if decomp == 'pinyin' else (lambda x: decompose(x, oov, decomp == 'known'))
+        if decomp == 'pinyin':
+            D = lambda x: to_pinyin(x, oov)
+        elif decomp == 'gloss':  # meaning analogue of pinyin substitution: unknown char -> its CC-CEDICT gloss
+            import content_words as CW
+            from selective_heldout import to_gloss
+            _ced = CW.load_cedict(); D = lambda x: to_gloss(x, oov, _ced)
+        elif decomp == 'variant':  # unknown char -> a Unihan variant the model knows (e.g. traditional/simplified form)
+            from selective_heldout import to_variant
+            _var = U.load_variants(); _kn = lambda c: tok.unk_token_id not in tok(c, add_special_tokens=False)['input_ids']
+            D = lambda x: to_variant(x, oov, _kn, _var)
+        else:
+            D = lambda x: decompose(x, oov, decomp == 'known')
         if init != 'unk':  # component-embedding arm: new rows go to the UNKNOWN COMPONENTS, not the unknown chars
             new_chars = unknown_components(oov, lambda c: tok.unk_token_id in tok(c, add_special_tokens=False)['input_ids'])
             print(f'  component-embedding arm: {len(new_chars)} new rows for unknown components', flush=True)
@@ -175,7 +186,7 @@ if __name__ == '__main__':
     ap.add_argument('--lora', action='store_true')
     ap.add_argument('--bf16', action='store_true')
     ap.add_argument('--micro', type=int, default=8)
-    ap.add_argument('--decompose', choices=['all', 'known', 'pinyin'], default=None)
+    ap.add_argument('--decompose', choices=['all', 'known', 'pinyin', 'gloss', 'variant'], default=None)
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--eval_hant', action='store_true')
     ap.add_argument('--init_override', nargs=2, metavar=('ZS_INITS_PT', 'VARIANT'), default=None)

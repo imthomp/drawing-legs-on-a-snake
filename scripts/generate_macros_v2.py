@@ -861,7 +861,8 @@ ZI = {'mean': 'Mean', 'radical': 'Rad', 'pred_struct': 'PredStruct', 'pred_struc
       'pred_glyph': 'PredGlyph', 'pinyin': 'Py', 'gloss_mapped': 'GlossMap', 'shuffled_gloss_mapped': 'GlossMapShuf',
       'gloss_mapped_pinyin': 'GlossMapPy', 'gloss_mapped2_pinyin1': 'Weighted', 'perchar': 'PerChar', 'gloss': 'Gloss',
       'gloss_pinyin': 'GlossPy', 'shuffled_gloss': 'GlossShuf', 'pinyin_mapped': 'PyMap', 'pred_sound': 'PredSound',
-      'pred_all': 'PredAll', 'shuffled_pinyin': 'PyShuf'}
+      'pred_all': 'PredAll', 'shuffled_pinyin': 'PyShuf', 'phon_series': 'PhonSeries', 'phon_comp': 'PhonComp', 'sem_radical': 'SemRad',
+      'struct_known': 'StructKnown', 'stroke_known': 'StrokeKnown', 'glyph_known': 'GlyphKnown', 'variant_copy': 'VariantCopy'}
 SUB = {'all': 'All', 'name_only': 'Name', 'other': 'Other'}
 SPL = {'': '', '_s1': 'SplitB', '_s2': 'SplitC', '_hant': 'Hant'}
 NW = {0: 'Zero', 1: 'One', 2: 'Two', 5: 'Five', 10: 'Ten', 20: 'Twenty', 50: 'Fifty'}
@@ -886,7 +887,7 @@ if fp.exists():
 # LLM judge, main split (NLLB-3.3B: llm_word_judge.csv; NLLB-600M: judge_extra.csv set main600)
 JSYS = {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'lora_selpinyin': 'LoraSelPinyin', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb'}
 JE = pd.read_csv(R / 'judge_extra.csv')
-JSYS.update({'selpinyin': 'SelPinyin', 'lora_selrad': 'LoraSelRad', 'lora_compemb': 'LoraCompEmb', 'qwen': 'Qwen', 'qwen05': 'QwenHalfB', 'qwen15': 'QwenOneHalfB', 'qwen3': 'QwenThreeB'})
+JSYS.update({'selpinyin': 'SelPinyin', 'lora_selrad': 'LoraSelRad', 'lora_compemb': 'LoraCompEmb', 'qwen': 'Qwen', 'qwen05': 'QwenHalfB', 'qwen15': 'QwenOneHalfB', 'qwen3': 'QwenThreeB', 'selgloss': 'SelGloss', 'lora_selgloss': 'LoraSelGloss', 'selvariant': 'SelVariant', 'lora_selvariant': 'LoraSelVariant'})
 JMF = {M: R / f'judge_main_{m}.csv' for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]}
 if all(f.exists() for f in JMF.values()):  # one judge run over every Table 1 remedy per model (src/judge_main.py)
     for M, f in JMF.items():
@@ -970,6 +971,19 @@ for fp in sorted(R.glob('llm_word_judge_zs_*.csv')):
         else:
             add(f'ZsJ{M}{ZI[r.system]}{sub}', r.correct, p1(r.correct), fp.name)
             if r.system == 'mean': add(f'ZsJ{M}N{sub}', int(r.n), comma(r.n), fp.name)
+for run, newv in [('zsextra', ['phon_series', 'phon_comp', 'sem_radical']), ('zsknown', ['struct_known', 'stroke_known', 'glyph_known', 'variant_copy'])]:
+    for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B']:
+        fp = R / f'llm_word_judge_{run}_{m}.csv'
+        if not fp.exists(): continue
+        Z = pd.read_csv(fp); M = V4M[m]
+        for _, r in Z.iterrows():
+            sub = SUB[r.subset]; base_ = r.system[:-5] if r.system.endswith('-mean') else r.system
+            if base_ not in newv: continue
+            if r.system.endswith('-mean'):
+                k = f'ZsJ{M}{ZI[base_]}{sub}Delta'
+                add(k, r.correct, pts(r.correct), fp.name); add(k + 'P', r.p_holm, pval(r.p_holm), fp.name); add(k + 'Sig', r.p_holm, star(r.p_holm), fp.name)
+            else:
+                add(f'ZsJ{M}{ZI[base_]}{sub}', r.correct, p1(r.correct), fp.name)
 ROB = ['Nllb', 'NllbSplitB', 'NllbSplitC', 'NllbBig', 'NllbBigSplitB', 'NllbBigSplitC']
 for sub in ['All', 'Name', 'Other']:
     n = sum(SSOT[f'ZsJ{M}Weighted{sub}DeltaP']['raw'] < .05 for M in ROB)
@@ -999,7 +1013,9 @@ for _, r in J1[J1.system.isin(['gloss-mean', 'gloss_pinyin-mean']) & (J1.subset 
 
 def zs_table():
     rows = [('mean (baseline)', 'mean'), None, ('radical', 'radical'), ('predicted from structure', 'pred_struct'),
-            ('predicted from strokes', 'pred_stroke'), ('predicted from glyph', 'pred_glyph'), None,
+            ('predicted from strokes', 'pred_stroke'), ('predicted from glyph', 'pred_glyph'), ('phonetic series', 'phon_series'),
+            ('phonetic component', 'phon_comp'), ('meaning radical only', 'sem_radical'), ('predicted from components, known chars', 'struct_known'),
+            ('predicted from glyph, known chars', 'glyph_known'), ('known variant\textquotesingle s row', 'variant_copy'), None,
             ('pinyin (sound)', 'pinyin'), ('mapped gloss (meaning)', 'gloss_mapped'), ('shuffled mapped gloss', 'shuffled_gloss_mapped'), None,
             ('mapped gloss + pinyin', 'gloss_mapped_pinyin'), ('weighted 2:1', 'gloss_mapped2_pinyin1'), ('per character', 'perchar')]
     cols = [('Nllb', 'All'), ('Nllb', 'Name'), ('Nllb', 'Other'), ('NllbMid', 'All'), ('NllbBig', 'All'), ('NllbBig', 'Name'), ('NllbBig', 'Other')]
@@ -1132,7 +1148,7 @@ for (st, m, sy), r in rates.set_index(['set', 'model', 'system']).iterrows():
     if st == 'main':
         M = V4M[m]; C = JSYS_ALL.get(sy) if 'JSYS_ALL' in globals() else None
         C = C or {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'selpinyin': 'SelPinyin', 'lora_selpinyin': 'LoraSelPinyin', 'lora_selrad': 'LoraSelRad',
-                  'lora_compemb': 'LoraCompEmb', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'qwen': 'Qwen', 'qwen05': 'QwenHalfB', 'qwen15': 'QwenOneHalfB', 'qwen3': 'QwenThreeB'}[sy]
+                  'lora_compemb': 'LoraCompEmb', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'qwen': 'Qwen', 'qwen05': 'QwenHalfB', 'qwen15': 'QwenOneHalfB', 'qwen3': 'QwenThreeB', 'selgloss': 'SelGloss', 'lora_selgloss': 'LoraSelGloss', 'selvariant': 'SelVariant', 'lora_selvariant': 'LoraSelVariant'}[sy]
         add(f'JG{M}{C}', r.gemma, p1(r.gemma), 'judge_compare.csv (Gemma-2-27B)')
     if st == 'wmt24pp':
         add(f'JGW{WS[sy]}', r.gemma, p1(r.gemma), 'judge_compare.csv (Gemma-2-27B)')
@@ -1298,6 +1314,11 @@ add('NameFP', CK['name_fp_removed'], str(CK['name_fp_removed']), 'paperA_checks.
 mx = max(abs(a - b) for a, b in CK['name_rates_with_without_fp'].values())
 add('NameFPMaxShift', mx, f1(100 * mx), 'paperA_checks.json (max change in name rate, points)')
 add('BenchAnyModel', CK['bench_n'], comma(CK['bench_n']), 'paperA_checks.json'); add('BenchNllb', CK['bench_nllb_affected'], comma(CK['bench_nllb_affected']), 'paperA_checks.json')
+add('CWSingleN', CK['content_single_n_nllb-3.3B'], str(CK['content_single_n_nllb-3.3B']), 'paperA_checks.json (content_floor.py)')
+for m_, M_ in [('nllb-3.3B', 'NllbBig'), ('nllb-600M', 'Nllb')]:
+    for c_, C_ in [('unk', 'Unk'), ('lora_unk', 'LoraUnk'), ('lora_selpinyin', 'LoraSelPinyin'), ('mean_cjk', 'Emb'), ('lora_mean_cjk', 'LoraEmb')]:
+        k_ = f'content_single_{m_}_{c_}'
+        if k_ in CK: add(f'CWSingle{M_}{C_}', CK[k_], pct(CK[k_]), 'paperA_checks.json (content_floor.py)')
 add('BenchNModels', len(CK['bench_models']), str(len(CK['bench_models'])), 'paperA_checks.json')
 
 # ── write ────────────────────────────────────────────────────────────────────

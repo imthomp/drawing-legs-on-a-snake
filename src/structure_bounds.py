@@ -44,16 +44,18 @@ def bounds(diff, key, mask):
 rows = []
 for judge, suf in [('qwen', ''), ('gemma', '_gemma-2-27b-it')]:
     for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B']:
-        for sp in ['', '_s1', '_s2']:
-            fp = R / f'llm_word_judge_items_zs_{m}{sp}{suf}.jsonl'
+        for run, sp in [('zs', ''), ('zs', '_s1'), ('zs', '_s2'), ('zsextra', ''), ('zsknown', '')]:
+            fp = R / f'llm_word_judge_items_{run}_{m}{sp}{suf}.jsonl'
             if not fp.exists(): continue
             W, no, key = load(fp)
-            for v in ['radical', 'pred_struct', 'pred_struct2', 'pred_stroke', 'pred_glyph', 'pinyin', 'gloss_mapped', 'gloss_mapped_pinyin',
-                      'gloss_mapped2_pinyin1', 'perchar', 'shuffled_gloss_mapped']:
+            vs = ['radical', 'pred_struct', 'pred_struct2', 'pred_stroke', 'pred_glyph', 'pinyin', 'gloss_mapped', 'gloss_mapped_pinyin',
+                  'gloss_mapped2_pinyin1', 'perchar', 'shuffled_gloss_mapped'] if run == 'zs' else \
+                 (['phon_series', 'phon_comp', 'sem_radical'] if run == 'zsextra' else ['struct_known', 'stroke_known', 'glyph_known', 'variant_copy'])
+            for v in vs:
                 if v not in W: continue
                 diff = (W[v] - W['mean']).values
                 for sub, mk in [('all', np.ones(len(W), bool)), ('name_only', no), ('other', ~no)]:
-                    rows.append(dict(judge=judge, exp='zero-data', model=m, split=sp or '_s0', n_pairs=0, init=v, subset=sub, **bounds(diff, key, mk)))
+                    rows.append(dict(judge=judge, exp='zero-data', run=run, model=m, split=sp or '_s0', n_pairs=0, init=v, subset=sub, **bounds(diff, key, mk)))
     if judge == 'qwen':
         for m in ['nllb-600M', 'nllb-3.3B']:
             d = pd.concat([pd.DataFrame([json.loads(l) for l in open(R / f'llm_word_judge_items_few_{m}.jsonl')]).query("system != 'few50_mean'"),
@@ -68,7 +70,7 @@ for judge, suf in [('qwen', ''), ('gemma', '_gemma-2-27b-it')]:
                 for sub, mk in [('all', np.ones(len(W), bool)), ('name_only', no), ('other', ~no)]:
                     rows.append(dict(judge=judge, exp='few-shot', model=m, split='_s0', n_pairs=int(n), init=v, subset=sub, **bounds(diff, key, mk)))
 out = pd.DataFrame(rows); out.to_csv(R / 'structure_bounds.csv', index=False)
-S = out[out.init.isin(['radical', 'pred_struct', 'pred_struct2', 'pred_stroke', 'pred_glyph'])]
+S = out[out.init.isin(['radical', 'pred_struct', 'pred_struct2', 'pred_stroke', 'pred_glyph', 'phon_series', 'phon_comp', 'sem_radical', 'struct_known', 'stroke_known', 'glyph_known'])]
 print('STRUCTURE inits vs mean:')
 print(S.groupby(['judge', 'exp', 'subset']).agg(cells=('delta', 'size'), equivalent=('equivalent', 'sum'), sig_cluster=('p_cluster', lambda p: int((p < .05).sum())),
       max_hi95=('ci95_hi', 'max'), min_lo95=('ci95_lo', 'min'), median_mde=('mde', 'median')).round(3).to_string())

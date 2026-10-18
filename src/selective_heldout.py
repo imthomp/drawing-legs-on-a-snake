@@ -28,6 +28,21 @@ def to_pinyin(s, oov):
     return ''.join((' ' + pinyin(c, style=Style.NORMAL)[0][0] + ' ') if c in oov else c for c in s)
 
 
+def to_gloss(s, oov, ced):
+    """Replace each char in oov by its first CC-CEDICT English gloss (the meaning analogue of to_pinyin); chars without
+    a non-name gloss stay as they are (i.e. <unk>)."""
+    return ''.join((' ' + ced[c][0] + ' ') if c in oov and ced.get(c) else c for c in s)
+
+
+def to_variant(s, oov, isknown, var):
+    """Replace each char in oov by its first Unihan variant (simplified/traditional/semantic/z-variant) the model
+    knows; chars without such a variant stay as they are (i.e. <unk>)."""
+    def rep(c):
+        k = [v for v in var.get(c, []) if v != c and isknown(v)]
+        return k[0] if k else c
+    return ''.join(rep(c) if c in oov else c for c in s)
+
+
 def unknown_components(oov, isunk):
     """Depth-1 components of oov chars that are themselves unknown to the model (what selective decomposition
     feeds the model as <unk>); chars without a decomposition are excluded (they stay <unk>)."""

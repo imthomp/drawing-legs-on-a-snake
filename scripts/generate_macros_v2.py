@@ -1018,14 +1018,20 @@ for _, r in J1[J1.system.isin(['gloss-mean', 'gloss_pinyin-mean']) & J1.subset.i
     k = f'ZsCirc{ZI[r.system[:-5]]}Judge' + ('Other' if r.subset == 'other' else 'Name')
     add(k, r.correct, pts(r.correct), 'llm_word_judge.csv'); add(k + 'P', r.p_holm, pval(r.p_holm), 'llm_word_judge.csv')
 
+RV = {'gm_full_ctx': 'FullCtx', 'gm_def_ctx': 'DefCtx', 'gm_full_ctx_py': 'FullCtxPy', 'gm_joint_py_var': 'JointPyVar'} if 'RV' not in globals() else RV
 def zs_table():
-    rows = [('mean (baseline)', 'mean'), None, ('radical', 'radical'), ('predicted from structure', 'pred_struct'),
-            ('predicted from strokes', 'pred_stroke'), ('predicted from glyph', 'pred_glyph'), ('phonetic series', 'phon_series'),
-            ('phonetic component', 'phon_comp'), ('meaning radical only', 'sem_radical'), ('predicted from components, known chars', 'struct_known'),
-            ('predicted from glyph, known chars', 'glyph_known'), None,
-            ('pinyin (sound)', 'pinyin'), ('mapped gloss (meaning)', 'gloss_mapped'), ('gloss neighbours (FOCUS-style)', 'gloss_nbrs'),
-            ("known variant's row", 'variant_copy'), ('shuffled mapped gloss', 'shuffled_gloss_mapped'), None,
-            ('mapped gloss + pinyin', 'gloss_mapped_pinyin'), ('weighted 2:1', 'gloss_mapped2_pinyin1'), ('per character', 'perchar')]
+    # (label, macro stem for a given model-subset, or None) ; ZsJ = zero-data runs, ZR = contextual-prior run, FS = 50-pair reference
+    zsj = lambda i: (lambda M, sub: f'ZsJ{M}{ZI[i]}{sub}', lambda M, sub: f'ZsJ{M}{ZI[i]}{sub}DeltaSig')
+    zr = lambda v: (lambda M, sub: f'ZR{M}{RV[v]}{"" if sub == "All" else sub}', lambda M, sub: f'ZR{M}{RV[v]}{"" if sub == "All" else sub}DeltaSig')
+    fs = (lambda M, sub: f'FS{M}MeanFifty{sub}', lambda M, sub: None)
+    rows = [('mean (baseline)', zsj('mean')), None,
+            ('radical', zsj('radical')), ('phonetic series', zsj('phon_series')), ('predicted from components', zsj('struct_known')), None,
+            ('pinyin (sound)', zsj('pinyin')), None,
+            ('first gloss, static, mapped', zsj('gloss_mapped')), ('gloss neighbours (FOCUS-style)', zsj('gloss_nbrs')),
+            ('shuffled mapped gloss', zsj('shuffled_gloss_mapped')), ('full entry, encoder, mapped', zr('gm_full_ctx')),
+            ("known variant's row", zsj('variant_copy')), None,
+            ('full entry, encoder + pinyin', zr('gm_full_ctx_py')), ('\\quad + LLM definition + variant (stacked)', zr('gm_joint_py_var')), None,
+            ('\\textit{reference: all mined pairs}', fs)]
     cols = [('Nllb', 'All'), ('Nllb', 'Name'), ('Nllb', 'Other'), ('NllbMid', 'All'), ('NllbBig', 'All'), ('NllbBig', 'Name'), ('NllbBig', 'Other')]
     L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{5pt}', r'\begin{tabular}{lrrrrrrr}', r'\toprule',
          r'& \multicolumn{3}{c}{NLLB-600M} & NLLB-1.3B & \multicolumn{3}{c}{NLLB-3.3B} \\',
@@ -1034,16 +1040,17 @@ def zs_table():
     for row in rows:
         if row is None:
             L.append(r'\addlinespace'); continue
-        lab, i = row; cells = []
+        lab, (fk, fsig) = row; cells = []
         for M, sub in cols:
-            k = f'ZsJ{M}{ZI[i]}{sub}'; sk = f'ZsJ{M}{ZI[i]}{sub}DeltaSig'
-            cells.append(f'\\{k}' + (f'\\{sk}' if sk in SSOT else '') if k in SSOT else '--')
+            k = fk(M, sub); sk = fsig(M, sub)
+            cells.append((f'\\{k}' + (f'\\{sk}' if sk and sk in SSOT else '')) if k in SSOT else '--')
         L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
     L += [r'\bottomrule', r'\end{tabular}',
           r'\caption{Characters with no training data: held-out characters (\ZsHeldNllb{} of the \ZsCandNllb{} test-set characters with mined pairs) '
-          r'have every pair removed and keep their initialization. Sentences judged correct by the LLM judge on the unknown words '
-          r'(\ZsJNllbNAll{} sentences: \ZsJNllbNName{} with only name targets, \ZsJNllbNOther{} others). '
-          r'$^{*}$differs from the mean initialization (paired bootstrap, Holm within model).}',
+          r'have every pair removed and keep their initialization. Sentences judged correct by the Qwen judge on the unknown words '
+          r'(\ZsJNllbNAll{} sentences: \ZsJNllbNName{} with only name targets, \ZsJNllbNOther{} others). Structure: three of the eleven structure priors '
+          r'(all in Appendix Table~\ref{tab:zsbounds}). The last row trains the held-out characters on every mined pair. '
+          r'$^{*}$differs from the mean initialization (paired bootstrap, Holm within model and run).}',
           r'\label{tab:zs}', r'\end{table*}']
     return '\n'.join(L)
 (ROOT / 'latex' / 'table_zs.tex').write_text('% AUTO-GENERATED\n' + zs_table() + '\n')
@@ -1296,18 +1303,25 @@ for st in FS_:
 FPS = pd.read_csv(R / 'forget_pilot.csv'); nm = FPS[(FPS.judge == 'qwen') & (FPS.setting == 'zh-nllb') & (FPS.subset == 'name_only')]
 if len(nm): add('FPNameOnlyShare', nm.n.iloc[0] / FPL[FPL.setting == 'zh-nllb'].n.iloc[0], pct(nm.n.iloc[0] / FPL[FPL.setting == 'zh-nllb'].n.iloc[0]), 'forget_pilot.csv')
 def forget_table():
-    cols = [('Rad', 'radical'), ('Reading', 'reading'), ('GlossMapShuf', 'shuffled gloss'), ('GlossMap', 'mapped gloss'), ('Weighted', 'weighted')]
+    cols = [('struct', 'structure'), ('Reading', 'sound'), ('GlossMap', 'gloss, static'), ('GlossCtx', 'gloss, encoder'), ('GlossMapShuf', 'shuffled')]
     L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{lrr' + 'r' * len(cols) + 'rr}', r'\toprule',
          r'setting & sentences & mean & ' + ' & '.join(c for _, c in cols) + r' & true emb. & gap closed \\', r'\midrule']
-    for st, lab in [('ZhNllb', 'Chinese, NLLB-600M'), ('ZhMadlad', 'Chinese, MADLAD-400 3B'), ('JaNllb', 'Japanese, NLLB-600M')]:
+    for st, lab in [('ZhNllb', 'Chinese, NLLB-600M'), ('ZhMadlad', 'Chinese, MADLAD-400 3B'), ('ZhMtm', 'Chinese, M2M-100 1.2B'),
+                    ('JaNllb', 'Japanese, NLLB-600M'), ('DeNllb', 'German, NLLB-600M')]:
         if f'FP{st}Mean' not in SSOT: continue
-        cells = [f'\\FP{st}N', f'\\FP{st}Mean'] + [f'\\FP{st}{c}Delta\\FP{st}{c}Sig' for c, _ in cols] + [f'\\FP{st}Oracle', f'\\FP{st}GlossMapGap']
+        cells = [f'\\FP{st}N', f'\\FP{st}Mean']
+        for c, _ in cols:
+            cc = ('Pieces' if st == 'DeNllb' else 'Rad') if c == 'struct' else c
+            k = f'FP{st}{cc}Delta'; ks = f'FP{st}{cc}Sig'
+            cells.append(f'\\{k}' + (f'\\{ks}' if ks in SSOT else '') if k in SSOT else '--')
+        cells += [f'\\FP{st}Oracle', f'\\FP{st}GlossCtxGap' if f'FP{st}GlossCtxGap' in SSOT else '--']
         L.append(lab + ' & ' + ' & '.join(cells) + r' \\')
-    L += [r'\bottomrule', r'\end{tabular}', r'\caption{Generalization by forgetting: \FPZhNllbForgot{} characters each model knows are replaced by placeholders the '
-          r'model maps to \texttt{<unk>}; \FPZhNllbHeld{} of them get no training data and start from each prior. Mean: sentences judged correct with the mean '
-          r'initialization; other columns: change in points ($^{*}$character-clustered 95\% CI excludes 0); true emb.: the model\textquotesingle s original '
-          r'embedding of the character; gap closed: share of the mean-to-true-embedding gap closed by the mapped gloss. Japanese uses KANJIDIC2 meanings '
-          r'and on readings.}', r'\label{tab:forget}', r'\end{table*}']
+    L += [r'\bottomrule', r'\end{tabular}', r'\caption{Generalization by forgetting: \FPZhNllbForgot{} characters (German: words) each model knows are replaced '
+          r'by placeholders the model maps to \texttt{<unk>}; \FPZhNllbHeld{} of them get no training data and start from each prior. Mean: sentences judged '
+          r'correct (Qwen judge) with the mean initialization; other columns: change in points ($^{*}$character-clustered 95\% CI excludes 0). Structure: radical '
+          r'prior (German: the word\textquotesingle s subword pieces); sound: reading (German: none); gloss: dictionary meaning mapped into the embedding space, '
+          r'from static subword embeddings of the first gloss or from the model\textquotesingle s encoder reading the full entry; true emb.: the model\textquotesingle s '
+          r'original embedding; gap closed: share of the mean-to-true-embedding gap closed by the encoder gloss.}', r'\label{tab:forget}', r'\end{table*}']
     return '\n'.join(L)
 (ROOT / 'latex' / 'table_forget.tex').write_text('% AUTO-GENERATED\n' + forget_table() + '\n')
 IFD = pd.read_csv(R / 'init_fidelity_drift.csv')
@@ -1346,15 +1360,16 @@ for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B']:
         for jt, J_ in [('', ''), ('_gemma-2-27b-it', 'G')]:
             fp = R / f'llm_word_judge_zsrich{sp}_{m}{jt}.csv'
             if not fp.exists(): continue
-            Z = pd.read_csv(fp); Z = Z[Z.subset == 'all']; M = V4M[m] + SP
+            Z = pd.read_csv(fp); M = V4M[m] + SP
             for _, r in Z.iterrows():
+                sx = {'all': '', 'name_only': 'Name', 'other': 'Other'}[r.subset]
                 if r.system.endswith('-mean'):
                     v = r.system[:-5]
                     if v in RV:
-                        k = f'ZR{J_}{M}{RV[v]}Delta'; add(k, r.correct, pts(r.correct), fp.name); add(k + 'Sig', r.p_holm, star(r.p_holm), fp.name)
+                        k = f'ZR{J_}{M}{RV[v]}{sx}Delta'; add(k, r.correct, pts(r.correct), fp.name); add(k + 'Sig', r.p_holm, star(r.p_holm), fp.name)
                         add(k + 'P', r.p_holm, pval(r.p_holm), fp.name)
                 elif r.system in RV:
-                    add(f'ZR{J_}{M}{RV[r.system]}', r.correct, p1(r.correct), fp.name)
+                    add(f'ZR{J_}{M}{RV[r.system]}{sx}', r.correct, p1(r.correct), fp.name)
     fp = R / 'unk_v3_zs' / m / 'zs_rich_priors.json'
     if fp.exists():
         st_ = json.load(open(fp))
@@ -1368,6 +1383,7 @@ for M in ['Nllb', 'NllbBig']:
         if b and t and mn and J_ == '':
             sh = (b['raw'] - mn['raw']) / (t['raw'] - mn['raw'])
             add(f'ZRRecovered{M}', sh, pct(sh), 'zsrich + fewshot_judge (prior - mean) / (all pairs - mean), Qwen judge')
+(ROOT / 'latex' / 'table_zs.tex').write_text('% AUTO-GENERATED\n' + zs_table() + '\n')  # again, now that ZR/FS macros exist
 CK = json.load(open(R / 'paperA_checks.json'))
 add('UnaffectedIdentical', min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B']), pct(min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B'])), 'paperA_checks.json')
 add('UnaffectedN', CK['newstest_unaffected_n'], comma(CK['newstest_unaffected_n']), 'paperA_checks.json'); add('NewsSampleN', CK['newstest_n'], comma(CK['newstest_n']), 'paperA_checks.json')

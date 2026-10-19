@@ -2296,3 +2296,20 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   - simulation scope stated in the abstract;
   - raw-vs-mapped gloss on the judge.
 - Next: human eval (blocking), then pre-registered analysis, final audit, arXiv.
+
+## 2026-10-19 — main-track push: contextual dictionary prior, generality
+- **Rich priors** (src/zs_rich_priors.py; results/llm_word_judge_zsrich_*): encoding the FULL CC-CEDICT entry with the model's own ENCODER (eng_Latn) and ridge-mapping it doubles the gain over the static first gloss.
+  - Static first gloss vs encoder full entry, split 1, Qwen: 600M +2.5 -> +5.2; 1.3B +4.1 -> +6.3; 3.3B +3.0 -> +7.3.
+  - Stacked (joint + pinyin 2:1 + variant): +7.1 / +10.3 / +10.0 (Gemma +10.9 / +13.3 / +13.0).
+  - Recovers 91% (3.3B) and 79% (600M) of the gain from training on all 50 pairs.
+  - The LLM definition (Qwen-7B, data/llm_defs.json) adds little beyond the full entry. The MLP is worse than ridge.
+- **Selection disclosure:** the variant was chosen among 13 on split 1. It was confirmed on splits 2/3 with the method fixed in advance (both models, both judges): encoder+pinyin beats the static gloss every time (3.3B s1/s2 +4.4/+5.9 vs +0.9/+1.6).
+- **Forgetting with the encoder gloss** (share of the gap to the original embedding):
+  - zh-NLLB 36–42% (static 22%); zh-M2M 27% / 36% Gemma (static 5% / 9%);
+  - ja-NLLB 56% (static 37%); de-NLLB 91% (static 79%);
+  - zh-MADLAD 14–17%, WORSE than static (24% / 21%): the exception.
+- **German** (src/forget_words.py; MUSE de-en; 600 words, 180 held out, 447 test sentences): mean 8.5% -> encoder gloss 66.2% (oracle 72.0%); subword pieces +27.7 (structure helps when parts are meaningful words); shuffled null.
+- **Paper restructured around the method:**
+  - abstract, contributions, §7 "Reading the whole entry", forgetting paragraph (5 settings), conclusion and limitations;
+  - Table 3 rebuilt (meaning variants + reference row), forgetting table rebuilt (5 settings);
+  - few-shot figure moved to the appendix to fit 8 pages.

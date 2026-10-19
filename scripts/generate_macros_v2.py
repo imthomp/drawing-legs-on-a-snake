@@ -1270,9 +1270,10 @@ add('FSeedPositive', int((FSD.delta_avg > 0).sum()), str(int((FSD.delta_avg > 0)
 
 # generalization: forgetting pilot (forget_pilot.py / forget_analyze.py) and init fidelity (init_fidelity.py)
 FPL = pd.read_csv(R / 'forget_pilot.csv'); FPL = FPL[(FPL.judge == 'qwen') & (FPL.subset == 'all')]
-FS_ = {'zh-nllb': 'ZhNllb', 'zh-madlad': 'ZhMadlad', 'ja-nllb': 'JaNllb'}
+FS_ = {'zh-nllb': 'ZhNllb', 'zh-madlad': 'ZhMadlad', 'zh-m2m': 'ZhMtm', 'ja-nllb': 'JaNllb', 'de-nllb': 'DeNllb'}
 FI_ = {'mean': 'Mean', 'oracle': 'Oracle', 'radical': 'Rad', 'reading': 'Reading', 'gloss_mapped': 'GlossMap', 'weighted': 'Weighted',
-       'shuffled_gloss_mapped': 'GlossMapShuf', 'gloss_mapped_reading': 'GlossMapReading'}
+       'shuffled_gloss_mapped': 'GlossMapShuf', 'gloss_mapped_reading': 'GlossMapReading', 'gloss_ctx': 'GlossCtx',
+       'gloss_ctx_reading': 'GlossCtxReading', 'pieces': 'Pieces', 'gloss_full_ctx_mapped': 'GlossCtx'}
 for _, r in FPL.iterrows():
     if r.init not in FI_: continue
     k = f'FP{FS_[r.setting]}{FI_[r.init]}'
@@ -1285,9 +1286,11 @@ for _, r in FPL.iterrows():
     if pd.notna(r.cos_to_oracle) and r.init != 'oracle': add(k + 'Cos', r.cos_to_oracle, f2(r.cos_to_oracle), 'forget_pilot.csv (mean cosine to the original embedding)')
 for st in FS_:
     q = FPL[FPL.setting == st]
+    if q.empty: continue
     if len(q):
         add(f'FP{FS_[st]}N', int(q.n.iloc[0]), comma(q.n.iloc[0]), 'forget_pilot.csv'); add(f'FP{FS_[st]}Chars', int(q.n_chars.iloc[0]), str(int(q.n_chars.iloc[0])), 'forget_pilot.csv')
 for st in FS_:
+    if not (ROOT / 'data' / 'forget' / st / 'meta.json').exists(): continue
     mt = json.load(open(ROOT / 'data' / 'forget' / st / 'meta.json'))
     add(f'FP{FS_[st]}Forgot', len(mt['F']), str(len(mt['F'])), f'data/forget/{st}/meta.json'); add(f'FP{FS_[st]}Held', len(mt['H']), str(len(mt['H'])), f'data/forget/{st}/meta.json')
 FPS = pd.read_csv(R / 'forget_pilot.csv'); nm = FPS[(FPS.judge == 'qwen') & (FPS.setting == 'zh-nllb') & (FPS.subset == 'name_only')]
@@ -1333,6 +1336,38 @@ for k_, K_ in [('nllb-600M+fix', 'NllbFix'), ('nllb-3.3B+fix', 'NllbBigFix'), ('
     add(f'Cost{K_}Mem', CB[k_]['peak_gib'], f1(CB[k_]['peak_gib']), 'cost_benchmark.json (peak GiB)')
 add('CostBatch', CB['batch'], str(CB['batch']), 'cost_benchmark.json'); add('CostGpu', CB['gpu'], CB['gpu'].replace('NVIDIA ', '').replace('-SXM4-80GB', ''), 'cost_benchmark.json')
 add('CostSpeedRatio', CB['nllb-600M+fix']['sent_per_s'] / CB['Qwen2.5-1.5B-Instruct']['sent_per_s'], f1(CB['nllb-600M+fix']['sent_per_s'] / CB['Qwen2.5-1.5B-Instruct']['sent_per_s']), 'cost_benchmark.json')
+
+# rich (contextual dictionary) priors on real gaps (zs_rich_priors.py; judged with llm_word_judge --tag _zsrich[_s1|_s2]_<m>)
+RV = {'mean': 'Mean', 'gloss_mapped': 'GlossMap', 'gloss_mapped2_pinyin1': 'Weighted', 'gm_first_static': 'FirstStatic', 'gm_full_static': 'FullStatic',
+      'gm_first_ctx': 'FirstCtx', 'gm_full_ctx': 'FullCtx', 'gm_full_ctx_mlp': 'FullCtxMlp', 'gm_def_static': 'DefStatic', 'gm_def_ctx': 'DefCtx',
+      'gm_joint': 'Joint', 'gm_joint_py': 'JointPy', 'gm_full_ctx_py': 'FullCtxPy', 'gm_joint_py_var': 'JointPyVar'}
+for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B']:
+    for sp, SP in [('', ''), ('_s1', 'SplitB'), ('_s2', 'SplitC')]:
+        for jt, J_ in [('', ''), ('_gemma-2-27b-it', 'G')]:
+            fp = R / f'llm_word_judge_zsrich{sp}_{m}{jt}.csv'
+            if not fp.exists(): continue
+            Z = pd.read_csv(fp); Z = Z[Z.subset == 'all']; M = V4M[m] + SP
+            for _, r in Z.iterrows():
+                if r.system.endswith('-mean'):
+                    v = r.system[:-5]
+                    if v in RV:
+                        k = f'ZR{J_}{M}{RV[v]}Delta'; add(k, r.correct, pts(r.correct), fp.name); add(k + 'Sig', r.p_holm, star(r.p_holm), fp.name)
+                        add(k + 'P', r.p_holm, pval(r.p_holm), fp.name)
+                elif r.system in RV:
+                    add(f'ZR{J_}{M}{RV[r.system]}', r.correct, p1(r.correct), fp.name)
+    fp = R / 'unk_v3_zs' / m / 'zs_rich_priors.json'
+    if fp.exists():
+        st_ = json.load(open(fp))
+        for v, V in RV.items():
+            if v in st_: add(f'ZRFit{V4M[m]}{V}', st_[v]['cv_r2'], f'{st_[v]["cv_r2"]:.3f}'.replace('-', '$-$'), f'unk_v3_zs/{m}/zs_rich_priors.json (CV R^2)')
+# share of the full-training gain recovered with zero data (trained reference: matched 50-pair run, same sentences)
+for M in ['Nllb', 'NllbBig']:
+    for J_ in ['', 'G']:
+        b, t = SSOT.get(f'ZR{J_}{M}JointPyVar'), SSOT.get(f'FS{M}MeanFiftyAll')
+        mn = SSOT.get(f'ZR{J_}{M}Mean')
+        if b and t and mn and J_ == '':
+            sh = (b['raw'] - mn['raw']) / (t['raw'] - mn['raw'])
+            add(f'ZRRecovered{M}', sh, pct(sh), 'zsrich + fewshot_judge (prior - mean) / (all pairs - mean), Qwen judge')
 CK = json.load(open(R / 'paperA_checks.json'))
 add('UnaffectedIdentical', min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B']), pct(min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B'])), 'paperA_checks.json')
 add('UnaffectedN', CK['newstest_unaffected_n'], comma(CK['newstest_unaffected_n']), 'paperA_checks.json'); add('NewsSampleN', CK['newstest_n'], comma(CK['newstest_n']), 'paperA_checks.json')

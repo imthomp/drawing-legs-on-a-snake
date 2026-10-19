@@ -2313,3 +2313,4 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   - abstract, contributions, §7 "Reading the whole entry", forgetting paragraph (5 settings), conclusion and limitations;
   - Table 3 rebuilt (meaning variants + reference row), forgetting table rebuilt (5 settings);
   - few-shot figure moved to the appendix to fit 8 pages.
+- **Component meanings with the encoder (structure given the same upgrade as meaning; results/llm_word_judge_zscompmean_*):** null on all 3 NLLB models under both judges (600M +0.0, 1.3B +0.9, 3.3B -0.1; Gemma +1.0/+0.5/+0.6) vs the character's own entry +5.2/+6.3/+7.3. CV R² ≈ 0.000 vs 0.09. This answers the review-3 asymmetry objection. Body now ends exactly at the bottom of p.8; the human-eval results will need offsetting cuts.

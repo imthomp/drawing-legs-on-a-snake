@@ -1354,27 +1354,27 @@ add('CostSpeedRatio', CB['nllb-600M+fix']['sent_per_s'] / CB['Qwen2.5-1.5B-Instr
 # rich (contextual dictionary) priors on real gaps (zs_rich_priors.py; judged with llm_word_judge --tag _zsrich[_s1|_s2]_<m>)
 RV = {'mean': 'Mean', 'gloss_mapped': 'GlossMap', 'gloss_mapped2_pinyin1': 'Weighted', 'gm_first_static': 'FirstStatic', 'gm_full_static': 'FullStatic',
       'gm_first_ctx': 'FirstCtx', 'gm_full_ctx': 'FullCtx', 'gm_full_ctx_mlp': 'FullCtxMlp', 'gm_def_static': 'DefStatic', 'gm_def_ctx': 'DefCtx',
-      'gm_joint': 'Joint', 'gm_joint_py': 'JointPy', 'gm_full_ctx_py': 'FullCtxPy', 'gm_joint_py_var': 'JointPyVar'}
+      'gm_joint': 'Joint', 'gm_joint_py': 'JointPy', 'gm_full_ctx_py': 'FullCtxPy', 'gm_joint_py_var': 'JointPyVar', 'comp_meaning_ctx': 'CompMeaning'}
 for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B']:
-    for sp, SP in [('', ''), ('_s1', 'SplitB'), ('_s2', 'SplitC')]:
+    for sp, SP, tag in [('', '', 'zsrich'), ('_s1', 'SplitB', 'zsrich'), ('_s2', 'SplitC', 'zsrich'), ('', '', 'zscompmean')]:
         for jt, J_ in [('', ''), ('_gemma-2-27b-it', 'G')]:
-            fp = R / f'llm_word_judge_zsrich{sp}_{m}{jt}.csv'
+            fp = R / f'llm_word_judge_{tag}{sp}_{m}{jt}.csv'
             if not fp.exists(): continue
             Z = pd.read_csv(fp); M = V4M[m] + SP
             for _, r in Z.iterrows():
                 sx = {'all': '', 'name_only': 'Name', 'other': 'Other'}[r.subset]
                 if r.system.endswith('-mean'):
                     v = r.system[:-5]
-                    if v in RV:
+                    if v in RV and not (tag == 'zscompmean' and v != 'comp_meaning_ctx'):
                         k = f'ZR{J_}{M}{RV[v]}{sx}Delta'; add(k, r.correct, pts(r.correct), fp.name); add(k + 'Sig', r.p_holm, star(r.p_holm), fp.name)
                         add(k + 'P', r.p_holm, pval(r.p_holm), fp.name)
-                elif r.system in RV:
+                elif r.system in RV and not (tag == 'zscompmean' and r.system != 'comp_meaning_ctx'):
                     add(f'ZR{J_}{M}{RV[r.system]}{sx}', r.correct, p1(r.correct), fp.name)
     fp = R / 'unk_v3_zs' / m / 'zs_rich_priors.json'
     if fp.exists():
         st_ = json.load(open(fp))
         for v, V in RV.items():
-            if v in st_: add(f'ZRFit{V4M[m]}{V}', st_[v]['cv_r2'], f'{st_[v]["cv_r2"]:.3f}'.replace('-', '$-$'), f'unk_v3_zs/{m}/zs_rich_priors.json (CV R^2)')
+            if v in st_: add(f'ZRFit{V4M[m]}{V}', st_[v]['cv_r2'], (lambda t: '0.000' if t in ('-0.000', '0.000') else t.replace('-', '$-$'))(f'{st_[v]["cv_r2"]:.3f}'), f'unk_v3_zs/{m}/zs_rich_priors.json (CV R^2)')
 # confirmation-split range for the pre-specified prior (encoder full entry + pinyin), Qwen judge
 _cs = [SSOT[k]['raw'] for k in [f'ZR{M}{S}FullCtxPyDelta' for M in ['Nllb', 'NllbBig'] for S in ['SplitB', 'SplitC']] if k in SSOT]
 if _cs:

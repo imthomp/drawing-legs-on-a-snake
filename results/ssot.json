@@ -39830,6 +39830,126 @@
   "display": "$p<0.001$",
   "source": "llm_word_judge_zsrich_s2_nllb-600M_gemma-2-27b-it.csv"
  },
+ "ZRNllbCompMeaning": {
+  "raw": 0.0657568238213399,
+  "display": "6.6\\%",
+  "source": "llm_word_judge_zscompmean_nllb-600M.csv"
+ },
+ "ZRNllbCompMeaningName": {
+  "raw": 0.0349650349650349,
+  "display": "3.5\\%",
+  "source": "llm_word_judge_zscompmean_nllb-600M.csv"
+ },
+ "ZRNllbCompMeaningOther": {
+  "raw": 0.0723981900452488,
+  "display": "7.2\\%",
+  "source": "llm_word_judge_zscompmean_nllb-600M.csv"
+ },
+ "ZRNllbCompMeaningDelta": {
+  "raw": 0.0,
+  "display": "0.0",
+  "source": "llm_word_judge_zscompmean_nllb-600M.csv"
+ },
+ "ZRNllbCompMeaningDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-600M.csv"
+ },
+ "ZRNllbCompMeaningDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-600M.csv"
+ },
+ "ZRNllbCompMeaningNameDelta": {
+  "raw": 0.0,
+  "display": "0.0",
+  "source": "llm_word_judge_zscompmean_nllb-600M.csv"
+ },
+ "ZRNllbCompMeaningNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-600M.csv"
+ },
+ "ZRNllbCompMeaningNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-600M.csv"
+ },
+ "ZRNllbCompMeaningOtherDelta": {
+  "raw": 0.0,
+  "display": "0.0",
+  "source": "llm_word_judge_zscompmean_nllb-600M.csv"
+ },
+ "ZRNllbCompMeaningOtherDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-600M.csv"
+ },
+ "ZRNllbCompMeaningOtherDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-600M.csv"
+ },
+ "ZRGNllbCompMeaning": {
+  "raw": 0.1538461538461538,
+  "display": "15.4\\%",
+  "source": "llm_word_judge_zscompmean_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbCompMeaningName": {
+  "raw": 0.1188811188811188,
+  "display": "11.9\\%",
+  "source": "llm_word_judge_zscompmean_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbCompMeaningOther": {
+  "raw": 0.1613876319758672,
+  "display": "16.1\\%",
+  "source": "llm_word_judge_zscompmean_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbCompMeaningDelta": {
+  "raw": 0.009925558312655,
+  "display": "$+$1.0",
+  "source": "llm_word_judge_zscompmean_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbCompMeaningDeltaSig": {
+  "raw": 0.3194147172843335,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbCompMeaningDeltaP": {
+  "raw": 0.3194147172843335,
+  "display": "$p=0.319$",
+  "source": "llm_word_judge_zscompmean_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbCompMeaningNameDelta": {
+  "raw": 0.0,
+  "display": "0.0",
+  "source": "llm_word_judge_zscompmean_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbCompMeaningNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbCompMeaningNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbCompMeaningOtherDelta": {
+  "raw": 0.0120663650075414,
+  "display": "$+$1.2",
+  "source": "llm_word_judge_zscompmean_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbCompMeaningOtherDeltaSig": {
+  "raw": 0.3194147172843335,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbCompMeaningOtherDeltaP": {
+  "raw": 0.3194147172843335,
+  "display": "$p=0.319$",
+  "source": "llm_word_judge_zscompmean_nllb-600M_gemma-2-27b-it.csv"
+ },
  "ZRFitNllbFirstStatic": {
   "raw": 0.033739591389894484,
   "display": "0.034",
@@ -39868,6 +39988,11 @@
  "ZRFitNllbJoint": {
   "raw": 0.11077480614185334,
   "display": "0.111",
+  "source": "unk_v3_zs/nllb-600M/zs_rich_priors.json (CV R^2)"
+ },
+ "ZRFitNllbCompMeaning": {
+  "raw": -0.0008324942784383893,
+  "display": "$-$0.001",
   "source": "unk_v3_zs/nllb-600M/zs_rich_priors.json (CV R^2)"
  },
  "ZRNllbMidMean": {
@@ -41460,6 +41585,126 @@
   "display": "$p<0.001$",
   "source": "llm_word_judge_zsrich_nllb-1.3B_gemma-2-27b-it.csv"
  },
+ "ZRNllbMidCompMeaning": {
+  "raw": 0.1116625310173697,
+  "display": "11.2\\%",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B.csv"
+ },
+ "ZRNllbMidCompMeaningName": {
+  "raw": 0.1188811188811188,
+  "display": "11.9\\%",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B.csv"
+ },
+ "ZRNllbMidCompMeaningOther": {
+  "raw": 0.1101055806938159,
+  "display": "11.0\\%",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B.csv"
+ },
+ "ZRNllbMidCompMeaningDelta": {
+  "raw": 0.0086848635235732,
+  "display": "$+$0.9",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B.csv"
+ },
+ "ZRNllbMidCompMeaningDeltaSig": {
+  "raw": 0.5533955751850105,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B.csv"
+ },
+ "ZRNllbMidCompMeaningDeltaP": {
+  "raw": 0.5533955751850105,
+  "display": "$p=0.553$",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B.csv"
+ },
+ "ZRNllbMidCompMeaningNameDelta": {
+  "raw": 0.0139860139860139,
+  "display": "$+$1.4",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B.csv"
+ },
+ "ZRNllbMidCompMeaningNameDeltaSig": {
+  "raw": 0.5533955751850105,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B.csv"
+ },
+ "ZRNllbMidCompMeaningNameDeltaP": {
+  "raw": 0.5533955751850105,
+  "display": "$p=0.553$",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B.csv"
+ },
+ "ZRNllbMidCompMeaningOtherDelta": {
+  "raw": 0.0075414781297134,
+  "display": "$+$0.8",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B.csv"
+ },
+ "ZRNllbMidCompMeaningOtherDeltaSig": {
+  "raw": 0.5533955751850105,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B.csv"
+ },
+ "ZRNllbMidCompMeaningOtherDeltaP": {
+  "raw": 0.5533955751850105,
+  "display": "$p=0.553$",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B.csv"
+ },
+ "ZRGNllbMidCompMeaning": {
+  "raw": 0.2208436724565756,
+  "display": "22.1\\%",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbMidCompMeaningName": {
+  "raw": 0.1678321678321678,
+  "display": "16.8\\%",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbMidCompMeaningOther": {
+  "raw": 0.2322775263951734,
+  "display": "23.2\\%",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbMidCompMeaningDelta": {
+  "raw": 0.0049627791563275,
+  "display": "$+$0.5",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbMidCompMeaningDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbMidCompMeaningDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbMidCompMeaningNameDelta": {
+  "raw": 0.0069930069930069,
+  "display": "$+$0.7",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbMidCompMeaningNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbMidCompMeaningNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbMidCompMeaningOtherDelta": {
+  "raw": 0.004524886877828,
+  "display": "$+$0.5",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbMidCompMeaningOtherDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbMidCompMeaningOtherDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-1.3B_gemma-2-27b-it.csv"
+ },
  "ZRFitNllbMidFirstStatic": {
   "raw": 0.03763873726129532,
   "display": "0.038",
@@ -41498,6 +41743,11 @@
  "ZRFitNllbMidJoint": {
   "raw": 0.11600657254457473,
   "display": "0.116",
+  "source": "unk_v3_zs/nllb-1.3B/zs_rich_priors.json (CV R^2)"
+ },
+ "ZRFitNllbMidCompMeaning": {
+  "raw": -0.00018965266644954681,
+  "display": "0.000",
   "source": "unk_v3_zs/nllb-1.3B/zs_rich_priors.json (CV R^2)"
  },
  "ZRNllbBigMean": {
@@ -44350,6 +44600,126 @@
   "display": "$p<0.001$",
   "source": "llm_word_judge_zsrich_s2_nllb-3.3B_gemma-2-27b-it.csv"
  },
+ "ZRNllbBigCompMeaning": {
+  "raw": 0.1178660049627791,
+  "display": "11.8\\%",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B.csv"
+ },
+ "ZRNllbBigCompMeaningName": {
+  "raw": 0.0769230769230769,
+  "display": "7.7\\%",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B.csv"
+ },
+ "ZRNllbBigCompMeaningOther": {
+  "raw": 0.1266968325791855,
+  "display": "12.7\\%",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B.csv"
+ },
+ "ZRNllbBigCompMeaningDelta": {
+  "raw": -0.0012406947890818,
+  "display": "$-$0.1",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B.csv"
+ },
+ "ZRNllbBigCompMeaningDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B.csv"
+ },
+ "ZRNllbBigCompMeaningDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B.csv"
+ },
+ "ZRNllbBigCompMeaningNameDelta": {
+  "raw": -0.0069930069930069,
+  "display": "$-$0.7",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B.csv"
+ },
+ "ZRNllbBigCompMeaningNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B.csv"
+ },
+ "ZRNllbBigCompMeaningNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B.csv"
+ },
+ "ZRNllbBigCompMeaningOtherDelta": {
+  "raw": 0.0,
+  "display": "0.0",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B.csv"
+ },
+ "ZRNllbBigCompMeaningOtherDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B.csv"
+ },
+ "ZRNllbBigCompMeaningOtherDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B.csv"
+ },
+ "ZRGNllbBigCompMeaning": {
+  "raw": 0.2506203473945409,
+  "display": "25.1\\%",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbBigCompMeaningName": {
+  "raw": 0.2097902097902098,
+  "display": "21.0\\%",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbBigCompMeaningOther": {
+  "raw": 0.2594268476621418,
+  "display": "25.9\\%",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbBigCompMeaningDelta": {
+  "raw": 0.0062034739454094,
+  "display": "$+$0.6",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbBigCompMeaningDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbBigCompMeaningDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbBigCompMeaningNameDelta": {
+  "raw": 0.0069930069930069,
+  "display": "$+$0.7",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbBigCompMeaningNameDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbBigCompMeaningNameDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbBigCompMeaningOtherDelta": {
+  "raw": 0.0060331825037707,
+  "display": "$+$0.6",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbBigCompMeaningOtherDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRGNllbBigCompMeaningOtherDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "llm_word_judge_zscompmean_nllb-3.3B_gemma-2-27b-it.csv"
+ },
  "ZRFitNllbBigFirstStatic": {
   "raw": 0.03408220112323761,
   "display": "0.034",
@@ -44388,6 +44758,11 @@
  "ZRFitNllbBigJoint": {
   "raw": 0.10383519381284714,
   "display": "0.104",
+  "source": "unk_v3_zs/nllb-3.3B/zs_rich_priors.json (CV R^2)"
+ },
+ "ZRFitNllbBigCompMeaning": {
+  "raw": -0.0003937144356314093,
+  "display": "0.000",
   "source": "unk_v3_zs/nllb-3.3B/zs_rich_priors.json (CV R^2)"
  },
  "ZRConfMin": {

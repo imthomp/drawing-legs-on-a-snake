@@ -11,12 +11,14 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 rng = np.random.default_rng(0)
 rows = []
-for st in ['zh-nllb', 'zh-madlad', 'ja-nllb']:
+import re
+WORD = re.compile(r'\b[^\W\d_]{3,}\b')
+for st in ['zh-nllb', 'zh-madlad', 'zh-m2m', 'ja-nllb', 'de-nllb']:
     d = ROOT / 'data' / 'forget' / st
     if not (d / 'meta.json').exists(): continue
     meta = json.load(open(d / 'meta.json')); H = meta['H']; Hs = set(H)
     test = [json.loads(l) for l in open(d / 'test.jsonl', encoding='utf-8')]
-    key = np.array([next(c for c in x['zh_orig'] if c in Hs) for x in test])
+    key = np.array([next(w for w in WORD.findall(x['zh_orig']) if w in Hs) if meta['lang'] == 'de' else next(c for c in x['zh_orig'] if c in Hs) for x in test])
     cos = json.load(open(d / 'inits_stats.json'))['cos_to_oracle'] if (d / 'inits_stats.json').exists() else {}
     for jf in sorted(d.glob('judge*.csv')):
         judge = 'qwen' if jf.stem == 'judge' else jf.stem.replace('judge_', '')

@@ -1,0 +1,4958 @@
+{
+ "setting": "de-nllb",
+ "lang": "de",
+ "F": [
+  "ABC",
+  "Abkommen",
+  "Abraham",
+  "Abschnitt",
+  "Afghanistan",
+  "Afrika",
+  "Akt",
+  "Alaska",
+  "Ali",
+  "Alkohol",
+  "Allen",
+  "Alpha",
+  "Amerika",
+  "Amir",
+  "Anders",
+  "Anfang",
+  "Anforderungen",
+  "Angel",
+  "Angola",
+  "Anna",
+  "Anne",
+  "Anteil",
+  "Antwort",
+  "Apollo",
+  "Apple",
+  "Arbeitnehmer",
+  "Arizona",
+  "Arm",
+  "Arnold",
+  "Arts",
+  "Atlanta",
+  "Atom",
+  "Augustus",
+  "Ausbildung",
+  "Ausgaben",
+  "Auto",
+  "Award",
+  "Bali",
+  "Band",
+  "Basis",
+  "Bau",
+  "Bay",
+  "Beauty",
+  "Bedingungen",
+  "Behörde",
+  "Behörden",
+  "Bereichen",
+  "Betrieb",
+  "Bett",
+  "Bibel",
+  "Black",
+  "Blake",
+  "Blue",
+  "Blut",
+  "Bord",
+  "Boy",
+  "Break",
+  "Brooks",
+  "Bruder",
+  "Budget",
+  "Bush",
+  "Büro",
+  "CEO",
+  "Café",
+  "Cambridge",
+  "Camp",
+  "Carolina",
+  "Carter",
+  "Central",
+  "Charles",
+  "Charlotte",
+  "China",
+  "Chr",
+  "Christopher",
+  "Clara",
+  "Claudia",
+  "Cloud",
+  "Club",
+  "Commonwealth",
+  "Computer",
+  "Corporation",
+  "Cristina",
+  "Crown",
+  "DVD",
+  "Daher",
+  "Daily",
+  "Dame",
+  "Dem",
+  "Deng",
+  "Details",
+  "Deutsche",
+  "Dokument",
+  "Dollar",
+  "Donald",
+  "Dort",
+  "Down",
+  "Dublin",
+  "Ebene",
+  "Ebola",
+  "Edinburgh",
+  "Edison",
+  "Eis",
+  "Eisen",
+  "Elektron",
+  "Emma",
+  "England",
+  "Entscheidungen",
+  "Episode",
+  "Erde",
+  "Erfahrung",
+  "Erik",
+  "Erzeugnisse",
+  "Evolution",
+  "Falls",
+  "Familien",
+  "Feb",
+  "Feld",
+  "Fernando",
+  "Fest",
+  "Floyd",
+  "Flug",
+  "Flynn",
+  "Fort",
+  "Francisco",
+  "Frank",
+  "Freunde",
+  "Fällen",
+  "GBP",
+  "GPS",
+  "Gebiet",
+  "Gedanken",
+  "George",
+  "Gesicht",
+  "Gibson",
+  "Global",
+  "Gold",
+  "Golf",
+  "Gordon",
+  "Gottes",
+  "Grab",
+  "Grad",
+  "Grand",
+  "Grant",
+  "Green",
+  "Gros",
+  "Gruppen",
+  "Guardian",
+  "HIV",
+  "Haiti",
+  "Hall",
+  "Hamburg",
+  "Han",
+  "Handel",
+  "Handels",
+  "Harper",
+  "Hebron",
+  "Henry",
+  "Herren",
+  "Heute",
+  "Hoch",
+  "Homer",
+  "Hong",
+  "Howard",
+  "Hund",
+  "Höhe",
+  "ISIS",
+  "Idee",
+  "Indien",
+  "Industrie",
+  "Inhalt",
+  "Innovation",
+  "Institut",
+  "Irak",
+  "Irland",
+  "Islam",
+  "Jahres",
+  "Jakob",
+  "James",
+  "Jeden",
+  "Jeff",
+  "Jefferson",
+  "Jerry",
+  "Jesus",
+  "Jin",
+  "Job",
+  "Jod",
+  "John",
+  "Johnson",
+  "Jon",
+  "Jong",
+  "Junge",
+  "Jungs",
+  "Junior",
+  "Kampf",
+  "Kan",
+  "Kanaan",
+  "Kanada",
+  "Katrina",
+  "King",
+  "Klima",
+  "Kongo",
+  "Kontakt",
+  "Kontrolle",
+  "Krieg",
+  "Kuba",
+  "Kurs",
+  "Kyoto",
+  "König",
+  "Königreich",
+  "Lager",
+  "Landes",
+  "Las",
+  "Laut",
+  "Lava",
+  "Lee",
+  "Leslie",
+  "Liste",
+  "Long",
+  "Lord",
+  "Luna",
+  "Lyon",
+  "Lösung",
+  "Mahal",
+  "Mail",
+  "Malaysia",
+  "Management",
+  "Manager",
+  "Manchester",
+  "Manila",
+  "Mare",
+  "Maria",
+  "Mars",
+  "Marta",
+  "Maß",
+  "Medina",
+  "Memorial",
+  "Menge",
+  "Mexico",
+  "Michael",
+  "Mick",
+  "Microsoft",
+  "Mike",
+  "Miller",
+  "Minnesota",
+  "Minute",
+  "Mission",
+  "Mister",
+  "Mitchell",
+  "Mitglied",
+  "Mitglieder",
+  "Mitte",
+  "Mittel",
+  "Mode",
+  "Modern",
+  "Mohammed",
+  "Monate",
+  "Monaten",
+  "Morgen",
+  "Motor",
+  "Murray",
+  "Musik",
+  "Natal",
+  "National",
+  "Natur",
+  "Navy",
+  "Nepal",
+  "Neu",
+  "Nicholas",
+  "Niemand",
+  "Nintendo",
+  "Niveau",
+  "Nixon",
+  "Nummer",
+  "Ohio",
+  "Oper",
+  "Organisationen",
+  "Orlando",
+  "Orleans",
+  "Osaka",
+  "Ost",
+  "Panama",
+  "Paraguay",
+  "Partei",
+  "Pass",
+  "Pennsylvania",
+  "Perry",
+  "Peter",
+  "Petros",
+  "Plan",
+  "Point",
+  "Polizei",
+  "Pool",
+  "Position",
+  "Post",
+  "Prag",
+  "Princeton",
+  "Prix",
+  "Protest",
+  "Punkt",
+  "Rad",
+  "Rand",
+  "Raum",
+  "Reagan",
+  "Rechts",
+  "Red",
+  "Regel",
+  "Regelung",
+  "Reich",
+  "Reis",
+  "Richtung",
+  "Riga",
+  "Ring",
+  "River",
+  "Robert",
+  "Roberts",
+  "Roger",
+  "Rom",
+  "Roma",
+  "Ronald",
+  "Rund",
+  "Russland",
+  "Ryan",
+  "SUV",
+  "Safari",
+  "San",
+  "Sand",
+  "Sara",
+  "Schiff",
+  "Schutz",
+  "Schwester",
+  "Schüler",
+  "Science",
+  "Sein",
+  "Selbst",
+  "Serie",
+  "Server",
+  "Show",
+  "Sicherheits",
+  "Simpson",
+  "Singapur",
+  "Sinn",
+  "Situation",
+  "Six",
+  "Ski",
+  "Sky",
+  "Sofia",
+  "Sol",
+  "Sound",
+  "Spanien",
+  "Spar",
+  "Star",
+  "Stark",
+  "Stars",
+  "Start",
+  "Station",
+  "Stellungnahme",
+  "Steve",
+  "Steven",
+  "Stil",
+  "Street",
+  "Struktur",
+  "Studie",
+  "Studien",
+  "Studio",
+  "Stunde",
+  "Sultan",
+  "Survey",
+  "São",
+  "Tagen",
+  "Tahiti",
+  "Tank",
+  "Tee",
+  "Teile",
+  "Tesla",
+  "Theater",
+  "Thomas",
+  "Tiger",
+  "Titan",
+  "Titel",
+  "Tokio",
+  "Tonga",
+  "Tony",
+  "Trans",
+  "Trinity",
+  "Trump",
+  "Tut",
+  "Twin",
+  "Typ",
+  "Umsetzung",
+  "Under",
+  "United",
+  "Unter",
+  "Utah",
+  "Valley",
+  "Vancouver",
+  "Vatikan",
+  "Verbindung",
+  "Vergleich",
+  "Verwendung",
+  "Victoria",
+  "Vietnam",
+  "Virus",
+  "Volk",
+  "Wade",
+  "Waffen",
+  "Wahl",
+  "Wales",
+  "Ward",
+  "Wayne",
+  "Weiter",
+  "Westminster",
+  "Wide",
+  "Wirtschaft",
+  "Wong",
+  "Worte",
+  "Während",
+  "Yoga",
+  "York",
+  "Zeitpunkt",
+  "Zeitung",
+  "Zeugen",
+  "Zoll",
+  "Zone",
+  "Zucker",
+  "Zug",
+  "Zugang",
+  "Zusammenhang",
+  "aktive",
+  "alter",
+  "anderes",
+  "angenommen",
+  "armen",
+  "aufgrund",
+  "außer",
+  "bald",
+  "bat",
+  "beginnen",
+  "bergen",
+  "bestand",
+  "beste",
+  "bestimmt",
+  "bestimmte",
+  "betrifft",
+  "billig",
+  "binnen",
+  "bisher",
+  "bot",
+  "bringt",
+  "circa",
+  "darin",
+  "darum",
+  "del",
+  "denken",
+  "deshalb",
+  "eBay",
+  "effektive",
+  "egal",
+  "einigen",
+  "einschließlich",
+  "eng",
+  "enge",
+  "entspricht",
+  "erforderlich",
+  "erkennen",
+  "erklärt",
+  "erzählt",
+  "etc",
+  "extra",
+  "extrem",
+  "fahren",
+  "falls",
+  "fand",
+  "fertig",
+  "fest",
+  "fiel",
+  "filmen",
+  "fit",
+  "fragen",
+  "frei",
+  "früher",
+  "führt",
+  "gebracht",
+  "gehe",
+  "gekommen",
+  "gemeinsam",
+  "genannt",
+  "genommen",
+  "gering",
+  "gestern",
+  "getötet",
+  "geworden",
+  "gingen",
+  "globale",
+  "groß",
+  "guten",
+  "guter",
+  "halb",
+  "half",
+  "handeln",
+  "heilig",
+  "hell",
+  "hinter",
+  "hoffen",
+  "hält",
+  "iPhone",
+  "ideale",
+  "ihres",
+  "immun",
+  "innovative",
+  "insgesamt",
+  "interessant",
+  "interessante",
+  "internationale",
+  "jedes",
+  "kalt",
+  "kaum",
+  "kennen",
+  "klare",
+  "kleiner",
+  "korrekt",
+  "lagen",
+  "landen",
+  "las",
+  "legt",
+  "leicht",
+  "lesen",
+  "liebe",
+  "lief",
+  "liegen",
+  "meist",
+  "mindestens",
+  "nahm",
+  "namens",
+  "nationale",
+  "nationalen",
+  "neben",
+  "negative",
+  "niemals",
+  "niemand",
+  "nimmt",
+  "nächste",
+  "nämlich",
+  "online",
+  "passen",
+  "per",
+  "permanent",
+  "planen",
+  "positiv",
+  "private",
+  "rechten",
+  "relativ",
+  "relevante",
+  "retten",
+  "rex",
+  "rund",
+  "sage",
+  "sah",
+  "schaffen",
+  "schlecht",
+  "schwer",
+  "separat",
+  "setzt",
+  "sonst",
+  "spart",
+  "sprach",
+  "spät",
+  "stand",
+  "stark",
+  "starten",
+  "stoppen",
+  "streng",
+  "suchen",
+  "tat",
+  "teil",
+  "tote",
+  "traditionelle",
+  "trat",
+  "unten",
+  "verlassen",
+  "verlor",
+  "verloren",
+  "verschieden",
+  "versuchen",
+  "vorbei",
+  "vorher",
+  "wahrscheinlich",
+  "wann",
+  "warm",
+  "warten",
+  "weiterhin",
+  "wies",
+  "wild",
+  "wilde",
+  "wog",
+  "ziemlich",
+  "Änderungen",
+  "Über",
+  "ändern",
+  "öffentlichen",
+  "überhaupt"
+ ],
+ "H": [
+  "Abkommen",
+  "Afghanistan",
+  "Alkohol",
+  "Amerika",
+  "Anders",
+  "Angel",
+  "Angola",
+  "Apollo",
+  "Arm",
+  "Atlanta",
+  "Atom",
+  "Ausbildung",
+  "Bau",
+  "Beauty",
+  "Behörde",
+  "Behörden",
+  "Black",
+  "Bord",
+  "Boy",
+  "Brooks",
+  "Budget",
+  "Büro",
+  "CEO",
+  "Café",
+  "Camp",
+  "Central",
+  "Christopher",
+  "Clara",
+  "Commonwealth",
+  "Corporation",
+  "DVD",
+  "Daily",
+  "Donald",
+  "Dort",
+  "Edinburgh",
+  "Eisen",
+  "Elektron",
+  "Emma",
+  "Erfahrung",
+  "Erzeugnisse",
+  "Evolution",
+  "Familien",
+  "Fest",
+  "Fort",
+  "Freunde",
+  "George",
+  "Golf",
+  "HIV",
+  "Han",
+  "Handel",
+  "Harper",
+  "Hebron",
+  "Howard",
+  "Höhe",
+  "ISIS",
+  "Jong",
+  "Jungs",
+  "Kanaan",
+  "Katrina",
+  "Kontakt",
+  "Kyoto",
+  "König",
+  "Königreich",
+  "Lager",
+  "Las",
+  "Leslie",
+  "Luna",
+  "Lösung",
+  "Management",
+  "Manager",
+  "Manila",
+  "Marta",
+  "Memorial",
+  "Menge",
+  "Miller",
+  "Mister",
+  "Mitglied",
+  "Modern",
+  "Monate",
+  "Monaten",
+  "Murray",
+  "Musik",
+  "Natur",
+  "Nepal",
+  "Nintendo",
+  "Orleans",
+  "Ost",
+  "Pennsylvania",
+  "Peter",
+  "Princeton",
+  "Reagan",
+  "Regel",
+  "Reis",
+  "River",
+  "Robert",
+  "Roger",
+  "Rund",
+  "Ryan",
+  "San",
+  "Sand",
+  "Schutz",
+  "Science",
+  "Serie",
+  "Sinn",
+  "Six",
+  "Spar",
+  "Stars",
+  "Station",
+  "Stil",
+  "Struktur",
+  "Studie",
+  "Tahiti",
+  "Tesla",
+  "Thomas",
+  "Tiger",
+  "Tonga",
+  "Trans",
+  "Trinity",
+  "Typ",
+  "Under",
+  "Unter",
+  "Utah",
+  "Valley",
+  "Virus",
+  "Wayne",
+  "Während",
+  "York",
+  "Zoll",
+  "Zugang",
+  "Zusammenhang",
+  "angenommen",
+  "außer",
+  "bergen",
+  "circa",
+  "darin",
+  "eBay",
+  "effektive",
+  "eng",
+  "entspricht",
+  "erzählt",
+  "extra",
+  "falls",
+  "fest",
+  "filmen",
+  "gering",
+  "getötet",
+  "gingen",
+  "guten",
+  "guter",
+  "handeln",
+  "hinter",
+  "iPhone",
+  "ideale",
+  "ihres",
+  "immun",
+  "internationale",
+  "jedes",
+  "korrekt",
+  "landen",
+  "nahm",
+  "nimmt",
+  "nächste",
+  "private",
+  "retten",
+  "rund",
+  "sah",
+  "schlecht",
+  "schwer",
+  "sonst",
+  "stand",
+  "streng",
+  "suchen",
+  "tat",
+  "teil",
+  "trat",
+  "unten",
+  "vorher",
+  "warm",
+  "Änderungen",
+  "Über"
+ ],
+ "sub": {
+  "ABC": "㐀",
+  "Abkommen": "㐁",
+  "Abraham": "㐂",
+  "Abschnitt": "㐃",
+  "Afghanistan": "㐄",
+  "Afrika": "㐅",
+  "Akt": "㐆",
+  "Alaska": "㐇",
+  "Ali": "㐈",
+  "Alkohol": "㐉",
+  "Allen": "㐊",
+  "Alpha": "㐋",
+  "Amerika": "㐌",
+  "Amir": "㐍",
+  "Anders": "㐎",
+  "Anfang": "㐏",
+  "Anforderungen": "㐐",
+  "Angel": "㐑",
+  "Angola": "㐒",
+  "Anna": "㐓",
+  "Anne": "㐔",
+  "Anteil": "㐕",
+  "Antwort": "㐖",
+  "Apollo": "㐗",
+  "Apple": "㐘",
+  "Arbeitnehmer": "㐙",
+  "Arizona": "㐚",
+  "Arm": "㐛",
+  "Arnold": "㐜",
+  "Arts": "㐝",
+  "Atlanta": "㐞",
+  "Atom": "㐟",
+  "Augustus": "㐠",
+  "Ausbildung": "㐡",
+  "Ausgaben": "㐢",
+  "Auto": "㐣",
+  "Award": "㐤",
+  "Bali": "㐥",
+  "Band": "㐦",
+  "Basis": "㐧",
+  "Bau": "㐨",
+  "Bay": "㐩",
+  "Beauty": "㐪",
+  "Bedingungen": "㐫",
+  "Behörde": "㐬",
+  "Behörden": "㐭",
+  "Bereichen": "㐮",
+  "Betrieb": "㐯",
+  "Bett": "㐰",
+  "Bibel": "㐱",
+  "Black": "㐲",
+  "Blake": "㐳",
+  "Blue": "㐴",
+  "Blut": "㐵",
+  "Bord": "㐶",
+  "Boy": "㐷",
+  "Break": "㐸",
+  "Brooks": "㐹",
+  "Bruder": "㐺",
+  "Budget": "㐻",
+  "Bush": "㐼",
+  "Büro": "㐽",
+  "CEO": "㐾",
+  "Café": "㐿",
+  "Cambridge": "㑀",
+  "Camp": "㑁",
+  "Carolina": "㑂",
+  "Carter": "㑃",
+  "Central": "㑄",
+  "Charles": "㑅",
+  "Charlotte": "㑆",
+  "China": "㑇",
+  "Chr": "㑈",
+  "Christopher": "㑉",
+  "Clara": "㑊",
+  "Claudia": "㑋",
+  "Cloud": "㑌",
+  "Club": "㑍",
+  "Commonwealth": "㑎",
+  "Computer": "㑏",
+  "Corporation": "㑐",
+  "Cristina": "㑑",
+  "Crown": "㑒",
+  "DVD": "㑓",
+  "Daher": "㑔",
+  "Daily": "㑕",
+  "Dame": "㑖",
+  "Dem": "㑗",
+  "Deng": "㑘",
+  "Details": "㑙",
+  "Deutsche": "㑚",
+  "Dokument": "㑛",
+  "Dollar": "㑜",
+  "Donald": "㑝",
+  "Dort": "㑞",
+  "Down": "㑟",
+  "Dublin": "㑠",
+  "Ebene": "㑡",
+  "Ebola": "㑢",
+  "Edinburgh": "㑣",
+  "Edison": "㑤",
+  "Eis": "㑥",
+  "Eisen": "㑦",
+  "Elektron": "㑧",
+  "Emma": "㑨",
+  "England": "㑩",
+  "Entscheidungen": "㑪",
+  "Episode": "㑫",
+  "Erde": "㑬",
+  "Erfahrung": "㑭",
+  "Erik": "㑮",
+  "Erzeugnisse": "㑯",
+  "Evolution": "㑰",
+  "Falls": "㑱",
+  "Familien": "㑲",
+  "Feb": "㑳",
+  "Feld": "㑴",
+  "Fernando": "㑵",
+  "Fest": "㑶",
+  "Floyd": "㑷",
+  "Flug": "㑸",
+  "Flynn": "㑹",
+  "Fort": "㑺",
+  "Francisco": "㑻",
+  "Frank": "㑼",
+  "Freunde": "㑽",
+  "Fällen": "㑾",
+  "GBP": "㑿",
+  "GPS": "㒀",
+  "Gebiet": "㒁",
+  "Gedanken": "㒂",
+  "George": "㒃",
+  "Gesicht": "㒄",
+  "Gibson": "㒅",
+  "Global": "㒆",
+  "Gold": "㒇",
+  "Golf": "㒈",
+  "Gordon": "㒉",
+  "Gottes": "㒊",
+  "Grab": "㒋",
+  "Grad": "㒌",
+  "Grand": "㒍",
+  "Grant": "㒎",
+  "Green": "㒏",
+  "Gros": "㒐",
+  "Gruppen": "㒑",
+  "Guardian": "㒒",
+  "HIV": "㒓",
+  "Haiti": "㒔",
+  "Hall": "㒕",
+  "Hamburg": "㒖",
+  "Han": "㒗",
+  "Handel": "㒘",
+  "Handels": "㒙",
+  "Harper": "㒚",
+  "Hebron": "㒛",
+  "Henry": "㒜",
+  "Herren": "㒝",
+  "Heute": "㒞",
+  "Hoch": "㒟",
+  "Homer": "㒠",
+  "Hong": "㒡",
+  "Howard": "㒢",
+  "Hund": "㒣",
+  "Höhe": "㒤",
+  "ISIS": "㒥",
+  "Idee": "㒦",
+  "Indien": "㒧",
+  "Industrie": "㒨",
+  "Inhalt": "㒩",
+  "Innovation": "㒪",
+  "Institut": "㒫",
+  "Irak": "㒬",
+  "Irland": "㒭",
+  "Islam": "㒮",
+  "Jahres": "㒯",
+  "Jakob": "㒰",
+  "James": "㒱",
+  "Jeden": "㒲",
+  "Jeff": "㒳",
+  "Jefferson": "㒴",
+  "Jerry": "㒵",
+  "Jesus": "㒶",
+  "Jin": "㒷",
+  "Job": "㒸",
+  "Jod": "㒹",
+  "John": "㒺",
+  "Johnson": "㒻",
+  "Jon": "㒼",
+  "Jong": "㒽",
+  "Junge": "㒾",
+  "Jungs": "㒿",
+  "Junior": "㓀",
+  "Kampf": "㓁",
+  "Kan": "㓂",
+  "Kanaan": "㓃",
+  "Kanada": "㓄",
+  "Katrina": "㓅",
+  "King": "㓆",
+  "Klima": "㓇",
+  "Kongo": "㓈",
+  "Kontakt": "㓉",
+  "Kontrolle": "㓊",
+  "Krieg": "㓋",
+  "Kuba": "㓌",
+  "Kurs": "㓍",
+  "Kyoto": "㓎",
+  "König": "㓏",
+  "Königreich": "㓐",
+  "Lager": "㓑",
+  "Landes": "㓒",
+  "Las": "㓓",
+  "Laut": "㓔",
+  "Lava": "㓕",
+  "Lee": "㓖",
+  "Leslie": "㓗",
+  "Liste": "㓘",
+  "Long": "㓙",
+  "Lord": "㓚",
+  "Luna": "㓛",
+  "Lyon": "㓜",
+  "Lösung": "㓝",
+  "Mahal": "㓞",
+  "Mail": "㓟",
+  "Malaysia": "㓠",
+  "Management": "㓡",
+  "Manager": "㓢",
+  "Manchester": "㓣",
+  "Manila": "㓤",
+  "Mare": "㓥",
+  "Maria": "㓦",
+  "Mars": "㓧",
+  "Marta": "㓨",
+  "Maß": "㓩",
+  "Medina": "㓪",
+  "Memorial": "㓫",
+  "Menge": "㓬",
+  "Mexico": "㓭",
+  "Michael": "㓮",
+  "Mick": "㓯",
+  "Microsoft": "㓰",
+  "Mike": "㓱",
+  "Miller": "㓲",
+  "Minnesota": "㓳",
+  "Minute": "㓴",
+  "Mission": "㓵",
+  "Mister": "㓶",
+  "Mitchell": "㓷",
+  "Mitglied": "㓸",
+  "Mitglieder": "㓹",
+  "Mitte": "㓺",
+  "Mittel": "㓻",
+  "Mode": "㓼",
+  "Modern": "㓽",
+  "Mohammed": "㓾",
+  "Monate": "㓿",
+  "Monaten": "㔀",
+  "Morgen": "㔁",
+  "Motor": "㔂",
+  "Murray": "㔃",
+  "Musik": "㔄",
+  "Natal": "㔅",
+  "National": "㔆",
+  "Natur": "㔇",
+  "Navy": "㔈",
+  "Nepal": "㔉",
+  "Neu": "㔊",
+  "Nicholas": "㔋",
+  "Niemand": "㔌",
+  "Nintendo": "㔍",
+  "Niveau": "㔎",
+  "Nixon": "㔏",
+  "Nummer": "㔐",
+  "Ohio": "㔑",
+  "Oper": "㔒",
+  "Organisationen": "㔓",
+  "Orlando": "㔔",
+  "Orleans": "㔕",
+  "Osaka": "㔖",
+  "Ost": "㔗",
+  "Panama": "㔘",
+  "Paraguay": "㔙",
+  "Partei": "㔚",
+  "Pass": "㔛",
+  "Pennsylvania": "㔜",
+  "Perry": "㔝",
+  "Peter": "㔞",
+  "Petros": "㔟",
+  "Plan": "㔠",
+  "Point": "㔡",
+  "Polizei": "㔢",
+  "Pool": "㔣",
+  "Position": "㔤",
+  "Post": "㔥",
+  "Prag": "㔦",
+  "Princeton": "㔧",
+  "Prix": "㔨",
+  "Protest": "㔩",
+  "Punkt": "㔪",
+  "Rad": "㔫",
+  "Rand": "㔬",
+  "Raum": "㔭",
+  "Reagan": "㔮",
+  "Rechts": "㔯",
+  "Red": "㔰",
+  "Regel": "㔱",
+  "Regelung": "㔲",
+  "Reich": "㔳",
+  "Reis": "㔴",
+  "Richtung": "㔵",
+  "Riga": "㔶",
+  "Ring": "㔷",
+  "River": "㔸",
+  "Robert": "㔹",
+  "Roberts": "㔺",
+  "Roger": "㔻",
+  "Rom": "㔼",
+  "Roma": "㔽",
+  "Ronald": "㔾",
+  "Rund": "㔿",
+  "Russland": "㕀",
+  "Ryan": "㕁",
+  "SUV": "㕂",
+  "Safari": "㕃",
+  "San": "㕄",
+  "Sand": "㕅",
+  "Sara": "㕆",
+  "Schiff": "㕇",
+  "Schutz": "㕈",
+  "Schwester": "㕉",
+  "Schüler": "㕊",
+  "Science": "㕋",
+  "Sein": "㕌",
+  "Selbst": "㕍",
+  "Serie": "㕎",
+  "Server": "㕏",
+  "Show": "㕐",
+  "Sicherheits": "㕑",
+  "Simpson": "㕒",
+  "Singapur": "㕓",
+  "Sinn": "㕔",
+  "Situation": "㕕",
+  "Six": "㕖",
+  "Ski": "㕗",
+  "Sky": "㕘",
+  "Sofia": "㕙",
+  "Sol": "㕚",
+  "Sound": "㕛",
+  "Spanien": "㕜",
+  "Spar": "㕝",
+  "Star": "㕞",
+  "Stark": "㕟",
+  "Stars": "㕠",
+  "Start": "㕡",
+  "Station": "㕢",
+  "Stellungnahme": "㕣",
+  "Steve": "㕤",
+  "Steven": "㕥",
+  "Stil": "㕦",
+  "Street": "㕧",
+  "Struktur": "㕨",
+  "Studie": "㕩",
+  "Studien": "㕪",
+  "Studio": "㕫",
+  "Stunde": "㕬",
+  "Sultan": "㕭",
+  "Survey": "㕮",
+  "São": "㕯",
+  "Tagen": "㕰",
+  "Tahiti": "㕱",
+  "Tank": "㕲",
+  "Tee": "㕳",
+  "Teile": "㕴",
+  "Tesla": "㕵",
+  "Theater": "㕶",
+  "Thomas": "㕷",
+  "Tiger": "㕸",
+  "Titan": "㕹",
+  "Titel": "㕺",
+  "Tokio": "㕻",
+  "Tonga": "㕼",
+  "Tony": "㕽",
+  "Trans": "㕾",
+  "Trinity": "㕿",
+  "Trump": "㖀",
+  "Tut": "㖁",
+  "Twin": "㖂",
+  "Typ": "㖃",
+  "Umsetzung": "㖄",
+  "Under": "㖅",
+  "United": "㖆",
+  "Unter": "㖇",
+  "Utah": "㖈",
+  "Valley": "㖉",
+  "Vancouver": "㖊",
+  "Vatikan": "㖋",
+  "Verbindung": "㖌",
+  "Vergleich": "㖍",
+  "Verwendung": "㖎",
+  "Victoria": "㖏",
+  "Vietnam": "㖐",
+  "Virus": "㖑",
+  "Volk": "㖒",
+  "Wade": "㖓",
+  "Waffen": "㖔",
+  "Wahl": "㖕",
+  "Wales": "㖖",
+  "Ward": "㖗",
+  "Wayne": "㖘",
+  "Weiter": "㖙",
+  "Westminster": "㖚",
+  "Wide": "㖛",
+  "Wirtschaft": "㖜",
+  "Wong": "㖝",
+  "Worte": "㖞",
+  "Während": "㖟",
+  "Yoga": "㖠",
+  "York": "㖡",
+  "Zeitpunkt": "㖢",
+  "Zeitung": "㖣",
+  "Zeugen": "㖤",
+  "Zoll": "㖥",
+  "Zone": "㖦",
+  "Zucker": "㖧",
+  "Zug": "㖨",
+  "Zugang": "㖩",
+  "Zusammenhang": "㖪",
+  "aktive": "㖫",
+  "alter": "㖬",
+  "anderes": "㖭",
+  "angenommen": "㖮",
+  "armen": "㖯",
+  "aufgrund": "㖰",
+  "außer": "㖱",
+  "bald": "㖲",
+  "bat": "㖳",
+  "beginnen": "㖴",
+  "bergen": "㖵",
+  "bestand": "㖶",
+  "beste": "㖷",
+  "bestimmt": "㖸",
+  "bestimmte": "㖹",
+  "betrifft": "㖺",
+  "billig": "㖻",
+  "binnen": "㖼",
+  "bisher": "㖽",
+  "bot": "㖾",
+  "bringt": "㖿",
+  "circa": "㗀",
+  "darin": "㗁",
+  "darum": "㗂",
+  "del": "㗃",
+  "denken": "㗄",
+  "deshalb": "㗅",
+  "eBay": "㗆",
+  "effektive": "㗇",
+  "egal": "㗈",
+  "einigen": "㗉",
+  "einschließlich": "㗊",
+  "eng": "㗋",
+  "enge": "㗌",
+  "entspricht": "㗍",
+  "erforderlich": "㗏",
+  "erkennen": "㗐",
+  "erklärt": "㗑",
+  "erzählt": "㗒",
+  "etc": "㗓",
+  "extra": "㗔",
+  "extrem": "㗕",
+  "fahren": "㗖",
+  "falls": "㗗",
+  "fand": "㗘",
+  "fertig": "㗙",
+  "fest": "㗚",
+  "fiel": "㗛",
+  "filmen": "㗜",
+  "fit": "㗝",
+  "fragen": "㗞",
+  "frei": "㗟",
+  "früher": "㗠",
+  "führt": "㗡",
+  "gebracht": "㗢",
+  "gehe": "㗣",
+  "gekommen": "㗤",
+  "gemeinsam": "㗥",
+  "genannt": "㗦",
+  "genommen": "㗧",
+  "gering": "㗨",
+  "gestern": "㗩",
+  "getötet": "㗪",
+  "geworden": "㗫",
+  "gingen": "㗬",
+  "globale": "㗭",
+  "groß": "㗮",
+  "guten": "㗯",
+  "guter": "㗰",
+  "halb": "㗱",
+  "half": "㗲",
+  "handeln": "㗳",
+  "heilig": "㗴",
+  "hell": "㗵",
+  "hinter": "㗶",
+  "hoffen": "㗷",
+  "hält": "㗸",
+  "iPhone": "㗹",
+  "ideale": "㗺",
+  "ihres": "㗻",
+  "immun": "㗼",
+  "innovative": "㗽",
+  "insgesamt": "㗾",
+  "interessant": "㗿",
+  "interessante": "㘀",
+  "internationale": "㘁",
+  "jedes": "㘂",
+  "kalt": "㘃",
+  "kaum": "㘄",
+  "kennen": "㘅",
+  "klare": "㘆",
+  "kleiner": "㘇",
+  "korrekt": "㘈",
+  "lagen": "㘉",
+  "landen": "㘊",
+  "las": "㘋",
+  "legt": "㘌",
+  "leicht": "㘍",
+  "lesen": "㘎",
+  "liebe": "㘏",
+  "lief": "㘐",
+  "liegen": "㘑",
+  "meist": "㘒",
+  "mindestens": "㘓",
+  "nahm": "㘔",
+  "namens": "㘕",
+  "nationale": "㘖",
+  "nationalen": "㘗",
+  "neben": "㘘",
+  "negative": "㘙",
+  "niemals": "㘚",
+  "niemand": "㘛",
+  "nimmt": "㘜",
+  "nächste": "㘝",
+  "nämlich": "㘞",
+  "online": "㘟",
+  "passen": "㘠",
+  "per": "㘡",
+  "permanent": "㘢",
+  "planen": "㘣",
+  "positiv": "㘤",
+  "private": "㘥",
+  "rechten": "㘦",
+  "relativ": "㘧",
+  "relevante": "㘨",
+  "retten": "㘩",
+  "rex": "㘪",
+  "rund": "㘫",
+  "sage": "㘬",
+  "sah": "㘭",
+  "schaffen": "㘮",
+  "schlecht": "㘯",
+  "schwer": "㘰",
+  "separat": "㘱",
+  "setzt": "㘲",
+  "sonst": "㘳",
+  "spart": "㘴",
+  "sprach": "㘵",
+  "spät": "㘶",
+  "stand": "㘷",
+  "stark": "㘸",
+  "starten": "㘹",
+  "stoppen": "㘺",
+  "streng": "㘻",
+  "suchen": "㘼",
+  "tat": "㘽",
+  "teil": "㘾",
+  "tote": "㘿",
+  "traditionelle": "㙀",
+  "trat": "㙁",
+  "unten": "㙂",
+  "verlassen": "㙃",
+  "verlor": "㙄",
+  "verloren": "㙅",
+  "verschieden": "㙆",
+  "versuchen": "㙇",
+  "vorbei": "㙈",
+  "vorher": "㙉",
+  "wahrscheinlich": "㙊",
+  "wann": "㙋",
+  "warm": "㙌",
+  "warten": "㙍",
+  "weiterhin": "㙎",
+  "wies": "㙏",
+  "wild": "㙐",
+  "wilde": "㙑",
+  "wog": "㙒",
+  "ziemlich": "㙓",
+  "Änderungen": "㙔",
+  "Über": "㙕",
+  "ändern": "㙖",
+  "öffentlichen": "㙗",
+  "überhaupt": "㙘"
+ },
+ "freq": {
+  "Trans": 18,
+  "Yoga": 91,
+  "Beauty": 59,
+  "National": 372,
+  "kennen": 1113,
+  "genommen": 926,
+  "Waffen": 533,
+  "Regel": 761,
+  "filmen": 24,
+  "Studie": 592,
+  "wog": 7,
+  "Lyon": 93,
+  "immun": 27,
+  "Gesicht": 671,
+  "Pennsylvania": 75,
+  "Gibson": 27,
+  "Donald": 57,
+  "Morgen": 1242,
+  "nationale": 456,
+  "Grad": 304,
+  "Richtung": 1097,
+  "Ebene": 950,
+  "Christopher": 63,
+  "Sein": 821,
+  "fahren": 1081,
+  "stark": 998,
+  "Edinburgh": 60,
+  "Stellungnahme": 736,
+  "angenommen": 621,
+  "Roger": 142,
+  "Königreich": 683,
+  "schwer": 982,
+  "ziemlich": 781,
+  "bestimmte": 912,
+  "legt": 431,
+  "Nepal": 42,
+  "Büro": 645,
+  "rex": 6,
+  "Amir": 12,
+  "Dokument": 359,
+  "Victoria": 145,
+  "Abraham": 122,
+  "guten": 1085,
+  "Server": 496,
+  "Mitglied": 1118,
+  "Schiff": 704,
+  "CEO": 72,
+  "Junge": 890,
+  "Malaysia": 79,
+  "Mick": 30,
+  "Global": 181,
+  "positiv": 248,
+  "bringt": 914,
+  "Details": 517,
+  "Crown": 24,
+  "SUV": 10,
+  "internationale": 812,
+  "geworden": 974,
+  "Episode": 97,
+  "Rechts": 319,
+  "schaffen": 1023,
+  "Pool": 376,
+  "Flynn": 19,
+  "relevante": 65,
+  "Serie": 562,
+  "online": 963,
+  "Kyoto": 83,
+  "relativ": 358,
+  "Point": 106,
+  "billig": 84,
+  "Deutsche": 475,
+  "überhaupt": 1012,
+  "Roma": 162,
+  "Mission": 381,
+  "Polizei": 810,
+  "Jeff": 111,
+  "Johnson": 124,
+  "Job": 760,
+  "Award": 186,
+  "Navy": 80,
+  "fiel": 317,
+  "Central": 242,
+  "Deng": 6,
+  "Fällen": 783,
+  "Green": 173,
+  "Bau": 581,
+  "streng": 125,
+  "passen": 230,
+  "Unter": 902,
+  "liegen": 1175,
+  "Ost": 186,
+  "leicht": 1165,
+  "Menge": 1114,
+  "Long": 96,
+  "Während": 1041,
+  "Osaka": 15,
+  "darin": 1121,
+  "groß": 717,
+  "Street": 307,
+  "Daher": 784,
+  "Sara": 79,
+  "Falls": 753,
+  "gering": 176,
+  "Show": 408,
+  "Jong": 16,
+  "Mister": 85,
+  "Anfang": 1084,
+  "Oper": 135,
+  "Feb": 511,
+  "Mahal": 8,
+  "Tesla": 5,
+  "Industrie": 854,
+  "spät": 698,
+  "Zone": 216,
+  "verlassen": 893,
+  "vorbei": 847,
+  "Grab": 146,
+  "Lösung": 1174,
+  "Betrieb": 734,
+  "wahrscheinlich": 710,
+  "Atlanta": 59,
+  "Flug": 266,
+  "John": 870,
+  "Fest": 200,
+  "rechten": 357,
+  "setzt": 641,
+  "Teile": 721,
+  "Familien": 579,
+  "Band": 864,
+  "Apple": 178,
+  "Katrina": 24,
+  "Jerry": 84,
+  "Floyd": 15,
+  "fragen": 923,
+  "Lee": 187,
+  "Bush": 136,
+  "Arbeitnehmer": 417,
+  "Zoll": 217,
+  "Edison": 9,
+  "sah": 1012,
+  "Charles": 310,
+  "Mail": 1112,
+  "China": 1157,
+  "Reagan": 35,
+  "Start": 517,
+  "aufgrund": 1204,
+  "Jakob": 144,
+  "liebe": 1118,
+  "ihres": 844,
+  "erkennen": 729,
+  "Bay": 180,
+  "nationalen": 1050,
+  "meist": 351,
+  "Kontrolle": 968,
+  "verloren": 962,
+  "Studien": 576,
+  "etc": 585,
+  "Idee": 1002,
+  "spart": 54,
+  "Bruder": 1168,
+  "Handels": 203,
+  "Herren": 696,
+  "Sol": 79,
+  "weiterhin": 972,
+  "Feld": 481,
+  "bestimmt": 1222,
+  "Irak": 268,
+  "Amerika": 482,
+  "extrem": 261,
+  "Wayne": 82,
+  "Riga": 52,
+  "per": 1052,
+  "Typ": 935,
+  "kalt": 248,
+  "HIV": 130,
+  "Alpha": 121,
+  "eBay": 23,
+  "Corporation": 121,
+  "Sicherheits": 83,
+  "Bett": 699,
+  "Pass": 334,
+  "Gebiet": 1188,
+  "Miller": 78,
+  "gebracht": 968,
+  "Irland": 409,
+  "Reich": 263,
+  "Golf": 289,
+  "Simpson": 33,
+  "Jahres": 874,
+  "Protest": 56,
+  "falls": 648,
+  "bisher": 784,
+  "Rom": 536,
+  "Zug": 393,
+  "warm": 204,
+  "Carolina": 108,
+  "Struktur": 407,
+  "Hall": 167,
+  "Kanada": 349,
+  "Theater": 378,
+  "Landes": 701,
+  "Wide": 24,
+  "tote": 55,
+  "ändern": 902,
+  "Abkommen": 792,
+  "Punkt": 1017,
+  "Down": 105,
+  "Stark": 66,
+  "Hund": 494,
+  "Cristina": 28,
+  "mindestens": 1189,
+  "Erzeugnisse": 699,
+  "Rund": 103,
+  "Manchester": 68,
+  "schlecht": 654,
+  "Steven": 52,
+  "bat": 181,
+  "hell": 123,
+  "Peter": 639,
+  "bald": 1072,
+  "globale": 236,
+  "Anders": 109,
+  "Krieg": 910,
+  "armen": 127,
+  "Station": 359,
+  "gehe": 841,
+  "Lava": 14,
+  "Trinity": 19,
+  "Selbst": 469,
+  "Steve": 175,
+  "Arizona": 94,
+  "Daily": 48,
+  "Management": 638,
+  "Auto": 1288,
+  "Freunde": 1112,
+  "frei": 954,
+  "iPhone": 208,
+  "Manager": 450,
+  "Nintendo": 30,
+  "verschieden": 83,
+  "Mitchell": 45,
+  "deshalb": 1055,
+  "Partei": 554,
+  "Red": 293,
+  "Titan": 136,
+  "ABC": 35,
+  "jedes": 1150,
+  "Anna": 313,
+  "Modern": 81,
+  "Heute": 1039,
+  "Hamburg": 608,
+  "Worte": 714,
+  "Medina": 40,
+  "Arts": 142,
+  "Wade": 41,
+  "Weiter": 314,
+  "gekommen": 1030,
+  "Wahl": 1022,
+  "Las": 195,
+  "Dollar": 761,
+  "Orlando": 43,
+  "handeln": 343,
+  "Behörde": 499,
+  "erforderlich": 1051,
+  "Survey": 24,
+  "Camp": 129,
+  "Alaska": 47,
+  "führt": 1221,
+  "Situation": 1122,
+  "Laut": 248,
+  "Handel": 774,
+  "Abschnitt": 932,
+  "Emma": 134,
+  "Akt": 98,
+  "kleiner": 686,
+  "Tiger": 86,
+  "trat": 319,
+  "enge": 139,
+  "Singapur": 97,
+  "Niveau": 301,
+  "Reis": 141,
+  "Black": 269,
+  "Dort": 569,
+  "Budget": 108,
+  "Regelung": 565,
+  "sprach": 1072,
+  "Ebola": 15,
+  "außer": 934,
+  "Gruppen": 701,
+  "wies": 96,
+  "Spar": 18,
+  "suchen": 1178,
+  "Blue": 146,
+  "Michael": 663,
+  "half": 155,
+  "Kongo": 102,
+  "Robert": 416,
+  "Bedingungen": 1284,
+  "Allen": 113,
+  "George": 437,
+  "Maria": 631,
+  "Vietnam": 135,
+  "Verbindung": 1185,
+  "Änderungen": 807,
+  "aktive": 196,
+  "Francisco": 229,
+  "Carter": 113,
+  "Schutz": 1064,
+  "verlor": 132,
+  "Ward": 37,
+  "gingen": 339,
+  "Sand": 185,
+  "Institut": 543,
+  "Brooks": 28,
+  "früher": 648,
+  "Commonwealth": 20,
+  "wilde": 76,
+  "lesen": 716,
+  "Ali": 99,
+  "Apollo": 31,
+  "Anteil": 704,
+  "Eis": 234,
+  "Sky": 57,
+  "fertig": 972,
+  "Paraguay": 33,
+  "Han": 57,
+  "Jeden": 161,
+  "lief": 253,
+  "Zeugen": 218,
+  "anderes": 946,
+  "Zeitpunkt": 954,
+  "Thomas": 456,
+  "fand": 866,
+  "planen": 166,
+  "Schwester": 715,
+  "erklärt": 724,
+  "Stil": 391,
+  "San": 1186,
+  "Mars": 112,
+  "stoppen": 170,
+  "Luna": 33,
+  "Jin": 54,
+  "Ohio": 80,
+  "Dem": 427,
+  "Elektron": 8,
+  "Jod": 16,
+  "Prix": 89,
+  "Gottes": 1083,
+  "Afrika": 389,
+  "sage": 933,
+  "Cloud": 137,
+  "Gedanken": 527,
+  "Howard": 102,
+  "ISIS": 9,
+  "Vatikan": 46,
+  "versuchen": 920,
+  "Studio": 481,
+  "Bibel": 184,
+  "klare": 247,
+  "Umsetzung": 786,
+  "halb": 159,
+  "Angel": 100,
+  "Antwort": 1077,
+  "hält": 688,
+  "DVD": 463,
+  "Claudia": 58,
+  "Position": 918,
+  "Gordon": 95,
+  "lagen": 125,
+  "Klima": 271,
+  "einschließlich": 1157,
+  "Cambridge": 96,
+  "warten": 962,
+  "landen": 108,
+  "Microsoft": 228,
+  "Tahiti": 8,
+  "nämlich": 895,
+  "Arnold": 73,
+  "Haiti": 44,
+  "rund": 1218,
+  "Neu": 227,
+  "Tagen": 1027,
+  "Bali": 46,
+  "circa": 76,
+  "Kuba": 240,
+  "Hoch": 99,
+  "retten": 531,
+  "hoffen": 351,
+  "Boy": 86,
+  "Blake": 45,
+  "extra": 190,
+  "Minnesota": 63,
+  "Mexico": 151,
+  "Wirtschaft": 946,
+  "Inhalt": 1053,
+  "neben": 938,
+  "Mike": 328,
+  "bestand": 251,
+  "Stars": 102,
+  "Monate": 1026,
+  "Liste": 1278,
+  "Angola": 54,
+  "Virus": 246,
+  "Höhe": 1249,
+  "Tank": 71,
+  "Sound": 159,
+  "Computer": 798,
+  "Dame": 286,
+  "River": 212,
+  "Perry": 51,
+  "öffentlichen": 1113,
+  "Ryan": 147,
+  "Bereichen": 751,
+  "vorher": 511,
+  "Behörden": 1018,
+  "wann": 603,
+  "Zugang": 998,
+  "Erik": 50,
+  "Ausbildung": 625,
+  "Kampf": 779,
+  "Afghanistan": 197,
+  "del": 495,
+  "King": 222,
+  "Panama": 72,
+  "Natur": 886,
+  "interessant": 297,
+  "Manila": 26,
+  "Mitglieder": 946,
+  "Post": 908,
+  "innovative": 198,
+  "Six": 36,
+  "Entscheidungen": 604,
+  "Leslie": 26,
+  "einigen": 1023,
+  "Jefferson": 39,
+  "Erfahrung": 901,
+  "GBP": 42,
+  "Prag": 198,
+  "Under": 18,
+  "Lord": 202,
+  "getötet": 713,
+  "heilig": 57,
+  "Wales": 96,
+  "fest": 1181,
+  "binnen": 97,
+  "unten": 1023,
+  "Niemand": 532,
+  "Mare": 72,
+  "Sinn": 591,
+  "korrekt": 188,
+  "darum": 968,
+  "Vancouver": 71,
+  "Kontakt": 936,
+  "bergen": 24,
+  "York": 1152,
+  "Safari": 36,
+  "Zusammenhang": 1279,
+  "England": 408,
+  "Ring": 263,
+  "Chr": 188,
+  "Bord": 366,
+  "Trump": 9,
+  "Zeitung": 282,
+  "gemeinsam": 931,
+  "James": 381,
+  "Organisationen": 553,
+  "Wong": 16,
+  "Volk": 892,
+  "Rad": 134,
+  "traditionelle": 211,
+  "nahm": 830,
+  "wild": 156,
+  "Kurs": 445,
+  "Russland": 716,
+  "Ski": 177,
+  "Titel": 875,
+  "beginnen": 616,
+  "Mohammed": 47,
+  "Tokio": 80,
+  "Henry": 238,
+  "Monaten": 964,
+  "fit": 58,
+  "Ronald": 26,
+  "nächste": 749,
+  "Tee": 306,
+  "niemand": 762,
+  "hinter": 1185,
+  "Erde": 1125,
+  "tat": 364,
+  "Indien": 444,
+  "Harper": 33,
+  "Hebron": 21,
+  "Westminster": 30,
+  "Nicholas": 47,
+  "Stunde": 851,
+  "Frank": 393,
+  "starten": 291,
+  "United": 560,
+  "Jon": 34,
+  "stand": 595,
+  "Grand": 322,
+  "Memorial": 39,
+  "Twin": 40,
+  "Tut": 856,
+  "Natal": 9,
+  "Anne": 129,
+  "Spanien": 1099,
+  "Evolution": 71,
+  "egal": 723,
+  "alter": 295,
+  "Gros": 10,
+  "effektive": 123,
+  "Tonga": 7,
+  "Homer": 45,
+  "sonst": 1040,
+  "Clara": 59,
+  "negative": 129,
+  "Marta": 18,
+  "Jesus": 755,
+  "Murray": 52,
+  "teil": 342,
+  "Nixon": 31,
+  "Motor": 314,
+  "Anforderungen": 967,
+  "Plan": 759,
+  "namens": 331,
+  "Über": 956,
+  "Raum": 1023,
+  "Basis": 738,
+  "Valley": 101,
+  "Eisen": 186,
+  "Tony": 186,
+  "Nummer": 1244,
+  "Rand": 211,
+  "ideale": 249,
+  "Minute": 339,
+  "permanent": 48,
+  "Zucker": 278,
+  "Princeton": 36,
+  "niemals": 648,
+  "Alkohol": 231,
+  "erzählt": 673,
+  "bot": 114,
+  "Utah": 29,
+  "Musik": 1265,
+  "Petros": 7,
+  "Fort": 146,
+  "Hong": 94,
+  "Sofia": 67,
+  "Mode": 178,
+  "GPS": 149,
+  "Guardian": 20,
+  "König": 992,
+  "Junior": 137,
+  "Jungs": 759,
+  "Ausgaben": 560,
+  "interessante": 238,
+  "Café": 174,
+  "Fernando": 81,
+  "Gold": 450,
+  "gestern": 624,
+  "Atom": 34,
+  "Star": 283,
+  "Verwendung": 1080,
+  "Schüler": 372,
+  "Charlotte": 121,
+  "Mittel": 1199,
+  "las": 152,
+  "betrifft": 744,
+  "Club": 503,
+  "Islam": 137,
+  "Lager": 407,
+  "Roberts": 33,
+  "denken": 1000,
+  "Maß": 274,
+  "Kan": 6,
+  "São": 67,
+  "Arm": 274,
+  "Blut": 743,
+  "private": 516,
+  "insgesamt": 1281,
+  "eng": 299,
+  "nimmt": 844,
+  "Science": 240,
+  "guter": 742,
+  "kaum": 766,
+  "Sultan": 36,
+  "Orleans": 65,
+  "Innovation": 310,
+  "Dublin": 117,
+  "genannt": 876,
+  "Mitte": 701,
+  "Break": 20,
+  "Augustus": 19,
+  "entspricht": 725,
+  "Vergleich": 696,
+  "beste": 780,
+  "Grant": 65,
+  "separat": 59,
+  "Kanaan": 22
+ },
+ "n_eligible": 1207,
+ "n_train": 16391,
+ "n_test": 447,
+ "entries": {
+  "Trans": [
+   "trans"
+  ],
+  "Yoga": [
+   "yoga"
+  ],
+  "Beauty": [
+   "beauty"
+  ],
+  "National": [
+   "national",
+   "nationally"
+  ],
+  "kennen": [
+   "know"
+  ],
+  "genommen": [
+   "taken"
+  ],
+  "Waffen": [
+   "weapons",
+   "weapon",
+   "weaponry",
+   "guns",
+   "arms"
+  ],
+  "Regel": [
+   "norm",
+   "rule"
+  ],
+  "filmen": [
+   "films",
+   "filming"
+  ],
+  "Studie": [
+   "study"
+  ],
+  "wog": [
+   "weighed"
+  ],
+  "Lyon": [
+   "lyon",
+   "lyons"
+  ],
+  "immun": [
+   "immune"
+  ],
+  "Gesicht": [
+   "faces",
+   "facial",
+   "face"
+  ],
+  "Pennsylvania": [
+   "pennsylvania"
+  ],
+  "Gibson": [
+   "gibson"
+  ],
+  "Donald": [
+   "donald"
+  ],
+  "Morgen": [
+   "morgen",
+   "mornings",
+   "tomorrow",
+   "morning"
+  ],
+  "nationale": [
+   "national",
+   "nationale"
+  ],
+  "Grad": [
+   "grade",
+   "grad",
+   "degrees",
+   "degree",
+   "gree"
+  ],
+  "Richtung": [
+   "direction"
+  ],
+  "Ebene": [
+   "tier",
+   "plains",
+   "layer",
+   "level"
+  ],
+  "Christopher": [
+   "christopher"
+  ],
+  "Sein": [
+   "be",
+   "his",
+   "sein"
+  ],
+  "fahren": [
+   "drive",
+   "driving"
+  ],
+  "stark": [
+   "strongly",
+   "strong",
+   "stark"
+  ],
+  "Edinburgh": [
+   "edinburgh"
+  ],
+  "Stellungnahme": [
+   "opinion"
+  ],
+  "angenommen": [
+   "assumed",
+   "accepted",
+   "adopted",
+   "presumed"
+  ],
+  "Roger": [
+   "roger"
+  ],
+  "Königreich": [
+   "kingdom"
+  ],
+  "schwer": [
+   "heavy",
+   "severe",
+   "hard",
+   "tough",
+   "difficult"
+  ],
+  "ziemlich": [
+   "fairly",
+   "pretty",
+   "quite"
+  ],
+  "bestimmte": [
+   "certain"
+  ],
+  "legt": [
+   "lays"
+  ],
+  "Nepal": [
+   "nepal"
+  ],
+  "Büro": [
+   "bureau",
+   "offices",
+   "office"
+  ],
+  "rex": [
+   "rex"
+  ],
+  "Amir": [
+   "amir"
+  ],
+  "Dokument": [
+   "document"
+  ],
+  "Victoria": [
+   "victoria"
+  ],
+  "Abraham": [
+   "abraham"
+  ],
+  "guten": [
+   "good"
+  ],
+  "Server": [
+   "servers",
+   "server"
+  ],
+  "Mitglied": [
+   "member"
+  ],
+  "Schiff": [
+   "vessel",
+   "ship",
+   "schiff",
+   "boat"
+  ],
+  "CEO": [
+   "ceo"
+  ],
+  "Junge": [
+   "lad",
+   "boy",
+   "young",
+   "junge",
+   "kid"
+  ],
+  "Malaysia": [
+   "malaysia"
+  ],
+  "Mick": [
+   "mick"
+  ],
+  "Global": [
+   "globally",
+   "global"
+  ],
+  "positiv": [
+   "positive",
+   "positivity",
+   "positives",
+   "positively",
+   "affirmative"
+  ],
+  "bringt": [
+   "brings",
+   "bring"
+  ],
+  "Details": [
+   "details",
+   "detail"
+  ],
+  "Crown": [
+   "crown"
+  ],
+  "SUV": [
+   "suv"
+  ],
+  "internationale": [
+   "international",
+   "internationale"
+  ],
+  "geworden": [
+   "became"
+  ],
+  "Episode": [
+   "episode"
+  ],
+  "Rechts": [
+   "right"
+  ],
+  "schaffen": [
+   "create",
+   "creating"
+  ],
+  "Pool": [
+   "pool"
+  ],
+  "Flynn": [
+   "flynn"
+  ],
+  "relevante": [
+   "relevant"
+  ],
+  "Serie": [
+   "series",
+   "serie"
+  ],
+  "online": [
+   "online"
+  ],
+  "Kyoto": [
+   "kyoto"
+  ],
+  "relativ": [
+   "relative",
+   "comparatively",
+   "relatively"
+  ],
+  "Point": [
+   "point"
+  ],
+  "billig": [
+   "inexpensive",
+   "cheap"
+  ],
+  "Deutsche": [
+   "german",
+   "deutsche",
+   "germans"
+  ],
+  "überhaupt": [
+   "even"
+  ],
+  "Roma": [
+   "romani",
+   "roma"
+  ],
+  "Mission": [
+   "mission"
+  ],
+  "Polizei": [
+   "cops",
+   "policing",
+   "police",
+   "sheriff"
+  ],
+  "Jeff": [
+   "jeff"
+  ],
+  "Johnson": [
+   "johnson"
+  ],
+  "Job": [
+   "job"
+  ],
+  "Award": [
+   "award"
+  ],
+  "Navy": [
+   "navy"
+  ],
+  "fiel": [
+   "fell",
+   "fallen",
+   "dropped"
+  ],
+  "Central": [
+   "central"
+  ],
+  "Deng": [
+   "deng"
+  ],
+  "Fällen": [
+   "instances",
+   "cases"
+  ],
+  "Green": [
+   "green"
+  ],
+  "Bau": [
+   "bau",
+   "construction"
+  ],
+  "streng": [
+   "rigorous",
+   "strict",
+   "strictly",
+   "stringent"
+  ],
+  "passen": [
+   "fits",
+   "fit"
+  ],
+  "Unter": [
+   "unter",
+   "at",
+   "under"
+  ],
+  "liegen": [
+   "lie",
+   "lying",
+   "couches"
+  ],
+  "Ost": [
+   "east",
+   "ost",
+   "eastern"
+  ],
+  "leicht": [
+   "easily",
+   "slight",
+   "light",
+   "easy",
+   "lightweight",
+   "slightly"
+  ],
+  "Menge": [
+   "volume",
+   "crowds",
+   "crowd",
+   "quantity"
+  ],
+  "Long": [
+   "long"
+  ],
+  "Während": [
+   "during",
+   "while"
+  ],
+  "Osaka": [
+   "osaka"
+  ],
+  "darin": [
+   "herein",
+   "therein"
+  ],
+  "groß": [
+   "large",
+   "big",
+   "great",
+   "groß",
+   "tall"
+  ],
+  "Street": [
+   "street"
+  ],
+  "Daher": [
+   "hence",
+   "thus",
+   "therefore"
+  ],
+  "Sara": [
+   "sara"
+  ],
+  "Falls": [
+   "falls",
+   "if"
+  ],
+  "gering": [
+   "slight"
+  ],
+  "Show": [
+   "show"
+  ],
+  "Jong": [
+   "jong"
+  ],
+  "Mister": [
+   "mister"
+  ],
+  "Anfang": [
+   "start",
+   "early",
+   "beginning",
+   "beginnings"
+  ],
+  "Oper": [
+   "opera",
+   "oper"
+  ],
+  "Feb": [
+   "feb"
+  ],
+  "Mahal": [
+   "mahal"
+  ],
+  "Tesla": [
+   "tesla"
+  ],
+  "Industrie": [
+   "industry",
+   "industrial",
+   "industrie"
+  ],
+  "spät": [
+   "late"
+  ],
+  "Zone": [
+   "zone"
+  ],
+  "verlassen": [
+   "deserted",
+   "abandoned",
+   "leaving",
+   "leave",
+   "exit"
+  ],
+  "vorbei": [
+   "over"
+  ],
+  "Grab": [
+   "tomb",
+   "grave"
+  ],
+  "Lösung": [
+   "solving",
+   "solution"
+  ],
+  "Betrieb": [
+   "operations",
+   "operation",
+   "holding"
+  ],
+  "wahrscheinlich": [
+   "probably",
+   "likely",
+   "probable"
+  ],
+  "Atlanta": [
+   "atlanta"
+  ],
+  "Flug": [
+   "flights",
+   "plane",
+   "flight"
+  ],
+  "John": [
+   "john"
+  ],
+  "Fest": [
+   "solid",
+   "feast",
+   "tight",
+   "fest"
+  ],
+  "rechten": [
+   "righthand"
+  ],
+  "setzt": [
+   "sets"
+  ],
+  "Teile": [
+   "portions",
+   "parts",
+   "share",
+   "pieces"
+  ],
+  "Familien": [
+   "familie",
+   "families",
+   "family"
+  ],
+  "Band": [
+   "band",
+   "tape",
+   "ribbon"
+  ],
+  "Apple": [
+   "apple"
+  ],
+  "Katrina": [
+   "katrina"
+  ],
+  "Jerry": [
+   "jerry"
+  ],
+  "Floyd": [
+   "floyd"
+  ],
+  "fragen": [
+   "ask",
+   "question",
+   "questions"
+  ],
+  "Lee": [
+   "lee"
+  ],
+  "Bush": [
+   "bush"
+  ],
+  "Arbeitnehmer": [
+   "employee",
+   "employees",
+   "worker",
+   "workers",
+   "workforce"
+  ],
+  "Zoll": [
+   "inch",
+   "duty",
+   "inches",
+   "customs"
+  ],
+  "Edison": [
+   "edison"
+  ],
+  "sah": [
+   "watched",
+   "saw",
+   "beheld",
+   "seen"
+  ],
+  "Charles": [
+   "charles"
+  ],
+  "Mail": [
+   "mail"
+  ],
+  "China": [
+   "china"
+  ],
+  "Reagan": [
+   "reagan"
+  ],
+  "Start": [
+   "start",
+   "takeoff",
+   "startup",
+   "launching",
+   "launch"
+  ],
+  "aufgrund": [
+   "due"
+  ],
+  "Jakob": [
+   "jakob",
+   "jacob",
+   "james"
+  ],
+  "liebe": [
+   "dear",
+   "love"
+  ],
+  "ihres": [
+   "hers"
+  ],
+  "erkennen": [
+   "recognize",
+   "recognizing",
+   "detect",
+   "recognise",
+   "acknowledge"
+  ],
+  "Bay": [
+   "bay"
+  ],
+  "nationalen": [
+   "national"
+  ],
+  "meist": [
+   "usually",
+   "most",
+   "mostly"
+  ],
+  "Kontrolle": [
+   "control",
+   "monitoring",
+   "inspection",
+   "controls",
+   "supervision"
+  ],
+  "verloren": [
+   "lost"
+  ],
+  "Studien": [
+   "trials",
+   "studies"
+  ],
+  "etc": [
+   "etc",
+   "etcetera"
+  ],
+  "Idee": [
+   "idea"
+  ],
+  "spart": [
+   "saves"
+  ],
+  "Bruder": [
+   "bro",
+   "brother"
+  ],
+  "Handels": [
+   "distributive"
+  ],
+  "Herren": [
+   "gentlemen",
+   "lords",
+   "men",
+   "gents",
+   "mens"
+  ],
+  "Sol": [
+   "sol"
+  ],
+  "weiterhin": [
+   "continues",
+   "continued"
+  ],
+  "Feld": [
+   "box",
+   "field"
+  ],
+  "bestimmt": [
+   "determined",
+   "destined"
+  ],
+  "Irak": [
+   "iraqi",
+   "iraq"
+  ],
+  "Amerika": [
+   "america",
+   "americas"
+  ],
+  "extrem": [
+   "extremely",
+   "extreme"
+  ],
+  "Wayne": [
+   "wayne"
+  ],
+  "Riga": [
+   "riga"
+  ],
+  "per": [
+   "via",
+   "per"
+  ],
+  "Typ": [
+   "type",
+   "typ"
+  ],
+  "kalt": [
+   "chilly",
+   "cold"
+  ],
+  "HIV": [
+   "hiv"
+  ],
+  "Alpha": [
+   "alpha"
+  ],
+  "eBay": [
+   "ebay"
+  ],
+  "Corporation": [
+   "corporation",
+   "corp"
+  ],
+  "Sicherheits": [
+   "security"
+  ],
+  "Bett": [
+   "beds",
+   "bunk",
+   "bed"
+  ],
+  "Pass": [
+   "passport",
+   "pass"
+  ],
+  "Gebiet": [
+   "turf",
+   "region",
+   "territory",
+   "zone",
+   "area"
+  ],
+  "Miller": [
+   "miller"
+  ],
+  "gebracht": [
+   "brought"
+  ],
+  "Irland": [
+   "ireland"
+  ],
+  "Reich": [
+   "realm",
+   "empire",
+   "reich",
+   "rich"
+  ],
+  "Golf": [
+   "golf",
+   "gulf"
+  ],
+  "Simpson": [
+   "simpson"
+  ],
+  "Jahres": [
+   "jahres",
+   "year"
+  ],
+  "Protest": [
+   "protest",
+   "protests"
+  ],
+  "falls": [
+   "falls",
+   "if"
+  ],
+  "bisher": [
+   "previously",
+   "hitherto"
+  ],
+  "Rom": [
+   "rome",
+   "rom"
+  ],
+  "Zug": [
+   "train",
+   "zug",
+   "platoon",
+   "trains"
+  ],
+  "warm": [
+   "hot",
+   "warm"
+  ],
+  "Carolina": [
+   "carolina"
+  ],
+  "Struktur": [
+   "texture",
+   "structure"
+  ],
+  "Hall": [
+   "hall"
+  ],
+  "Kanada": [
+   "canada"
+  ],
+  "Theater": [
+   "theatres",
+   "theaters",
+   "theater",
+   "theatre"
+  ],
+  "Landes": [
+   "landes"
+  ],
+  "Wide": [
+   "wide"
+  ],
+  "tote": [
+   "dead"
+  ],
+  "ändern": [
+   "changing",
+   "modify",
+   "alter",
+   "change"
+  ],
+  "Abkommen": [
+   "convention",
+   "conventions",
+   "agreement",
+   "agreements"
+  ],
+  "Punkt": [
+   "item",
+   "dot",
+   "point"
+  ],
+  "Down": [
+   "down"
+  ],
+  "Stark": [
+   "strongly",
+   "strong",
+   "stark"
+  ],
+  "Hund": [
+   "hound",
+   "dog",
+   "canine",
+   "dogs"
+  ],
+  "Cristina": [
+   "cristina"
+  ],
+  "mindestens": [
+   "minimum"
+  ],
+  "Erzeugnisse": [
+   "products"
+  ],
+  "Rund": [
+   "approx",
+   "round",
+   "around"
+  ],
+  "Manchester": [
+   "manchester"
+  ],
+  "schlecht": [
+   "poor",
+   "badly",
+   "bad",
+   "poorly"
+  ],
+  "Steven": [
+   "steven"
+  ],
+  "bat": [
+   "bat"
+  ],
+  "hell": [
+   "hell",
+   "bright"
+  ],
+  "Peter": [
+   "peter"
+  ],
+  "bald": [
+   "bald",
+   "soon"
+  ],
+  "globale": [
+   "global"
+  ],
+  "Anders": [
+   "anders"
+  ],
+  "Krieg": [
+   "warfare",
+   "war",
+   "wars"
+  ],
+  "armen": [
+   "poor",
+   "arms"
+  ],
+  "Station": [
+   "station"
+  ],
+  "gehe": [
+   "go",
+   "going"
+  ],
+  "Lava": [
+   "lava"
+  ],
+  "Trinity": [
+   "trinity"
+  ],
+  "Selbst": [
+   "even",
+   "self",
+   "itself",
+   "myself",
+   "yourself"
+  ],
+  "Steve": [
+   "steve"
+  ],
+  "Arizona": [
+   "arizona"
+  ],
+  "Daily": [
+   "daily"
+  ],
+  "Management": [
+   "management"
+  ],
+  "Auto": [
+   "car",
+   "auto"
+  ],
+  "Freunde": [
+   "buddies",
+   "friends",
+   "friend"
+  ],
+  "frei": [
+   "frei",
+   "vacant",
+   "free"
+  ],
+  "iPhone": [
+   "iphone"
+  ],
+  "Manager": [
+   "manager",
+   "managers"
+  ],
+  "Nintendo": [
+   "nintendo"
+  ],
+  "verschieden": [
+   "different",
+   "diverse",
+   "various",
+   "varied"
+  ],
+  "Mitchell": [
+   "mitchell"
+  ],
+  "deshalb": [
+   "hence",
+   "therefore"
+  ],
+  "Partei": [
+   "party"
+  ],
+  "Red": [
+   "red"
+  ],
+  "Titan": [
+   "titanium",
+   "titan"
+  ],
+  "ABC": [
+   "abc"
+  ],
+  "jedes": [
+   "every",
+   "any",
+   "each"
+  ],
+  "Anna": [
+   "anne",
+   "anna"
+  ],
+  "Modern": [
+   "modern",
+   "fashionable"
+  ],
+  "Heute": [
+   "today"
+  ],
+  "Hamburg": [
+   "hamburg"
+  ],
+  "Worte": [
+   "words"
+  ],
+  "Medina": [
+   "medina"
+  ],
+  "Arts": [
+   "arts"
+  ],
+  "Wade": [
+   "wade"
+  ],
+  "Weiter": [
+   "further",
+   "continuing",
+   "continue",
+   "continued",
+   "continues"
+  ],
+  "gekommen": [
+   "came"
+  ],
+  "Wahl": [
+   "election",
+   "choice"
+  ],
+  "Las": [
+   "las"
+  ],
+  "Dollar": [
+   "$",
+   "dollars",
+   "dollar"
+  ],
+  "Orlando": [
+   "orlando"
+  ],
+  "handeln": [
+   "acting",
+   "act"
+  ],
+  "Behörde": [
+   "authority"
+  ],
+  "erforderlich": [
+   "needed",
+   "required",
+   "necessary"
+  ],
+  "Survey": [
+   "survey"
+  ],
+  "Camp": [
+   "camp"
+  ],
+  "Alaska": [
+   "alaska"
+  ],
+  "führt": [
+   "leads",
+   "conducts"
+  ],
+  "Situation": [
+   "situation"
+  ],
+  "Laut": [
+   "loudly",
+   "loud",
+   "according",
+   "noisy"
+  ],
+  "Handel": [
+   "commerce",
+   "distributive",
+   "trading",
+   "trade"
+  ],
+  "Abschnitt": [
+   "section",
+   "subpart"
+  ],
+  "Emma": [
+   "emma"
+  ],
+  "Akt": [
+   "nude",
+   "nudes"
+  ],
+  "kleiner": [
+   "small",
+   "kleiner",
+   "little",
+   "smaller",
+   "lesser"
+  ],
+  "Tiger": [
+   "tiger",
+   "tigers"
+  ],
+  "trat": [
+   "stepped",
+   "resigned",
+   "joined",
+   "kicked"
+  ],
+  "enge": [
+   "narrow",
+   "tight"
+  ],
+  "Singapur": [
+   "singapore"
+  ],
+  "Niveau": [
+   "levels",
+   "level"
+  ],
+  "Reis": [
+   "rice",
+   "reis"
+  ],
+  "Black": [
+   "black"
+  ],
+  "Dort": [
+   "there"
+  ],
+  "Budget": [
+   "budgeting",
+   "budget"
+  ],
+  "Regelung": [
+   "regulation",
+   "regime",
+   "arrangement"
+  ],
+  "sprach": [
+   "spoken",
+   "talked",
+   "spoke"
+  ],
+  "Ebola": [
+   "ebola"
+  ],
+  "außer": [
+   "except",
+   "apart"
+  ],
+  "Gruppen": [
+   "group",
+   "groups"
+  ],
+  "wies": [
+   "pointed"
+  ],
+  "Spar": [
+   "spar"
+  ],
+  "suchen": [
+   "searches",
+   "search",
+   "seek",
+   "searching",
+   "find"
+  ],
+  "Blue": [
+   "blue"
+  ],
+  "Michael": [
+   "michael"
+  ],
+  "half": [
+   "helped",
+   "half"
+  ],
+  "Kongo": [
+   "congo"
+  ],
+  "Robert": [
+   "robert"
+  ],
+  "Bedingungen": [
+   "prerequisites",
+   "terms",
+   "conditions"
+  ],
+  "Allen": [
+   "allen"
+  ],
+  "George": [
+   "george"
+  ],
+  "Maria": [
+   "mary",
+   "maria"
+  ],
+  "Vietnam": [
+   "vietnam"
+  ],
+  "Verbindung": [
+   "connection",
+   "link",
+   "connect",
+   "compound"
+  ],
+  "Änderungen": [
+   "modifications",
+   "edits",
+   "changes",
+   "amendments"
+  ],
+  "aktive": [
+   "active"
+  ],
+  "Francisco": [
+   "francisco"
+  ],
+  "Carter": [
+   "carter"
+  ],
+  "Schutz": [
+   "shelter",
+   "protective",
+   "protection",
+   "protections"
+  ],
+  "verlor": [
+   "lost"
+  ],
+  "Ward": [
+   "ward"
+  ],
+  "gingen": [
+   "went"
+  ],
+  "Sand": [
+   "sand",
+   "sands"
+  ],
+  "Institut": [
+   "institute",
+   "institut"
+  ],
+  "Brooks": [
+   "brooks"
+  ],
+  "früher": [
+   "previously",
+   "early",
+   "earlier",
+   "formerly"
+  ],
+  "Commonwealth": [
+   "commonwealth",
+   "cac"
+  ],
+  "wilde": [
+   "wild",
+   "savages",
+   "wilde",
+   "feral",
+   "savage"
+  ],
+  "lesen": [
+   "read",
+   "reading"
+  ],
+  "Ali": [
+   "ali"
+  ],
+  "Apollo": [
+   "apollo"
+  ],
+  "Anteil": [
+   "proportion",
+   "percentage",
+   "share",
+   "fraction"
+  ],
+  "Eis": [
+   "icecream",
+   "eis",
+   "ice"
+  ],
+  "Sky": [
+   "sky"
+  ],
+  "fertig": [
+   "ready",
+   "finished",
+   "done"
+  ],
+  "Paraguay": [
+   "paraguay"
+  ],
+  "Han": [
+   "han"
+  ],
+  "Jeden": [
+   "every",
+   "each",
+   "any"
+  ],
+  "lief": [
+   "ran",
+   "walked"
+  ],
+  "Zeugen": [
+   "witnesses",
+   "witness"
+  ],
+  "anderes": [
+   "else",
+   "other"
+  ],
+  "Zeitpunkt": [
+   "timing",
+   "date",
+   "time"
+  ],
+  "Thomas": [
+   "thomas"
+  ],
+  "fand": [
+   "found"
+  ],
+  "planen": [
+   "scheduling",
+   "planning",
+   "plan"
+  ],
+  "Schwester": [
+   "sis",
+   "sister",
+   "nurse"
+  ],
+  "erklärt": [
+   "declared",
+   "explained",
+   "explains",
+   "declares"
+  ],
+  "Stil": [
+   "styles",
+   "style",
+   "stil"
+  ],
+  "San": [
+   "san"
+  ],
+  "Mars": [
+   "martian",
+   "mars"
+  ],
+  "stoppen": [
+   "stopping",
+   "halting",
+   "stop",
+   "halt"
+  ],
+  "Luna": [
+   "luna"
+  ],
+  "Jin": [
+   "jin"
+  ],
+  "Ohio": [
+   "ohio"
+  ],
+  "Dem": [
+   "the"
+  ],
+  "Elektron": [
+   "electron"
+  ],
+  "Jod": [
+   "iodine"
+  ],
+  "Prix": [
+   "prix"
+  ],
+  "Gottes": [
+   "god"
+  ],
+  "Afrika": [
+   "afrika",
+   "africa"
+  ],
+  "sage": [
+   "saga",
+   "sage"
+  ],
+  "Cloud": [
+   "cloud"
+  ],
+  "Gedanken": [
+   "thought",
+   "minds",
+   "reflections",
+   "thoughts"
+  ],
+  "Howard": [
+   "howard"
+  ],
+  "ISIS": [
+   "isis"
+  ],
+  "Vatikan": [
+   "vatican"
+  ],
+  "versuchen": [
+   "try",
+   "trying",
+   "attempt",
+   "attempting"
+  ],
+  "Studio": [
+   "studio"
+  ],
+  "Bibel": [
+   "bible",
+   "biblical"
+  ],
+  "klare": [
+   "clear"
+  ],
+  "Umsetzung": [
+   "implementation",
+   "realisation",
+   "transposition",
+   "transpose",
+   "realization"
+  ],
+  "halb": [
+   "halfway",
+   "semi",
+   "half"
+  ],
+  "Angel": [
+   "angel"
+  ],
+  "Antwort": [
+   "answer",
+   "reply",
+   "response",
+   "answers",
+   "replies"
+  ],
+  "hält": [
+   "holds",
+   "lasts"
+  ],
+  "DVD": [
+   "dvd",
+   "dvds"
+  ],
+  "Claudia": [
+   "claudia"
+  ],
+  "Position": [
+   "position",
+   "heading"
+  ],
+  "Gordon": [
+   "gordon"
+  ],
+  "lagen": [
+   "layers"
+  ],
+  "Klima": [
+   "climate"
+  ],
+  "einschließlich": [
+   "including"
+  ],
+  "Cambridge": [
+   "cambridge"
+  ],
+  "warten": [
+   "waiting",
+   "awaiting",
+   "wait"
+  ],
+  "landen": [
+   "landing"
+  ],
+  "Microsoft": [
+   "microsoft"
+  ],
+  "Tahiti": [
+   "tahiti"
+  ],
+  "nämlich": [
+   "namely"
+  ],
+  "Arnold": [
+   "arnold"
+  ],
+  "Haiti": [
+   "haiti"
+  ],
+  "rund": [
+   "approx",
+   "round",
+   "around"
+  ],
+  "Neu": [
+   "new",
+   "neu"
+  ],
+  "Tagen": [
+   "days"
+  ],
+  "Bali": [
+   "bali"
+  ],
+  "circa": [
+   "approx",
+   "circa"
+  ],
+  "Kuba": [
+   "cuban",
+   "cuba"
+  ],
+  "Hoch": [
+   "high",
+   "up"
+  ],
+  "retten": [
+   "salvage",
+   "save",
+   "saving",
+   "rescue",
+   "rescuing"
+  ],
+  "hoffen": [
+   "hoping",
+   "hope"
+  ],
+  "Boy": [
+   "boy"
+  ],
+  "Blake": [
+   "blake"
+  ],
+  "extra": [
+   "extra"
+  ],
+  "Minnesota": [
+   "minnesota"
+  ],
+  "Mexico": [
+   "mexico"
+  ],
+  "Wirtschaft": [
+   "industry",
+   "economics",
+   "business",
+   "economy"
+  ],
+  "Inhalt": [
+   "content",
+   "contents"
+  ],
+  "neben": [
+   "beside",
+   "besides"
+  ],
+  "Mike": [
+   "mike"
+  ],
+  "bestand": [
+   "herd",
+   "insisted",
+   "stock"
+  ],
+  "Stars": [
+   "celebrities",
+   "stars"
+  ],
+  "Monate": [
+   "months",
+   "month"
+  ],
+  "Liste": [
+   "list",
+   "listing"
+  ],
+  "Angola": [
+   "angola"
+  ],
+  "Virus": [
+   "virus"
+  ],
+  "Höhe": [
+   "elevation",
+   "altitude",
+   "heights",
+   "amount",
+   "height"
+  ],
+  "Tank": [
+   "tank"
+  ],
+  "Sound": [
+   "sound"
+  ],
+  "Computer": [
+   "computers",
+   "computer",
+   "computing"
+  ],
+  "Dame": [
+   "lady",
+   "queen",
+   "checkers",
+   "dame"
+  ],
+  "River": [
+   "river"
+  ],
+  "Perry": [
+   "perry"
+  ],
+  "öffentlichen": [
+   "public"
+  ],
+  "Ryan": [
+   "ryan"
+  ],
+  "Bereichen": [
+   "ranges",
+   "fields",
+   "areas"
+  ],
+  "vorher": [
+   "previously",
+   "prior",
+   "before"
+  ],
+  "Behörden": [
+   "authorities",
+   "administrations"
+  ],
+  "wann": [
+   "when"
+  ],
+  "Zugang": [
+   "access",
+   "accessing",
+   "gateway",
+   "accessibility"
+  ],
+  "Erik": [
+   "erik",
+   "eric"
+  ],
+  "Ausbildung": [
+   "apprenticeship",
+   "training",
+   "education"
+  ],
+  "Kampf": [
+   "battle",
+   "combat",
+   "struggle",
+   "clash",
+   "fight"
+  ],
+  "Afghanistan": [
+   "afghanistan"
+  ],
+  "del": [
+   "del"
+  ],
+  "King": [
+   "king"
+  ],
+  "Panama": [
+   "panamanian",
+   "panama"
+  ],
+  "Natur": [
+   "natur",
+   "nature"
+  ],
+  "interessant": [
+   "interesting"
+  ],
+  "Manila": [
+   "manila"
+  ],
+  "Mitglieder": [
+   "member",
+   "membership",
+   "members"
+  ],
+  "Post": [
+   "mail",
+   "post",
+   "postal"
+  ],
+  "innovative": [
+   "innovating",
+   "innovative"
+  ],
+  "Six": [
+   "six"
+  ],
+  "Entscheidungen": [
+   "decisionmaking",
+   "decisions",
+   "rulings",
+   "judgments",
+   "choices"
+  ],
+  "Leslie": [
+   "leslie"
+  ],
+  "einigen": [
+   "some"
+  ],
+  "Jefferson": [
+   "jefferson"
+  ],
+  "Erfahrung": [
+   "experiences",
+   "experience"
+  ],
+  "GBP": [
+   "gbp"
+  ],
+  "Prag": [
+   "prague",
+   "prag"
+  ],
+  "Under": [
+   "under"
+  ],
+  "Lord": [
+   "lord"
+  ],
+  "getötet": [
+   "murdered",
+   "killed",
+   "slain"
+  ],
+  "heilig": [
+   "sacred",
+   "holy"
+  ],
+  "Wales": [
+   "wales"
+  ],
+  "fest": [
+   "solid",
+   "feast",
+   "tight",
+   "fest"
+  ],
+  "binnen": [
+   "within"
+  ],
+  "unten": [
+   "down",
+   "below",
+   "downstairs",
+   "bottom"
+  ],
+  "Niemand": [
+   "noone",
+   "nobody"
+  ],
+  "Mare": [
+   "mare"
+  ],
+  "Sinn": [
+   "sinn",
+   "meaning",
+   "sense"
+  ],
+  "korrekt": [
+   "accurate",
+   "correct",
+   "correctly"
+  ],
+  "darum": [
+   "wherefore",
+   "so",
+   "therefore"
+  ],
+  "Vancouver": [
+   "vancouver"
+  ],
+  "Kontakt": [
+   "contact",
+   "contacts"
+  ],
+  "bergen": [
+   "bergen"
+  ],
+  "York": [
+   "york"
+  ],
+  "Safari": [
+   "safari"
+  ],
+  "Zusammenhang": [
+   "context",
+   "correlation"
+  ],
+  "England": [
+   "england"
+  ],
+  "Ring": [
+   "ring"
+  ],
+  "Chr": [
+   "chr",
+   "bc"
+  ],
+  "Bord": [
+   "bord",
+   "aboard"
+  ],
+  "Trump": [
+   "trump"
+  ],
+  "Zeitung": [
+   "newspaper",
+   "newspapers",
+   "paper",
+   "zeitung"
+  ],
+  "gemeinsam": [
+   "jointly",
+   "shared",
+   "together",
+   "joint"
+  ],
+  "James": [
+   "james"
+  ],
+  "Organisationen": [
+   "organizations",
+   "organisations"
+  ],
+  "Wong": [
+   "wong"
+  ],
+  "Volk": [
+   "folk",
+   "volk"
+  ],
+  "Rad": [
+   "wheel",
+   "rad"
+  ],
+  "traditionelle": [
+   "traditional"
+  ],
+  "nahm": [
+   "took"
+  ],
+  "wild": [
+   "wild",
+   "deer"
+  ],
+  "Kurs": [
+   "course"
+  ],
+  "Russland": [
+   "moscow",
+   "russia"
+  ],
+  "Ski": [
+   "skis",
+   "ski"
+  ],
+  "Titel": [
+   "tide",
+   "tracks",
+   "titles",
+   "title"
+  ],
+  "beginnen": [
+   "start",
+   "begin",
+   "commence"
+  ],
+  "Mohammed": [
+   "mohammad",
+   "muhammad",
+   "mohammed",
+   "mohamed"
+  ],
+  "Tokio": [
+   "tokyo"
+  ],
+  "Henry": [
+   "henry"
+  ],
+  "Monaten": [
+   "months",
+   "month"
+  ],
+  "fit": [
+   "fit"
+  ],
+  "Ronald": [
+   "ronald"
+  ],
+  "nächste": [
+   "nearest",
+   "upcoming",
+   "next"
+  ],
+  "Tee": [
+   "tea",
+   "tee",
+   "teas"
+  ],
+  "niemand": [
+   "noone",
+   "nobody"
+  ],
+  "hinter": [
+   "behind"
+  ],
+  "Erde": [
+   "earth",
+   "soil"
+  ],
+  "tat": [
+   "tat",
+   "did",
+   "deed"
+  ],
+  "Indien": [
+   "india"
+  ],
+  "Harper": [
+   "harper"
+  ],
+  "Hebron": [
+   "hebron"
+  ],
+  "Westminster": [
+   "westminster"
+  ],
+  "Nicholas": [
+   "nicholas"
+  ],
+  "Stunde": [
+   "hourly",
+   "lesson",
+   "hour"
+  ],
+  "Frank": [
+   "frank"
+  ],
+  "starten": [
+   "start",
+   "startup",
+   "starting",
+   "launch"
+  ],
+  "United": [
+   "united"
+  ],
+  "Jon": [
+   "jon"
+  ],
+  "stand": [
+   "stood",
+   "booth",
+   "stand"
+  ],
+  "Grand": [
+   "grand"
+  ],
+  "Memorial": [
+   "memorial"
+  ],
+  "Twin": [
+   "twin"
+  ],
+  "Tut": [
+   "toot",
+   "tut"
+  ],
+  "Natal": [
+   "natal"
+  ],
+  "Anne": [
+   "anne"
+  ],
+  "Spanien": [
+   "spain",
+   "seville"
+  ],
+  "Evolution": [
+   "evolution"
+  ],
+  "egal": [
+   "regardless",
+   "anyway",
+   "whatever"
+  ],
+  "alter": [
+   "old",
+   "age",
+   "dude",
+   "ages"
+  ],
+  "Gros": [
+   "gros"
+  ],
+  "effektive": [
+   "effective"
+  ],
+  "Tonga": [
+   "tonga"
+  ],
+  "Homer": [
+   "homer"
+  ],
+  "sonst": [
+   "else",
+   "otherwise"
+  ],
+  "Clara": [
+   "clara"
+  ],
+  "negative": [
+   "negative",
+   "negatives"
+  ],
+  "Marta": [
+   "marta"
+  ],
+  "Jesus": [
+   "jeez",
+   "jesus"
+  ],
+  "Murray": [
+   "murray"
+  ],
+  "teil": [
+   "part"
+  ],
+  "Nixon": [
+   "nixon"
+  ],
+  "Motor": [
+   "engine",
+   "motor"
+  ],
+  "Anforderungen": [
+   "requirements",
+   "demands"
+  ],
+  "Plan": [
+   "plan"
+  ],
+  "namens": [
+   "named"
+  ],
+  "Über": [
+   "on",
+   "about",
+   "via",
+   "over",
+   "above"
+  ],
+  "Raum": [
+   "room",
+   "space"
+  ],
+  "Basis": [
+   "base",
+   "basis"
+  ],
+  "Valley": [
+   "valley"
+  ],
+  "Eisen": [
+   "irons",
+   "ferrous",
+   "iron"
+  ],
+  "Tony": [
+   "tony"
+  ],
+  "Nummer": [
+   "number"
+  ],
+  "Rand": [
+   "rand",
+   "edge"
+  ],
+  "ideale": [
+   "ideals",
+   "ideal"
+  ],
+  "Minute": [
+   "minute",
+   "min"
+  ],
+  "permanent": [
+   "permanent",
+   "permanently"
+  ],
+  "Zucker": [
+   "sugars",
+   "sugar"
+  ],
+  "Princeton": [
+   "princeton"
+  ],
+  "niemals": [
+   "never",
+   "ever"
+  ],
+  "Alkohol": [
+   "booze",
+   "alcohol",
+   "liquor"
+  ],
+  "erzählt": [
+   "told",
+   "tells",
+   "narrated"
+  ],
+  "bot": [
+   "bot"
+  ],
+  "Utah": [
+   "utah"
+  ],
+  "Musik": [
+   "musik",
+   "music"
+  ],
+  "Petros": [
+   "petros"
+  ],
+  "Fort": [
+   "fort"
+  ],
+  "Hong": [
+   "hong"
+  ],
+  "Sofia": [
+   "sofia"
+  ],
+  "Mode": [
+   "fashion",
+   "mode",
+   "fashions"
+  ],
+  "GPS": [
+   "gps"
+  ],
+  "Guardian": [
+   "guardian"
+  ],
+  "König": [
+   "king",
+   "könig"
+  ],
+  "Junior": [
+   "junior",
+   "jr"
+  ],
+  "Jungs": [
+   "boys",
+   "guys",
+   "lads",
+   "fellas"
+  ],
+  "Ausgaben": [
+   "spending",
+   "editions",
+   "expenditures",
+   "expenditure",
+   "expenses"
+  ],
+  "interessante": [
+   "interesting"
+  ],
+  "Café": [
+   "cafe",
+   "café"
+  ],
+  "Fernando": [
+   "fernando"
+  ],
+  "Gold": [
+   "gold"
+  ],
+  "gestern": [
+   "yesterday"
+  ],
+  "Atom": [
+   "atomic",
+   "atom"
+  ],
+  "Star": [
+   "starling",
+   "celebrity",
+   "star"
+  ],
+  "Verwendung": [
+   "usage",
+   "utilisation",
+   "use",
+   "uses",
+   "utilization"
+  ],
+  "Schüler": [
+   "students",
+   "pupils",
+   "student",
+   "pupil"
+  ],
+  "Charlotte": [
+   "charlotte"
+  ],
+  "Mittel": [
+   "funds",
+   "appropriation",
+   "medium",
+   "resources",
+   "appropriations"
+  ],
+  "las": [
+   "las"
+  ],
+  "betrifft": [
+   "affects",
+   "subject"
+  ],
+  "Club": [
+   "club"
+  ],
+  "Islam": [
+   "islam"
+  ],
+  "Lager": [
+   "warehouse",
+   "bearings",
+   "warehouses",
+   "camp",
+   "camps"
+  ],
+  "Roberts": [
+   "roberts"
+  ],
+  "denken": [
+   "thinking",
+   "thinkin",
+   "think",
+   "mindset"
+  ],
+  "Maß": [
+   "measure"
+  ],
+  "Kan": [
+   "kan",
+   "kong"
+  ],
+  "São": [
+   "são",
+   "sao"
+  ],
+  "Arm": [
+   "poor",
+   "arm"
+  ],
+  "Blut": [
+   "blood"
+  ],
+  "private": [
+   "private"
+  ],
+  "insgesamt": [
+   "total",
+   "overall",
+   "totals"
+  ],
+  "eng": [
+   "eng",
+   "tight",
+   "closely",
+   "narrow"
+  ],
+  "nimmt": [
+   "takes",
+   "assumes"
+  ],
+  "Science": [
+   "sci"
+  ],
+  "guter": [
+   "good"
+  ],
+  "kaum": [
+   "barely",
+   "hardly",
+   "scarcely"
+  ],
+  "Sultan": [
+   "sultan"
+  ],
+  "Orleans": [
+   "orleans",
+   "orléans"
+  ],
+  "Innovation": [
+   "innovating",
+   "innovate",
+   "innovation"
+  ],
+  "Dublin": [
+   "dublin"
+  ],
+  "genannt": [
+   "named",
+   "called"
+  ],
+  "Mitte": [
+   "middle",
+   "mitte",
+   "mid",
+   "center",
+   "centre"
+  ],
+  "Break": [
+   "break"
+  ],
+  "Augustus": [
+   "augustus"
+  ],
+  "entspricht": [
+   "conforms",
+   "complies",
+   "equals",
+   "corresponds"
+  ],
+  "Vergleich": [
+   "comparison",
+   "compare",
+   "comparing",
+   "comparisons"
+  ],
+  "beste": [
+   "finest",
+   "best"
+  ],
+  "Grant": [
+   "grant"
+  ],
+  "separat": [
+   "separately",
+   "seperate",
+   "separate"
+  ],
+  "Kanaan": [
+   "kanaan"
+  ]
+ },
+ "name_like": {
+  "Trans": true,
+  "Yoga": true,
+  "Beauty": true,
+  "National": false,
+  "kennen": false,
+  "genommen": false,
+  "Waffen": false,
+  "Regel": false,
+  "filmen": false,
+  "Studie": false,
+  "wog": false,
+  "Lyon": false,
+  "immun": false,
+  "Gesicht": false,
+  "Pennsylvania": true,
+  "Gibson": true,
+  "Donald": true,
+  "Morgen": false,
+  "nationale": false,
+  "Grad": false,
+  "Richtung": false,
+  "Ebene": false,
+  "Christopher": true,
+  "Sein": false,
+  "fahren": false,
+  "stark": false,
+  "Edinburgh": true,
+  "Stellungnahme": false,
+  "angenommen": false,
+  "Roger": true,
+  "Königreich": false,
+  "schwer": false,
+  "ziemlich": false,
+  "bestimmte": false,
+  "legt": false,
+  "Nepal": true,
+  "Büro": false,
+  "rex": true,
+  "Amir": true,
+  "Dokument": false,
+  "Victoria": true,
+  "Abraham": true,
+  "guten": false,
+  "Server": false,
+  "Mitglied": false,
+  "Schiff": false,
+  "CEO": true,
+  "Junge": false,
+  "Malaysia": true,
+  "Mick": true,
+  "Global": false,
+  "positiv": false,
+  "bringt": false,
+  "Details": false,
+  "Crown": true,
+  "SUV": true,
+  "internationale": false,
+  "geworden": false,
+  "Episode": true,
+  "Rechts": false,
+  "schaffen": false,
+  "Pool": true,
+  "Flynn": true,
+  "relevante": false,
+  "Serie": false,
+  "online": true,
+  "Kyoto": true,
+  "relativ": false,
+  "Point": true,
+  "billig": false,
+  "Deutsche": false,
+  "überhaupt": false,
+  "Roma": false,
+  "Mission": true,
+  "Polizei": false,
+  "Jeff": true,
+  "Johnson": true,
+  "Job": true,
+  "Award": true,
+  "Navy": true,
+  "fiel": false,
+  "Central": true,
+  "Deng": true,
+  "Fällen": false,
+  "Green": true,
+  "Bau": false,
+  "streng": false,
+  "passen": false,
+  "Unter": false,
+  "liegen": false,
+  "Ost": false,
+  "leicht": false,
+  "Menge": false,
+  "Long": true,
+  "Während": false,
+  "Osaka": true,
+  "darin": false,
+  "groß": false,
+  "Street": true,
+  "Daher": false,
+  "Sara": true,
+  "Falls": false,
+  "gering": false,
+  "Show": true,
+  "Jong": true,
+  "Mister": true,
+  "Anfang": false,
+  "Oper": false,
+  "Feb": true,
+  "Mahal": true,
+  "Tesla": true,
+  "Industrie": false,
+  "spät": false,
+  "Zone": true,
+  "verlassen": false,
+  "vorbei": false,
+  "Grab": false,
+  "Lösung": false,
+  "Betrieb": false,
+  "wahrscheinlich": false,
+  "Atlanta": true,
+  "Flug": false,
+  "John": true,
+  "Fest": false,
+  "rechten": false,
+  "setzt": false,
+  "Teile": false,
+  "Familien": false,
+  "Band": false,
+  "Apple": true,
+  "Katrina": true,
+  "Jerry": true,
+  "Floyd": true,
+  "fragen": false,
+  "Lee": true,
+  "Bush": true,
+  "Arbeitnehmer": false,
+  "Zoll": false,
+  "Edison": true,
+  "sah": false,
+  "Charles": true,
+  "Mail": true,
+  "China": true,
+  "Reagan": true,
+  "Start": false,
+  "aufgrund": false,
+  "Jakob": false,
+  "liebe": false,
+  "ihres": false,
+  "erkennen": false,
+  "Bay": true,
+  "nationalen": false,
+  "meist": false,
+  "Kontrolle": false,
+  "verloren": false,
+  "Studien": false,
+  "etc": false,
+  "Idee": false,
+  "spart": false,
+  "Bruder": false,
+  "Handels": false,
+  "Herren": false,
+  "Sol": true,
+  "weiterhin": false,
+  "Feld": false,
+  "bestimmt": false,
+  "Irak": false,
+  "Amerika": false,
+  "extrem": false,
+  "Wayne": true,
+  "Riga": true,
+  "per": false,
+  "Typ": false,
+  "kalt": false,
+  "HIV": true,
+  "Alpha": true,
+  "eBay": true,
+  "Corporation": false,
+  "Sicherheits": false,
+  "Bett": false,
+  "Pass": false,
+  "Gebiet": false,
+  "Miller": true,
+  "gebracht": false,
+  "Irland": false,
+  "Reich": false,
+  "Golf": false,
+  "Simpson": true,
+  "Jahres": false,
+  "Protest": false,
+  "falls": false,
+  "bisher": false,
+  "Rom": false,
+  "Zug": false,
+  "warm": false,
+  "Carolina": true,
+  "Struktur": false,
+  "Hall": true,
+  "Kanada": false,
+  "Theater": false,
+  "Landes": true,
+  "Wide": true,
+  "tote": false,
+  "ändern": false,
+  "Abkommen": false,
+  "Punkt": false,
+  "Down": true,
+  "Stark": false,
+  "Hund": false,
+  "Cristina": true,
+  "mindestens": false,
+  "Erzeugnisse": false,
+  "Rund": false,
+  "Manchester": true,
+  "schlecht": false,
+  "Steven": true,
+  "bat": true,
+  "hell": false,
+  "Peter": true,
+  "bald": false,
+  "globale": false,
+  "Anders": true,
+  "Krieg": false,
+  "armen": false,
+  "Station": true,
+  "gehe": false,
+  "Lava": true,
+  "Trinity": true,
+  "Selbst": false,
+  "Steve": true,
+  "Arizona": true,
+  "Daily": true,
+  "Management": true,
+  "Auto": false,
+  "Freunde": false,
+  "frei": false,
+  "iPhone": true,
+  "Manager": false,
+  "Nintendo": true,
+  "verschieden": false,
+  "Mitchell": true,
+  "deshalb": false,
+  "Partei": false,
+  "Red": true,
+  "Titan": false,
+  "ABC": true,
+  "jedes": false,
+  "Anna": false,
+  "Modern": false,
+  "Heute": false,
+  "Hamburg": true,
+  "Worte": false,
+  "Medina": true,
+  "Arts": true,
+  "Wade": true,
+  "Weiter": false,
+  "gekommen": false,
+  "Wahl": false,
+  "Las": true,
+  "Dollar": false,
+  "Orlando": true,
+  "handeln": false,
+  "Behörde": false,
+  "erforderlich": false,
+  "Survey": true,
+  "Camp": true,
+  "Alaska": true,
+  "führt": false,
+  "Situation": true,
+  "Laut": false,
+  "Handel": false,
+  "Abschnitt": false,
+  "Emma": true,
+  "Akt": false,
+  "kleiner": false,
+  "Tiger": false,
+  "trat": false,
+  "enge": false,
+  "Singapur": false,
+  "Niveau": false,
+  "Reis": false,
+  "Black": true,
+  "Dort": false,
+  "Budget": false,
+  "Regelung": false,
+  "sprach": false,
+  "Ebola": true,
+  "außer": false,
+  "Gruppen": false,
+  "wies": false,
+  "Spar": true,
+  "suchen": false,
+  "Blue": true,
+  "Michael": true,
+  "half": false,
+  "Kongo": false,
+  "Robert": true,
+  "Bedingungen": false,
+  "Allen": true,
+  "George": true,
+  "Maria": false,
+  "Vietnam": true,
+  "Verbindung": false,
+  "Änderungen": false,
+  "aktive": false,
+  "Francisco": true,
+  "Carter": true,
+  "Schutz": false,
+  "verlor": false,
+  "Ward": true,
+  "gingen": false,
+  "Sand": false,
+  "Institut": false,
+  "Brooks": true,
+  "früher": false,
+  "Commonwealth": false,
+  "wilde": false,
+  "lesen": false,
+  "Ali": true,
+  "Apollo": true,
+  "Anteil": false,
+  "Eis": false,
+  "Sky": true,
+  "fertig": false,
+  "Paraguay": true,
+  "Han": true,
+  "Jeden": false,
+  "lief": false,
+  "Zeugen": false,
+  "anderes": false,
+  "Zeitpunkt": false,
+  "Thomas": true,
+  "fand": false,
+  "planen": false,
+  "Schwester": false,
+  "erklärt": false,
+  "Stil": false,
+  "San": true,
+  "Mars": false,
+  "stoppen": false,
+  "Luna": true,
+  "Jin": true,
+  "Ohio": true,
+  "Dem": false,
+  "Elektron": false,
+  "Jod": false,
+  "Prix": true,
+  "Gottes": false,
+  "Afrika": false,
+  "sage": false,
+  "Cloud": true,
+  "Gedanken": false,
+  "Howard": true,
+  "ISIS": true,
+  "Vatikan": false,
+  "versuchen": false,
+  "Studio": true,
+  "Bibel": false,
+  "klare": false,
+  "Umsetzung": false,
+  "halb": false,
+  "Angel": true,
+  "Antwort": false,
+  "hält": false,
+  "DVD": false,
+  "Claudia": true,
+  "Position": false,
+  "Gordon": true,
+  "lagen": false,
+  "Klima": false,
+  "einschließlich": false,
+  "Cambridge": true,
+  "warten": false,
+  "landen": false,
+  "Microsoft": true,
+  "Tahiti": true,
+  "nämlich": false,
+  "Arnold": true,
+  "Haiti": true,
+  "rund": false,
+  "Neu": false,
+  "Tagen": false,
+  "Bali": true,
+  "circa": false,
+  "Kuba": false,
+  "Hoch": false,
+  "retten": false,
+  "hoffen": false,
+  "Boy": true,
+  "Blake": true,
+  "extra": true,
+  "Minnesota": true,
+  "Mexico": true,
+  "Wirtschaft": false,
+  "Inhalt": false,
+  "neben": false,
+  "Mike": true,
+  "bestand": false,
+  "Stars": false,
+  "Monate": false,
+  "Liste": false,
+  "Angola": true,
+  "Virus": true,
+  "Höhe": false,
+  "Tank": true,
+  "Sound": true,
+  "Computer": false,
+  "Dame": false,
+  "River": true,
+  "Perry": true,
+  "öffentlichen": false,
+  "Ryan": true,
+  "Bereichen": false,
+  "vorher": false,
+  "Behörden": false,
+  "wann": false,
+  "Zugang": false,
+  "Erik": false,
+  "Ausbildung": false,
+  "Kampf": false,
+  "Afghanistan": true,
+  "del": true,
+  "King": true,
+  "Panama": false,
+  "Natur": false,
+  "interessant": false,
+  "Manila": true,
+  "Mitglieder": false,
+  "Post": false,
+  "innovative": false,
+  "Six": true,
+  "Entscheidungen": false,
+  "Leslie": true,
+  "einigen": false,
+  "Jefferson": true,
+  "Erfahrung": false,
+  "GBP": true,
+  "Prag": false,
+  "Under": true,
+  "Lord": true,
+  "getötet": false,
+  "heilig": false,
+  "Wales": true,
+  "fest": false,
+  "binnen": false,
+  "unten": false,
+  "Niemand": false,
+  "Mare": true,
+  "Sinn": false,
+  "korrekt": false,
+  "darum": false,
+  "Vancouver": true,
+  "Kontakt": false,
+  "bergen": true,
+  "York": true,
+  "Safari": true,
+  "Zusammenhang": false,
+  "England": true,
+  "Ring": true,
+  "Chr": false,
+  "Bord": false,
+  "Trump": true,
+  "Zeitung": false,
+  "gemeinsam": false,
+  "James": true,
+  "Organisationen": false,
+  "Wong": true,
+  "Volk": false,
+  "Rad": false,
+  "traditionelle": false,
+  "nahm": false,
+  "wild": false,
+  "Kurs": false,
+  "Russland": false,
+  "Ski": false,
+  "Titel": false,
+  "beginnen": false,
+  "Mohammed": false,
+  "Tokio": false,
+  "Henry": true,
+  "Monaten": false,
+  "fit": true,
+  "Ronald": true,
+  "nächste": false,
+  "Tee": false,
+  "niemand": false,
+  "hinter": false,
+  "Erde": false,
+  "tat": false,
+  "Indien": false,
+  "Harper": true,
+  "Hebron": true,
+  "Westminster": true,
+  "Nicholas": true,
+  "Stunde": false,
+  "Frank": true,
+  "starten": false,
+  "United": true,
+  "Jon": true,
+  "stand": false,
+  "Grand": true,
+  "Memorial": true,
+  "Twin": true,
+  "Tut": false,
+  "Natal": true,
+  "Anne": true,
+  "Spanien": false,
+  "Evolution": true,
+  "egal": false,
+  "alter": false,
+  "Gros": true,
+  "effektive": false,
+  "Tonga": true,
+  "Homer": true,
+  "sonst": false,
+  "Clara": true,
+  "negative": false,
+  "Marta": true,
+  "Jesus": false,
+  "Murray": true,
+  "teil": false,
+  "Nixon": true,
+  "Motor": false,
+  "Anforderungen": false,
+  "Plan": true,
+  "namens": false,
+  "Über": false,
+  "Raum": false,
+  "Basis": false,
+  "Valley": true,
+  "Eisen": false,
+  "Tony": true,
+  "Nummer": false,
+  "Rand": false,
+  "ideale": false,
+  "Minute": false,
+  "permanent": false,
+  "Zucker": false,
+  "Princeton": true,
+  "niemals": false,
+  "Alkohol": false,
+  "erzählt": false,
+  "bot": true,
+  "Utah": true,
+  "Musik": false,
+  "Petros": true,
+  "Fort": true,
+  "Hong": true,
+  "Sofia": true,
+  "Mode": false,
+  "GPS": true,
+  "Guardian": true,
+  "König": false,
+  "Junior": false,
+  "Jungs": false,
+  "Ausgaben": false,
+  "interessante": false,
+  "Café": false,
+  "Fernando": true,
+  "Gold": true,
+  "gestern": false,
+  "Atom": false,
+  "Star": false,
+  "Verwendung": false,
+  "Schüler": false,
+  "Charlotte": true,
+  "Mittel": false,
+  "las": true,
+  "betrifft": false,
+  "Club": true,
+  "Islam": true,
+  "Lager": false,
+  "Roberts": true,
+  "denken": false,
+  "Maß": false,
+  "Kan": false,
+  "São": false,
+  "Arm": false,
+  "Blut": false,
+  "private": true,
+  "insgesamt": false,
+  "eng": false,
+  "nimmt": false,
+  "Science": false,
+  "guter": false,
+  "kaum": false,
+  "Sultan": true,
+  "Orleans": false,
+  "Innovation": false,
+  "Dublin": true,
+  "genannt": false,
+  "Mitte": false,
+  "Break": true,
+  "Augustus": true,
+  "entspricht": false,
+  "Vergleich": false,
+  "beste": false,
+  "Grant": true,
+  "separat": false,
+  "Kanaan": true
+ }
+}

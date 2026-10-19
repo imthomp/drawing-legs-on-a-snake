@@ -1,0 +1,10 @@
+{
+ "cos_to_oracle": {
+  "mean": 0.15871625074909793,
+  "oracle": 1.000000053975317,
+  "pieces": 0.23484895320402252,
+  "gloss_mapped": 0.4400230227245225,
+  "gloss_full_ctx_mapped": 0.5467333874768681,
+  "shuffled_gloss_mapped": 0.08289612575123707
+ }
+}

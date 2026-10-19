@@ -57,8 +57,8 @@ def mlp_fit_predict(X, Y, Xt, seed=0):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); ap.add_argument('--bf16', action='store_true'); a = ap.parse_args()
-    out = ROOT / 'results' / 'unk_v3_zs' / a.model
+    ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); ap.add_argument('--bf16', action='store_true'); ap.add_argument('--suffix', default=''); a = ap.parse_args()
+    out = ROOT / 'results' / f'unk_v3_zs{a.suffix}' / a.model
     cfg = U.MODELS[a.model]; tok = AutoTokenizer.from_pretrained(cfg['id'], **cfg['tok_kw'])
     model = AutoModelForSeq2SeqLM.from_pretrained(cfg['id']).cuda().eval()
     E0 = model.get_input_embeddings().weight.detach().float().cpu()

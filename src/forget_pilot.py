@@ -92,7 +92,7 @@ def load_kanjidic():
                     on = [r.text for r in grp.findall('reading') if r.get('r_type') == 'ja_on']
                     kun = [r.text for r in grp.findall('reading') if r.get('r_type') == 'ja_kun']
                     kun = [re.split(r'[.]', k.strip('-'))[0] for k in kun]
-                    D[c] = dict(gloss=mean[0] if mean else None, on=romaji(on[0]) if on else None, kun=romaji(kun[0]) if kun else None)
+                    D[c] = dict(gloss=mean[0] if mean else None, full='; '.join(mean) if mean else None, on=romaji(on[0]) if on else None, kun=romaji(kun[0]) if kun else None)
             el.clear()
     return D
 
@@ -103,9 +103,9 @@ def dict_entries(lang):
         import content_words as CW
         from pypinyin import Style, pinyin
         ced = CW.load_cedict()
-        return {c: dict(gloss=ced[c][0] if ced.get(c) else None, reading=pinyin(c, style=Style.NORMAL)[0][0]) for c in U.cjk_range()}
+        return {c: dict(gloss=ced[c][0] if ced.get(c) else None, full='; '.join(ced[c]) if ced.get(c) else None, reading=pinyin(c, style=Style.NORMAL)[0][0]) for c in U.cjk_range()}
     kd = load_kanjidic()
-    return {c: dict(gloss=v['gloss'], reading=v['on'] or v['kun'], reading_kun=v['kun'] or v['on']) for c, v in kd.items()}
+    return {c: dict(gloss=v['gloss'], full=v['full'], reading=v['on'] or v['kun'], reading_kun=v['kun'] or v['on']) for c, v in kd.items()}
 
 
 # ───────────── data ─────────────
@@ -262,7 +262,24 @@ def str_vec(tok, E0, s):
     return E0[ids].mean(0) if ids else None
 
 
-def build_inits(setting, tok, E0, meta):
+@torch.no_grad()
+def encode_ctx(setting, model, texts):
+    """Mean of the model's own encoder states for English texts (the contextual dictionary encoding)."""
+    from transformers import AutoTokenizer
+    m = SET[setting]['model']; cfg = U.MODELS[m]
+    kw = dict(src_lang='eng_Latn') if m.startswith('nllb') else dict(src_lang='en') if m.startswith('m2m') else {}
+    et = AutoTokenizer.from_pretrained(cfg['id'], **kw); out = []
+    for i in range(0, len(texts), 64):
+        b = et(texts[i:i + 64], return_tensors='pt', padding=True, truncation=True, max_length=64).to('cuda')
+        with torch.autocast('cuda', dtype=torch.bfloat16, enabled=m in ('madlad-3b', 'm2m100-1.2B')):
+            h = model.get_encoder()(input_ids=b['input_ids'], attention_mask=b['attention_mask']).last_hidden_state.float()
+        mk = b['attention_mask'].unsqueeze(-1).float()
+        if m.startswith(('nllb', 'm2m')): mk[:, 0] = 0  # drop the language tag
+        out += list(((h * mk).sum(1) / mk.sum(1)).cpu().numpy())
+    return out
+
+
+def build_inits(setting, tok, E0, meta, model=None):
     F, H = meta['F'], meta['H']; ent = meta['entries']
     kn, KE = known_rows(tok, E0, set(F)); tnorm = KE.norm(dim=1).mean()
     scale = lambda v: v / v.norm() * tnorm
@@ -294,6 +311,15 @@ def build_inits(setting, tok, E0, meta):
     I['weighted'] = [scale(2 * unit(a) + unit(b)) for a, b in zip(I['gloss_mapped'], I['reading'])]
     d = list(range(1, len(H))) + [0]  # fixed derangement
     I['shuffled_gloss_mapped'] = [I['gloss_mapped'][k] for k in d]
+    if model is not None:  # contextual dictionary prior: full entry, the model's own encoder, ridge map (method fixed in advance)
+        fitf = [c for c in kn if full.get(c, {}).get('full')]
+        Xf = np.stack(encode_ctx(setting, model, [full[c]['full'] for c in fitf]))
+        rf = RidgeCV(alphas=np.logspace(-1, 5, 13)).fit(Xf, np.stack([E0[kn[c]].numpy() for c in fitf]))
+        hv = [k for k, c in enumerate(H) if full.get(c, {}).get('full')]
+        Xh = encode_ctx(setting, model, [full[H[k]]['full'] for k in hv]); gc = [mean for c in H]
+        for j, k in enumerate(hv): gc[k] = scale(torch.tensor(rf.predict(Xh[j][None])[0], dtype=torch.float32))
+        I['gloss_ctx'] = gc
+        I['gloss_ctx_reading'] = [scale(2 * unit(a) + unit(b)) for a, b in zip(gc, I['reading'])]
     if meta['lang'] == 'ja':
         I['reading_kun'] = [rd(c, 'reading_kun') for c in H]
         I['weighted_kun'] = [scale(2 * unit(a) + unit(b)) for a, b in zip(I['gloss_mapped'], I['reading_kun'])]
@@ -308,13 +334,15 @@ def evaluate(setting):
     E0, start, W = extend(model, len(F))
     with torch.no_grad(): W[start:] = R['rows'].to(W)
     newmap = {sub[c]: start + k for k, c in enumerate(F)}
-    inits, cos, r2 = build_inits(setting, tok, E0, meta)
+    inits, cos, r2 = build_inits(setting, tok, E0, meta, model)
     json.dump(dict(cos_to_oracle=cos, ridge_r2_train=r2), open(out_dir(setting) / 'inits_stats.json', 'w'), indent=1)
     print('cosine to oracle:', {k: round(v, 3) for k, v in cos.items()}, 'ridge r2', round(r2, 3), flush=True)
     test = [json.loads(l) for l in open(out_dir(setting) / 'test.jsonl', encoding='utf-8')]
     hid = torch.tensor([newmap[sub[c]] for c in H], device=W.device)
     bf16 = SET[setting]['model'] in ('madlad-3b', 'm2m100-1.2B'); model.eval()
+    only = __import__('os').environ.get('ONLY_INITS', '').split(',') if __import__('os').environ.get('ONLY_INITS') else None
     for name, rows in inits.items():
+        if only and name not in only: continue
         with torch.no_grad(): W[hid] = rows.to(W)
         with torch.autocast('cuda', dtype=torch.bfloat16, enabled=bf16):
             preds = U.translate(model, tok, [x['zh'] for x in test], cfg['bos'], newmap)

@@ -38,7 +38,7 @@ import torch
 import unk_embedding_init as U
 
 ROOT = Path(__file__).resolve().parent.parent
-SET = {'zh-nllb': dict(model='nllb-600M', lang='zh'), 'zh-madlad': dict(model='madlad-3b', lang='zh'),
+SET = {'zh-nllb': dict(model='nllb-600M', lang='zh'), 'zh-madlad': dict(model='madlad-3b', lang='zh'), 'zh-m2m': dict(model='m2m100-1.2B', lang='zh'),
        'ja-nllb': dict(model='nllb-600M', lang='ja')}
 N_FORGET, HELD_SHARE, K, MIN_FREQ, TOP_EXCLUDE = 600, 0.3, 50, 5, 500
 MAX_ZH, MAX_EN = 150, 400
@@ -235,7 +235,7 @@ def train(setting):
     opt = torch.optim.Adam([W], lr=LR)
     pairs = [json.loads(l) for l in open(out_dir(setting) / 'train.jsonl', encoding='utf-8')]
     random.Random(0).shuffle(pairs)
-    steps = math.ceil(EPOCHS * len(pairs) / BS); bf16 = SET[setting]['model'] == 'madlad-3b'
+    steps = math.ceil(EPOCHS * len(pairs) / BS); bf16 = SET[setting]['model'] in ('madlad-3b', 'm2m100-1.2B')
     print(f'{setting}: {len(pairs)} pairs, {steps} steps', flush=True)
     model.train()
     for step in range(1, steps + 1):
@@ -286,7 +286,8 @@ def build_inits(setting, tok, E0, meta):
             for d in by.get(p, []): acc += idf[p] * E0[kn[d]]; wsum += idf[p]
         return scale(acc / wsum) if wsum else mean
     vocab = U._vocab(tok)
-    I = {'mean': [mean for c in H], 'oracle': [E0[U.char_token_id(tok, vocab, c)] for c in H],
+    orow = lambda c: E0[i] if (i := U.char_token_id(tok, vocab, c)) is not None else mean  # a char unknown to this model has no original row
+    I = {'mean': [mean for c in H], 'oracle': [orow(c) for c in H],
          'reading': [rd(c) for c in H], 'gloss_mapped': [gm(c) for c in H], 'radical': [radical(c) for c in H]}
     unit = lambda v: v / v.norm()
     I['gloss_mapped_reading'] = [scale(unit(a) + unit(b)) for a, b in zip(I['gloss_mapped'], I['reading'])]
@@ -312,7 +313,7 @@ def evaluate(setting):
     print('cosine to oracle:', {k: round(v, 3) for k, v in cos.items()}, 'ridge r2', round(r2, 3), flush=True)
     test = [json.loads(l) for l in open(out_dir(setting) / 'test.jsonl', encoding='utf-8')]
     hid = torch.tensor([newmap[sub[c]] for c in H], device=W.device)
-    bf16 = SET[setting]['model'] == 'madlad-3b'; model.eval()
+    bf16 = SET[setting]['model'] in ('madlad-3b', 'm2m100-1.2B'); model.eval()
     for name, rows in inits.items():
         with torch.no_grad(): W[hid] = rows.to(W)
         with torch.autocast('cuda', dtype=torch.bfloat16, enabled=bf16):

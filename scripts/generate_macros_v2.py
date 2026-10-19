@@ -696,7 +696,7 @@ APP.append('\n'.join(pm))
 hyp = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{ll}', r'\toprule',
        r'LoRA rank / $\alpha$ / dropout & \LoraR{} / \LoraAlpha{} / \LoraDropout \\', r'LoRA targets & query, value projections \\',
        r'Learning rate / batch / epochs & \LoraLR{} / \LoraBatch{} / \LoraEpochs \\', r'Max length (tokens) & \MaxLen \\',
-       r'Seeds & \SeedList \\', r'Test / validation / pool & \NTestSents{} / \NValSents{} / \NPoolSents \\',
+       r'Seeds (whole-input grid) & \SeedList \\', r'Test / validation / pool & \NTestSents{} / \NValSents{} / \NPoolSents \\',
        r'\bottomrule', r'\end{tabular}', r'\caption{Fine-tuning and evaluation settings.}', r'\label{tab:hyper}', r'\end{table}']
 APP.append('\n'.join(hyp))
 W_ = r'>{\raggedright\arraybackslash}p{0.52\columnwidth}'
@@ -1375,6 +1375,10 @@ for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B']:
         st_ = json.load(open(fp))
         for v, V in RV.items():
             if v in st_: add(f'ZRFit{V4M[m]}{V}', st_[v]['cv_r2'], f'{st_[v]["cv_r2"]:.3f}'.replace('-', '$-$'), f'unk_v3_zs/{m}/zs_rich_priors.json (CV R^2)')
+# confirmation-split range for the pre-specified prior (encoder full entry + pinyin), Qwen judge
+_cs = [SSOT[k]['raw'] for k in [f'ZR{M}{S}FullCtxPyDelta' for M in ['Nllb', 'NllbBig'] for S in ['SplitB', 'SplitC']] if k in SSOT]
+if _cs:
+    add('ZRConfMin', min(_cs), f1(100 * min(_cs)), 'zsrich splits 2-3'); add('ZRConfMax', max(_cs), f1(100 * max(_cs)), 'zsrich splits 2-3')
 # share of the full-training gain recovered with zero data (trained reference: matched 50-pair run, same sentences)
 for M in ['Nllb', 'NllbBig']:
     for J_ in ['', 'G']:
@@ -1383,6 +1387,9 @@ for M in ['Nllb', 'NllbBig']:
         if b and t and mn and J_ == '':
             sh = (b['raw'] - mn['raw']) / (t['raw'] - mn['raw'])
             add(f'ZRRecovered{M}', sh, pct(sh), 'zsrich + fewshot_judge (prior - mean) / (all pairs - mean), Qwen judge')
+            b2 = SSOT.get(f'ZR{M}FullCtxPy')
+            if b2:
+                sh2 = (b2['raw'] - mn['raw']) / (t['raw'] - mn['raw']); add(f'ZRRecoveredPy{M}', sh2, pct(sh2), 'zsrich: encoder full entry + pinyin (pre-specified, no LLM)')
 (ROOT / 'latex' / 'table_zs.tex').write_text('% AUTO-GENERATED\n' + zs_table() + '\n')  # again, now that ZR/FS macros exist
 CK = json.load(open(R / 'paperA_checks.json'))
 add('UnaffectedIdentical', min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B']), pct(min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B'])), 'paperA_checks.json')

@@ -1,4 +1,4 @@
-\begin{thebibliography}{42}
+\begin{thebibliography}{45}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Akhbardeh et~al.(2021)Akhbardeh, Arkhangorodsky, Biesialska, Bojar,
@@ -26,6 +26,15 @@ Mikel Artetxe, Sebastian Ruder, and Dani Yogatama. 2020.
 \newblock In \emph{Proceedings of the 58th Annual Meeting of the Association
   for Computational Linguistics}, pages 4623--4637, Online. Association for
   Computational Linguistics.
+
+\bibitem[{Bahdanau et~al.(2017)Bahdanau, Bosc, Jastrz{\k{e}}bski, Grefenstette,
+  Vincent, and Bengio}]{bahdanau-etal-2017-learning}
+Dzmitry Bahdanau, Tom Bosc, Stanis{\l}aw Jastrz{\k{e}}bski, Edward
+  Grefenstette, Pascal Vincent, and Yoshua Bengio. 2017.
+\newblock \href {https://arxiv.org/abs/1706.00286} {Learning to compute word
+  embeddings on the fly}.
+\newblock arXiv:1706.00286.
+\newblock \emph{Preprint}, arXiv:1706.00286.
 
 \bibitem[{Barrault et~al.(2020)Barrault, Biesialska, Bojar, Costa-juss{\`a},
   Federmann, Graham, Grundkiewicz, Haddow, Huck, Joanis, Kocmi, Koehn, Lo,
@@ -159,6 +168,14 @@ John Hewitt and Percy Liang. 2019.
 \newblock Designing and interpreting probes with control tasks.
 \newblock In \emph{Proceedings of EMNLP-IJCNLP 2019}, pages 2733--2743.
 
+\bibitem[{Hill et~al.(2016)Hill, Cho, Korhonen, and
+  Bengio}]{hill-etal-2016-learning-understand}
+Felix Hill, Kyunghyun Cho, Anna Korhonen, and Yoshua Bengio. 2016.
+\newblock \href {https://doi.org/10.1162/tacl_a_00080} {Learning to understand
+  phrases by embedding the dictionary}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  4:17--30.
+
 \bibitem[{Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
   Chen}]{hu-etal-2022-lora}
 Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
@@ -280,6 +297,15 @@ Danielle Saunders, Weston Feely, and Bill Byrne. 2020.
   sub-character decomposition improves translation of unseen logographic
   characters}.
 \newblock In \emph{Proceedings of the 7th Workshop on Asian Translation}.
+
+\bibitem[{Schick and Sch{\"u}tze(2020)}]{schick-schutze-2020-bertram}
+Timo Schick and Hinrich Sch{\"u}tze. 2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.acl-main.368} {{BERTRAM}:
+  Improved word embeddings have big impact on contextualized model
+  performance}.
+\newblock In \emph{Proceedings of the 58th Annual Meeting of the {A}ssociation
+  for {C}omputational {L}inguistics}, pages 3996--4007, Online. Association for
+  Computational Linguistics.
 
 \bibitem[{Sennrich et~al.(2016)Sennrich, Haddow, and
   Birch}]{sennrich-etal-2016-neural}

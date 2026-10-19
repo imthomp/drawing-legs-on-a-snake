@@ -24,6 +24,7 @@ import content_words as CW
 import unk_embedding_init as U
 
 ROOT = Path(__file__).resolve().parent.parent
+ONLY_STRUCT = False
 ALPHAS = np.logspace(-1, 5, 13)
 
 
@@ -57,7 +58,8 @@ def mlp_fit_predict(X, Y, Xt, seed=0):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); ap.add_argument('--bf16', action='store_true'); ap.add_argument('--suffix', default=''); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); ap.add_argument('--bf16', action='store_true'); ap.add_argument('--suffix', default=''); ap.add_argument('--only', nargs='*', default=None); a = ap.parse_args()
+    global ONLY_STRUCT; ONLY_STRUCT = bool(a.only)
     out = ROOT / 'results' / f'unk_v3_zs{a.suffix}' / a.model
     cfg = U.MODELS[a.model]; tok = AutoTokenizer.from_pretrained(cfg['id'], **cfg['tok_kw'])
     model = AutoModelForSeq2SeqLM.from_pretrained(cfg['id']).cuda().eval()
@@ -114,6 +116,15 @@ def main():
         I[name] = rows; stats[name] = dict(features=fset, mapper=mapper, n_fit=len(fc), coverage=len(ht) / len(H), cv_r2=r2)
         print(name, stats[name], flush=True)
 
+    # structure given the same upgrade as meaning: the dictionary glosses of the character's COMPONENTS, read by the encoder
+    comps = U.load_ids()
+    ctext = lambda c: '; '.join(ced[p][0] for p in comps.get(c, []) if ced.get(p)) or None
+    allc = fit + H; ct = [ctext(c) for c in allc]; okc = [k for k, t in enumerate(ct) if t]
+    cxc = dict(zip(okc, contextual([ct[k] for k in okc]))); feats['comp_ctx'] = {allc[k]: cxc[k] for k in okc}
+    if ONLY_STRUCT:
+        fit_map('comp_meaning_ctx', ['comp_ctx'])
+    else:
+        fit_map('comp_meaning_ctx', ['comp_ctx'])
     fit_map('gm_first_static', ['first_static'])  # = the paper's mapped gloss (recomputed)
     fit_map('gm_full_static', ['full_static'])
     fit_map('gm_first_ctx', ['first_ctx'])
@@ -135,7 +146,8 @@ def main():
         for k, r in vrow.items(): rows[k] = scale(r.numpy())
         I[f'{b}_var'] = rows
     stats['variant_coverage'] = len(vrow) / len(H)
-    json.dump(stats, open(out / 'zs_rich_priors.json', 'w'), indent=1)
+    prev = json.load(open(out / 'zs_rich_priors.json')) if (out / 'zs_rich_priors.json').exists() else {}
+    json.dump(prev | stats, open(out / 'zs_rich_priors.json', 'w'), indent=1)
     R = torch.load(out / 'mean_cjk_newrows.pt'); start = R['start']
     model.resize_token_embeddings(start + len(R['chars'])); W = model.get_input_embeddings().weight
     with torch.no_grad(): W[start:] = R['rows'].to(W)
@@ -148,6 +160,7 @@ def main():
     nrep = sum(x == y for x, y in zip(chk, ref[:50])); print('mean-init reproduction', nrep, '/ 50', flush=True)
     assert nrep >= 45, 'precision does not match the original zero-data evaluation'
     for v, rows in I.items():
+        if a.only and v not in a.only: continue
         with torch.no_grad(): W[hid] = rows.to(W)
         with torch.autocast('cuda', dtype=torch.bfloat16, enabled=a.bf16): preds = U.translate(model, tok, list(df.zh), cfg['bos'], newmap)
         json.dump({'variant': v, 'predictions': preds}, open(out / f'zs_preds_{v}.json', 'w'), ensure_ascii=False); print(v, 'done', flush=True)

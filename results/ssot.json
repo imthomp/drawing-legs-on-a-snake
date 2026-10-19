@@ -44390,15 +44390,35 @@
   "display": "0.104",
   "source": "unk_v3_zs/nllb-3.3B/zs_rich_priors.json (CV R^2)"
  },
+ "ZRConfMin": {
+  "raw": 0.0390625,
+  "display": "3.9",
+  "source": "zsrich splits 2-3"
+ },
+ "ZRConfMax": {
+  "raw": 0.0589812332439678,
+  "display": "5.9",
+  "source": "zsrich splits 2-3"
+ },
  "ZRRecoveredNllb": {
   "raw": 0.7916666666666666,
   "display": "79\\%",
   "source": "zsrich + fewshot_judge (prior - mean) / (all pairs - mean), Qwen judge"
  },
+ "ZRRecoveredPyNllb": {
+  "raw": 0.7500000000000004,
+  "display": "75\\%",
+  "source": "zsrich: encoder full entry + pinyin (pre-specified, no LLM)"
+ },
  "ZRRecoveredNllbBig": {
   "raw": 0.9101123595505625,
   "display": "91\\%",
   "source": "zsrich + fewshot_judge (prior - mean) / (all pairs - mean), Qwen judge"
+ },
+ "ZRRecoveredPyNllbBig": {
+  "raw": 0.9213483146067416,
+  "display": "92\\%",
+  "source": "zsrich: encoder full entry + pinyin (pre-specified, no LLM)"
  },
  "UnaffectedIdentical": {
   "raw": 1.0,

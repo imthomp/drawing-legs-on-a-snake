@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.3.22)  19 OCT 2026 17:27
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.3.22)  19 OCT 2026 17:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -884,7 +884,7 @@ Underfull \hbox (badness 1389) in paragraph at lines 72--73
 -factorized
  []
 
-
+[2]
 Underfull \hbox (badness 1635) in paragraph at lines 84--85
  []\TU/texgyretermes-regular.otf(0)/b/n/10.95 Models.[] \TU/texgyretermes-regul
 ar.otf(0)/m/n/10.95 NLLB-600M and NLLB-3.3B, opus-
@@ -896,10 +896,6 @@ Underfull \hbox (badness 3168) in paragraph at lines 84--85
 -Instruct
  []
 
-
-Underfull \vbox (badness 3039) has occurred while \output is active []
-
- [2]
 (./table_remedies.tex) [3] (./table_breadth.tex)
 Underfull \hbox (badness 1776) in paragraph at lines 107--108
 \TU/texgyretermes-regular.otf(0)/m/n/10.95 character unchanged: on a 500-senten
@@ -912,7 +908,7 @@ Underfull \hbox (badness 1292) in paragraph at lines 107--108
 s Japanese,
  []
 
-
+[4]
 Underfull \hbox (badness 10000) in paragraph at lines 113--114
  []\TU/texgyretermes-regular.otf(0)/b/n/10.95 The byte-fallback reference.[] \T
 U/texgyretermes-regular.otf(0)/m/n/10.95 Qwen2.5-7B,
@@ -924,43 +920,51 @@ Underfull \hbox (badness 2384) in paragraph at lines 113--114
 ces are
  []
 
-[4] (./table_init.tex)
-Underfull \hbox (badness 1400) in paragraph at lines 124--125
+
+Underfull \hbox (badness 1776) in paragraph at lines 121--122
+\TU/texgyretermes-regular.otf(0)/m/n/10.95 worse on NLLB-600M (names $\OMS/cmsy
+/m/n/10.95 ^^@$\TU/texgyretermes-regular.otf(0)/m/n/10.95 3.0pt, $\OML/cmm/m/it
+/10.95 p \OT1/cmr/m/n/10.95 =
+ []
+
+
+Underfull \hbox (badness 1400) in paragraph at lines 123--124
  []\TU/texgyretermes-regular.otf(0)/b/n/10.95 As components with their own embe
 ddings.[]
  []
 
 
-Underfull \hbox (badness 2237) in paragraph at lines 128--129
+Underfull \hbox (badness 2237) in paragraph at lines 127--128
  []\TU/texgyretermes-regular.otf(0)/b/n/10.95 What trained embeddings encode.[]
  \TU/texgyretermes-regular.otf(0)/m/n/10.95 Training
  []
 
 [5]
-Underfull \hbox (badness 4429) in paragraph at lines 135--136
+Underfull \hbox (badness 4429) in paragraph at lines 134--135
  []\TU/texgyretermes-regular.otf(0)/b/n/10.95 Priors.[] \TU/texgyretermes-regul
 ar.otf(0)/m/it/10.95 Structure\TU/texgyretermes-regular.otf(0)/m/n/10.95 : the 
 IDF-weighted radical
  []
 
 
-Underfull \hbox (badness 1325) in paragraph at lines 135--136
+Underfull \hbox (badness 1325) in paragraph at lines 134--135
 \TU/texgyretermes-regular.otf(0)/m/n/10.95 prior of §[][]6[][], and ridge regre
 ssions from struc-
  []
 
-(./table_zs.tex) [6]
+(./table_zs.tex) (./table_forget.tex
+Overfull \hbox (29.32275pt too wide) in paragraph at lines 5--16
+ [][] 
+ []
+
+) [6]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [7]
 Underfull \hbox (badness 1231) in paragraph at lines 143--144
 \TU/texgyretermes-regular.otf(0)/m/n/10.95 embeddings are trained inside other 
 characters
  []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [7]
-
-LaTeX Warning: Reference `tab:forget' on page 8 undefined on input line 147.
 
 
 Underfull \hbox (badness 2799) in paragraph at lines 158--159
@@ -981,171 +985,183 @@ und-
  []
 
 
-Underfull \hbox (badness 3547) in paragraph at lines 34--43
+Underfull \hbox (badness 3547) in paragraph at lines 43--52
 \TU/texgyretermes-regular.otf(0)/m/n/10 Graham, Roman Grundkiewicz, Barry Haddo
 w,
  []
 
 
-Underfull \hbox (badness 4673) in paragraph at lines 34--43
+Underfull \hbox (badness 4673) in paragraph at lines 43--52
 \TU/texgyretermes-regular.otf(0)/m/n/10 Koehn, Chi-kiu Lo, Nikola Ljubešić, Chr
 istof
  []
 
 
-Underfull \hbox (badness 1019) in paragraph at lines 47--56
+Underfull \hbox (badness 1019) in paragraph at lines 56--65
 []\TU/texgyretermes-regular.otf(0)/m/n/10 Loïc Barrault, Ondřej Bojar, Marta R.
  Costa-jussà,
  []
 
 
-Underfull \hbox (badness 3078) in paragraph at lines 47--56
+Underfull \hbox (badness 3078) in paragraph at lines 56--65
 \TU/texgyretermes-regular.otf(0)/m/n/10 Barry Haddow, Matthias Huck, Philipp Ko
 ehn,
  []
 
 
-Underfull \hbox (badness 1466) in paragraph at lines 73--81
+Underfull \hbox (badness 1466) in paragraph at lines 82--90
 []\TU/texgyretermes-regular.otf(0)/m/n/10 Daniel Deutsch, Eleftheria Briakou, I
 saac Caswell,
  []
 
 
-Underfull \hbox (badness 2158) in paragraph at lines 73--81
+Underfull \hbox (badness 2158) in paragraph at lines 82--90
 \TU/texgyretermes-regular.otf(0)/m/n/10 Mara Finkelstein, Rebecca Galor, Juraj 
 Juraska,
  []
 
 
-Underfull \hbox (badness 3000) in paragraph at lines 73--81
+Underfull \hbox (badness 3000) in paragraph at lines 82--90
 \TU/texgyretermes-regular.otf(0)/m/n/10 Firas Trabelsi, Stephanie Winkler, Biao
  Zhang,
  []
 
 
-Underfull \hbox (badness 2875) in paragraph at lines 92--99
+Underfull \hbox (badness 2875) in paragraph at lines 101--108
 \TU/texgyretermes-regular.otf(0)/m/n/10 Ma, Ahmed El-Kishky, Siddharth Goyal, M
 an-
  []
 
 
-Underfull \hbox (badness 3428) in paragraph at lines 92--99
+Underfull \hbox (badness 3428) in paragraph at lines 101--108
 \TU/texgyretermes-regular.otf(0)/m/n/10 deep Baines, Onur Celebi, Guillaume Wen
 zek,
  []
 
 
-Underfull \hbox (badness 1924) in paragraph at lines 92--99
+Underfull \hbox (badness 1924) in paragraph at lines 101--108
 \TU/texgyretermes-regular.otf(0)/m/n/10 Michael Auli, and Armand Joulin. 2021. 
  [][]Be-
  []
 
 
-Underfull \hbox (badness 1968) in paragraph at lines 92--99
+Underfull \hbox (badness 1968) in paragraph at lines 101--108
 \TU/texgyretermes-regular.otf(0)/m/n/10 yond English-centric multilingual machi
 ne trans-
  []
 
 
-Underfull \hbox (badness 1052) in paragraph at lines 92--99
+Underfull \hbox (badness 1052) in paragraph at lines 101--108
 \TU/texgyretermes-regular.otf(0)/m/n/10 lation[][].  \TU/texgyretermes-regular.
 otf(0)/m/it/10 Journal of Machine Learning Research\TU/texgyretermes-regular.ot
 f(0)/m/n/10 ,
  []
 
 
-Underfull \hbox (badness 1308) in paragraph at lines 102--110
+Underfull \hbox (badness 1308) in paragraph at lines 111--119
 []\TU/texgyretermes-regular.otf(0)/m/n/10 Xavier Garcia, Noah Constant, Ankur P
 arikh, and
  []
 
-
-Underfull \hbox (badness 2478) in paragraph at lines 130--137
+[9]
+Underfull \hbox (badness 2478) in paragraph at lines 139--146
 []\TU/texgyretermes-regular.otf(0)/m/n/10 Caglar Gulcehre, Sungjin Ahn, Ramesh 
 Nallapati,
  []
 
 
-Underfull \hbox (badness 4120) in paragraph at lines 139--143
+Underfull \hbox (badness 4120) in paragraph at lines 148--152
 \TU/texgyretermes-regular.otf(0)/m/n/10 2025.  An empirical study on Chinese ch
 ar-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 139--143
+Underfull \hbox (badness 10000) in paragraph at lines 148--152
 \TU/texgyretermes-regular.otf(0)/m/n/10 acter decomposition in multiword expres
 sion-
  []
 
 
-Underfull \hbox (badness 4291) in paragraph at lines 153--156
+Underfull \hbox (badness 4291) in paragraph at lines 162--165
 []\TU/texgyretermes-regular.otf(0)/m/n/10 John Hewitt. 2021.  Initializing new 
 word em-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 153--156
+Underfull \hbox (badness 10000) in paragraph at lines 162--165
 \TU/texgyretermes-regular.otf(0)/m/n/10 beddings for pretrained language models
 .
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 153--156
+Underfull \hbox (badness 10000) in paragraph at lines 162--165
 [][]$[][][][][] [] [] [] [][] [] [][][][][][][][] [] [][][] [] [][][][][][][][]
  []
  []
 
-[9]
-Underfull \hbox (badness 3930) in paragraph at lines 181--188
+
+Underfull \hbox (badness 1803) in paragraph at lines 173--178
+[]\TU/texgyretermes-regular.otf(0)/m/n/10 Felix Hill, Kyunghyun Cho, Anna Korho
+nen, and
+ []
+
+
+Underfull \hbox (badness 1521) in paragraph at lines 173--178
+\TU/texgyretermes-regular.otf(0)/m/n/10 Yoshua Bengio. 2016.  [][]Learning to u
+nderstand
+ []
+
+
+Underfull \hbox (badness 3930) in paragraph at lines 198--205
 \TU/texgyretermes-regular.otf(0)/m/n/10 400: A multilingual and document-level 
 large
  []
 
 
-Underfull \hbox (badness 2088) in paragraph at lines 181--188
+Underfull \hbox (badness 2088) in paragraph at lines 198--205
 \TU/texgyretermes-regular.otf(0)/m/n/10 audited dataset[][].  arXiv:2309.04662.
   \TU/texgyretermes-regular.otf(0)/m/it/10 Preprint\TU/texgyretermes-regular.ot
 f(0)/m/n/10 ,
  []
 
 
-Underfull \hbox (badness 1715) in paragraph at lines 259--266
+Underfull \hbox (badness 1715) in paragraph at lines 276--283
 []\TU/texgyretermes-regular.otf(0)/m/n/10 Ricardo Rei, José G. C. de Souza, Dua
 rte Alves,
  []
 
 
-Underfull \hbox (badness 2229) in paragraph at lines 278--283
+Underfull \hbox (badness 2229) in paragraph at lines 295--300
 []\TU/texgyretermes-regular.otf(0)/m/n/10 Danielle Saunders, Weston Feely, and 
 Bill Byrne.
  []
 
-
-Underfull \hbox (badness 2495) in paragraph at lines 310--319
+[10]
+Underfull \hbox (badness 2495) in paragraph at lines 336--345
 [][]\TU/texgyretermes-regular.otf(0)/m/n/10 ChineseBERT: Chinese pretraining en
 hanced by
  []
 
-[10]
-Underfull \hbox (badness 1975) in paragraph at lines 328--331
+
+Underfull \hbox (badness 1975) in paragraph at lines 354--357
 []\TU/texgyretermes-regular.otf(0)/m/n/10 Changhan Wang, Kyunghyun Cho, and Jia
 tao Gu.
  []
 
 
-Underfull \hbox (badness 1117) in paragraph at lines 334--340
+Underfull \hbox (badness 1117) in paragraph at lines 360--366
 []\TU/texgyretermes-regular.otf(0)/m/n/10 Hai Wang, Dian Yu, Kai Sun, Jianshu C
 hen, and
  []
 
 
-Underfull \hbox (badness 2856) in paragraph at lines 368--372
+Underfull \hbox (badness 2856) in paragraph at lines 394--398
 \TU/texgyretermes-regular.otf(0)/m/n/10 Liang, and Zhen Huang. 2019.  Subcharac
 ter
  []
 
 
-Underfull \hbox (badness 1881) in paragraph at lines 368--372
+Underfull \hbox (badness 1881) in paragraph at lines 394--398
 \TU/texgyretermes-regular.otf(0)/m/n/10 Chinese-English neural machine translat
 ion with
  []
@@ -1153,7 +1169,11 @@ ion with
 )
 File: figures/fewshot_judge.pdf Graphic file (type pdf)
 <use figures/fewshot_judge.pdf>
- [11]
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[11]
 Underfull \hbox (badness 1210) in paragraph at lines 187--188
 \TU/texgyretermes-regular.otf(0)/m/n/10.95 Re-running zero-shot with 512 tokens
  changes
@@ -1166,9 +1186,10 @@ Underfull \hbox (badness 1490) in paragraph at lines 187--188
 .95 ^^@$\TU/texgyretermes-regular.otf(0)/m/n/10.95 0.030 to
  []
 
-(./table_gemma.tex) (./table_zsbounds.tex) (./table_zs_rob.tex)
-(./table_fewshot.tex) (./table_remedies_app.tex) (./table_init_app.tex)
-(./table_unk.tex) (./table_decomp.tex) (./examples_table.tex
+(./table_gemma.tex) (./table_init.tex) (./table_zsbounds.tex)
+(./table_zs_rob.tex) (./table_fewshot.tex) (./table_remedies_app.tex)
+(./table_init_app.tex) (./table_unk.tex) (./table_decomp.tex)
+(./examples_table.tex
 Overfull \hbox (1.23639pt too wide) in paragraph at lines 4--22
  [][] 
  []
@@ -1220,28 +1241,24 @@ regular.otf(0)/m/n/10.95 summed), and a
 
 ) [12] [13
 
-] [14] [15] [16
+] [14] [15] [16] [17
 
 
-] [17] [18] (./main.aux)
+] [18] [19] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2022/08/05>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: BE7FEB57B15F74A96EA9ECE2656460A0;1717.
  ) 
 Here is how much of TeX's memory you used:
- 27885 strings out of 474761
- 604297 string characters out of 5755729
- 2035145 words of memory out of 5000000
- 49727 multiletter control sequences out of 15000+600000
+ 27906 strings out of 474761
+ 604856 string characters out of 5755729
+ 2047145 words of memory out of 5000000
+ 49745 multiletter control sequences out of 15000+600000
  570167 words of font info for 129 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  84i,13n,93p,3277b,625s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (18 pages, 781192 bytes).
+Output written on main.xdv (19 pages, 814120 bytes).

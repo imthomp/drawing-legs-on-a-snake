@@ -132,14 +132,15 @@ def main():
             tests.append(dict(kind=kind, comparison=f'lora_mean_cjk_vs_{other}', fix_better=pos, other_better=neg, ties=int((d == 0).sum()), p=p))
     for t, ph in zip(tests, holm(np.array([t['p'] for t in tests]))):
         t['p_holm'] = float(ph); res[f"test_{t['kind']}_{t['comparison']}"] = t
-    if a.zs_files:  # sign check (amendment 4): gloss vs mean (content), pinyin vs mean (names), radical vs mean (all)
+    if a.zs_files:  # sign check (amendment 5): method vs mean, method vs static gloss, radical vs mean (all 60 items)
         zt = []
-        for kinds, sysx in [(['content'], 'gloss_mapped'), (['name'], 'pinyin'), (['name', 'content'], 'radical')]:
-            by = {s_: {c['item']: score(c) for c in cells if c['seen'] == 'zerodata' and c['kind'] in kinds and c['system'] == s_} for s_ in [sysx, 'mean']}
-            d = np.array([by[sysx][i] - by['mean'][i] for i in by['mean']]); pos, neg = int((d > 0).sum()), int((d < 0).sum())
-            zt.append(dict(kinds='+'.join(kinds), comparison=f'{sysx}_vs_mean', better=pos, worse=neg, ties=int((d == 0).sum()),
+        for kinds, sysx, ref in [(['name', 'content'], 'gm_full_ctx_py', 'mean'), (['name', 'content'], 'gm_full_ctx_py', 'gloss_mapped'),
+                                 (['name', 'content'], 'radical', 'mean')]:  # amendment 5
+            by = {s_: {c['item']: score(c) for c in cells if c['seen'] == 'zerodata' and c['kind'] in kinds and c['system'] == s_} for s_ in [sysx, ref]}
+            d = np.array([by[sysx][i] - by[ref][i] for i in by[ref]]); pos, neg = int((d > 0).sum()), int((d < 0).sum())
+            zt.append(dict(kinds='+'.join(kinds), comparison=f'{sysx}_vs_{ref}', better=pos, worse=neg, ties=int((d == 0).sum()),
                            p=binomtest(pos, pos + neg, 0.5).pvalue if pos + neg else 1.0,
-                           mean_sys=float(np.mean(list(by[sysx].values()))), mean_mean=float(np.mean(list(by['mean'].values())))))
+                           mean_sys=float(np.mean(list(by[sysx].values()))), mean_ref=float(np.mean(list(by[ref].values())))))
         for t, ph in zip(zt, holm(np.array([t['p'] for t in zt]))):
             t['p_holm'] = float(ph); res[f"zstest_{t['kinds']}_{t['comparison']}"] = t
     # agreement

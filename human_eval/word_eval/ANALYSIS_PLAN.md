@@ -64,3 +64,13 @@ Amendment 4 (2026-10-18, before any annotation; the packet had not been sent):
     - radical vs mean on all items.
   - A null here is reported with its counts and never as a tie.
 - Script: src/analyze_human_eval.py (zero-data block added); judges on these spans: src/judge_human_items.py.
+
+Amendment 5 (2026-10-19, before any annotation; the packet had not been sent):
+- **Zero-data block systems changed** to match the paper's final method. Systems are now: mean, radical (structure), static mapped first gloss (the earlier meaning prior), and the encoder-read full entry + pinyin (the paper's recommended prior).
+  - The pinyin-only arm is dropped; the sound effect is tested by the pinyin + LoRA arm in rows 1–100.
+  - Same 60 items and sentences; output positions re-randomized.
+- **Sign tests (secondary; replace amendment 4's three).** Paired sign tests on per-item majority scores, all 60 items, Holm over three:
+  - encoder entry + pinyin vs mean;
+  - encoder entry + pinyin vs static first gloss;
+  - radical vs mean.
+- Calibration (primary) unchanged: both judges re-run on these exact spans and outputs.

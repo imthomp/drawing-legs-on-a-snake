@@ -1,7 +1,7 @@
 """make_word_eval_zs.py — Zero-data extension of the blinded word-level human evaluation (same annotators, same
 instructions). NLLB-3.3B, held-out characters with NO training data (heldout_chars.py split, seed 0): 30 name items +
 30 content-word items on held-out chars, distinct sentences, excluding sentences already in human_eval/word_eval.
-Systems (shuffled A/B/C/D per row, amendment 4): mean, radical, mapped gloss, pinyin initializations.
+Systems (shuffled A/B/C/D per row, amendment 5): mean, radical, static mapped first gloss, encoder-read full entry + pinyin.
 Writes human_eval/word_eval/items_zerodata.csv and key_zerodata.csv (same columns as items.csv / key.csv)."""
 import csv
 import json
@@ -17,7 +17,7 @@ import unk_embedding_init as U
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'human_eval' / 'word_eval'
-SYS = ['mean', 'radical', 'gloss_mapped', 'pinyin']  # amendment 4: one prior per claim (structure, meaning, sound)
+SYS = ['mean', 'radical', 'gloss_mapped', 'gm_full_ctx_py']  # amendment 5: structure, static meaning, the paper's method (encoder-read entry + pinyin)
 
 
 def main():

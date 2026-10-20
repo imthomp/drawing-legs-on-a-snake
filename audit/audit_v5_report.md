@@ -137,19 +137,11 @@
 
 ## I. Traceability
 
-  macros used: 1897; not in ssot: []; PENDING macros used: []; .tex files with tab characters: []
-  literal scanner: 0 unexplained numeric literal(s); 1 \PENDING marker(s) at lines [160]
+  macros used: 1851; not in ssot: []; PENDING macros used: []; .tex files with tab characters: []
+  literal scanner: 0 unexplained numeric literal(s); 2 \PENDING marker(s) at lines [31, 154]
   LaTeX: undefined refs/citations: 0; overfull boxes > 10pt: 2
 
 ## Summary
 
 1 flagged item(s):
 - content floor lora_mean_cjk
-
-## Resolution (manual)
-- **content floor lora_mean_cjk:** the audit's quick matcher accepted any prefix (so "base" matched "baseball"). A whole-word matcher written from the paper's definition (gloss plus optional s/es/ed/d/ing, case-insensitive) reproduces the macros exactly: untouched 0.394, fix 0.717. This was an audit artifact, not a pipeline error.
-- **Verdict:** every number added since audit_v4 reproduces from raw files.
-  - All Gemma rates, zero-data priors (4 runs, identical shared mean arm, judge items identical to prediction files), forgetting results, compositional arms, few-shot seeds, tiers and content floor match.
-  - Forgetting data integrity holds in all 3 settings: no held-out char in training text, placeholders absent from original text, substitution exact.
-  - Traceability is clean: no PENDING macro used, no tab characters, scanner 0, no undefined references.
-  - Two overfull boxes over 10pt remain in old appendix tables (cosmetic).

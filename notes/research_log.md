@@ -2314,3 +2314,37 @@ Review (Claude web, ~2.5–3 as-is) → actions:
   - Table 3 rebuilt (meaning variants + reference row), forgetting table rebuilt (5 settings);
   - few-shot figure moved to the appendix to fit 8 pages.
 - **Component meanings with the encoder (structure given the same upgrade as meaning; results/llm_word_judge_zscompmean_*):** null on all 3 NLLB models under both judges (600M +0.0, 1.3B +0.9, 3.3B -0.1; Gemma +1.0/+0.5/+0.6) vs the character's own entry +5.2/+6.3/+7.3. CV R² ≈ 0.000 vs 0.09. This answers the review-3 asymmetry objection. Body now ends exactly at the bottom of p.8; the human-eval results will need offsetting cuts.
+
+## 2026-10-19/20 — Confirmatory references, low-resource targets, zero-pair frequency (review-4 fixes)
+
+**Confirmatory-split references (headline changed).** Trained the matched 50-pair reference (mean init, every mined pair of
+each held-out character) on splits 2 and 3 for NLLB-600M and NLLB-3.3B (src/fewshot_data.py split suffix;
+src/prep_ref_judge.py packages zs_preds_full50.json); judged with Qwen and Gemma (`--tag _zsref<sfx>_<m>`).
+- Recovered share of the full-training gain by the pre-specified prior (encoder full entry + pinyin), Qwen judge:
+  600M 60% / 51%, 3.3B 49% / 59% (pooled 54%); Gemma 39–60% (pooled 49%).
+- On split 1 (where the variant was selected among 13) it was 92% (3.3B) / 75% (600M) → selection inflation.
+  **Abstract, contributions, §7, conclusion now say "about half" with the confirmatory range; split-1 shares disclosed as
+  optimistic in §7 and Limitations.**
+- Mean and prior arms in the zsref files match the earlier zsrich split runs exactly (consistency check).
+
+**Chinese → low-resource targets (src/lowres_targets.py).** Rows trained on zh-en applied unchanged with a different
+forced target tag; FLORES+ devtest, 270 affected sentences; Khmer not cached offline → Swahili, Yoruba, Amharic, Zulu, Lao,
+French control. chrF++: fix − untouched −0.4 to +1.6 on low-resource targets (9/10 positive; 2/10 Holm-significant:
+3.3B Amharic +1.6, Zulu +1.4); French +0.8/+1.2 (significant). Qwen2.5-7B far worse into low-resource (Amharic 4.9 vs
+24.9) but beats NLLB-600M into French → "LLM wins into English, not into low-resource languages." Appendix Table lowres.
+
+**Zero/few-pair frequency (src/pair_frequency.py).** Random-key subsampling of WMT19 (26M pairs), 865 test-unknown chars:
+no pair 54% / 15% / 2.1% / 0.2% at 10k / 100k / 1M / full; <5 pairs 94% / 45% / 9.6% / 0.6%. One sentence in §7 intro.
+
+**Framing fixes from review 4:** four (not five) uses of structure (decomposed input moved to appendix); renamed the two
+pinyin-combined priors ("static gloss + pinyin", "full entry + pinyin"); static first gloss does not replicate on 3.3B
+s1/s2 (p=0.72, 0.20) now stated; calibration claim removed from contributions until human labels exist; raw-vs-mapped
+gloss and structure-predictor paragraphs moved to appendix to fit 8 pages.
+
+**Audits:** audit/audit_v7.py (fresh code: leakage, items == preds, recovered shares, chrF++ recomputed) 0 flags;
+audit_v6 re-run 0 flags. Scanner 0. Body ends on page 8.
+
+**Queue note:** cs2 (H100) drained for maintenance — do not list cs2; cs (A100) and matrix compared with --test-only;
+moving to cs reset time limits to 1 day, so set --time explicitly.
+
+**Next:** send human-eval packet (user); fill §8 after labels; repo URLs for build_versions.sh; arXiv ~mid-Nov.

@@ -44795,6 +44795,791 @@
   "display": "92\\%",
   "source": "zsrich: encoder full entry + pinyin (pre-specified, no LLM)"
  },
+ "ZRRefNllbSplitBFull": {
+  "raw": 0.12109375,
+  "display": "12.1\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-600M.csv"
+ },
+ "ZRRefNllbSplitBMean": {
+  "raw": 0.0559895833333333,
+  "display": "5.6\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-600M.csv"
+ },
+ "ZRRefNllbSplitBPrior": {
+  "raw": 0.0950520833333333,
+  "display": "9.5\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-600M.csv"
+ },
+ "ZRRefNllbSplitBRecovered": {
+  "raw": 0.5999999999999998,
+  "display": "60\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-600M.csv (prior - mean) / (all pairs - mean)"
+ },
+ "ZRRefNllbSplitCFull": {
+  "raw": 0.1447721179624665,
+  "display": "14.5\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-600M.csv"
+ },
+ "ZRRefNllbSplitCMean": {
+  "raw": 0.0536193029490616,
+  "display": "5.4\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-600M.csv"
+ },
+ "ZRRefNllbSplitCPrior": {
+  "raw": 0.1005361930294906,
+  "display": "10.1\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-600M.csv"
+ },
+ "ZRRefNllbSplitCRecovered": {
+  "raw": 0.5147058823529412,
+  "display": "51\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-600M.csv (prior - mean) / (all pairs - mean)"
+ },
+ "ZRRefNllbBigSplitBFull": {
+  "raw": 0.19921875,
+  "display": "19.9\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-3.3B.csv"
+ },
+ "ZRRefNllbBigSplitBMean": {
+  "raw": 0.1080729166666666,
+  "display": "10.8\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-3.3B.csv"
+ },
+ "ZRRefNllbBigSplitBPrior": {
+  "raw": 0.15234375,
+  "display": "15.2\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-3.3B.csv"
+ },
+ "ZRRefNllbBigSplitBRecovered": {
+  "raw": 0.4857142857142861,
+  "display": "49\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-3.3B.csv (prior - mean) / (all pairs - mean)"
+ },
+ "ZRRefNllbBigSplitCFull": {
+  "raw": 0.1983914209115281,
+  "display": "19.8\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-3.3B.csv"
+ },
+ "ZRRefNllbBigSplitCMean": {
+  "raw": 0.0978552278820375,
+  "display": "9.8\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-3.3B.csv"
+ },
+ "ZRRefNllbBigSplitCPrior": {
+  "raw": 0.1568364611260053,
+  "display": "15.7\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-3.3B.csv"
+ },
+ "ZRRefNllbBigSplitCRecovered": {
+  "raw": 0.5866666666666666,
+  "display": "59\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-3.3B.csv (prior - mean) / (all pairs - mean)"
+ },
+ "ZRRefRecMin": {
+  "raw": 0.4857142857142861,
+  "display": "49\\%",
+  "source": "zsref splits 2-3, both NLLB sizes"
+ },
+ "ZRRefRecMax": {
+  "raw": 0.5999999999999998,
+  "display": "60\\%",
+  "source": "zsref splits 2-3, both NLLB sizes"
+ },
+ "ZRRefRecPooled": {
+  "raw": 0.5438638735050968,
+  "display": "54\\%",
+  "source": "zsref splits 2-3: sum(prior - mean) / sum(all pairs - mean) over the four cells"
+ },
+ "ZRRefGNllbSplitBFull": {
+  "raw": 0.27734375,
+  "display": "27.7\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRRefGNllbSplitBMean": {
+  "raw": 0.1471354166666666,
+  "display": "14.7\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRRefGNllbSplitBPrior": {
+  "raw": 0.1979166666666666,
+  "display": "19.8\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRRefGNllbSplitBRecovered": {
+  "raw": 0.3899999999999998,
+  "display": "39\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-600M_gemma-2-27b-it.csv (prior - mean) / (all pairs - mean)"
+ },
+ "ZRRefGNllbSplitCFull": {
+  "raw": 0.2975871313672922,
+  "display": "29.8\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRRefGNllbSplitCMean": {
+  "raw": 0.1528150134048257,
+  "display": "15.3\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRRefGNllbSplitCPrior": {
+  "raw": 0.2158176943699732,
+  "display": "21.6\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-600M_gemma-2-27b-it.csv"
+ },
+ "ZRRefGNllbSplitCRecovered": {
+  "raw": 0.43518518518518545,
+  "display": "44\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-600M_gemma-2-27b-it.csv (prior - mean) / (all pairs - mean)"
+ },
+ "ZRRefGNllbBigSplitBFull": {
+  "raw": 0.3919270833333333,
+  "display": "39.2\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRRefGNllbBigSplitBMean": {
+  "raw": 0.23828125,
+  "display": "23.8\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRRefGNllbBigSplitBPrior": {
+  "raw": 0.3125,
+  "display": "31.2\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRRefGNllbBigSplitBRecovered": {
+  "raw": 0.48305084745762716,
+  "display": "48\\%",
+  "source": "llm_word_judge_zsref_s1_nllb-3.3B_gemma-2-27b-it.csv (prior - mean) / (all pairs - mean)"
+ },
+ "ZRRefGNllbBigSplitCFull": {
+  "raw": 0.4128686327077748,
+  "display": "41.3\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRRefGNllbBigSplitCMean": {
+  "raw": 0.2332439678284182,
+  "display": "23.3\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRRefGNllbBigSplitCPrior": {
+  "raw": 0.3418230563002681,
+  "display": "34.2\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-3.3B_gemma-2-27b-it.csv"
+ },
+ "ZRRefGNllbBigSplitCRecovered": {
+  "raw": 0.6044776119402986,
+  "display": "60\\%",
+  "source": "llm_word_judge_zsref_s2_nllb-3.3B_gemma-2-27b-it.csv (prior - mean) / (all pairs - mean)"
+ },
+ "ZRRefGRecMin": {
+  "raw": 0.3899999999999998,
+  "display": "39\\%",
+  "source": "zsref splits 2-3, both NLLB sizes"
+ },
+ "ZRRefGRecMax": {
+  "raw": 0.6044776119402986,
+  "display": "60\\%",
+  "source": "zsref splits 2-3, both NLLB sizes"
+ },
+ "ZRRefGRecPooled": {
+  "raw": 0.4875977089335523,
+  "display": "49\\%",
+  "source": "zsref splits 2-3: sum(prior - mean) / sum(all pairs - mean) over the four cells"
+ },
+ "PFCorpus": {
+  "raw": 25984574,
+  "display": "25,984,574",
+  "source": "pair_frequency.json"
+ },
+ "PFChars": {
+  "raw": 865,
+  "display": "865",
+  "source": "pair_frequency.json"
+ },
+ "PFZeroTenK": {
+  "raw": 0.5410404624277456,
+  "display": "54\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFLtFiveTenK": {
+  "raw": 0.9398843930635838,
+  "display": "94\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFSentZeroTenK": {
+  "raw": 0.47126436781609193,
+  "display": "47\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFZeroHundredK": {
+  "raw": 0.15260115606936417,
+  "display": "15\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFLtFiveHundredK": {
+  "raw": 0.44971098265895953,
+  "display": "45\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFSentZeroHundredK": {
+  "raw": 0.09770114942528736,
+  "display": "10\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFZeroOneM": {
+  "raw": 0.020809248554913295,
+  "display": "2.1\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFLtFiveOneM": {
+  "raw": 0.09595375722543352,
+  "display": "10\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFSentZeroOneM": {
+  "raw": 0.017763845350052248,
+  "display": "2\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFZeroTenM": {
+  "raw": 0.0023121387283236996,
+  "display": "0.2\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFLtFiveTenM": {
+  "raw": 0.010404624277456647,
+  "display": "1.0\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFSentZeroTenM": {
+  "raw": 0.0010449320794148381,
+  "display": "0\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFZeroFull": {
+  "raw": 0.0023121387283236996,
+  "display": "0.2\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFLtFiveFull": {
+  "raw": 0.005780346820809248,
+  "display": "0.6\\%",
+  "source": "pair_frequency.json"
+ },
+ "PFSentZeroFull": {
+  "raw": 0.0010449320794148381,
+  "display": "0\\%",
+  "source": "pair_frequency.json"
+ },
+ "LRNllbN": {
+  "raw": 270,
+  "display": "270",
+  "source": "lowres_stats.json (affected FLORES+ devtest sentences)"
+ },
+ "LRNllbSwhUntouched": {
+  "raw": 40.01006533766515,
+  "display": "40.0",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbSwhUntouchedComet": {
+  "raw": 0.7392963397282141,
+  "display": "0.739",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbSwhFix": {
+  "raw": 40.449716324044545,
+  "display": "40.4",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbSwhFixComet": {
+  "raw": 0.7461616529358758,
+  "display": "0.746",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbSwhQwen": {
+  "raw": 24.073460465436582,
+  "display": "24.1",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbSwhQwenComet": {
+  "raw": 0.47406921728893564,
+  "display": "0.474",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbSwhFixDelta": {
+  "raw": 0.43965098637939803,
+  "display": "$+$0.4",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbSwhFixDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "lowres_stats.json (paired bootstrap, Holm over models x targets)"
+ },
+ "LRNllbSwhQwenDelta": {
+  "raw": 16.376255858607962,
+  "display": "$+$16.4",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbYorUntouched": {
+  "raw": 17.398532749665197,
+  "display": "17.4",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbYorFix": {
+  "raw": 17.967396134414724,
+  "display": "18.0",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbYorQwen": {
+  "raw": 14.492744140839212,
+  "display": "14.5",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbYorFixDelta": {
+  "raw": 0.5688633847495268,
+  "display": "$+$0.6",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbYorFixDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "lowres_stats.json (paired bootstrap, Holm over models x targets)"
+ },
+ "LRNllbYorQwenDelta": {
+  "raw": 3.4746519935755114,
+  "display": "$+$3.5",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbAmhUntouched": {
+  "raw": 22.32724189904091,
+  "display": "22.3",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbAmhUntouchedComet": {
+  "raw": 0.761038828558392,
+  "display": "0.761",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbAmhFix": {
+  "raw": 22.570807556861666,
+  "display": "22.6",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbAmhFixComet": {
+  "raw": 0.7696458661997759,
+  "display": "0.770",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbAmhQwen": {
+  "raw": 4.903938348266707,
+  "display": "4.9",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbAmhQwenComet": {
+  "raw": 0.35405909552894255,
+  "display": "0.354",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbAmhFixDelta": {
+  "raw": 0.24356565782075634,
+  "display": "$+$0.2",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbAmhFixDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "lowres_stats.json (paired bootstrap, Holm over models x targets)"
+ },
+ "LRNllbAmhQwenDelta": {
+  "raw": 17.66686920859496,
+  "display": "$+$17.7",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbZulUntouched": {
+  "raw": 35.85581622081654,
+  "display": "35.9",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbZulFix": {
+  "raw": 36.14108092343146,
+  "display": "36.1",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbZulQwen": {
+  "raw": 19.9993295362542,
+  "display": "20.0",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbZulFixDelta": {
+  "raw": 0.2852647026149171,
+  "display": "$+$0.3",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbZulFixDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "lowres_stats.json (paired bootstrap, Holm over models x targets)"
+ },
+ "LRNllbZulQwenDelta": {
+  "raw": 16.14175138717726,
+  "display": "$+$16.1",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbLaoUntouched": {
+  "raw": 29.801776600024464,
+  "display": "29.8",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbLaoUntouchedComet": {
+  "raw": 0.7045130878686905,
+  "display": "0.705",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbLaoFix": {
+  "raw": 29.42245413658909,
+  "display": "29.4",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbLaoFixComet": {
+  "raw": 0.7025597746725436,
+  "display": "0.703",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbLaoQwen": {
+  "raw": 17.4600010439507,
+  "display": "17.5",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbLaoQwenComet": {
+  "raw": 0.3995960615299366,
+  "display": "0.400",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbLaoFixDelta": {
+  "raw": -0.37932246343537557,
+  "display": "$-$0.4",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbLaoFixDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "lowres_stats.json (paired bootstrap, Holm over models x targets)"
+ },
+ "LRNllbLaoQwenDelta": {
+  "raw": 11.962453092638388,
+  "display": "$+$12.0",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbFraUntouched": {
+  "raw": 44.47234566286718,
+  "display": "44.5",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbFraUntouchedComet": {
+  "raw": 0.7449450788674531,
+  "display": "0.745",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbFraFix": {
+  "raw": 45.25991146993247,
+  "display": "45.3",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbFraFixComet": {
+  "raw": 0.7614699378057762,
+  "display": "0.761",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbFraQwen": {
+  "raw": 47.64589628313987,
+  "display": "47.6",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbFraQwenComet": {
+  "raw": 0.8038359796559369,
+  "display": "0.804",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbFraFixDelta": {
+  "raw": 0.7875658070652918,
+  "display": "$+$0.8",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbFraFixDeltaSig": {
+  "raw": 0.08099999999999999,
+  "display": "",
+  "source": "lowres_stats.json (paired bootstrap, Holm over models x targets)"
+ },
+ "LRNllbFraQwenDelta": {
+  "raw": -2.3859848132074006,
+  "display": "$-$2.4",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbBigN": {
+  "raw": 270,
+  "display": "270",
+  "source": "lowres_stats.json (affected FLORES+ devtest sentences)"
+ },
+ "LRNllbBigSwhUntouched": {
+  "raw": 42.90670552928736,
+  "display": "42.9",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigSwhUntouchedComet": {
+  "raw": 0.7639229070809153,
+  "display": "0.764",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbBigSwhFix": {
+  "raw": 43.386734156750634,
+  "display": "43.4",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigSwhFixComet": {
+  "raw": 0.7646233522781619,
+  "display": "0.765",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbBigSwhQwen": {
+  "raw": 24.073460465436582,
+  "display": "24.1",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigSwhQwenComet": {
+  "raw": 0.47406921728893564,
+  "display": "0.474",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbBigSwhFixDelta": {
+  "raw": 0.4800286274632768,
+  "display": "$+$0.5",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbBigSwhFixDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "lowres_stats.json (paired bootstrap, Holm over models x targets)"
+ },
+ "LRNllbBigSwhQwenDelta": {
+  "raw": 19.313273691314052,
+  "display": "$+$19.3",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbBigYorUntouched": {
+  "raw": 21.569215384494694,
+  "display": "21.6",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigYorFix": {
+  "raw": 21.80453925961599,
+  "display": "21.8",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigYorQwen": {
+  "raw": 14.492744140839212,
+  "display": "14.5",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigYorFixDelta": {
+  "raw": 0.2353238751212956,
+  "display": "$+$0.2",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbBigYorFixDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "lowres_stats.json (paired bootstrap, Holm over models x targets)"
+ },
+ "LRNllbBigYorQwenDelta": {
+  "raw": 7.311795118776777,
+  "display": "$+$7.3",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbBigAmhUntouched": {
+  "raw": 23.333148549358278,
+  "display": "23.3",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigAmhUntouchedComet": {
+  "raw": 0.7633605328974901,
+  "display": "0.763",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbBigAmhFix": {
+  "raw": 24.923050113381166,
+  "display": "24.9",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigAmhFixComet": {
+  "raw": 0.7774795472621918,
+  "display": "0.777",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbBigAmhQwen": {
+  "raw": 4.903938348266707,
+  "display": "4.9",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigAmhQwenComet": {
+  "raw": 0.35405909552894255,
+  "display": "0.354",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbBigAmhFixDelta": {
+  "raw": 1.5899015640228882,
+  "display": "$+$1.6",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbBigAmhFixDeltaSig": {
+  "raw": 0.02,
+  "display": "$^{*}$",
+  "source": "lowres_stats.json (paired bootstrap, Holm over models x targets)"
+ },
+ "LRNllbBigAmhQwenDelta": {
+  "raw": 20.01911176511446,
+  "display": "$+$20.0",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbBigZulUntouched": {
+  "raw": 37.70094240577398,
+  "display": "37.7",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigZulFix": {
+  "raw": 39.07194403742631,
+  "display": "39.1",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigZulQwen": {
+  "raw": 19.9993295362542,
+  "display": "20.0",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigZulFixDelta": {
+  "raw": 1.3710016316523337,
+  "display": "$+$1.4",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbBigZulFixDeltaSig": {
+  "raw": 0.0,
+  "display": "$^{*}$",
+  "source": "lowres_stats.json (paired bootstrap, Holm over models x targets)"
+ },
+ "LRNllbBigZulQwenDelta": {
+  "raw": 19.07261450117211,
+  "display": "$+$19.1",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbBigLaoUntouched": {
+  "raw": 32.40078973976628,
+  "display": "32.4",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigLaoUntouchedComet": {
+  "raw": 0.7436943157955452,
+  "display": "0.744",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbBigLaoFix": {
+  "raw": 32.63369672392574,
+  "display": "32.6",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigLaoFixComet": {
+  "raw": 0.7517381184079029,
+  "display": "0.752",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbBigLaoQwen": {
+  "raw": 17.4600010439507,
+  "display": "17.5",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigLaoQwenComet": {
+  "raw": 0.3995960615299366,
+  "display": "0.400",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbBigLaoFixDelta": {
+  "raw": 0.232906984159456,
+  "display": "$+$0.2",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbBigLaoFixDeltaSig": {
+  "raw": 1.0,
+  "display": "",
+  "source": "lowres_stats.json (paired bootstrap, Holm over models x targets)"
+ },
+ "LRNllbBigLaoQwenDelta": {
+  "raw": 15.173695679975037,
+  "display": "$+$15.2",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbBigFraUntouched": {
+  "raw": 48.51648643609579,
+  "display": "48.5",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigFraUntouchedComet": {
+  "raw": 0.7995997628679982,
+  "display": "0.800",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbBigFraFix": {
+  "raw": 49.68846241967503,
+  "display": "49.7",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigFraFixComet": {
+  "raw": 0.8074155375913338,
+  "display": "0.807",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbBigFraQwen": {
+  "raw": 47.64589628313987,
+  "display": "47.6",
+  "source": "lowres_stats.json (chrF++)"
+ },
+ "LRNllbBigFraQwenComet": {
+  "raw": 0.8038359796559369,
+  "display": "0.804",
+  "source": "lowres_stats.json (COMET-22)"
+ },
+ "LRNllbBigFraFixDelta": {
+  "raw": 1.1719759835792374,
+  "display": "$+$1.2",
+  "source": "lowres_stats.json"
+ },
+ "LRNllbBigFraFixDeltaSig": {
+  "raw": 0.0,
+  "display": "$^{*}$",
+  "source": "lowres_stats.json (paired bootstrap, Holm over models x targets)"
+ },
+ "LRNllbBigFraQwenDelta": {
+  "raw": 2.0425661365351573,
+  "display": "$+$2.0",
+  "source": "lowres_stats.json"
+ },
+ "LRLowMin": {
+  "raw": -0.37932246343537557,
+  "display": "$-$0.4",
+  "source": "lowres_stats.json (fix - untouched, low-resource targets)"
+ },
+ "LRLowMax": {
+  "raw": 1.5899015640228882,
+  "display": "$+$1.6",
+  "source": "lowres_stats.json"
+ },
+ "LRLowSig": {
+  "raw": 2,
+  "display": "2",
+  "source": "lowres_stats.json"
+ },
+ "LRLowCells": {
+  "raw": 10,
+  "display": "10",
+  "source": "lowres_stats.json"
+ },
  "UnaffectedIdentical": {
   "raw": 1.0,
   "display": "100\\%",

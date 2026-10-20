@@ -1391,6 +1391,61 @@ for M in ['Nllb', 'NllbBig']:
             if b2:
                 sh2 = (b2['raw'] - mn['raw']) / (t['raw'] - mn['raw']); add(f'ZRRecoveredPy{M}', sh2, pct(sh2), 'zsrich: encoder full entry + pinyin (pre-specified, no LLM)')
 (ROOT / 'latex' / 'table_zs.tex').write_text('% AUTO-GENERATED\n' + zs_table() + '\n')  # again, now that ZR/FS macros exist
+# full-training reference on the confirmatory splits: the matched 50-pair run judged alongside mean and the pre-specified
+# prior on the same held-out sentences (prep_ref_judge.py; llm_word_judge --tag _zsref<sfx>_<m>)
+for J_, jt in [('', ''), ('G', '_gemma-2-27b-it')]:
+    _rc, _num, _den = [], 0.0, 0.0
+    for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]:
+        for sp, SP in [('_s1', 'SplitB'), ('_s2', 'SplitC')]:
+            fp = R / f'llm_word_judge_zsref{sp}_{m}{jt}.csv'
+            if not fp.exists(): continue
+            Z = pd.read_csv(fp); Z = Z[Z.subset == 'all'].set_index('system').correct
+            mn, pr, fu = Z['mean'], Z['gm_full_ctx_py'], Z['full50']
+            add(f'ZRRef{J_}{M}{SP}Full', fu, p1(fu), fp.name); add(f'ZRRef{J_}{M}{SP}Mean', mn, p1(mn), fp.name)
+            add(f'ZRRef{J_}{M}{SP}Prior', pr, p1(pr), fp.name)
+            sh = (pr - mn) / (fu - mn); add(f'ZRRef{J_}{M}{SP}Recovered', sh, pct(sh), fp.name + ' (prior - mean) / (all pairs - mean)')
+            _rc.append(sh); _num += pr - mn; _den += fu - mn
+    if len(_rc) == 4:
+        add(f'ZRRef{J_}RecMin', min(_rc), pct(min(_rc)), 'zsref splits 2-3, both NLLB sizes'); add(f'ZRRef{J_}RecMax', max(_rc), pct(max(_rc)), 'zsref splits 2-3, both NLLB sizes')
+        add(f'ZRRef{J_}RecPooled', _num / _den, pct(_num / _den), 'zsref splits 2-3: sum(prior - mean) / sum(all pairs - mean) over the four cells')
+# zero/few-pair frequency under smaller parallel corpora (pair_frequency.py)
+if (R / 'pair_frequency.json').exists():
+    PF = json.load(open(R / 'pair_frequency.json')); _PN = {'10000': 'TenK', '100000': 'HundredK', '1000000': 'OneM', '10000000': 'TenM'}
+    add('PFCorpus', PF['corpus_pairs'], comma(PF['corpus_pairs']), 'pair_frequency.json'); add('PFChars', PF['test_unknown_chars'], comma(PF['test_unknown_chars']), 'pair_frequency.json')
+    for k, v in PF['sizes'].items():
+        K = _PN.get(k, 'Full')
+        add(f'PFZero{K}', v['zero_share'], pct(v['zero_share'], 1 if v['zero_share'] < .05 else 0), 'pair_frequency.json'); add(f'PFLtFive{K}', v['lt5_share'], pct(v['lt5_share'], 1 if v['lt5_share'] < .05 else 0), 'pair_frequency.json')
+        add(f'PFSentZero{K}', v['sent_with_zero_share'], pct(v['sent_with_zero_share']), 'pair_frequency.json')
+# Chinese -> low-resource targets with the rows trained on Chinese-English (lowres_targets.py)
+if (R / 'lowres' / 'lowres_stats.json').exists():
+    LR = json.load(open(R / 'lowres' / 'lowres_stats.json'))
+    LT = {'swh_Latn': ('Swh', 'Swahili'), 'yor_Latn': ('Yor', 'Yoruba'), 'amh_Ethi': ('Amh', 'Amharic'), 'zul_Latn': ('Zul', 'Zulu'), 'lao_Laoo': ('Lao', 'Lao'), 'fra_Latn': ('Fra', 'French (control)')}
+    LM = {'nllb-600M': 'Nllb', 'nllb-3.3B': 'NllbBig'}
+    cells = [(m, t) for m in LM for t in LT if t in LR.get(m, {})]
+    ph = dict(zip(cells, holm([LR[m][t]['fix-untouched_p'] for m, t in cells])))
+    for m, M in LM.items():
+        if m not in LR: continue
+        add(f'LR{M}N', LR[m]['n'], comma(LR[m]['n']), 'lowres_stats.json (affected FLORES+ devtest sentences)')
+        for t, (T, _) in LT.items():
+            r = LR[m][t]
+            for s, S in [('untouched', 'Untouched'), ('fix', 'Fix'), ('qwen7b', 'Qwen')]:
+                add(f'LR{M}{T}{S}', r[s], f1(r[s]), 'lowres_stats.json (chrF++)')
+                if f'comet_{s}' in r: add(f'LR{M}{T}{S}Comet', r[f'comet_{s}'], f3(r[f'comet_{s}']), 'lowres_stats.json (COMET-22)')
+            add(f'LR{M}{T}FixDelta', r['fix-untouched'], sgn(r['fix-untouched'], f1), 'lowres_stats.json'); add(f'LR{M}{T}FixDeltaSig', ph[(m, t)], star(ph[(m, t)]), 'lowres_stats.json (paired bootstrap, Holm over models x targets)')
+            add(f'LR{M}{T}QwenDelta', r['fix-qwen7b'], sgn(r['fix-qwen7b'], f1), 'lowres_stats.json')
+    lr_d = [LR[m][t]['fix-untouched'] for m, t in cells if t != 'fra_Latn']
+    add('LRLowMin', min(lr_d), sgn(min(lr_d), f1), 'lowres_stats.json (fix - untouched, low-resource targets)'); add('LRLowMax', max(lr_d), sgn(max(lr_d), f1), 'lowres_stats.json')
+    add('LRLowSig', sum(ph[c] < .05 for c in cells if c[1] != 'fra_Latn'), str(sum(ph[c] < .05 for c in cells if c[1] != 'fra_Latn')), 'lowres_stats.json'); add('LRLowCells', len(lr_d), str(len(lr_d)), 'lowres_stats.json')
+    rows = []
+    for t, (T, name) in LT.items():
+        rows.append(name + ' & ' + ' & '.join(f'\\LR{M}{T}Untouched & \\LR{M}{T}Fix\\LR{M}{T}FixDeltaSig & \\LR{M}{T}Qwen' for M in LM.values()) + r' \\')
+    (ROOT / 'latex' / 'table_lowres.tex').write_text('% AUTO-GENERATED\n' + '\n'.join([
+        r'\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{lcccccc}', r'\toprule',
+        r' & \multicolumn{3}{c}{NLLB-600M (\LRNllbN{} sent.)} & \multicolumn{3}{c}{NLLB-3.3B (\LRNllbBigN{} sent.)} \\',
+        r'\cmidrule(lr){2-4}\cmidrule(lr){5-7}', r'Target & untouched & + fix & Qwen-7B & untouched & + fix & Qwen-7B \\', r'\midrule'] + rows + [
+        r'\bottomrule', r'\end{tabular}',
+        r'\caption{Chinese into other languages: chrF++ on FLORES+ devtest sentences containing a character the model cannot read. The fix\textquotesingle s rows were trained on Chinese--English pairs only and are used unchanged. $^{*}$: + fix differs from untouched (paired bootstrap, Holm over models and targets). Qwen-7B: Qwen2.5-7B-Instruct, zero-shot.}',
+        r'\label{tab:lowres}', r'\end{table}']) + '\n')
 CK = json.load(open(R / 'paperA_checks.json'))
 add('UnaffectedIdentical', min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B']), pct(min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B'])), 'paperA_checks.json')
 add('UnaffectedN', CK['newstest_unaffected_n'], comma(CK['newstest_unaffected_n']), 'paperA_checks.json'); add('NewsSampleN', CK['newstest_n'], comma(CK['newstest_n']), 'paperA_checks.json')

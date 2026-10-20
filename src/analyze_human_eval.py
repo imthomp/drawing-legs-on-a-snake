@@ -163,7 +163,7 @@ def main():
     hum = {(c['item'], c['system']): c['maj'] for c in cells}
     for jf in sorted((ROOT / 'results').glob('judge_human_items*.csv')):
         jn = 'qwen' if jf.stem == 'judge_human_items' else jf.stem.replace('judge_human_items_', '')
-        rows = list(csv.DictReader(open(jf)))
+        rows = [r for r in csv.DictReader(open(jf)) if (int(r['item']), r['system']) in hum]  # only cells the annotators labelled
         for mode in ['strict', 'lenient']:
             for kind in ['name', 'content', 'all']:
                 rr = [r for r in rows if kind == 'all' or r['kind'] == kind]

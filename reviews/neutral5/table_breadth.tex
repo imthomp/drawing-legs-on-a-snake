@@ -1,0 +1,20 @@
+% AUTO-GENERATED
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrrrr}
+\toprule
+test set & model & untouched & LoRA & pinyin+L & emb. & emb.+L \\
+\midrule
+Trad.\ Mandarin & 600M & \JHNllbCmnUnk & \JHNllbCmnLoraUnk\JHNllbCmnLoraUnkVsUnkSig & \JHNllbCmnLoraSelPinyin\JHNllbCmnLoraSelPinyinVsUnkSig & \JHNllbCmnEmb\JHNllbCmnEmbVsUnkSig & \JHNllbCmnLoraEmb\JHNllbCmnLoraEmbVsUnkSig \\
+ & 3.3B & \JHNllbBigCmnUnk & \JHNllbBigCmnLoraUnk\JHNllbBigCmnLoraUnkVsUnkSig & -- & \JHNllbBigCmnEmb\JHNllbBigCmnEmbVsUnkSig & \JHNllbBigCmnLoraEmb\JHNllbBigCmnLoraEmbVsUnkSig \\
+Cantonese & 600M & \JHNllbYueUnk & \JHNllbYueLoraUnk\JHNllbYueLoraUnkVsUnkSig & \JHNllbYueLoraSelPinyin\JHNllbYueLoraSelPinyinVsUnkSig & \JHNllbYueEmb\JHNllbYueEmbVsUnkSig & \JHNllbYueLoraEmb\JHNllbYueLoraEmbVsUnkSig \\
+ & 3.3B & \JHNllbBigYueUnk & \JHNllbBigYueLoraUnk\JHNllbBigYueLoraUnkVsUnkSig & -- & \JHNllbBigYueEmb\JHNllbBigYueEmbVsUnkSig & \JHNllbBigYueLoraEmb\JHNllbBigYueLoraEmbVsUnkSig \\
+WMT24++ & 600M & \JWNllbUnk & -- & -- & \JWNllbEmb\JWNllbEmbVsNllbUnkSig & -- \\
+ & 3.3B & \JWNllbBigUnk & -- & -- & \JWNllbBigEmb\JWNllbBigEmbVsNllbBigUnkSig & -- \\
+& \textit{Qwen2.5-7B} & \multicolumn{5}{c}{\JWQwen{} (zero-shot)} \\
+\bottomrule
+\end{tabular}
+\caption{Breadth: sentences judged correct (\%). FLORES+ in Traditional script (Mandarin, \JHNllbCmnN{} affected sentences; Cantonese, \JHNllbYueN) with fixes trained on WMT19 converted to Traditional, and WMT24++ (\JWN{} affected segments, released after Qwen2.5) with the frozen Simplified-script fix. L = with LoRA; emb.\ = new embeddings. $^{*}$differs from untouched (paired bootstrap, Holm).}
+\label{tab:breadth}
+\end{table*}

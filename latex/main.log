@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.3.22)  20 OCT 2026 11:32
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.3.22)  20 OCT 2026 14:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1170,19 +1170,25 @@ ion with
 File: figures/fewshot_judge.pdf Graphic file (type pdf)
 <use figures/fewshot_judge.pdf>
 
-Underfull \hbox (badness 10000) in paragraph at lines 187--188
+Underfull \hbox (badness 2269) in paragraph at lines 185--186
+ []\TU/texgyretermes-regular.otf(0)/b/n/10.95 Mapping into trained rows (pre-re
+gistered).[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 189--190
  []\TU/texgyretermes-regular.otf(0)/b/n/10.95 Decomposed input.[] \TU/texgyrete
 rmes-regular.otf(0)/m/n/10.95 Whether decomposition
  []
 
 
-Underfull \hbox (badness 1210) in paragraph at lines 189--190
+Underfull \hbox (badness 1210) in paragraph at lines 191--192
 \TU/texgyretermes-regular.otf(0)/m/n/10.95 Re-running zero-shot with 512 tokens
  changes
  []
 
 
-Underfull \hbox (badness 1490) in paragraph at lines 189--190
+Underfull \hbox (badness 1490) in paragraph at lines 191--192
 \TU/texgyretermes-regular.otf(0)/m/n/10.95 each representation’s $\OT1/cmr/m/n/
 10.95 ^^A$\TU/texgyretermes-regular.otf(0)/m/n/10.95 COMET by $\OMS/cmsy/m/n/10
 .95 ^^@$\TU/texgyretermes-regular.otf(0)/m/n/10.95 0.030 to
@@ -1252,7 +1258,9 @@ etermes-regular.otf(0)/m/it/10.95 Yes\TU/texgyretermes-regular.otf(0)/m/n/10.95
 regular.otf(0)/m/n/10.95 summed), and a
  []
 
-[12]) [13] [14] [15] [16
+[12]) [13] [14
+
+] [15] [16
 
 
 ] [17] [18
@@ -1267,12 +1275,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: BE7FEB57B15F74A96EA9ECE2656460A0;1717.
  ) 
 Here is how much of TeX's memory you used:
- 28149 strings out of 474761
- 609916 string characters out of 5755729
- 2054145 words of memory out of 5000000
- 49985 multiletter control sequences out of 15000+600000
+ 28159 strings out of 474761
+ 610005 string characters out of 5755729
+ 2057145 words of memory out of 5000000
+ 49995 multiletter control sequences out of 15000+600000
  570167 words of font info for 129 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 84i,13n,93p,3477b,622s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,13n,93p,3477b,625s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (20 pages, 841816 bytes).
+Output written on main.xdv (20 pages, 853312 bytes).

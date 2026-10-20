@@ -1168,12 +1168,10 @@
 \@writefile{toc}{\contentsline {section}{\numberline {C}Additional Tables}{12}{appendix.C}\protected@file@percent }
 \newlabel{app:grid}{{C}{12}{Additional Tables}{appendix.C}{}}
 \newlabel{app:probe}{{C}{12}{Additional Tables}{appendix.C}{}}
-\@writefile{toc}{\contentsline {paragraph}{Raw vs.\ mapped gloss.}{12}{section*.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Mapping into trained rows (pre-registered).}{12}{section*.34}\protected@file@percent }
 \@LN{1003}{11}
 \@LN{1004}{11}
 \@LN@col{2}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Table~\ref {tab:remedies} judged by two LLM judges from different model families: sentences judged correct (\%) by Qwen2.5-32B-Instruct and Gemma-2-27B-it. Per-item agreement 70\%--90\%{} ($\kappa $ 0.40--0.52); the two agree on significance in 65{} of 68{} comparisons, with no significant effect reversed.}}{12}{table.caption.37}\protected@file@percent }
-\newlabel{tab:gemma}{{5}{12}{Table~\ref {tab:remedies} judged by two LLM judges from different model families: sentences judged correct (\%) by Qwen2.5-32B-Instruct and Gemma-2-27B-it. Per-item agreement \GAgreeMin --\GAgreeMax {} ($\kappa $ \GKappaMin --\GKappaMax ); the two agree on significance in \GSigAgree {} of \GTests {} comparisons, with no significant effect reversed}{table.caption.37}{}}
 \@LN{1005}{11}
 \@LN{1006}{11}
 \@LN{1007}{11}
@@ -1183,7 +1181,6 @@
 \@LN{1011}{11}
 \@LN{1012}{11}
 \@LN{1013}{11}
-\@writefile{toc}{\contentsline {paragraph}{Decomposed input.}{12}{section*.35}\protected@file@percent }
 \@LN{1014}{11}
 \@LN{1015}{11}
 \@LN{1016}{11}
@@ -1192,47 +1189,49 @@
 \@LN{1019}{11}
 \@LN{1020}{11}
 \@LN{1021}{11}
+\@writefile{toc}{\contentsline {paragraph}{Raw vs.\ mapped gloss.}{12}{section*.35}\protected@file@percent }
 \@LN{1022}{11}
 \@LN{1023}{11}
-\@writefile{toc}{\contentsline {paragraph}{Truncation.}{12}{section*.36}\protected@file@percent }
 \@LN{1024}{11}
 \@LN{1025}{11}
 \@LN{1026}{11}
 \@LN{1027}{11}
 \@LN{1028}{11}
 \@LN{1029}{11}
-\@writefile{toc}{\contentsline {paragraph}{Judge prompt.}{12}{section*.53}\protected@file@percent }
 \@LN{1030}{11}
 \@LN{1031}{11}
 \@LN{1032}{11}
+\@writefile{toc}{\contentsline {paragraph}{Decomposed input.}{12}{section*.36}\protected@file@percent }
 \@LN{1033}{11}
 \@LN{1034}{11}
 \@LN{1035}{11}
 \@LN{1036}{11}
 \@LN{1037}{11}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Initializing the new embeddings, with LoRA, at two data budgets. 5{} pairs per character: mean of 3{} seeds; unseen = names absent from that budget\textquotesingle s training pairs (242{} for NLLB). $^{*}$differs from mean initialization (paired bootstrap, Holm within model); the LoRA-alone row is a reference and is not tested.}}{13}{table.caption.38}\protected@file@percent }
-\newlabel{tab:init}{{6}{13}{Initializing the new embeddings, with LoRA, at two data budgets. \KLow {} pairs per character: mean of \KFiveSeeds {} seeds; unseen = names absent from that budget\textquotesingle s training pairs (\KFiveNllbBigUnseenN {} for NLLB). $^{*}$differs from mean initialization (paired bootstrap, Holm within model); the LoRA-alone row is a reference and is not tested}{table.caption.38}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Characters with no training data: change in sentences judged correct (points) when held-out characters start from each structure prior instead of the mean, with 95\% CIs from a character-clustered bootstrap (Qwen judge). $^{\dagger }$equivalent to the mean within $\pm $3{} points (90\% CI inside the margin). The 37{} comparisons counted in \S  \ref {sec:zerodata} are these cells plus the radical prior on the second and third held-out splits of NLLB-600M and NLLB-3.3B.}}{13}{table.caption.39}\protected@file@percent }
-\newlabel{tab:zsbounds}{{7}{13}{Characters with no training data: change in sentences judged correct (points) when held-out characters start from each structure prior instead of the mean, with 95\% CIs from a character-clustered bootstrap (Qwen judge). $^{\dagger }$equivalent to the mean within $\pm $\SBMargin {} points (90\% CI inside the margin). The \SBZsCells {} comparisons counted in \S \ref {sec:zerodata} are these cells plus the radical prior on the second and third held-out splits of NLLB-600M and NLLB-3.3B}{table.caption.39}{}}
+\@LN{1038}{11}
+\@LN{1039}{11}
+\@LN{1040}{11}
+\@LN{1041}{11}
+\@LN{1042}{11}
+\@writefile{toc}{\contentsline {paragraph}{Truncation.}{12}{section*.37}\protected@file@percent }
+\@LN{1043}{11}
+\@LN{1044}{11}
+\@LN{1045}{11}
+\@LN{1046}{11}
+\@LN{1047}{11}
+\@LN{1048}{11}
+\@writefile{toc}{\contentsline {paragraph}{Judge prompt.}{12}{section*.54}\protected@file@percent }
+\@LN{1049}{11}
+\@LN{1050}{11}
+\@LN{1051}{11}
+\@LN{1052}{11}
+\@LN{1053}{11}
+\@LN{1054}{11}
+\@LN{1055}{11}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Newstest COMET when one encoder hidden state is projected onto the nullspace of a probe fit at that state: radical probe, probe fit to shuffled radical labels, or a random subspace of equal rank.}}{13}{figure.caption.50}\protected@file@percent }
+\newlabel{fig:erasure}{{2}{13}{Newstest COMET when one encoder hidden state is projected onto the nullspace of a probe fit at that state: radical probe, probe fit to shuffled radical labels, or a random subspace of equal rank}{figure.caption.50}{}}
 \@LN@col{1}
-\@LN{1038}{12}
-\@LN{1039}{12}
-\@LN{1040}{12}
-\@LN{1041}{12}
-\@LN{1042}{12}
-\@LN{1043}{12}
-\@LN{1044}{12}
-\@LN{1045}{12}
-\@LN{1046}{12}
-\@LN{1047}{12}
-\@LN{1048}{12}
-\@LN{1049}{12}
-\@LN{1050}{12}
-\@LN{1051}{12}
-\@LN{1052}{12}
-\@LN{1053}{12}
-\@LN{1054}{12}
-\@LN{1055}{12}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Table~\ref {tab:remedies} judged by two LLM judges from different model families: sentences judged correct (\%) by Qwen2.5-32B-Instruct and Gemma-2-27B-it. Per-item agreement 70\%--90\%{} ($\kappa $ 0.40--0.52); the two agree on significance in 65{} of 68{} comparisons, with no significant effect reversed.}}{13}{table.caption.38}\protected@file@percent }
+\newlabel{tab:gemma}{{5}{13}{Table~\ref {tab:remedies} judged by two LLM judges from different model families: sentences judged correct (\%) by Qwen2.5-32B-Instruct and Gemma-2-27B-it. Per-item agreement \GAgreeMin --\GAgreeMax {} ($\kappa $ \GKappaMin --\GKappaMax ); the two agree on significance in \GSigAgree {} of \GTests {} comparisons, with no significant effect reversed}{table.caption.38}{}}
 \@LN{1056}{12}
 \@LN{1057}{12}
 \@LN{1058}{12}
@@ -1243,32 +1242,55 @@
 \@LN{1063}{12}
 \@LN{1064}{12}
 \@LN{1065}{12}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces The weighted prior across held-out splits, models, and script. Judged-correct rates (\%) and differences in points; $^{*}$Holm $p<0.05$ within run. Traditional: FLORES+ \texttt  {cmn\_Hant}/\texttt  {yue\_Hant}, almost no name-only sentences.}}{13}{table.caption.40}\protected@file@percent }
-\newlabel{tab:zs-rob}{{8}{13}{The weighted prior across held-out splits, models, and script. Judged-correct rates (\%) and differences in points; $^{*}$Holm $p<0.05$ within run. Traditional: FLORES+ \texttt {cmn\_Hant}/\texttt {yue\_Hant}, almost no name-only sentences}{table.caption.40}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Newstest COMET when one encoder hidden state is projected onto the nullspace of a probe fit at that state: radical probe, probe fit to shuffled radical labels, or a random subspace of equal rank.}}{14}{figure.caption.49}\protected@file@percent }
-\newlabel{fig:erasure}{{2}{14}{Newstest COMET when one encoder hidden state is projected onto the nullspace of a probe fit at that state: radical probe, probe fit to shuffled radical labels, or a random subspace of equal rank}{figure.caption.49}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Few-shot curve (Figure~\ref {fig:fewshot}): sentences judged correct (\%) with held-out characters given a fixed number of training pairs. $^{*}$differs from the mean initialization at the same budget (paired bootstrap, Holm within model).}}{15}{table.caption.41}\protected@file@percent }
-\newlabel{tab:fewshot}{{9}{15}{Few-shot curve (Figure~\ref {fig:fewshot}): sentences judged correct (\%) with held-out characters given a fixed number of training pairs. $^{*}$differs from the mean initialization at the same budget (paired bootstrap, Holm within model)}{table.caption.41}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Table~\ref {tab:remedies} for opus-mt and M2M-100 (name targets: 97{} and 125; content words: 118{} and 237).}}{15}{table.caption.42}\protected@file@percent }
-\newlabel{tab:remedies-app}{{10}{15}{Table~\ref {tab:remedies} for opus-mt and M2M-100 (name targets: \NROpusTargets {} and \NRMtmTargets ; content words: \CWOpusN {} and \CWMtmN )}{table.caption.42}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Chinese into other languages: chrF++ on FLORES+ devtest sentences containing a character the model cannot read. The fix\textquotesingle s rows were trained on Chinese--English pairs only and are used unchanged. $^{*}$: + fix differs from untouched (paired bootstrap, Holm over models and targets). Qwen-7B: Qwen2.5-7B-Instruct, zero-shot.}}{16}{table.caption.43}\protected@file@percent }
-\newlabel{tab:lowres}{{11}{16}{Chinese into other languages: chrF++ on FLORES+ devtest sentences containing a character the model cannot read. The fix\textquotesingle s rows were trained on Chinese--English pairs only and are used unchanged. $^{*}$: + fix differs from untouched (paired bootstrap, Holm over models and targets). Qwen-7B: Qwen2.5-7B-Instruct, zero-shot}{table.caption.43}{}}
+\@LN{1066}{12}
+\@LN{1067}{12}
+\@LN{1068}{12}
+\@LN{1069}{12}
+\@LN{1070}{12}
+\@LN{1071}{12}
+\@LN{1072}{12}
+\@LN{1073}{12}
+\@LN{1074}{12}
+\@LN{1075}{12}
+\@LN{1076}{12}
+\@LN{1077}{12}
+\@LN{1078}{12}
+\@LN{1079}{12}
 \@LN@col{2}
-\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Table~\ref {tab:init} for opus-mt and M2M-100.}}{17}{table.caption.44}\protected@file@percent }
-\newlabel{tab:init-app}{{12}{17}{Table~\ref {tab:init} for opus-mt and M2M-100}{table.caption.44}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces The coverage fix on WMT20/21 + FLORES+ test sentences that contain a character the model maps to \texttt  {<unk>} (1,914, 1,914, 226, 459{} sentences, in column order). Unknown chars $\to $ radicals: each \texttt  {<unk>}-mapped character is replaced by its components, at inference only \citep  {saunders-etal-2020-inference} or also in LoRA training on the mined data. Name recovery counts reference words that romanize the unknown character and are reproduced exactly (753{} targets for NLLB). MetricX-24 is an error score (lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model. Differences are computed before rounding. $^{*}$paired bootstrap, Holm-corrected within each metric, $p<0.05$.}}{17}{table.caption.45}\protected@file@percent }
-\newlabel{tab:unk}{{13}{17}{The coverage fix on WMT20/21 + FLORES+ test sentences that contain a character the model maps to \texttt {<unk>} (\VNllbBigHeldN , \VNllbHeldN , \VOpusHeldN , \VMtmHeldN {} sentences, in column order). Unknown chars $\to $ radicals: each \texttt {<unk>}-mapped character is replaced by its components, at inference only \citep {saunders-etal-2020-inference} or also in LoRA training on the mined data. Name recovery counts reference words that romanize the unknown character and are reproduced exactly (\NRNllbBigTargets {} targets for NLLB). MetricX-24 is an error score (lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model. Differences are computed before rounding. $^{*}$paired bootstrap, Holm-corrected within each metric, $p<\AlphaLevel $}{table.caption.45}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces $\Delta $COMET vs.\ raw characters on held-out newstest. LoRA columns: 1,000{} training pairs, mean of 5{} seeds. Byte and random index carry no linguistic information. Selective radicals decompose only characters the model maps to \texttt  {<unk>} (Qwen has none). $^{*}$Holm $p<0.05$, over the grid for LoRA columns and within model for zero-shot. All sizes: Appendix Table~\ref {tab:gridnews}.}}{18}{table.caption.46}\protected@file@percent }
-\newlabel{tab:decomp}{{14}{18}{$\Delta $COMET vs.\ raw characters on held-out newstest. LoRA columns: \MTMaxSizeWord {} training pairs, mean of \NSeeds {} seeds. Byte and random index carry no linguistic information. Selective radicals decompose only characters the model maps to \texttt {<unk>} (Qwen has none). $^{*}$Holm $p<\AlphaLevel $, over the grid for LoRA columns and within model for zero-shot. All sizes: Appendix Table~\ref {tab:gridnews}}{table.caption.46}{}}
+\@LN{1080}{12}
+\@LN{1081}{12}
+\@LN{1082}{12}
+\@LN{1083}{12}
+\@LN{1084}{12}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Initializing the new embeddings, with LoRA, at two data budgets. 5{} pairs per character: mean of 3{} seeds; unseen = names absent from that budget\textquotesingle s training pairs (242{} for NLLB). $^{*}$differs from mean initialization (paired bootstrap, Holm within model); the LoRA-alone row is a reference and is not tested.}}{14}{table.caption.39}\protected@file@percent }
+\newlabel{tab:init}{{6}{14}{Initializing the new embeddings, with LoRA, at two data budgets. \KLow {} pairs per character: mean of \KFiveSeeds {} seeds; unseen = names absent from that budget\textquotesingle s training pairs (\KFiveNllbBigUnseenN {} for NLLB). $^{*}$differs from mean initialization (paired bootstrap, Holm within model); the LoRA-alone row is a reference and is not tested}{table.caption.39}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Characters with no training data: change in sentences judged correct (points) when held-out characters start from each structure prior instead of the mean, with 95\% CIs from a character-clustered bootstrap (Qwen judge). $^{\dagger }$equivalent to the mean within $\pm $3{} points (90\% CI inside the margin). The 37{} comparisons counted in \S  \ref {sec:zerodata} are these cells plus the radical prior on the second and third held-out splits of NLLB-600M and NLLB-3.3B.}}{14}{table.caption.40}\protected@file@percent }
+\newlabel{tab:zsbounds}{{7}{14}{Characters with no training data: change in sentences judged correct (points) when held-out characters start from each structure prior instead of the mean, with 95\% CIs from a character-clustered bootstrap (Qwen judge). $^{\dagger }$equivalent to the mean within $\pm $\SBMargin {} points (90\% CI inside the margin). The \SBZsCells {} comparisons counted in \S \ref {sec:zerodata} are these cells plus the radical prior on the second and third held-out splits of NLLB-600M and NLLB-3.3B}{table.caption.40}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces The weighted prior across held-out splits, models, and script. Judged-correct rates (\%) and differences in points; $^{*}$Holm $p<0.05$ within run. Traditional: FLORES+ \texttt  {cmn\_Hant}/\texttt  {yue\_Hant}, almost no name-only sentences.}}{14}{table.caption.41}\protected@file@percent }
+\newlabel{tab:zs-rob}{{8}{14}{The weighted prior across held-out splits, models, and script. Judged-correct rates (\%) and differences in points; $^{*}$Holm $p<0.05$ within run. Traditional: FLORES+ \texttt {cmn\_Hant}/\texttt {yue\_Hant}, almost no name-only sentences}{table.caption.41}{}}
 \@LN@col{2}
-\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces NLLB-3.3B outputs for three held-out sentences drawn at random (seed 0) from those where the untouched model and LoRA + new embeddings differ on a name target. Underlined characters are mapped to \texttt  {<unk>} by NLLB. Across all such sentences, 279{} name targets are recovered only with the new embeddings and 7{} only without.}}{19}{table.caption.47}\protected@file@percent }
-\newlabel{tab:examples}{{15}{19}{NLLB-3.3B outputs for three held-out sentences drawn at random (seed 0) from those where the untouched model and LoRA + new embeddings differ on a name target. Underlined characters are mapped to \texttt {<unk>} by NLLB. Across all such sentences, \NEFixOnly {} name targets are recovered only with the new embeddings and \NEUntouchedOnly {} only without}{table.caption.47}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Full grid, held-out newstest: COMET of raw characters and $\Delta $COMET of each representation (mean of 5{} seeds; $^{*}$ Holm-corrected $p<0.05$). Inputs are truncated at 128{} source tokens.}}{19}{table.caption.48}\protected@file@percent }
-\newlabel{tab:gridnews}{{16}{19}{Full grid, held-out newstest: COMET of raw characters and $\Delta $COMET of each representation (mean of \NSeeds {} seeds; $^{*}$ Holm-corrected $p<\AlphaLevel $). Inputs are truncated at \MaxLen {} source tokens}{table.caption.48}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Kangxi radical probes on MT encoder states (held-out characters), before and after projecting out the probe subspace at that position. Dashes: opus-mt has only 6{} encoder layers. Majority baseline: 5.6\%{} (opus-mt), 5.6\%{} (NLLB).}}{20}{table.caption.50}\protected@file@percent }
-\newlabel{tab:probemt}{{17}{20}{Kangxi radical probes on MT encoder states (held-out characters), before and after projecting out the probe subspace at that position. Dashes: opus-mt has only \CEOpusNLayers {} encoder layers. Majority baseline: \CEOpusMaj {} (opus-mt), \CENllbMaj {} (NLLB)}{table.caption.50}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Fine-tuning and evaluation settings.}}{20}{table.caption.51}\protected@file@percent }
-\newlabel{tab:hyper}{{18}{20}{Fine-tuning and evaluation settings}{table.caption.51}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {19}{\ignorespaces Statistical testing.}}{20}{table.caption.52}\protected@file@percent }
-\newlabel{tab:stats}{{19}{20}{Statistical testing}{table.caption.52}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Few-shot curve (Figure~\ref {fig:fewshot}): sentences judged correct (\%) with held-out characters given a fixed number of training pairs. $^{*}$differs from the mean initialization at the same budget (paired bootstrap, Holm within model).}}{15}{table.caption.42}\protected@file@percent }
+\newlabel{tab:fewshot}{{9}{15}{Few-shot curve (Figure~\ref {fig:fewshot}): sentences judged correct (\%) with held-out characters given a fixed number of training pairs. $^{*}$differs from the mean initialization at the same budget (paired bootstrap, Holm within model)}{table.caption.42}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Table~\ref {tab:remedies} for opus-mt and M2M-100 (name targets: 97{} and 125; content words: 118{} and 237).}}{15}{table.caption.43}\protected@file@percent }
+\newlabel{tab:remedies-app}{{10}{15}{Table~\ref {tab:remedies} for opus-mt and M2M-100 (name targets: \NROpusTargets {} and \NRMtmTargets ; content words: \CWOpusN {} and \CWMtmN )}{table.caption.43}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Chinese into other languages: chrF++ on FLORES+ devtest sentences containing a character the model cannot read. The fix\textquotesingle s rows were trained on Chinese--English pairs only and are used unchanged. $^{*}$: + fix differs from untouched (paired bootstrap, Holm over models and targets). Qwen-7B: Qwen2.5-7B-Instruct, zero-shot.}}{16}{table.caption.44}\protected@file@percent }
+\newlabel{tab:lowres}{{11}{16}{Chinese into other languages: chrF++ on FLORES+ devtest sentences containing a character the model cannot read. The fix\textquotesingle s rows were trained on Chinese--English pairs only and are used unchanged. $^{*}$: + fix differs from untouched (paired bootstrap, Holm over models and targets). Qwen-7B: Qwen2.5-7B-Instruct, zero-shot}{table.caption.44}{}}
+\@LN@col{2}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Table~\ref {tab:init} for opus-mt and M2M-100.}}{17}{table.caption.45}\protected@file@percent }
+\newlabel{tab:init-app}{{12}{17}{Table~\ref {tab:init} for opus-mt and M2M-100}{table.caption.45}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces The coverage fix on WMT20/21 + FLORES+ test sentences that contain a character the model maps to \texttt  {<unk>} (1,914, 1,914, 226, 459{} sentences, in column order). Unknown chars $\to $ radicals: each \texttt  {<unk>}-mapped character is replaced by its components, at inference only \citep  {saunders-etal-2020-inference} or also in LoRA training on the mined data. Name recovery counts reference words that romanize the unknown character and are reproduced exactly (753{} targets for NLLB). MetricX-24 is an error score (lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model. Differences are computed before rounding. $^{*}$paired bootstrap, Holm-corrected within each metric, $p<0.05$.}}{17}{table.caption.46}\protected@file@percent }
+\newlabel{tab:unk}{{13}{17}{The coverage fix on WMT20/21 + FLORES+ test sentences that contain a character the model maps to \texttt {<unk>} (\VNllbBigHeldN , \VNllbHeldN , \VOpusHeldN , \VMtmHeldN {} sentences, in column order). Unknown chars $\to $ radicals: each \texttt {<unk>}-mapped character is replaced by its components, at inference only \citep {saunders-etal-2020-inference} or also in LoRA training on the mined data. Name recovery counts reference words that romanize the unknown character and are reproduced exactly (\NRNllbBigTargets {} targets for NLLB). MetricX-24 is an error score (lower is better), so its differences are negated: untouched minus system. Bold: best name recovery per model. Differences are computed before rounding. $^{*}$paired bootstrap, Holm-corrected within each metric, $p<\AlphaLevel $}{table.caption.46}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces $\Delta $COMET vs.\ raw characters on held-out newstest. LoRA columns: 1,000{} training pairs, mean of 5{} seeds. Byte and random index carry no linguistic information. Selective radicals decompose only characters the model maps to \texttt  {<unk>} (Qwen has none). $^{*}$Holm $p<0.05$, over the grid for LoRA columns and within model for zero-shot. All sizes: Appendix Table~\ref {tab:gridnews}.}}{18}{table.caption.47}\protected@file@percent }
+\newlabel{tab:decomp}{{14}{18}{$\Delta $COMET vs.\ raw characters on held-out newstest. LoRA columns: \MTMaxSizeWord {} training pairs, mean of \NSeeds {} seeds. Byte and random index carry no linguistic information. Selective radicals decompose only characters the model maps to \texttt {<unk>} (Qwen has none). $^{*}$Holm $p<\AlphaLevel $, over the grid for LoRA columns and within model for zero-shot. All sizes: Appendix Table~\ref {tab:gridnews}}{table.caption.47}{}}
+\@LN@col{2}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces NLLB-3.3B outputs for three held-out sentences drawn at random (seed 0) from those where the untouched model and LoRA + new embeddings differ on a name target. Underlined characters are mapped to \texttt  {<unk>} by NLLB. Across all such sentences, 279{} name targets are recovered only with the new embeddings and 7{} only without.}}{19}{table.caption.48}\protected@file@percent }
+\newlabel{tab:examples}{{15}{19}{NLLB-3.3B outputs for three held-out sentences drawn at random (seed 0) from those where the untouched model and LoRA + new embeddings differ on a name target. Underlined characters are mapped to \texttt {<unk>} by NLLB. Across all such sentences, \NEFixOnly {} name targets are recovered only with the new embeddings and \NEUntouchedOnly {} only without}{table.caption.48}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Full grid, held-out newstest: COMET of raw characters and $\Delta $COMET of each representation (mean of 5{} seeds; $^{*}$ Holm-corrected $p<0.05$). Inputs are truncated at 128{} source tokens.}}{19}{table.caption.49}\protected@file@percent }
+\newlabel{tab:gridnews}{{16}{19}{Full grid, held-out newstest: COMET of raw characters and $\Delta $COMET of each representation (mean of \NSeeds {} seeds; $^{*}$ Holm-corrected $p<\AlphaLevel $). Inputs are truncated at \MaxLen {} source tokens}{table.caption.49}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Kangxi radical probes on MT encoder states (held-out characters), before and after projecting out the probe subspace at that position. Dashes: opus-mt has only 6{} encoder layers. Majority baseline: 5.6\%{} (opus-mt), 5.6\%{} (NLLB).}}{20}{table.caption.51}\protected@file@percent }
+\newlabel{tab:probemt}{{17}{20}{Kangxi radical probes on MT encoder states (held-out characters), before and after projecting out the probe subspace at that position. Dashes: opus-mt has only \CEOpusNLayers {} encoder layers. Majority baseline: \CEOpusMaj {} (opus-mt), \CENllbMaj {} (NLLB)}{table.caption.51}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Fine-tuning and evaluation settings.}}{20}{table.caption.52}\protected@file@percent }
+\newlabel{tab:hyper}{{18}{20}{Fine-tuning and evaluation settings}{table.caption.52}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {19}{\ignorespaces Statistical testing.}}{20}{table.caption.53}\protected@file@percent }
+\newlabel{tab:stats}{{19}{20}{Statistical testing}{table.caption.53}{}}
 \gdef \@abspage@last{20}

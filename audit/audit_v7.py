@@ -64,5 +64,18 @@ mined = set(''.join(json.loads(l)['zh'] for l in open(D / 'unk_train_pairs_k50.j
 say(f'  test-unknown chars: {pf["test_unknown_chars"]}; full-corpus zero-pair share {pf["sizes"][str(pf["corpus_pairs"])]["zero_share"]:.4f}; '
     f'macro ZsCandNllb/ZsTestUnkNllb implies {1 - SSOT["ZsCandNllb"]["raw"] / SSOT["ZsTestUnkNllb"]["raw"]:.4f} (mining keeps chars with >= MIN_FREQ pairs, so it may differ)')
 
+say('\n## D. Pre-registered trained-row map\n')
+num = den = 0.0; worse = 0
+for m in ['nllb-600M', 'nllb-3.3B', 'nllb-1.3B']:
+    for sp in ['', '_s1', '_s2']:
+        for jt in ['', '_gemma-2-27b-it']:
+            fp = R / f'llm_word_judge_items_zstr{sp}_{m}{jt}.jsonl'
+            if not fp.exists(): continue
+            it = pd.DataFrame([json.loads(l) for l in open(fp)])
+            if it[it.system == 'tr_full_ctx_py'].sort_values('idx').hyp.tolist() != json.load(open(R / f'unk_v3_zs{sp}' / m / 'zs_preds_tr_full_ctx_py.json'))['predictions']: FAIL.append(f'items != preds tr {m}{sp}{jt}')
+            a_ = {v: (it[it.system == v].p_yes > .5).mean() for v in it.system.unique()}
+            worse += a_['tr_full_ctx_py'] < a_['gm_full_ctx_py']
+            if sp and not jt and m != 'nllb-1.3B': num += a_['tr_full_ctx_py'] - a_['mean']; den += a_['full50'] - a_['mean']
+check('trained-map cells worse than the paper prior', worse, 'TRWorse', 0.5); check('trained-map pooled recovered share (Qwen)', num / den, 'TRPooledTr', 0.006)
 say('\n## Summary\n'); say(f'{len(FAIL)} flagged item(s):'); [say(f'- {x}') for x in FAIL]
 (ROOT / 'audit' / 'audit_v7_report.md').write_text('\n'.join(OUT) + '\n')

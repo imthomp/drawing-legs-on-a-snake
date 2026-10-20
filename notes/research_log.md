@@ -2348,3 +2348,15 @@ audit_v6 re-run 0 flags. Scanner 0. Body ends on page 8.
 moving to cs reset time limits to 1 day, so set --time explicitly.
 
 **Next:** send human-eval packet (user); fill §8 after labels; repo URLs for build_versions.sh; arXiv ~mid-Nov.
+
+## 2026-10-20 — Pre-registered trained-row map (null), new title, neutral review 5
+
+- **Pre-registration** (notes/prereg_trained_map.md, commit d4749d0, before any result): single variant `tr_full_ctx_py` =
+  encoder full-entry map fit to the TRAINED new rows of the zero-data run (not known pretrained rows), + pinyin 2:1;
+  all 7 cells (600M/3.3B x 3 splits, 1.3B split 1) x 2 judges at once; decision rule on pooled splits-2-3 share.
+- **Result: rejected by the rule.** Worse than gm_full_ctx_py in 14/14 cells (−1.4 to −8.8 pts; 10/14 clustered p<.05);
+  pooled recovered share 23% vs 54% (Qwen), 23% vs 49% (Gemma). Map barely fits (CV R² 0.02–0.04 vs 0.083 on pretrained
+  rows): rows trained on a few dozen pairs carry little dictionary-predictable meaning. Appendix paragraph + one-line
+  pointer in §7; headline unchanged ("about half"). src/trmap_analyze.py → results/trmap.json; audit_v7 section D OK.
+- **Title** → "Drawing Legs on a Snake: Meaning, Not Structure, for Chinese Characters a Pretrained MT Model Cannot Read".
+- Neutral review 5 launched on reviews/neutral5/ snapshot.

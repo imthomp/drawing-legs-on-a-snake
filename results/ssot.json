@@ -44985,6 +44985,51 @@
   "display": "49\\%",
   "source": "zsref splits 2-3: sum(prior - mean) / sum(all pairs - mean) over the four cells"
  },
+ "TRCells": {
+  "raw": 14,
+  "display": "14",
+  "source": "trmap.json (model x split x judge cells)"
+ },
+ "TRWorse": {
+  "raw": 14,
+  "display": "14",
+  "source": "trmap.json"
+ },
+ "TRWorseSig": {
+  "raw": 10,
+  "display": "10",
+  "source": "trmap.json (clustered bootstrap, uncorrected)"
+ },
+ "TRDeltaMin": {
+  "raw": -0.0880893300248139,
+  "display": "$-$8.8",
+  "source": "trmap.json"
+ },
+ "TRDeltaMax": {
+  "raw": -0.014322916666666666,
+  "display": "$-$1.4",
+  "source": "trmap.json"
+ },
+ "TRPooledTr": {
+  "raw": 0.23478007865799824,
+  "display": "23\\%",
+  "source": "trmap.json (splits 2-3 pooled recovered share)"
+ },
+ "TRGPooledTr": {
+  "raw": 0.22736194488125716,
+  "display": "23\\%",
+  "source": "trmap.json (splits 2-3 pooled recovered share)"
+ },
+ "TRFitMin": {
+  "raw": 0.02012582719326019,
+  "display": "0.02",
+  "source": "zs_rich_priors.json tr_full_ctx_py cv_r2"
+ },
+ "TRFitMax": {
+  "raw": 0.03733970075845718,
+  "display": "0.04",
+  "source": "zs_rich_priors.json tr_full_ctx_py cv_r2"
+ },
  "PFCorpus": {
   "raw": 25984574,
   "display": "25,984,574",

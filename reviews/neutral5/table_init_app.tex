@@ -1,0 +1,23 @@
+% AUTO-GENERATED
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+& \multicolumn{5}{c}{opus-mt} & \multicolumn{5}{c}{M2M-100 1.2B} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+& \multicolumn{3}{c}{\KLow{} pairs/char} & \multicolumn{2}{c}{\MineK{} pairs/char} & \multicolumn{3}{c}{\KLow{} pairs/char} & \multicolumn{2}{c}{\MineK{} pairs/char} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}
+& names & unseen & words & names & words & names & unseen & words & names & words \\
+\midrule
+LoRA alone (no new rows) & \KFiveOpusLoraUnkNames & \KFiveOpusLoraUnkUnseen & \KFiveOpusLoraUnkContent & \NROpusLoraUnk & \CWOpusLoraUnk & \KFiveMtmLoraUnkNames & \KFiveMtmLoraUnkUnseen & \KFiveMtmLoraUnkContent & \NRMtmLoraUnk & \CWMtmLoraUnk \\
+mean & \KFiveOpusMeanNames & \KFiveOpusMeanUnseen & \KFiveOpusMeanContent & \NROpusLoraEmb & \CWOpusLoraEmb & \KFiveMtmMeanNames & \KFiveMtmMeanUnseen & \KFiveMtmMeanContent & \NRMtmLoraEmb & \CWMtmLoraEmb \\
+radical (structure) & \KFiveOpusRadNames\KFiveOpusRadVsMeanNamesSig & \KFiveOpusRadUnseen\KFiveOpusRadVsMeanUnseenSig & \KFiveOpusRadContent\KFiveOpusRadVsMeanContentSig & \NROpusLoraRad\NROpusLoraRadVsLoraEmbSig & \CWOpusLoraRad & \KFiveMtmRadNames\KFiveMtmRadVsMeanNamesSig & \KFiveMtmRadUnseen\KFiveMtmRadVsMeanUnseenSig & \KFiveMtmRadContent\KFiveMtmRadVsMeanContentSig & \NRMtmLoraRad\NRMtmLoraRadVsLoraEmbSig & \CWMtmLoraRad \\
+pinyin (sound) & \KFiveOpusPyNames\KFiveOpusPyVsMeanNamesSig & \KFiveOpusPyUnseen\KFiveOpusPyVsMeanUnseenSig & \KFiveOpusPyContent\KFiveOpusPyVsMeanContentSig & \NROpusLoraPy\NROpusLoraPyVsLoraEmbSig & \CWOpusLoraPy & \KFiveMtmPyNames\KFiveMtmPyVsMeanNamesSig & \KFiveMtmPyUnseen\KFiveMtmPyVsMeanUnseenSig & \KFiveMtmPyContent\KFiveMtmPyVsMeanContentSig & \NRMtmLoraPy\NRMtmLoraPyVsLoraEmbSig & \CWMtmLoraPy \\
+shuffled pinyin & \KFiveOpusPyShufNames\KFiveOpusPyShufVsMeanNamesSig & \KFiveOpusPyShufUnseen\KFiveOpusPyShufVsMeanUnseenSig & \KFiveOpusPyShufContent\KFiveOpusPyShufVsMeanContentSig & \NROpusLoraPyShuf\NROpusLoraPyShufVsLoraEmbSig & \CWOpusLoraPyShuf & \KFiveMtmPyShufNames\KFiveMtmPyShufVsMeanNamesSig & \KFiveMtmPyShufUnseen\KFiveMtmPyShufVsMeanUnseenSig & \KFiveMtmPyShufContent\KFiveMtmPyShufVsMeanContentSig & \NRMtmLoraPyShuf\NRMtmLoraPyShufVsLoraEmbSig & \CWMtmLoraPyShuf \\
+mean + pinyin & \KFiveOpusMeanPyNames\KFiveOpusMeanPyVsMeanNamesSig & \KFiveOpusMeanPyUnseen\KFiveOpusMeanPyVsMeanUnseenSig & \KFiveOpusMeanPyContent\KFiveOpusMeanPyVsMeanContentSig & \NROpusLoraMeanPy\NROpusLoraMeanPyVsLoraEmbSig & \CWOpusLoraMeanPy & \KFiveMtmMeanPyNames\KFiveMtmMeanPyVsMeanNamesSig & \KFiveMtmMeanPyUnseen\KFiveMtmMeanPyVsMeanUnseenSig & \KFiveMtmMeanPyContent\KFiveMtmMeanPyVsMeanContentSig & \NRMtmLoraMeanPy\NRMtmLoraMeanPyVsLoraEmbSig & \CWMtmLoraMeanPy \\
+\bottomrule
+\end{tabular}
+\caption{Table~\ref{tab:init} for opus-mt and M2M-100.}
+\label{tab:init-app}
+\end{table*}

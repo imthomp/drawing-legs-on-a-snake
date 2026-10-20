@@ -1,0 +1,29 @@
+% AUTO-GENERATED
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& \multicolumn{4}{c}{NLLB-3.3B} & \multicolumn{4}{c}{NLLB-600M} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+& names & words & judge & $\Delta$COMET & names & words & judge & $\Delta$COMET \\
+\midrule
+untouched & \NRNllbBigUnk & \CWNllbBigUnk & \JMNllbBigUnk & 0 & \NRNllbUnk & \CWNllbUnk & \JMNllbUnk & 0 \\
+LoRA alone & \NRNllbBigLoraUnk & \CWNllbBigLoraUnk & \JMNllbBigLoraUnk\JMNllbBigLoraUnkVsUnkSig & \VNllbBigHeldLoraUnk\VNllbBigHeldLoraUnkSig & \NRNllbLoraUnk & \CWNllbLoraUnk & \JMNllbLoraUnk\JMNllbLoraUnkVsUnkSig & \VNllbHeldLoraUnk\VNllbHeldLoraUnkSig \\
+pinyin input & \NRNllbBigSelPinyin & \CWNllbBigSelPinyin & \JMNllbBigSelPinyin\JMNllbBigSelPinyinVsUnkSig & \VNllbBigHeldSelPinyin\VNllbBigHeldSelPinyinSig & \NRNllbSelPinyin & \CWNllbSelPinyin & \JMNllbSelPinyin\JMNllbSelPinyinVsUnkSig & \VNllbHeldSelPinyin\VNllbHeldSelPinyinSig \\
+pinyin input + LoRA & \NRNllbBigLoraSelPinyin & \CWNllbBigLoraSelPinyin & \JMNllbBigLoraSelPinyin\JMNllbBigLoraSelPinyinVsUnkSig & \VNllbBigHeldLoraSelPinyin\VNllbBigHeldLoraSelPinyinSig & \NRNllbLoraSelPinyin & \CWNllbLoraSelPinyin & \JMNllbLoraSelPinyin\JMNllbLoraSelPinyinVsUnkSig & \VNllbHeldLoraSelPinyin\VNllbHeldLoraSelPinyinSig \\
+gloss input & \NRNllbBigSelGloss & \CWNllbBigSelGloss & \JMNllbBigSelGloss\JMNllbBigSelGlossVsUnkSig & \VNllbBigHeldSelGloss\VNllbBigHeldSelGlossSig & \NRNllbSelGloss & \CWNllbSelGloss & \JMNllbSelGloss\JMNllbSelGlossVsUnkSig & \VNllbHeldSelGloss\VNllbHeldSelGlossSig \\
+gloss input + LoRA & \NRNllbBigLoraSelGloss & \CWNllbBigLoraSelGloss & \JMNllbBigLoraSelGloss\JMNllbBigLoraSelGlossVsUnkSig & \VNllbBigHeldLoraSelGloss\VNllbBigHeldLoraSelGlossSig & \NRNllbLoraSelGloss & \CWNllbLoraSelGloss & \JMNllbLoraSelGloss\JMNllbLoraSelGlossVsUnkSig & \VNllbHeldLoraSelGloss\VNllbHeldLoraSelGlossSig \\
+variant input & \NRNllbBigSelVariant & \CWNllbBigSelVariant & \JMNllbBigSelVariant\JMNllbBigSelVariantVsUnkSig & \VNllbBigHeldSelVariant\VNllbBigHeldSelVariantSig & \NRNllbSelVariant & \CWNllbSelVariant & \JMNllbSelVariant\JMNllbSelVariantVsUnkSig & \VNllbHeldSelVariant\VNllbHeldSelVariantSig \\
+variant input + LoRA & \NRNllbBigLoraSelVariant & \CWNllbBigLoraSelVariant & \JMNllbBigLoraSelVariant\JMNllbBigLoraSelVariantVsUnkSig & \VNllbBigHeldLoraSelVariant\VNllbBigHeldLoraSelVariantSig & \NRNllbLoraSelVariant & \CWNllbLoraSelVariant & \JMNllbLoraSelVariant\JMNllbLoraSelVariantVsUnkSig & \VNllbHeldLoraSelVariant\VNllbHeldLoraSelVariantSig \\
+decomposed input + LoRA & \NRNllbBigLoraSelRad & \CWNllbBigLoraSelRad & \JMNllbBigLoraSelRad\JMNllbBigLoraSelRadVsUnkSig & \VNllbBigHeldLoraSelRad\VNllbBigHeldLoraSelRadSig & \NRNllbLoraSelRad & \CWNllbLoraSelRad & \JMNllbLoraSelRad\JMNllbLoraSelRadVsUnkSig & \VNllbHeldLoraSelRad\VNllbHeldLoraSelRadSig \\
+component emb.\ + LoRA & \NRNllbBigLoraCompEmb & \CWNllbBigLoraCompEmb & \JMNllbBigLoraCompEmb\JMNllbBigLoraCompEmbVsUnkSig & \VNllbBigHeldLoraCompEmb\VNllbBigHeldLoraCompEmbSig & \NRNllbLoraCompEmb & \CWNllbLoraCompEmb & \JMNllbLoraCompEmb\JMNllbLoraCompEmbVsUnkSig & \VNllbHeldLoraCompEmb\VNllbHeldLoraCompEmbSig \\
+new embeddings (frozen) & \NRNllbBigEmb & \CWNllbBigEmb & \JMNllbBigEmb\JMNllbBigEmbVsUnkSig & \VNllbBigHeldEmb\VNllbBigHeldEmbSig & \NRNllbEmb & \CWNllbEmb & \JMNllbEmb\JMNllbEmbVsUnkSig & \VNllbHeldEmb\VNllbHeldEmbSig \\
+new embeddings + LoRA & \NRNllbBigLoraEmb & \CWNllbBigLoraEmb & \JMNllbBigLoraEmb\JMNllbBigLoraEmbVsUnkSig & \VNllbBigHeldLoraEmb\VNllbBigHeldLoraEmbSig & \NRNllbLoraEmb & \CWNllbLoraEmb & \JMNllbLoraEmb\JMNllbLoraEmbVsUnkSig & \VNllbHeldLoraEmb\VNllbHeldLoraEmbSig \\
+\midrule
+\textit{Qwen2.5-7B (no gap), zero-shot} & \NRNllbBigQwen & \CWNllbBigQwen & \JMNllbBigQwen\JMNllbBigQwenVsUnkSig & \VNllbBigHeldQwen\VNllbBigHeldQwenSig & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Remedies for out-of-vocabulary characters on the test sentences that contain one. Names: name targets recovered (\NRNllbBigTargets{} for NLLB). Words: content-word targets translated (\CWNllbBigN{} for NLLB). Judge: sentences whose unknown words the LLM judge accepts, without a dictionary (\JMNllbBigN{} sentences). $\Delta$COMET vs.\ the untouched model ($^{*}$paired bootstrap, Holm). LoRA rows are trained on the same mined pairs.}
+\label{tab:remedies}
+\end{table*}

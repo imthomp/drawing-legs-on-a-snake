@@ -60,6 +60,11 @@
 
   test-unknown chars: 865; full-corpus zero-pair share 0.0023; macro ZsCandNllb/ZsTestUnkNllb implies 0.0046 (mining keeps chars with >= MIN_FREQ pairs, so it may differ)
 
+## D. Pre-registered trained-row map
+
+  [OK] trained-map cells worse than the paper prior: 14.0000 vs TRWorse=14
+  [OK] trained-map pooled recovered share (Qwen): 0.2348 vs TRPooledTr=0.23478007865799824
+
 ## Summary
 
 0 flagged item(s):

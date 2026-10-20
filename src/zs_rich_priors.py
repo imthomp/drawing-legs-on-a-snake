@@ -139,6 +139,23 @@ def main():
     py = Z['inits']['pinyin']
     for b in ['gm_joint', 'gm_full_ctx']:
         I[f'{b}_py'] = torch.stack([scale(v.numpy()) for v in (2 * unit(I[b]) + unit(py))])
+    # pre-registered (notes/prereg_trained_map.md): the same full-entry encoder map, fit on the TRAINED new rows of the
+    # zero-data run (rows that moved from the mean init; held-out characters excluded) instead of known pretrained rows
+    Rn = torch.load(out / 'mean_cjk_newrows.pt'); m0 = mean_init[0]; Hs_ = set(H)
+    tr = {c: Rn['rows'][k].float() for k, c in enumerate(Rn['chars']) if c not in Hs_ and ced.get(c) and (Rn['rows'][k].float() - m0).norm() > 1e-3}
+    tc = sorted(tr); Xtr = np.stack(contextual([texts['full'](c) for c in tc])); Ytr = torch.stack([tr[c] for c in tc]).numpy()
+    rnorm = float(np.linalg.norm(Ytr, axis=1).mean()); rscale = lambda v: torch.tensor(v * (rnorm / max(np.linalg.norm(v), 1e-6)), dtype=torch.float32)
+    rr = RidgeCV(alphas=ALPHAS).fit(Xtr, Ytr)
+    r2 = float(np.mean(cross_val_score(RidgeCV(alphas=ALPHAS), Xtr, Ytr, cv=KFold(5, shuffle=True, random_state=0), scoring='r2')))
+    ht = [k for k, c in enumerate(H) if c in feats['full_ctx']]; P = rr.predict(np.stack([feats['full_ctx'][H[k]] for k in ht]))
+    mrow = mean_init.clone(); hmask = torch.zeros(len(H), dtype=torch.bool)
+    for j, k in enumerate(ht): mrow[k] = rscale(P[j]); hmask[k] = True
+    comb = 2 * unit(mrow) + unit(py); rows = mean_init.clone()
+    for k in range(len(H)):
+        if hmask[k]: rows[k] = rscale(comb[k].numpy())
+    I['tr_full_ctx_py'] = rows
+    stats['tr_full_ctx_py'] = dict(features=['full_ctx'], mapper='ridge', target='trained new rows', n_fit=len(tc), coverage=len(ht) / len(H), cv_r2=r2, target_norm=rnorm)
+    print('tr_full_ctx_py', stats['tr_full_ctx_py'], flush=True)
     var = U.load_variants()
     vrow = {k: E0[known[v]] for k, c in enumerate(H) for v in [next((x for x in var.get(c, []) if x != c and x in known), None)] if v}
     for b in ['gm_joint_py']:

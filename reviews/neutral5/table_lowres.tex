@@ -1,0 +1,19 @@
+% AUTO-GENERATED
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{NLLB-600M (\LRNllbN{} sent.)} & \multicolumn{3}{c}{NLLB-3.3B (\LRNllbBigN{} sent.)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Target & untouched & + fix & Qwen-7B & untouched & + fix & Qwen-7B \\
+\midrule
+Swahili & \LRNllbSwhUntouched & \LRNllbSwhFix\LRNllbSwhFixDeltaSig & \LRNllbSwhQwen & \LRNllbBigSwhUntouched & \LRNllbBigSwhFix\LRNllbBigSwhFixDeltaSig & \LRNllbBigSwhQwen \\
+Yoruba & \LRNllbYorUntouched & \LRNllbYorFix\LRNllbYorFixDeltaSig & \LRNllbYorQwen & \LRNllbBigYorUntouched & \LRNllbBigYorFix\LRNllbBigYorFixDeltaSig & \LRNllbBigYorQwen \\
+Amharic & \LRNllbAmhUntouched & \LRNllbAmhFix\LRNllbAmhFixDeltaSig & \LRNllbAmhQwen & \LRNllbBigAmhUntouched & \LRNllbBigAmhFix\LRNllbBigAmhFixDeltaSig & \LRNllbBigAmhQwen \\
+Zulu & \LRNllbZulUntouched & \LRNllbZulFix\LRNllbZulFixDeltaSig & \LRNllbZulQwen & \LRNllbBigZulUntouched & \LRNllbBigZulFix\LRNllbBigZulFixDeltaSig & \LRNllbBigZulQwen \\
+Lao & \LRNllbLaoUntouched & \LRNllbLaoFix\LRNllbLaoFixDeltaSig & \LRNllbLaoQwen & \LRNllbBigLaoUntouched & \LRNllbBigLaoFix\LRNllbBigLaoFixDeltaSig & \LRNllbBigLaoQwen \\
+French (control) & \LRNllbFraUntouched & \LRNllbFraFix\LRNllbFraFixDeltaSig & \LRNllbFraQwen & \LRNllbBigFraUntouched & \LRNllbBigFraFix\LRNllbBigFraFixDeltaSig & \LRNllbBigFraQwen \\
+\bottomrule
+\end{tabular}
+\caption{Chinese into other languages: chrF++ on FLORES+ devtest sentences containing a character the model cannot read. The fix\textquotesingle s rows were trained on Chinese--English pairs only and are used unchanged. $^{*}$: + fix differs from untouched (paired bootstrap, Holm over models and targets). Qwen-7B: Qwen2.5-7B-Instruct, zero-shot.}
+\label{tab:lowres}
+\end{table}

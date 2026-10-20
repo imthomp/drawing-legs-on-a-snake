@@ -1,0 +1,29 @@
+% AUTO-GENERATED
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{NLLB-3.3B} & \multicolumn{2}{c}{NLLB-600M} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+& Qwen & Gemma & Qwen & Gemma \\
+\midrule
+untouched & \JMNllbBigUnk & \JGNllbBigUnk & \JMNllbUnk & \JGNllbUnk \\
+LoRA alone & \JMNllbBigLoraUnk & \JGNllbBigLoraUnk & \JMNllbLoraUnk & \JGNllbLoraUnk \\
+pinyin input & \JMNllbBigSelPinyin & \JGNllbBigSelPinyin & \JMNllbSelPinyin & \JGNllbSelPinyin \\
+pinyin input + LoRA & \JMNllbBigLoraSelPinyin & \JGNllbBigLoraSelPinyin & \JMNllbLoraSelPinyin & \JGNllbLoraSelPinyin \\
+gloss input & \JMNllbBigSelGloss & \JGNllbBigSelGloss & \JMNllbSelGloss & \JGNllbSelGloss \\
+gloss input + LoRA & \JMNllbBigLoraSelGloss & \JGNllbBigLoraSelGloss & \JMNllbLoraSelGloss & \JGNllbLoraSelGloss \\
+variant input & \JMNllbBigSelVariant & \JGNllbBigSelVariant & \JMNllbSelVariant & \JGNllbSelVariant \\
+variant input + LoRA & \JMNllbBigLoraSelVariant & \JGNllbBigLoraSelVariant & \JMNllbLoraSelVariant & \JGNllbLoraSelVariant \\
+decomposed input + LoRA & \JMNllbBigLoraSelRad & \JGNllbBigLoraSelRad & \JMNllbLoraSelRad & \JGNllbLoraSelRad \\
+component emb.\ + LoRA & \JMNllbBigLoraCompEmb & \JGNllbBigLoraCompEmb & \JMNllbLoraCompEmb & \JGNllbLoraCompEmb \\
+new embeddings (frozen) & \JMNllbBigEmb & \JGNllbBigEmb & \JMNllbEmb & \JGNllbEmb \\
+new embeddings + LoRA & \JMNllbBigLoraEmb & \JGNllbBigLoraEmb & \JMNllbLoraEmb & \JGNllbLoraEmb \\
+\textit{Qwen2.5-7B, zero-shot} & \JMNllbBigQwen & \JGNllbBigQwen & -- & -- \\
+\bottomrule
+\end{tabular}}
+\caption{Table~\ref{tab:remedies} judged by two LLM judges from different model families: sentences judged correct (\%) by Qwen2.5-32B-Instruct and Gemma-2-27B-it. Per-item agreement \GAgreeMin--\GAgreeMax{} ($\kappa$ \GKappaMin--\GKappaMax); the two agree on significance in \GSigAgree{} of \GTests{} comparisons, with no significant effect reversed.}
+\label{tab:gemma}
+\end{table}

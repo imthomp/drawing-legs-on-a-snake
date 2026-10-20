@@ -1408,6 +1408,19 @@ for J_, jt in [('', ''), ('G', '_gemma-2-27b-it')]:
     if len(_rc) == 4:
         add(f'ZRRef{J_}RecMin', min(_rc), pct(min(_rc)), 'zsref splits 2-3, both NLLB sizes'); add(f'ZRRef{J_}RecMax', max(_rc), pct(max(_rc)), 'zsref splits 2-3, both NLLB sizes')
         add(f'ZRRef{J_}RecPooled', _num / _den, pct(_num / _den), 'zsref splits 2-3: sum(prior - mean) / sum(all pairs - mean) over the four cells')
+# pre-registered trained-row map (notes/prereg_trained_map.md; trmap_analyze.py)
+if (R / 'trmap.json').exists():
+    TM = json.load(open(R / 'trmap.json')); C_ = TM['cells']
+    add('TRCells', len(C_), str(len(C_)), 'trmap.json (model x split x judge cells)')
+    add('TRWorse', sum(c['tr_minus_gm'] < 0 for c in C_.values()), str(sum(c['tr_minus_gm'] < 0 for c in C_.values())), 'trmap.json')
+    add('TRWorseSig', sum(c['tr_minus_gm'] < 0 and c['p'] < .05 for c in C_.values()), str(sum(c['tr_minus_gm'] < 0 and c['p'] < .05 for c in C_.values())), 'trmap.json (clustered bootstrap, uncorrected)')
+    dl = [c['tr_minus_gm'] for c in C_.values()]
+    add('TRDeltaMin', min(dl), sgn(100 * min(dl), f1), 'trmap.json'); add('TRDeltaMax', max(dl), sgn(100 * max(dl), f1), 'trmap.json')
+    for J, J_ in [('qwen', ''), ('gemma', 'G')]:
+        add(f'TR{J_}PooledTr', TM[f'{J}_pooled_tr'], pct(TM[f'{J}_pooled_tr']), 'trmap.json (splits 2-3 pooled recovered share)')
+    r2 = [json.load(open(R / f'unk_v3_zs{sp}' / m / 'zs_rich_priors.json'))['tr_full_ctx_py']['cv_r2'] for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B'] for sp in ['', '_s1', '_s2']
+          if (R / f'unk_v3_zs{sp}' / m / 'zs_rich_priors.json').exists() and 'tr_full_ctx_py' in json.load(open(R / f'unk_v3_zs{sp}' / m / 'zs_rich_priors.json'))]
+    add('TRFitMin', min(r2), f'{min(r2):.2f}', 'zs_rich_priors.json tr_full_ctx_py cv_r2'); add('TRFitMax', max(r2), f'{max(r2):.2f}', 'zs_rich_priors.json tr_full_ctx_py cv_r2')
 # zero/few-pair frequency under smaller parallel corpora (pair_frequency.py)
 if (R / 'pair_frequency.json').exists():
     PF = json.load(open(R / 'pair_frequency.json')); _PN = {'10000': 'TenK', '100000': 'HundredK', '1000000': 'OneM', '10000000': 'TenM'}

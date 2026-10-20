@@ -5,7 +5,7 @@
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
-run & $n$ & mean & \multicolumn{3}{c}{weighted 2:1 $-$ mean} \\
+run & $n$ & mean & \multicolumn{3}{c}{static gloss + pinyin $-$ mean} \\
 \cmidrule(lr){4-6}
 & & all & all & names & words \\
 \midrule
@@ -23,6 +23,6 @@ M2M-100 1.2B & \ZsJMtmNAll & \ZsJMtmMeanAll & \ZsJMtmWeightedAllDelta\ZsJMtmWeig
 MADLAD-400 3B & \ZsJMadladNAll & \ZsJMadladMeanAll & \ZsJMadladWeightedAllDelta\ZsJMadladWeightedAllDeltaSig & \ZsJMadladWeightedNameDelta\ZsJMadladWeightedNameDeltaSig & \ZsJMadladWeightedOtherDelta\ZsJMadladWeightedOtherDeltaSig \\
 \bottomrule
 \end{tabular}}
-\caption{The weighted prior across held-out splits, models, and script. Judged-correct rates (\%) and differences in points; $^{*}$Holm $p<0.05$ within run. Traditional: FLORES+ \texttt{cmn\_Hant}/\texttt{yue\_Hant}, almost no name-only sentences.}
+\caption{Static gloss + pinyin across held-out splits, models, and script. Judged-correct rates (\%) and differences in points; $^{*}$Holm $p<0.05$ within run. Traditional: FLORES+ \texttt{cmn\_Hant}/\texttt{yue\_Hant}, almost no name-only sentences.}
 \label{tab:zs-rob}
 \end{table}

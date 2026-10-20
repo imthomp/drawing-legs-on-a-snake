@@ -77,5 +77,14 @@ for m in ['nllb-600M', 'nllb-3.3B', 'nllb-1.3B']:
             worse += a_['tr_full_ctx_py'] < a_['gm_full_ctx_py']
             if sp and not jt and m != 'nllb-1.3B': num += a_['tr_full_ctx_py'] - a_['mean']; den += a_['full50'] - a_['mean']
 check('trained-map cells worse than the paper prior', worse, 'TRWorse', 0.5); check('trained-map pooled recovered share (Qwen)', num / den, 'TRPooledTr', 0.006)
+say('\n## E. MADLAD-400 reference\n')
+for jt, J_ in [('', ''), ('_gemma-2-27b-it', 'G')]:
+    it = pd.DataFrame([json.loads(l) for l in open(R / f'judge_main_items_nllb-3.3B_madlad{jt}.jsonl')])
+    base = pd.DataFrame([json.loads(l) for l in open(R / f'judge_main_items_nllb-3.3B{jt}.jsonl')])
+    for sy in ['unk', 'lora_mean_cjk', 'qwen']:  # shared systems must score exactly as in the main judge run
+        a_, b_ = (it[it.system == sy].p_yes > .5).mean(), (base[base.system == sy].p_yes > .5).mean()
+        if abs(a_ - b_) > 1e-9: FAIL.append(f'madlad run {sy}{jt} differs from main run'); say(f'  [DIFF] {sy}{jt}: {a_:.4f} vs {b_:.4f}')
+    md = (it[it.system == 'madlad'].p_yes > .5).mean(); check(f'MADLAD judged correct{jt}', md, f'MD{J_}Judge')
+    check(f'MADLAD - fix{jt}', md - (it[it.system == 'lora_mean_cjk'].p_yes > .5).mean(), f'MD{J_}VsFix')
 say('\n## Summary\n'); say(f'{len(FAIL)} flagged item(s):'); [say(f'- {x}') for x in FAIL]
 (ROOT / 'audit' / 'audit_v7_report.md').write_text('\n'.join(OUT) + '\n')

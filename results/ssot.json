@@ -45030,6 +45030,86 @@
   "display": "0.04",
   "source": "zs_rich_priors.json tr_full_ctx_py cv_r2"
  },
+ "SBMarginRelMin": {
+  "raw": 0.25187500000000007,
+  "display": "25\\%",
+  "source": "SBMargin / ZsJ*MeanAll"
+ },
+ "SBMarginRelMax": {
+  "raw": 0.4562264150943399,
+  "display": "46\\%",
+  "source": "SBMargin / ZsJ*MeanAll"
+ },
+ "MDComet": {
+  "raw": 0.8036469120216968,
+  "display": "0.804",
+  "source": "madlad_heldout_affected_step0.json"
+ },
+ "MDUnkSents": {
+  "raw": 86,
+  "display": "86",
+  "source": "madlad_heldout_affected_step0.json (NLLB-affected sentences with a char MADLAD cannot read)"
+ },
+ "MDNames": {
+  "raw": 0.5219123505976095,
+  "display": "52.2\\%",
+  "source": "madlad_bench_score.txt (release/score.py)"
+ },
+ "MDContent": {
+  "raw": 0.7425925925925926,
+  "display": "74.3\\%",
+  "source": "madlad_bench_score.txt (release/score.py)"
+ },
+ "MDJudge": {
+  "raw": 0.2769070010449321,
+  "display": "27.7\\%",
+  "source": "judge_main_nllb-3.3B_madlad.csv"
+ },
+ "MDVsFix": {
+  "raw": 0.0078369905956112,
+  "display": "$+$0.8",
+  "source": "judge_main_nllb-3.3B_madlad.csv"
+ },
+ "MDVsFixP": {
+  "raw": 0.7579163221524392,
+  "display": "$p=0.758$",
+  "source": "judge_main_nllb-3.3B_madlad.csv"
+ },
+ "MDVsQwen": {
+  "raw": -0.1964472309299895,
+  "display": "$-$19.6",
+  "source": "judge_main_nllb-3.3B_madlad.csv"
+ },
+ "MDVsQwenP": {
+  "raw": 2.6527004381714634e-66,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B_madlad.csv"
+ },
+ "MDGJudge": {
+  "raw": 0.5731452455590387,
+  "display": "57.3\\%",
+  "source": "judge_main_nllb-3.3B_madlad_gemma-2-27b-it.csv"
+ },
+ "MDGVsFix": {
+  "raw": 0.099791013584117,
+  "display": "$+$10.0",
+  "source": "judge_main_nllb-3.3B_madlad_gemma-2-27b-it.csv"
+ },
+ "MDGVsFixP": {
+  "raw": 2.942915475669205e-17,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B_madlad_gemma-2-27b-it.csv"
+ },
+ "MDGVsQwen": {
+  "raw": -0.2084639498432602,
+  "display": "$-$20.8",
+  "source": "judge_main_nllb-3.3B_madlad_gemma-2-27b-it.csv"
+ },
+ "MDGVsQwenP": {
+  "raw": 1.4009464908255364e-65,
+  "display": "$p<0.001$",
+  "source": "judge_main_nllb-3.3B_madlad_gemma-2-27b-it.csv"
+ },
  "PFCorpus": {
   "raw": 25984574,
   "display": "25,984,574",

@@ -4,7 +4,7 @@
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
-setting & sentences & mean & structure & sound & gloss, static & gloss, encoder & shuffled & true emb. & gap closed \\
+setting & sentences & mean & structure & sound & static gloss & dict.\ entry & shuffled & true emb. & gap closed \\
 \midrule
 Chinese, NLLB-600M & \FPZhNllbN & \FPZhNllbMean & \FPZhNllbRadDelta\FPZhNllbRadSig & \FPZhNllbReadingDelta\FPZhNllbReadingSig & \FPZhNllbGlossMapDelta\FPZhNllbGlossMapSig & \FPZhNllbGlossCtxDelta\FPZhNllbGlossCtxSig & \FPZhNllbGlossMapShufDelta\FPZhNllbGlossMapShufSig & \FPZhNllbOracle & \FPZhNllbGlossCtxGap \\
 Chinese, MADLAD-400 3B & \FPZhMadladN & \FPZhMadladMean & \FPZhMadladRadDelta\FPZhMadladRadSig & \FPZhMadladReadingDelta\FPZhMadladReadingSig & \FPZhMadladGlossMapDelta\FPZhMadladGlossMapSig & \FPZhMadladGlossCtxDelta\FPZhMadladGlossCtxSig & \FPZhMadladGlossMapShufDelta\FPZhMadladGlossMapShufSig & \FPZhMadladOracle & \FPZhMadladGlossCtxGap \\
@@ -13,6 +13,6 @@ Japanese, NLLB-600M & \FPJaNllbN & \FPJaNllbMean & \FPJaNllbRadDelta\FPJaNllbRad
 German, NLLB-600M & \FPDeNllbN & \FPDeNllbMean & \FPDeNllbPiecesDelta\FPDeNllbPiecesSig & -- & \FPDeNllbGlossMapDelta\FPDeNllbGlossMapSig & \FPDeNllbGlossCtxDelta\FPDeNllbGlossCtxSig & \FPDeNllbGlossMapShufDelta\FPDeNllbGlossMapShufSig & \FPDeNllbOracle & \FPDeNllbGlossCtxGap \\
 \bottomrule
 \end{tabular}
-\caption{Generalization by forgetting: \FPZhNllbForgot{} characters (German: words) each model knows are replaced by placeholders the model maps to \texttt{<unk>}; \FPZhNllbHeld{} of them get no training data and start from each prior. Mean: sentences judged correct (Qwen judge) with the mean initialization; other columns: change in points ($^{*}$character-clustered 95\% CI excludes 0). Structure: radical prior (German: the word\textquotesingle s subword pieces); sound: reading (German: none); gloss: dictionary meaning mapped into the embedding space, from static subword embeddings of the first gloss or from the model\textquotesingle s encoder reading the full entry; true emb.: the model\textquotesingle s original embedding; gap closed: share of the mean-to-true-embedding gap closed by the encoder gloss.}
+\caption{Generalization by forgetting: \FPZhNllbForgot{} characters (German: words) each model knows are replaced by placeholders the model maps to \texttt{<unk>}; \FPZhNllbHeld{} of them get no training data and start from each prior. Mean: sentences judged correct (Qwen judge) with the mean initialization; other columns: change in points ($^{*}$character-clustered 95\% CI excludes 0). Structure: radical prior (German: the word\textquotesingle s subword pieces); sound: reading (German: none); static gloss / dict.\\ entry: dictionary meaning mapped into the embedding space, from static subword embeddings of the first gloss or from the model\textquotesingle s encoder reading the full entry, without pinyin; true emb.: the model\textquotesingle s original embedding; gap closed: share of the mean-to-true-embedding gap closed by the dictionary entry.}
 \label{tab:forget}
 \end{table*}

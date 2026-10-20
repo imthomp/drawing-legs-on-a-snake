@@ -1,0 +1,6 @@
+names              393 /   753   52.2%
+names_seen         360 /   633   56.9%
+names_unseen        33 /   120   27.5%
+content            802 /  1080   74.3%
+content_seen       763 /  1020   74.8%
+content_unseen      39 /    60   65.0%

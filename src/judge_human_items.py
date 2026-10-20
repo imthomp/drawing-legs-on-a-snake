@@ -23,7 +23,7 @@ yes = [tok.encode(w, add_special_tokens=False)[0] for w in ['yes', 'Yes']]; no =
 cells = []
 for it in items:
     k = key[it['item']]
-    for pos in 'ABCD':
+    for pos in [p for p in 'ABCD' if k.get(p)]:  # zero-data rows (amendment 6) have only A, B
         cells.append(dict(item=int(it['item']), kind=k['kind'], seen=k['seen'], position=pos, system=k[pos],
                           src=it['chinese (word in 【】)'], ref=it['reference'], hyp=it[f'output_{pos}']))
 prompts = [tok.apply_chat_template(J.messages(c), tokenize=False, add_generation_prompt=True) for c in cells]

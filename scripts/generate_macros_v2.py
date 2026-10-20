@@ -1025,12 +1025,12 @@ def zs_table():
     zr = lambda v: (lambda M, sub: f'ZR{M}{RV[v]}{"" if sub == "All" else sub}', lambda M, sub: f'ZR{M}{RV[v]}{"" if sub == "All" else sub}DeltaSig')
     fs = (lambda M, sub: f'FS{M}MeanFifty{sub}', lambda M, sub: None)
     rows = [('mean (baseline)', zsj('mean')), None,
-            ('radical', zsj('radical')), ('phonetic series', zsj('phon_series')), ('predicted from components', zsj('struct_known')), None,
+            ('radical', zsj('radical')), ('phonetic series', zsj('phon_series')), ('components (fit on known chars)', zsj('struct_known')), None,
             ('pinyin (sound)', zsj('pinyin')), None,
-            ('first gloss, static, mapped', zsj('gloss_mapped')), ('gloss neighbours (FOCUS-style)', zsj('gloss_nbrs')),
-            ('shuffled mapped gloss', zsj('shuffled_gloss_mapped')), ('full entry, encoder, mapped', zr('gm_full_ctx')),
+            ('static gloss', zsj('gloss_mapped')), ('gloss neighbours (FOCUS-style)', zsj('gloss_nbrs')),
+            ('static gloss, shuffled', zsj('shuffled_gloss_mapped')), ('dictionary entry', zr('gm_full_ctx')),
             ("known variant's row", zsj('variant_copy')), None,
-            ('full entry, encoder + pinyin', zr('gm_full_ctx_py')), ('\\quad + LLM definition + variant (stacked)', zr('gm_joint_py_var')), None,
+            ('dictionary entry + pinyin (recommended)', zr('gm_full_ctx_py')), ('\\quad + LLM definition + variant (stacked)', zr('gm_joint_py_var')), None,
             ('\\textit{reference: all mined pairs}', fs)]
     cols = [('Nllb', 'All'), ('Nllb', 'Name'), ('Nllb', 'Other'), ('NllbMid', 'All'), ('NllbBig', 'All'), ('NllbBig', 'Name'), ('NllbBig', 'Other')]
     L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{5pt}', r'\begin{tabular}{lrrrrrrr}', r'\toprule',
@@ -1061,12 +1061,12 @@ def zs_rob_table():
           ('NLLB-3.3B, split 3', 'NllbBigSplitC'), ('NLLB-600M, Traditional', 'NllbHant'), ('NLLB-3.3B, Traditional', 'NllbBigHant'),
           ('opus-mt', 'Opus'), ('M2M-100 1.2B', 'Mtm'), ('MADLAD-400 3B', 'Madlad')]
     L = [r'\begin{table}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\resizebox{\columnwidth}{!}{%', r'\begin{tabular}{lrrrrr}', r'\toprule',
-         r'run & $n$ & mean & \multicolumn{3}{c}{weighted 2:1 $-$ mean} \\', r'\cmidrule(lr){4-6}', r'& & all & all & names & words \\', r'\midrule']
+         r'run & $n$ & mean & \multicolumn{3}{c}{static gloss + pinyin $-$ mean} \\', r'\cmidrule(lr){4-6}', r'& & all & all & names & words \\', r'\midrule']
     for lab, M in rs:
         if f'ZsJ{M}MeanAll' not in SSOT: continue
         c = [f'\\ZsJ{M}NAll', f'\\ZsJ{M}MeanAll'] + [f'\\ZsJ{M}Weighted{s}Delta\\ZsJ{M}Weighted{s}DeltaSig' for s in ['All', 'Name', 'Other']]
         L.append(lab + ' & ' + ' & '.join(c) + r' \\')
-    L += [r'\bottomrule', r'\end{tabular}}', r'\caption{The weighted prior across held-out splits, models, and script. Judged-correct rates (\%) and '
+    L += [r'\bottomrule', r'\end{tabular}}', r'\caption{Static gloss + pinyin across held-out splits, models, and script. Judged-correct rates (\%) and '
           r'differences in points; $^{*}$Holm $p<0.05$ within run. Traditional: FLORES+ \texttt{cmn\_Hant}/\texttt{yue\_Hant}, almost no name-only sentences.}',
           r'\label{tab:zs-rob}', r'\end{table}']
     return '\n'.join(L)
@@ -1107,8 +1107,8 @@ for _, r in FJ.iterrows():
 v = FJ[(FJ.model == 'nllb-600M') & (FJ.init == 'mean') & (FJ.subset == 'name_only') & (FJ.n <= 20)].correct.max()
 add('FSNllbMeanNameMaxLeTwenty', v, p1(v), 'fewshot_judge.csv (max over n<=20)')
 def fewshot_table():
-    inits = [('mean', 'mean'), ('weighted 2:1', 'gloss_mapped2_pinyin1'), ('mapped gloss + pinyin', 'gloss_mapped_pinyin'),
-             ('per character', 'perchar'), ('radical', 'radical'), (r'pred.\ structure', 'pred_struct'), (r'pred.\ glyph', 'pred_glyph')]
+    inits = [('mean', 'mean'), ('static gloss + pinyin', 'gloss_mapped2_pinyin1'), ('static gloss + pinyin (1:1)', 'gloss_mapped_pinyin'),
+             ('static gloss or pinyin, by character', 'perchar'), ('radical', 'radical'), (r'pred.\ structure', 'pred_struct'), (r'pred.\ glyph', 'pred_glyph')]
     ns = sorted(FJ.n.unique())
     L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{ll' + 'r' * len(ns) + '}', r'\toprule',
          r'& & \multicolumn{%d}{c}{pairs per held-out character} \\' % len(ns), r'\cmidrule(lr){3-%d}' % (2 + len(ns)),
@@ -1203,7 +1203,7 @@ add('SBClusterSeRatio', float((SB.se_cluster / SB.se_sent).median()), f2(float((
 def zs_bound_table():
     rows_ = [('radical (components)', 'radical'), ('predicted: components', 'pred_struct'), ('predicted: components, depth 2', 'pred_struct2'),
              ('predicted: strokes', 'pred_stroke'), ('predicted: glyph', 'pred_glyph'), ('phonetic series', 'phon_series'),
-             ('phonetic component', 'phon_comp'), ('semantic radical only', 'sem_radical'), ('known chars: components', 'struct_known'),
+             ('phonetic component', 'phon_comp'), ('semantic radical only', 'sem_radical'), ('components (fit on known chars)', 'struct_known'),
              ('known chars: strokes', 'stroke_known'), ('known chars: glyph', 'glyph_known')]
     L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{lrrr}', r'\toprule',
          r'vs.\ mean init & NLLB-600M & NLLB-1.3B & NLLB-3.3B \\', r'\midrule']
@@ -1303,7 +1303,7 @@ for st in FS_:
 FPS = pd.read_csv(R / 'forget_pilot.csv'); nm = FPS[(FPS.judge == 'qwen') & (FPS.setting == 'zh-nllb') & (FPS.subset == 'name_only')]
 if len(nm): add('FPNameOnlyShare', nm.n.iloc[0] / FPL[FPL.setting == 'zh-nllb'].n.iloc[0], pct(nm.n.iloc[0] / FPL[FPL.setting == 'zh-nllb'].n.iloc[0]), 'forget_pilot.csv')
 def forget_table():
-    cols = [('struct', 'structure'), ('Reading', 'sound'), ('GlossMap', 'gloss, static'), ('GlossCtx', 'gloss, encoder'), ('GlossMapShuf', 'shuffled')]
+    cols = [('struct', 'structure'), ('Reading', 'sound'), ('GlossMap', 'static gloss'), ('GlossCtx', 'dict.\\ entry'), ('GlossMapShuf', 'shuffled')]
     L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{lrr' + 'r' * len(cols) + 'rr}', r'\toprule',
          r'setting & sentences & mean & ' + ' & '.join(c for _, c in cols) + r' & true emb. & gap closed \\', r'\midrule']
     for st, lab in [('ZhNllb', 'Chinese, NLLB-600M'), ('ZhMadlad', 'Chinese, MADLAD-400 3B'), ('ZhMtm', 'Chinese, M2M-100 1.2B'),
@@ -1319,9 +1319,9 @@ def forget_table():
     L += [r'\bottomrule', r'\end{tabular}', r'\caption{Generalization by forgetting: \FPZhNllbForgot{} characters (German: words) each model knows are replaced '
           r'by placeholders the model maps to \texttt{<unk>}; \FPZhNllbHeld{} of them get no training data and start from each prior. Mean: sentences judged '
           r'correct (Qwen judge) with the mean initialization; other columns: change in points ($^{*}$character-clustered 95\% CI excludes 0). Structure: radical '
-          r'prior (German: the word\textquotesingle s subword pieces); sound: reading (German: none); gloss: dictionary meaning mapped into the embedding space, '
-          r'from static subword embeddings of the first gloss or from the model\textquotesingle s encoder reading the full entry; true emb.: the model\textquotesingle s '
-          r'original embedding; gap closed: share of the mean-to-true-embedding gap closed by the encoder gloss.}', r'\label{tab:forget}', r'\end{table*}']
+          r'prior (German: the word\textquotesingle s subword pieces); sound: reading (German: none); static gloss / dict.\\ entry: dictionary meaning mapped into the embedding space, '
+          r'from static subword embeddings of the first gloss or from the model\textquotesingle s encoder reading the full entry, without pinyin; true emb.: the model\textquotesingle s '
+          r'original embedding; gap closed: share of the mean-to-true-embedding gap closed by the dictionary entry.}', r'\label{tab:forget}', r'\end{table*}']
     return '\n'.join(L)
 (ROOT / 'latex' / 'table_forget.tex').write_text('% AUTO-GENERATED\n' + forget_table() + '\n')
 IFD = pd.read_csv(R / 'init_fidelity_drift.csv')
@@ -1421,6 +1421,40 @@ if (R / 'trmap.json').exists():
     r2 = [json.load(open(R / f'unk_v3_zs{sp}' / m / 'zs_rich_priors.json'))['tr_full_ctx_py']['cv_r2'] for m in ['nllb-600M', 'nllb-1.3B', 'nllb-3.3B'] for sp in ['', '_s1', '_s2']
           if (R / f'unk_v3_zs{sp}' / m / 'zs_rich_priors.json').exists() and 'tr_full_ctx_py' in json.load(open(R / f'unk_v3_zs{sp}' / m / 'zs_rich_priors.json'))]
     add('TRFitMin', min(r2), f'{min(r2):.2f}', 'zs_rich_priors.json tr_full_ctx_py cv_r2'); add('TRFitMax', max(r2), f'{max(r2):.2f}', 'zs_rich_priors.json tr_full_ctx_py cv_r2')
+# equivalence margin relative to the mean-initialized judged-correct rate (zero-data, split 1, three NLLB models)
+_mr = [SSOT['SBMargin']['raw'] / 100 / SSOT[f'ZsJ{M}MeanAll']['raw'] for M in ['Nllb', 'NllbMid', 'NllbBig'] if f'ZsJ{M}MeanAll' in SSOT]
+add('SBMarginRelMin', min(_mr), pct(min(_mr)), 'SBMargin / ZsJ*MeanAll'); add('SBMarginRelMax', max(_mr), pct(max(_mr)), 'SBMargin / ZsJ*MeanAll')
+# confirmatory-splits table: every number behind the headline ranges (ZRConf*, ZRRef*)
+def zsconf_table():
+    L = [r'\begin{table}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{llrrrrr}', r'\toprule',
+         r'model & split & mean & + prior & all pairs & recovered & Gemma rec. \\', r'\midrule']
+    for M, lab in [('Nllb', 'NLLB-600M'), ('NllbBig', 'NLLB-3.3B')]:
+        L.append(f'{lab} & 1 (selection) & \\ZR{M}Mean & \\ZR{M}FullCtxPyDelta\\ZR{M}FullCtxPyDeltaSig & \\FS{M}MeanFiftyAll & \\ZRRecoveredPy{M} & -- \\\\')
+        for SP, n in [('SplitB', '2'), ('SplitC', '3')]:
+            L.append(f' & {n} & \\ZR{M}{SP}Mean & \\ZR{M}{SP}FullCtxPyDelta\\ZR{M}{SP}FullCtxPyDeltaSig & \\ZRRef{M}{SP}Full & \\ZRRef{M}{SP}Recovered & \\ZRRefG{M}{SP}Recovered \\\\')
+    L += [r'\midrule', r'\multicolumn{5}{l}{splits 2--3, pooled over both models} & \ZRRefRecPooled & \ZRRefGRecPooled \\', r'\bottomrule', r'\end{tabular}',
+          r'\caption{The recommended prior (dictionary entry + pinyin) on the split where it was selected and on two splits fixed in advance. '
+          r'Mean: judged correct (\%, Qwen judge) with the mean initialization; + prior: change in points ($^{*}$Holm $p<0.05$); all pairs: the same characters '
+          r'trained on every mined pair from the mean initialization; recovered: (prior $-$ mean) / (all pairs $-$ mean). Pooled: summed gains over summed '
+          r'full-training gains. Split 1 is optimistic because the prior was chosen there.}', r'\label{tab:zsconf}', r'\end{table}']
+    return '\n'.join(L)
+(ROOT / 'latex' / 'table_zsconf.tex').write_text('% AUTO-GENERATED\n' + zsconf_table() + '\n')
+# MADLAD-400 3B (almost no gap) on the NLLB-affected sentences (madlad_heldout.py; judge_main ONLY_CONDS, OUT_TAG=_madlad)
+_mf = R / 'unk_v3' / 'nllb-3.3B' / 'madlad_heldout_affected_step0.json'
+if _mf.exists():
+    MDJ = json.load(open(_mf)); add('MDComet', float(np.mean(MDJ['comet_scores'])), f3(float(np.mean(MDJ['comet_scores']))), _mf.name)
+    add('MDUnkSents', MDJ['n_madlad_unknown_sents'], comma(MDJ['n_madlad_unknown_sents']), _mf.name + ' (NLLB-affected sentences with a char MADLAD cannot read)')
+    for ln in open(R / 'madlad_bench_score.txt'):
+        k_, *_r = ln.split()
+        if k_ in ('names', 'content'):
+            v_ = int(_r[0]) / int(_r[2]); add({'names': 'MDNames', 'content': 'MDContent'}[k_], v_, p1(v_), 'madlad_bench_score.txt (release/score.py)')
+    for jt, J_ in [('', ''), ('_gemma-2-27b-it', 'G')]:
+        fp = R / f'judge_main_nllb-3.3B_madlad{jt}.csv'
+        if not fp.exists(): continue
+        Z = pd.read_csv(fp); A_ = Z[Z.subset == 'all'].set_index('system')
+        add(f'MD{J_}Judge', A_.loc['madlad', 'correct'], p1(A_.loc['madlad', 'correct']), fp.name)
+        r_ = A_.loc['madlad-lora_mean_cjk']; add(f'MD{J_}VsFix', r_.correct, pts(r_.correct), fp.name); add(f'MD{J_}VsFixP', r_.p_holm, pval(r_.p_holm), fp.name)
+        r_ = A_.loc['madlad-qwen']; add(f'MD{J_}VsQwen', r_.correct, pts(r_.correct), fp.name); add(f'MD{J_}VsQwenP', r_.p_holm, pval(r_.p_holm), fp.name)
 # zero/few-pair frequency under smaller parallel corpora (pair_frequency.py)
 if (R / 'pair_frequency.json').exists():
     PF = json.load(open(R / 'pair_frequency.json')); _PN = {'10000': 'TenK', '100000': 'HundredK', '1000000': 'OneM', '10000000': 'TenM'}

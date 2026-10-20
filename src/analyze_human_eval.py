@@ -102,10 +102,10 @@ def main():
     for A in ann:
         assert set(A) == set(key), 'annotator file must contain every item'
         for it, r in A.items():  # the blinded outputs must be unchanged (guards against shuffled or edited files)
-            assert all(r[f'output_{p}'] == items[it][f'output_{p}'] for p in 'ABCD'), f'item {it} outputs differ from items.csv'
+            assert all(r[f'output_{p}'] == items[it][f'output_{p}'] for p in 'ABCD' if key[it].get(p)), f'item {it} outputs differ from items.csv'
     cells = []  # one row per item x system
     for it, k in key.items():
-        for p in ('ABCD' if 'D' in k else 'ABC'):
+        for p in [q for q in 'ABCD' if k.get(q)]:  # rows 101-160 have A, B only (amendment 6)
             labs = [norm_label(A[it][f'{p}_correct' if p != 'A' else 'A_correct (yes/partly/no)']) for A in ann]
             assert all(l in VAL for l in labs), f'item {it} {p}: bad labels {labs}'
             top = max(set(labs), key=labs.count)
@@ -132,17 +132,10 @@ def main():
             tests.append(dict(kind=kind, comparison=f'lora_mean_cjk_vs_{other}', fix_better=pos, other_better=neg, ties=int((d == 0).sum()), p=p))
     for t, ph in zip(tests, holm(np.array([t['p'] for t in tests]))):
         t['p_holm'] = float(ph); res[f"test_{t['kind']}_{t['comparison']}"] = t
-    if a.zs_files:  # sign check (amendment 5): method vs mean, method vs static gloss, radical vs mean (all 60 items)
-        zt = []
-        for kinds, sysx, ref in [(['name', 'content'], 'gm_full_ctx_py', 'mean'), (['name', 'content'], 'gm_full_ctx_py', 'gloss_mapped'),
-                                 (['name', 'content'], 'radical', 'mean')]:  # amendment 5
-            by = {s_: {c['item']: score(c) for c in cells if c['seen'] == 'zerodata' and c['kind'] in kinds and c['system'] == s_} for s_ in [sysx, ref]}
-            d = np.array([by[sysx][i] - by[ref][i] for i in by[ref]]); pos, neg = int((d > 0).sum()), int((d < 0).sum())
-            zt.append(dict(kinds='+'.join(kinds), comparison=f'{sysx}_vs_{ref}', better=pos, worse=neg, ties=int((d == 0).sum()),
-                           p=binomtest(pos, pos + neg, 0.5).pvalue if pos + neg else 1.0,
-                           mean_sys=float(np.mean(list(by[sysx].values()))), mean_ref=float(np.mean(list(by[ref].values())))))
-        for t, ph in zip(zt, holm(np.array([t['p'] for t in zt]))):
-            t['p_holm'] = float(ph); res[f"zstest_{t['kinds']}_{t['comparison']}"] = t
+    if a.zs_files:  # amendment 6: the zero-data block is calibration only; no between-prior tests. Human scores per system, descriptive
+        for s_ in ['mean', 'gm_full_ctx_py']:
+            cs = [c for c in cells if c['seen'] == 'zerodata' and c['system'] == s_]
+            res[f'zerodata_score_{s_}'] = float(np.mean([score(c) for c in cs])); res[f'zerodata_strict_{s_}'] = float(np.mean([score(c, True) for c in cs]))
     # agreement
     Lab = np.array([[CAT[c['labels'][j]] for c in cells] for j in range(3)])
     M = np.stack([(Lab == k).sum(0) for k in range(3)], 1)
@@ -165,8 +158,8 @@ def main():
         jn = 'qwen' if jf.stem == 'judge_human_items' else jf.stem.replace('judge_human_items_', '')
         rows = [r for r in csv.DictReader(open(jf)) if (int(r['item']), r['system']) in hum]  # only cells the annotators labelled
         for mode in ['strict', 'lenient']:
-            for kind in ['name', 'content', 'all']:
-                rr = [r for r in rows if kind == 'all' or r['kind'] == kind]
+            for kind in ['name', 'content', 'all', 'zerodata']:
+                rr = [r for r in rows if kind == 'all' or (int(r['item']) > 100 if kind == 'zerodata' else r['kind'] == kind)]
                 h = np.array([hum[(int(r['item']), r['system'])] == 'yes' or (mode == 'lenient' and hum[(int(r['item']), r['system'])] == 'partly') for r in rr])
                 j = np.array([float(r['p_yes']) > .5 for r in rr])
                 res[f'calib_{jn}_{mode}_{kind}'] = dict(n=len(rr), agreement=float((h == j).mean()), kappa=ckappa(h, j),

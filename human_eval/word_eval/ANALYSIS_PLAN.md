@@ -74,3 +74,9 @@ Amendment 5 (2026-10-19, before any annotation; the packet had not been sent):
   - encoder entry + pinyin vs static first gloss;
   - radical vs mean.
 - Calibration (primary) unchanged: both judges re-run on these exact spans and outputs.
+
+Amendment 6 (2026-10-20, before any annotation; the packet had not been sent):
+- **The zero-data block (rows 101–160) is calibration only.** It shows two outputs per row: mean and the recommended prior (dictionary entry + pinyin). The radical and static-gloss arms are dropped. Same 60 items and sentences, and the same outputs for those two systems; positions re-randomized (A = mean in half the rows).
+- **The amendment-5 sign tests are withdrawn.** Sixty items cannot detect differences of 4–6 points, so the block is not used to compare priors. We report per-system human scores descriptively.
+- **Calibration (primary) for this block:** each judge's agreement, Cohen's κ, precision/recall and judge vs. human rate, per system, on the zero-data cells (`calib_<judge>_<mode>_zerodata`, `rate_<judge>_<system>`).
+- Annotator load drops from 640 to 520 judgements (about 2.5–3 hours).

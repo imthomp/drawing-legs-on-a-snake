@@ -1,10 +1,10 @@
 # Word-level check (native Chinese speaker)
 
 Each row is one Chinese sentence from a news or Wikipedia test set. The word or name in 【】 contains a character that
-some MT systems cannot read. Four English translations (A, B, C, D) are shown in random order; they come from different
+some MT systems cannot read. Several English translations (A, B, ...) are shown in random order; they come from different
 systems and the order changes from row to row.
 
-For each of A, B, C, D, decide only whether the 【】 word is translated correctly in context:
+For each translation shown, decide only whether the 【】 word is translated correctly in context:
 - **yes**: correct (any acceptable translation or romanization; for names, the standard romanization or English name),
 - **partly**: recognizably right but flawed (e.g. one syllable of a name wrong, or a near-synonym that changes meaning slightly),
 - **no**: wrong, missing, or garbled.
@@ -19,7 +19,7 @@ You may use a dictionary (e.g. Pleco or MDBG) for unfamiliar characters: the que
 correct, not whether you knew the character. Please do all rows.
 
 Before starting, please fill in `proficiency.md` (first language, years of Chinese, which script you read).
-There are two files with the same columns: `items.csv` (rows 1–100) and `items_zerodata.csv` (rows 101–160). Please do
-both, in either order, the same way.
+There are two files: `items.csv` (rows 1–100, four translations A–D per row) and `items_zerodata.csv` (rows 101–160, two
+translations A and B per row). Please do both, in either order, the same way.
 
-Please don't try to find out which system is which. About 160 rows; roughly 3–3.5 hours, fine to split across sittings.
+Please don't try to find out which system is which. About 160 rows; roughly 2.5–3 hours, fine to split across sittings.

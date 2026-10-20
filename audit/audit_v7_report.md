@@ -65,6 +65,13 @@
   [OK] trained-map cells worse than the paper prior: 14.0000 vs TRWorse=14
   [OK] trained-map pooled recovered share (Qwen): 0.2348 vs TRPooledTr=0.23478007865799824
 
+## E. MADLAD-400 reference
+
+  [OK] MADLAD judged correct: 0.2769 vs MDJudge=0.2769070010449321
+  [OK] MADLAD - fix: 0.0078 vs MDVsFix=0.0078369905956112
+  [OK] MADLAD judged correct_gemma-2-27b-it: 0.5731 vs MDGJudge=0.5731452455590387
+  [OK] MADLAD - fix_gemma-2-27b-it: 0.0998 vs MDGVsFix=0.099791013584117
+
 ## Summary
 
 0 flagged item(s):

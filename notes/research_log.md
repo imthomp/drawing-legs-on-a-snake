@@ -2360,3 +2360,25 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   pointer in §7; headline unchanged ("about half"). src/trmap_analyze.py → results/trmap.json; audit_v7 section D OK.
 - **Title** → "Drawing Legs on a Snake: Meaning, Not Structure, for Chinese Characters a Pretrained MT Model Cannot Read".
 - Neutral review 5 launched on reviews/neutral5/ snapshot.
+
+## 2026-10-20 (cont.) — Review-5 fixes: MADLAD reference, traceable headline, naming, structure scope, HE amendment 6
+
+- **Neutral review 5** (reviews/neutral5/assessment.md): Soundness 3.5, Excitement 3, Overall 3 (Findings; ~3.5 if human eval
+  backs judges + reporting fixed), Confidence 4.
+- **MADLAD-400 3B untouched on the NLLB-affected set** (src/madlad_heldout.py; judge_main with ONLY_CONDS/OUT_TAG/PAIRS so the
+  main Holm family is untouched): names 52.2%, content 74.3% (fix: 53% / 71%); Qwen judge 27.7% vs fix 26.9% (+0.8, n.s.);
+  Gemma 57.3% vs 47.3% (+10.0, p<.001); both ~20 pts below Qwen-7B. MADLAD can't read a char in only 86/1,914 sentences.
+  → "the fix recovers roughly what coverage gives; Qwen's lead is more than coverage" (§5).
+- **Traceable headline:** new appendix Table zsconf (split 1 selection + splits 2-3: mean, Δprior, all-pairs, recovered,
+  Gemma recovered, pooled). Abstract forgetting range now 14–56% (MADLAD low end), "dictionary entry alone" (no pinyin).
+- **Prior names unified:** static gloss / dictionary entry / + pinyin / components (fit on known chars); "weighted 2:1",
+  "mapped gloss + pinyin", "per character" gone from body; duplicate struct_known row names fixed.
+- **Structure claim scoped:** "never approaches what meaning gives" in pretrained models; ±3-pt margin = 25–46% of mean rate,
+  rules out meaning-sized effects not 1–2-pt ones; radical-with-data worse on 600M for words too (−4.2, p=.001).
+- **My two mistakes fixed:** garbled contribution sentence; 0.2% vs 0.46% reconciled (5-pair mining minimum).
+- **Other writing:** low-resource claim toned ("adds small gains to the stronger system"); FOCUS "map carries the gain" claim
+  removed; zho_Hans caveat moved to Limitations; "What the gains rest on" merged into §5 first paragraph.
+- **Human eval amendment 6:** zero-data block calibration only — 2 outputs (mean, dictionary entry + pinyin), same 60 items/
+  outputs, sign tests withdrawn; 520 judgements (~2.5–3 h). Judges re-run on new layout (jhuman6); analysis dry-run on fake
+  labels OK (calib_*_zerodata, n=120).
+- Audits v6/v7 (new section E: MADLAD) 0 flags; scanner 0; body ends exactly on page 8 (HE section will need space).

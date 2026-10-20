@@ -20,6 +20,12 @@ from llm_word_judge import JTAG, JUDGE, SYS, TMPL, mark, messages, name_only
 
 ROOT = Path(__file__).resolve().parent.parent
 CONDS = ['unk', 'lora_unk', 'selpinyin', 'lora_selpinyin', 'lora_selrad', 'lora_compemb', 'mean_cjk', 'lora_mean_cjk', 'qwen', 'qwen05', 'qwen15', 'qwen3', 'selgloss', 'lora_selgloss', 'selvariant', 'lora_selvariant']
+# ONLY_CONDS=a,b,... judges only those systems (keep 'unk' first) and writes judge_main_<m><OUT_TAG>, so the main Holm
+# family is untouched; PAIRS=x:y,... adds paired x - y comparisons to that file's family
+import os
+if os.environ.get('ONLY_CONDS'): CONDS = os.environ['ONLY_CONDS'].split(',')
+OUT_TAG = os.environ.get('OUT_TAG', '')
+PAIRS = [tuple(x.split(':')) for x in os.environ.get('PAIRS', '').split(',') if x]
 
 
 def main():
@@ -64,9 +70,15 @@ def main():
                 bm = d[bi].sum(1) / mk[bi].sum(1); dd = d.sum() / mk.sum()
                 fam.append(dict(model=m, system=f'{c}-unk', subset=sub, n=int(mk.sum()), correct=float(dd),
                                 p=float(2 * norm.sf(abs(dd) / bm.std(ddof=1))) if bm.std() > 0 else 1.0))
+    for x, y in PAIRS:
+        for sub, mk in [('all', np.ones(len(df), bool)), ('name_only', no_flag), ('other', ~no_flag)]:
+            d = ((S[x] > .5).astype(float) - (S[y] > .5).astype(float)) * mk
+            bm = d[bi].sum(1) / mk[bi].sum(1); dd = d.sum() / mk.sum()
+            fam.append(dict(model=m, system=f'{x}-{y}', subset=sub, n=int(mk.sum()), correct=float(dd),
+                            p=float(2 * norm.sf(abs(dd) / bm.std(ddof=1))) if bm.std() > 0 else 1.0))
     f = pd.DataFrame(fam); f['p_holm'] = holm(f.p.values)
-    out = pd.concat([pd.DataFrame(rows), f]); out.to_csv(ROOT / 'results' / f'judge_main_{m}{JTAG}.csv', index=False)
-    with open(ROOT / 'results' / f'judge_main_items_{m}{JTAG}.jsonl', 'w') as fo:
+    out = pd.concat([pd.DataFrame(rows), f]); out.to_csv(ROOT / 'results' / f'judge_main_{m}{OUT_TAG}{JTAG}.csv', index=False)
+    with open(ROOT / 'results' / f'judge_main_items_{m}{OUT_TAG}{JTAG}.jsonl', 'w') as fo:
         for d in dump:
             fo.write(json.dumps(d) + '\n')
     print(out.round(3).to_string(index=False))

@@ -175,6 +175,14 @@ def main():
         diff = dq - df; bs = np.random.default_rng(0).integers(0, len(diff), (10000, len(diff)))
         bm = diff[bs].mean(1)
         res[f'selfpref_{jn}'] = dict(delta=float(diff.mean()), ci_lo=float(np.percentile(bm, 2.5)), ci_hi=float(np.percentile(bm, 97.5)))
+        # amendment 6b: differential judge error. A judge's difference between two systems is unbiased if its error (judge - human,
+        # strict) does not depend on the system; bootstrap over items of err(x) - err(y) for the comparisons the paper makes
+        for x, y, blk in [('lora_mean_cjk', 'unk', 'main'), ('lora_mean_cjk', 'lora_selpinyin', 'main'), ('gm_full_ctx_py', 'mean', 'zerodata')]:
+            its = sorted({int(r['item']) for r in rows if (int(r['item']), x) in hum and (int(r['item']), y) in hum and (int(r['item']) > 100) == (blk == 'zerodata')})
+            if not its: continue
+            ex = np.array([jx[(i, x)] - (hum[(i, x)] == 'yes') for i in its], float); ey = np.array([jx[(i, y)] - (hum[(i, y)] == 'yes') for i in its], float)
+            dd = ex - ey; bm2 = dd[np.random.default_rng(1).integers(0, len(dd), (10000, len(dd)))].mean(1)
+            res[f'differr_{jn}_{x}_vs_{y}'] = dict(n=len(its), delta=float(dd.mean()), ci_lo=float(np.percentile(bm2, 2.5)), ci_hi=float(np.percentile(bm2, 97.5)))
     json.dump(res, open(a.out, 'w'), indent=1)
     print(json.dumps({k: v for k, v in res.items() if k.startswith(('test_', 'fleiss', 'kripp', 'calib_qwen_strict_all', 'calib_gemma-2-27b-it_strict_all', 'selfpref'))}, indent=1))
 

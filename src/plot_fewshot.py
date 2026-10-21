@@ -1,5 +1,5 @@
 """plot_fewshot.py — Few-shot figure: sentences judged correct (LLM judge) vs mined pairs per held-out character, for
-the mean, weighted 2:1 (mapped gloss : pinyin) and radical initializations. Panels: NLLB-600M / NLLB-3.3B x name-only
+the mean, static gloss + pinyin (2:1) and radical initializations. Panels: NLLB-600M / NLLB-3.3B x name-only
 sentences / other sentences. Prior markers filled: Holm p<.05 vs mean at the same n (mean always filled). Reads results/fewshot_judge.csv.
 Output: latex/figures/fewshot_judge.pdf (+ .png)"""
 from pathlib import Path
@@ -12,7 +12,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 F = pd.read_csv(ROOT / 'results' / 'fewshot_judge.csv')
 NS = sorted(F.n.unique()); X = {n: k for k, n in enumerate(NS)}
-SER = [('mean', 'mean', '#2a78d6', 'o', '-'), ('gloss_mapped2_pinyin1', 'weighted 2:1', '#eb6834', 's', '-'),
+SER = [('mean', 'mean', '#2a78d6', 'o', '-'), ('gloss_mapped2_pinyin1', 'static gloss + pinyin', '#eb6834', 's', '-'),
        ('radical', 'radical', '#1baf7a', '^', '--')]
 plt.rcParams.update({'font.family': 'serif', 'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False,
                      'axes.edgecolor': '#52514e', 'axes.labelcolor': '#0b0b0b', 'xtick.color': '#52514e', 'ytick.color': '#52514e'})

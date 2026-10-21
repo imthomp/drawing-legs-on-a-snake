@@ -1,0 +1,13 @@
+% Human evaluation. Numbers: analyze_human_eval.py -> results/human_eval.json -> HE* macros (generate_macros_v2.py).
+% The results branch compiles only once the HE macros exist; its \PENDINGNOTE markers are interpretations to write after
+% the labels are in (they depend on the outcome), and check_hardcoded.py keeps flagging them until then.
+\section{Human Evaluation}
+\label{sec:human}
+
+\ifdefined\HEKappa
+Three annotators with native or near-native Chinese labelled, blind to system, whether the marked word is translated correctly in \HENameN{} name and \HEContentN{} content-word items (NLLB-3.3B untouched, with pinyin and LoRA, with new embeddings and LoRA; Qwen2.5-7B) and in sixty zero-data items (mean, dictionary entry + pinyin), under a plan fixed in advance (Appendix~\ref{app:human}; Fleiss' $\kappa$ \HEKappa). In that order of systems, humans judge names correct for \HENameUnk, \HENamePy, \HENameEmb, and \HENameQwen{} and content words for \HEContentUnk, \HEContentPy, \HEContentEmb, and \HEContentQwen{} (embeddings vs.\ pinyin on content words \HEContentEmbVsPyP). \PENDINGNOTE{interpretation}
+
+The judges agree with the majority label on \HECalibQAgree{} (Qwen, $\kappa$ \HECalibQKappa) and \HECalibGAgree{} (Gemma, $\kappa$ \HECalibGKappa) of cells. For comparisons, what matters is whether their error depends on the system: the Qwen judge\textquotesingle s error (judge minus human) differs between the fix and the untouched model by \HEDiffQFixUnk{} points (95\% CI \HEDiffQFixUnkLo{} to \HEDiffQFixUnkHi), between the fix and pinyin by \HEDiffQFixPy{} (\HEDiffQFixPyLo{} to \HEDiffQFixPyHi), and between Qwen\textquotesingle s own output and the fix by \HESelfPrefQ{} (\HESelfPrefQLo{} to \HESelfPrefQHi). \PENDINGNOTE{interpretation} On zero-data outputs it agrees with humans on \HEZsCalibQAgree{} of cells, but sixty items bound the differential error between prior and mean only loosely (\HEDiffQZsLo{} to \HEDiffQZsHi{} points), so the zero-data gains rest mainly on the agreement of two judges from different model families.
+\else
+\PENDINGNOTE{three annotators, blinded, word-level; 100 NLLB-3.3B items (names and content words; untouched vs.\ pinyin with LoRA vs.\ new embeddings with LoRA vs.\ Qwen2.5-7B) and 60 items on characters without data (mean vs.\ dictionary entry + pinyin, for calibration only); majority vote, Fleiss' $\kappa$; both judges calibrated per system against the majority label, with tests of system-dependent judge error and of Qwen judging Qwen output; analysis plan fixed before annotation}
+\fi

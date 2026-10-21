@@ -10,6 +10,7 @@ Every value is computed here from those files; nothing is hand-typed.
 """
 import ast
 import json
+import os
 import re
 from pathlib import Path
 
@@ -1455,6 +1456,33 @@ if _mf.exists():
         add(f'MD{J_}Judge', A_.loc['madlad', 'correct'], p1(A_.loc['madlad', 'correct']), fp.name)
         r_ = A_.loc['madlad-lora_mean_cjk']; add(f'MD{J_}VsFix', r_.correct, pts(r_.correct), fp.name); add(f'MD{J_}VsFixP', r_.p_holm, pval(r_.p_holm), fp.name)
         r_ = A_.loc['madlad-qwen']; add(f'MD{J_}VsQwen', r_.correct, pts(r_.correct), fp.name); add(f'MD{J_}VsQwenP', r_.p_holm, pval(r_.p_holm), fp.name)
+# human evaluation (analyze_human_eval.py -> results/human_eval.json; HE_JSON overrides the path for dry runs only)
+_hp = Path(os.environ.get('HE_JSON', R / 'human_eval.json'))
+if _hp.exists():
+    HE = json.load(open(_hp)); src_ = _hp.name
+    add('HEKappa', HE['fleiss_kappa'], f2(HE['fleiss_kappa']), src_); add('HEAlpha', HE['kripp_alpha_ordinal'], f2(HE['kripp_alpha_ordinal']), src_)
+    add('HENameN', HE['n_name_all'], str(HE['n_name_all']), src_); add('HEContentN', HE['n_content_all'], str(HE['n_content_all']), src_)
+    for kind, K in [('name', 'Name'), ('content', 'Content')]:
+        for sy, S_ in [('unk', 'Unk'), ('lora_selpinyin', 'Py'), ('lora_mean_cjk', 'Emb'), ('qwen', 'Qwen')]:
+            v_ = HE[f'strict_{kind}_all_{sy}']; add(f'HE{K}{S_}', v_, pct(v_), src_ + ' (strict: majority yes)')
+        for o, O in [('lora_selpinyin', 'Py'), ('unk', 'Unk')]:
+            t_ = HE[f'test_{kind}_lora_mean_cjk_vs_{o}']; add(f'HE{K}EmbVs{O}P', t_['p_holm'], pval(t_['p_holm']), src_ + ' (sign test, Holm)')
+            add(f'HE{K}EmbVs{O}Sig', t_['p_holm'], star(t_['p_holm']), src_)
+    gaps = {}
+    for jn, J_ in [('qwen', 'Q'), ('gemma-2-27b-it', 'G')]:
+        for blk, B_ in [('all', ''), ('zerodata', 'Zs')]:
+            c_ = HE[f'calib_{jn}_strict_{blk}']
+            add(f'HE{B_}Calib{J_}Agree', c_['agreement'], pct(c_['agreement']), src_); add(f'HE{B_}Calib{J_}Kappa', c_['kappa'], f2(c_['kappa']), src_)
+        g_ = [HE[f'rate_{jn}_{sy}']['judge'] - HE[f'rate_{jn}_{sy}']['human_strict'] for sy in ['unk', 'lora_selpinyin', 'lora_mean_cjk', 'qwen']]
+        add(f'HE{J_}GapMin', min(g_), sgn(100 * min(g_), f1), src_ + ' (judge - human rate, per system, points)'); add(f'HE{J_}GapMax', max(g_), sgn(100 * max(g_), f1), src_)
+        sp_ = HE[f'selfpref_{jn}']
+        for k_, K_ in [('delta', ''), ('ci_lo', 'Lo'), ('ci_hi', 'Hi')]: add(f'HESelfPref{J_}{K_}', sp_[k_], sgn(100 * sp_[k_], f1), src_ + ' (points)')
+        for x, y, X in [('lora_mean_cjk', 'unk', 'FixUnk'), ('lora_mean_cjk', 'lora_selpinyin', 'FixPy'), ('gm_full_ctx_py', 'mean', 'Zs')]:
+            d_ = HE.get(f'differr_{jn}_{x}_vs_{y}')
+            if d_:
+                for k_, K_ in [('delta', ''), ('ci_lo', 'Lo'), ('ci_hi', 'Hi')]: add(f'HEDiff{J_}{X}{K_}', d_[k_], sgn(100 * d_[k_], f1), src_ + ' (differential judge error, points)')
+    for sy, S_ in [('mean', 'Mean'), ('gm_full_ctx_py', 'Prior')]:
+        if f'zerodata_strict_{sy}' in HE: add(f'HEZs{S_}', HE[f'zerodata_strict_{sy}'], pct(HE[f'zerodata_strict_{sy}']), src_)
 # zero/few-pair frequency under smaller parallel corpora (pair_frequency.py)
 if (R / 'pair_frequency.json').exists():
     PF = json.load(open(R / 'pair_frequency.json')); _PN = {'10000': 'TenK', '100000': 'HundredK', '1000000': 'OneM', '10000000': 'TenM'}

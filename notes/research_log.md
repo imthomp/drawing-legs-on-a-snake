@@ -2382,3 +2382,23 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   outputs, sign tests withdrawn; 520 judgements (~2.5–3 h). Judges re-run on new layout (jhuman6); analysis dry-run on fake
   labels OK (calib_*_zerodata, n=120).
 - Audits v6/v7 (new section E: MADLAD) 0 flags; scanner 0; body ends exactly on page 8 (HE section will need space).
+
+## 2026-10-20 (cont.) — §8 pre-written, space made, arXiv package dry run
+
+- **Human-eval sizing (answer to user):** current design (100 items × 4 systems + 60 zero-data × 2, 3 annotators) is enough
+  for judge calibration, the remedy ordering (≥90% power for the smallest gap), and a coarse self-preference test. It CANNOT
+  human-verify the +4–6-pt zero-data gains: the differential-error CI with 60 items is ±~18 pts (dry run); ±5 would need
+  ~800 items. The zero-data headline rests mainly on two judges from different families agreeing; §8 says so.
+  Optional strengthener: a single-annotator block of ~300 extra zero-data pairs (~2.5 h).
+- **Amendment 6b:** differential judge error (judge − human, strict) for fix vs untouched, fix vs pinyin, prior vs mean,
+  bootstrap CIs (analyze_human_eval.py `differr_*`).
+- **§8 template** latex/sec_human.tex: results branch compiles only when HE* macros exist (generator reads
+  results/human_eval.json; HE_JSON env for dry runs); outcome-dependent interpretation left as \PENDINGNOTE markers
+  (scanner now scans sec_human.tex too). Appendix "Human Evaluation Details" (procedure, licenses; compensation PENDING).
+- **Space:** dry run with fake labels → body 27 lines over; cut to fit with ~3 lines slack: Cantonese detail → Limitations,
+  few-pairs paragraph → 2 sentences, structure-as-components → appendix, license text → appendix, related-work trim.
+- **arXiv package** (scripts/arxiv_package.sh): arXiv uses pdfLaTeX, paper uses XeLaTeX (fontspec/xeCJK) → arXiv variant
+  swaps to times/T1 + CJKutf8 (Arphic gbsn, whole body wrapped); bundles .bbl, all inputs and figures (scans every .tex);
+  clean rebuild with pdfLaTeX only: 0 undefined refs, 20 pages, Limitations on p8, fonts Type1, CJK renders.
+  Output latex/build/arxiv_src.tar.gz. ctex under pdfLaTeX fails (unisong font missing) — don't use it.
+- Fixed leftovers from renaming: few-pairs figure legend ("static gloss + pinyin"), one appendix "mapped gloss".

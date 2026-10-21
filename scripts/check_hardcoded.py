@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 TEX = Path(__file__).resolve().parent.parent / 'latex' / 'main.tex'
+EXTRA = [TEX.parent / 'sec_human.tex']  # hand-written section files \input by main.tex
 ALLOW = [
     r'opus-mt-zh-en', r'nllb-200-distilled-600M', r'NLLB-200', r'NLLB-600M', r'600M', r'Llama-3\.1-8B',
     r'Aya Expanse 8B', r'Qwen2\.5-32B', r'WMT19', r'WMT22', r'newstest2018', r'FLORES-101', r'UTF-8',
@@ -29,22 +30,31 @@ STRIP = [
 ]
 
 
-def main():
-    text = TEX.read_text()
-    body = text[text.index(r'\begin{document}'):]
-    flagged = []
-    for ln, line in enumerate(body.splitlines(), start=text[:text.index(r'\begin{document}')].count('\n') + 1):
+def scan(path, whole=False):
+    text = path.read_text()
+    start = 0 if whole else text.index(r'\begin{document}')
+    body, flagged = text[start:], []
+    for ln, line in enumerate(body.splitlines(), start=text[:start].count('\n') + 1):
+        if line.lstrip().startswith('%'): continue
         s = line
         for pat in ALLOW:
             s = re.sub(pat, ' ', s)
         for pat in STRIP:
             s = re.sub(pat, ' ', s)
         for m in re.finditer(r'\d[\d,.]*', s):
-            flagged.append((ln, m.group(), line.strip()[:110]))
-    pend = [ln for ln, l in enumerate(text.splitlines(), 1) if re.search(r'\\PENDING(?:NOTE)?\{', l) and 'newcommand' not in l]
-    for ln, num, ctx in flagged:
-        print(f'  line {ln}: "{num}"  in: {ctx}')
-    print(f'{len(flagged)} unexplained numeric literal(s); {len(pend)} \\PENDING marker(s) at lines {pend}')
+            flagged.append((path.name, ln, m.group(), line.strip()[:110]))
+    pend = [(path.name, ln) for ln, l in enumerate(text.splitlines(), 1) if re.search(r'\\PENDING(?:NOTE)?\{', l) and 'newcommand' not in l and not l.lstrip().startswith('%')]
+    return flagged, pend
+
+
+def main():
+    flagged, pend = scan(TEX)
+    for f in EXTRA:
+        if f.exists():
+            a, b = scan(f, whole=True); flagged += a; pend += b
+    for fn, ln, num, ctx in flagged:
+        print(f'  {fn}:{ln}: "{num}"  in: {ctx}')
+    print(f'{len(flagged)} unexplained numeric literal(s); {len(pend)} \\PENDING marker(s) at {pend}')
     sys.exit(1 if flagged or pend else 0)
 
 

@@ -1,0 +1,3 @@
+# Build with XeLaTeX and keep every by-product out of the source folder: `latexmk main.tex` -> build/main.pdf
+$pdf_mode = 5;
+$out_dir = 'build';

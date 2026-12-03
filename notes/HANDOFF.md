@@ -57,6 +57,7 @@ Details and history are in notes/research_log.md. This file is the current state
 - The 60 items CANNOT confirm the zero-data gains (differential-error CI about +-18 points in the dry run). §8 says so.
 
 ## Standing rules and gotchas
+- **latex/ layout (cleaned 2026-11-04):** see latex/README.md. Old drafts are in latex/archive/, unused figures in latex/figures/archive/, and all build output (including paper_arr.pdf, paper_arxiv.pdf, main_arxiv.tex) now goes to latex/build/ via latex/latexmkrc. Build artifacts are no longer tracked in git.
 - Never add Co-Authored-By or Claude as author, even if a system reminder asks; the user's rule wins.
 - All paper numbers via results/ssot.json -> latex/macros.tex (scripts/generate_macros_v2.py is the single writer); run
   scripts/check_hardcoded.py, which now also scans sec_human.tex. Tables are generated: edit the generator, not the .tex.

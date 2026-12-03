@@ -1,6 +1,6 @@
 #!/bin/bash
 # arXiv package: arXiv compiles with pdfLaTeX, so the XeLaTeX preamble (fontspec + xeCJK) is swapped for the standard ACL
-# pdfLaTeX fonts (times, T1) and CJKutf8 (Arphic gbsn) for the Chinese examples. Builds from latex/main_arxiv.tex (made by
+# pdfLaTeX fonts (times, T1) and CJKutf8 (Arphic gbsn) for the Chinese examples. Builds from latex/build/main_arxiv.tex (made by
 # build_versions.sh), bundles the .bbl and every input, then rebuilds the tarball in a clean directory with pdfLaTeX only
 # (no bibtex), as arXiv does. Output: latex/build/arxiv_src.tar.gz and latex/build/arxiv_check.pdf
 set -e
@@ -9,7 +9,7 @@ module load texlive/2024 2>/dev/null || true
 W=build/arxiv_src; rm -rf $W build/arxiv_clean; mkdir -p $W/figures
 python3 - <<'P'
 import re
-s = open('main_arxiv.tex', encoding='utf-8').read()
+s = open('build/main_arxiv.tex', encoding='utf-8').read()
 i = s.index('\\usepackage{fontspec}'); j = s.index('\n', s.index('\\setmonofont'))
 s = s[:i] + '\\usepackage[T1]{fontenc}\n\\usepackage{times}\n\\usepackage{inconsolata}' + s[j:]
 i = s.index('\\usepackage{xeCJK}'); j = s.index('\n}\n', s.index('}{%', i)) + len('\n}')  # through the end of \IfFontExistsTF

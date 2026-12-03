@@ -17,7 +17,7 @@
 # then translates test set under baseline vs radicals, computes ΔCOMET,
 # and correlates with confidence. Expected: negative Spearman r.
 
-PROJECT_DIR="/home/it238/projects/subchar-mt"
+PROJECT_DIR="/home/it238/projects/drawing-legs-on-a-snake"
 cd "$PROJECT_DIR"
 PYTHON="$PROJECT_DIR/.venv/bin/python"
 
@@ -54,7 +54,7 @@ os.environ.update({'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','HF_DATASETS_
 from pathlib import Path
 import sys
 
-PROJECT = Path('/home/it238/projects/subchar-mt')
+PROJECT = Path('/home/it238/projects/drawing-legs-on-a-snake')
 checks = [
     ('kRSUnicode.txt',         lambda: PROJECT/'data'/'kRSUnicode.txt'),
     ('radical_reps_opus-mt',   lambda: PROJECT/'results'/'probing'/'radical_reps_opus-mt.npz'),

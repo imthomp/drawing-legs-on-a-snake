@@ -1,8 +1,8 @@
 #!/bin/bash
 # Round 5 (2026-10-12): seeds for main remedies, extra judge, structure baselines (zs + few-shot), few-shot completion,
 # zero-data on nllb-1.3B / mbart-50 / madlad-3b, embedding-neighbor probe.
-cd /home/it238/projects/subchar-mt
-E0='module purge; module load python/3.12 cuda/12.8.1-jesavxf cudnn/8.9.7.29-12-3s4v3zq; export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 OMP_NUM_THREADS=8 PYTHONPATH=src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; cd /home/it238/projects/subchar-mt; P=.venv/bin/python'
+cd /home/it238/projects/drawing-legs-on-a-snake
+E0='module purge; module load python/3.12 cuda/12.8.1-jesavxf cudnn/8.9.7.29-12-3s4v3zq; export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 OMP_NUM_THREADS=8 PYTHONPATH=src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; cd /home/it238/projects/drawing-legs-on-a-snake; P=.venv/bin/python'
 CS="--partition=cs2,cs --qos=cs"; MX="--partition=dw,dwmatrix --qos=matrix"
 G="--gres=gpu:1 --cpus-per-task=8"
 bf() { case $1 in nllb-3.3B|m2m100-1.2B|madlad-3b) echo --bf16;; esac; }

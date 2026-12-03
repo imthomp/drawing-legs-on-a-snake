@@ -1,7 +1,7 @@
 #!/bin/bash
 # All five zero-data extensions (2026-10-10). Alternates qos=cs (cs2,cs) and qos=matrix (dw,dwmatrix).
-cd /home/it238/projects/subchar-mt
-E0='module purge; module load python/3.12 cuda/12.8.1-jesavxf cudnn/8.9.7.29-12-3s4v3zq; export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=src; cd /home/it238/projects/subchar-mt; P=.venv/bin/python'
+cd /home/it238/projects/drawing-legs-on-a-snake
+E0='module purge; module load python/3.12 cuda/12.8.1-jesavxf cudnn/8.9.7.29-12-3s4v3zq; export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=src; cd /home/it238/projects/drawing-legs-on-a-snake; P=.venv/bin/python'
 VARS="mean gloss_mapped_pinyin gloss_mapped2_pinyin1 perchar gloss_mapped pinyin radical shuffled_gloss_mapped"
 N=0
 q() { N=$((N+1)); if [ $((N % 2)) -eq 0 ]; then echo "--partition=dw,dwmatrix --qos=matrix"; else echo "--partition=cs2,cs --qos=cs"; fi; }

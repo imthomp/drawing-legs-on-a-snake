@@ -16,7 +16,7 @@
 # v7b: naive model (opus-mt-fr-en) + gloss_all augmentation
 # 2 reps × 5 train sizes × 5 seeds = 50 conditions
 
-PROJECT_DIR="/home/it238/projects/subchar-mt"
+PROJECT_DIR="/home/it238/projects/drawing-legs-on-a-snake"
 cd "$PROJECT_DIR"
 PYTHON="$PROJECT_DIR/.venv/bin/python"
 

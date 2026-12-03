@@ -11,7 +11,7 @@
 #SBATCH --output=logs/probe_radicals_%j.out
 #SBATCH --error=logs/probe_radicals_%j.err
 
-PROJECT_DIR="/home/it238/projects/subchar-mt"
+PROJECT_DIR="/home/it238/projects/drawing-legs-on-a-snake"
 cd "$PROJECT_DIR"
 PYTHON="$PROJECT_DIR/.venv/bin/python"
 

@@ -16,7 +16,7 @@
 # v4: selective decomposition (Saunders 2020)
 # 6 reps × 2 models × 3 train sizes × 5 seeds = 180 conditions
 
-PROJECT_DIR="/home/it238/projects/subchar-mt"
+PROJECT_DIR="/home/it238/projects/drawing-legs-on-a-snake"
 cd "$PROJECT_DIR"
 PYTHON="$PROJECT_DIR/.venv/bin/python"
 

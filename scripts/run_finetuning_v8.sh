@@ -13,7 +13,7 @@
 #SBATCH --error=logs/finetune_v8_%A_%a.err
 
 # v8: corrected main grid (label/BLEU/test-set/rep fixes). Task index -> seed. Resumable.
-PROJECT_DIR="/home/it238/projects/subchar-mt"
+PROJECT_DIR="/home/it238/projects/drawing-legs-on-a-snake"
 cd "$PROJECT_DIR"
 PYTHON="$PROJECT_DIR/.venv/bin/python"
 echo "Job: $SLURM_ARRAY_JOB_ID task $SLURM_ARRAY_TASK_ID node $SLURM_NODELIST $(date)"

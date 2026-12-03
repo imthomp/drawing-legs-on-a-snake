@@ -15,7 +15,7 @@
 # v6: constructive interventions (gloss_train, domain_sp, selective_oov, baseline)
 # 4 reps × 2 models × 5 train sizes × 5 seeds = 200 conditions
 
-PROJECT_DIR="/home/it238/projects/subchar-mt"
+PROJECT_DIR="/home/it238/projects/drawing-legs-on-a-snake"
 cd "$PROJECT_DIR"
 PYTHON="$PROJECT_DIR/.venv/bin/python"
 

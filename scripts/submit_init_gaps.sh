@@ -1,8 +1,8 @@
 #!/bin/bash
 # Close the initialization gaps (2026-10-07): K=5 sweep on NLLB-3.3B / opus-mt / M2M (3 seeds), mean_pinyin arm
 # everywhere, and K=50 pinyin_str / pinyin_shuf / mean_pinyin where missing. One job per run.
-cd /home/it238/projects/subchar-mt
-E0='module purge; module load python/3.12 cuda/12.8.1-jesavxf cudnn/8.9.7.29-12-3s4v3zq; export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=src; cd /home/it238/projects/subchar-mt; .venv/bin/python'
+cd /home/it238/projects/drawing-legs-on-a-snake
+E0='module purge; module load python/3.12 cuda/12.8.1-jesavxf cudnn/8.9.7.29-12-3s4v3zq; export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=src; cd /home/it238/projects/drawing-legs-on-a-snake; .venv/bin/python'
 declare -A K50=( [nllb-600M]=unk_train_pairs_k50.jsonl [nllb-3.3B]=unk_train_pairs_k50.jsonl [opus-mt]=unk_train_pairs_k50_opus-mt.jsonl [m2m100-1.2B]=unk_train_pairs_k50_m2m100-1.2B.jsonl )
 declare -A K5=( [nllb-600M]=unk_train_pairs_k5.jsonl [nllb-3.3B]=unk_train_pairs_k5.jsonl [opus-mt]=unk_train_pairs_k5_opus-mt.jsonl [m2m100-1.2B]=unk_train_pairs_k5_m2m100-1.2B.jsonl )
 bf() { [[ $1 == nllb-3.3B || $1 == m2m100-1.2B ]] && echo --bf16; }

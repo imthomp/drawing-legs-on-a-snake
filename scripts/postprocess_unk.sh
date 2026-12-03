@@ -3,7 +3,7 @@
 set -e
 module purge; module load python/3.12 cuda/12.8.1-jesavxf cudnn/8.9.7.29-12-3s4v3zq texlive/2024
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 OMP_NUM_THREADS=8 PYTHONPATH=src
-cd /home/it238/projects/subchar-mt
+cd /home/it238/projects/drawing-legs-on-a-snake
 PY=.venv/bin/python
 $PY src/score_metricx.py
 $PY src/analyze_unk_v3.py > logs/postprocess_analyze_unk_v3.txt

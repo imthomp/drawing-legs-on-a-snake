@@ -17,7 +17,7 @@
 # 4 reps (baseline, radicals_d1, radicals_d2, radicals_full) × 2 models × 3 sizes × 5 seeds
 # = 120 conditions
 
-PROJECT_DIR="/home/it238/projects/subchar-mt"
+PROJECT_DIR="/home/it238/projects/drawing-legs-on-a-snake"
 cd "$PROJECT_DIR"
 PYTHON="$PROJECT_DIR/.venv/bin/python"
 

@@ -16,7 +16,7 @@
 # 2 models × 3 reps × 3 train sizes × 5 seeds = 90 conditions
 # Each task handles one seed (5 tasks in array)
 
-PROJECT_DIR="/home/it238/projects/subchar-mt"
+PROJECT_DIR="/home/it238/projects/drawing-legs-on-a-snake"
 cd "$PROJECT_DIR"
 PYTHON="$PROJECT_DIR/.venv/bin/python"
 

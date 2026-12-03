@@ -12,7 +12,7 @@
 #SBATCH --output=logs/error_analysis_%j.out
 #SBATCH --error=logs/error_analysis_%j.err
 
-PROJECT_DIR="/home/it238/projects/subchar-mt"
+PROJECT_DIR="/home/it238/projects/drawing-legs-on-a-snake"
 cd "$PROJECT_DIR"
 PYTHON="$PROJECT_DIR/.venv/bin/python"
 

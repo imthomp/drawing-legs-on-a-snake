@@ -128,7 +128,7 @@ except Exception as e:
 if missing:
     print(f"\nERROR: Missing assets: {missing}", file=sys.stderr)
     print("Pre-cache on a login node:", file=sys.stderr)
-    print("  source ~/projects/subchar-mt/.venv/bin/activate  # or: uv run ...", file=sys.stderr)
+    print("  source ~/projects/drawing-legs-on-a-snake/.venv/bin/activate  # or: uv run ...", file=sys.stderr)
     print("  python -c \"from datasets import load_dataset; load_dataset('wmt19','zh-en',split='train')\"", file=sys.stderr)
     print("  python -c \"from transformers import AutoTokenizer,AutoModelForSeq2SeqLM; AutoTokenizer.from_pretrained('facebook/nllb-200-distilled-600M'); AutoModelForSeq2SeqLM.from_pretrained('facebook/nllb-200-distilled-600M')\"", file=sys.stderr)
     sys.exit(1)

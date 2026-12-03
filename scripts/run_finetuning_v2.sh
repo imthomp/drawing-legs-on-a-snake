@@ -33,7 +33,7 @@
 #           python src/significance_test.py --all_csv finetuned_results_ALL.csv
 # ============================================================================
 
-PROJECT_DIR="/home/it238/projects/subchar-mt"
+PROJECT_DIR="/home/it238/projects/drawing-legs-on-a-snake"
 cd "$PROJECT_DIR"
 
 echo "========================================================================"

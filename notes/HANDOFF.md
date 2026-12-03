@@ -13,6 +13,7 @@ Details and history are in notes/research_log.md. This file is the current state
   review-5 fixes, the MADLAD result and §8. No review has read the current version.
 
 ## Open decisions (the user's)
+0. **The GitHub repo `imthomp/drawing-legs-on-a-snake` is PUBLIC** (checked 2026-12-03, opens without login). Eric's rule is that public products are workshopped in the lab first; whether this repo should be private until then is the user's call. While it is public, `results/judge_human_items*.csv` maps every human-eval packet position (A-D) to its system, so an annotator who found the repo could unblind the eval: re-randomize positions (and keep the new mapping out of git) before sending the packet. `human_eval/key.csv` (an older sentence-level eval) is also public.
 1. **Annotators.** Candidates: two returned LDS missionaries (Taiwan, L2) and one native Malaysian. Advice given:
    - Best: swap one missionary for a second native reader (BYU Chinese Student Association); four annotators is also fine,
      but the majority rule must then change.

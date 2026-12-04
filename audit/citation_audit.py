@@ -11,7 +11,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 bib = (ROOT / 'latex' / 'custom.bib').read_text(encoding='utf-8')
-cited = [l.strip() for l in open(sys.argv[1] if len(sys.argv) > 1 else '/tmp/cited.txt')]
+CITE = re.compile(r'\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^}]*)\}')
+
+
+def cited_keys(tex_files):
+    """Citation keys used in the given LaTeX files (\\cite, \\citep, \\citet, \\citealp, ... with optional [..] args)."""
+    keys = []
+    for f in tex_files:
+        for m in CITE.finditer(Path(f).read_text(encoding='utf-8')):
+            keys += [k.strip() for k in m.group(1).split(',') if k.strip()]
+    return list(dict.fromkeys(keys))
+
+
+# keys: one per line from a file given on the command line, else read from the paper source itself
+cited = ([l.strip() for l in open(sys.argv[1]) if l.strip()] if len(sys.argv) > 1
+         else cited_keys(sorted((ROOT / 'latex').glob('*.tex'))))
 
 
 def entries(text):

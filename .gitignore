@@ -65,3 +65,8 @@ models_zhja_v2/
 # Review snapshots: copies of the paper source/PDF each reviewer read (recoverable from git history); the reviews themselves are tracked
 reviews/*/*.tex
 reviews/*/*.pdf
+
+# pytest scratch (kept out of /tmp)
+.pytest_tmp/
+.pytest_cache/
+.ruff_cache/

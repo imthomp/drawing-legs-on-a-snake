@@ -2,6 +2,27 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
+## IN PROGRESS (2026-12-04): tests / ruff / CI rollout (repokit standard)
+Requested by the home-cleanup session for the user. Tool: `~/tools/repokit/bin/repokit check --run .` (exceptions go in
+`repokit.toml` with a reason; the old name projkit is gone). Keep it non-disruptive: no large file moves into src/.
+- DONE: pytest config + dev group (pytest, ruff) in pyproject.toml/uv.lock (only additions; pytest installed into .venv
+  with `uv pip install`, NOT `uv sync`, so torch etc. are untouched); pytest scratch in .pytest_tmp/ (never /tmp);
+  audit/citation_audit.py no longer reads /tmp/cited.txt (keys parsed by src/paper_text.py); ruff = F + E9 only, no
+  reformat, all clean (unused imports removed, reviewed false positives marked noqa); macros.tex/ssot.json regenerate
+  byte-identically after these changes.
+- TODO, in order: (1) tests/ — real tests for code the numbers depend on: release/score.py gloss_re + scoring;
+  src/analyze_human_eval.py stats (holm, fleiss vs the Wikipedia example 0.210, kripp_ordinal vs an independent
+  coincidence-matrix implementation, wkappa vs sklearn, ckappa, norm_label); scripts/check_hardcoded.py (synthetic file
+  + paper has 0 literals); data audits on latex/macros.tex vs results/ssot.json (every display matches, every macro used
+  in latex/*.tex defined except HE* guarded by \ifdefined, recovered-share/pooled/ConfMin-Max formulas hold, table
+  macros have a source); src/paper_text.py; torch-dependent ones (unk_embedding_init.cjk_range/load_ids,
+  name_recovery.targets, llm_word_judge.mark) use pytest.importorskip("torch"). (2) .github/workflows/tests.yml: ruff +
+  pytest on push, light deps only (numpy pandas scipy sacrebleu scikit-learn pytest ruff), torch tests skip. (3)
+  AGENTS.md + BYU_ORC_AGENTS.md symlink (`repokit add-missing .`, never overwrites). (4) research_log entry for
+  2026-12-04 (repokit requires an entry within 7 days of the last code commit). (5) run `repokit check --run .`, record
+  the result here, replace this block with the outcome.
+- Note for the user: the repo is PUBLIC (see Open decisions); CI runs on GitHub.
+
 ## Status
 - **Title:** "Drawing Legs on a Snake: Meaning, Not Structure, for Chinese Characters a Pretrained MT Model Cannot Read"
 - **Plan:** human eval -> arXiv (~mid-Nov 2026) -> ARR, deadline 2027-01-04.

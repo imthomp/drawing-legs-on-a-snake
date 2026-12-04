@@ -15,12 +15,9 @@ Three candidate solutions tested against the raw-character baseline:
 
 Output: v6_results_FINAL_s{seed}.csv (one per seed, aggregated by aggregate_v6.py)
 """
-import argparse
 import os
 import shutil
-import sys
 import tempfile
-import unicodedata
 import warnings
 warnings.filterwarnings('ignore')
 

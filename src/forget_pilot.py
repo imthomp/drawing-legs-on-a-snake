@@ -28,7 +28,6 @@ import json
 import math
 import random
 import re
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -147,7 +146,7 @@ def prepare(setting):
     print(f'{setting}: {len(T)} test sentences, {len(test_chars)} CJK types, {len(cand_pool)} known with gloss+reading', flush=True)
     # corpus pass: counts and reservoirs for candidate chars
     cs = set(cand_pool); rng = random.Random(42)
-    freq, res, kept, idx = Counter(), defaultdict(list), [], 0
+    freq, res, kept, idx = Counter(), defaultdict(list), [], 0  # noqa: F841
     pairs = []
     for zh, en in corpus(lang):
         if zh.strip() in tz or len(zh) > MAX_ZH or len(en) > MAX_EN or not en.strip():
@@ -171,7 +170,7 @@ def prepare(setting):
     elig = sorted(c for c in cand_pool if freq[c] >= MIN_FREQ and c not in top)
     F = random.Random(0).sample(elig, min(N_FORGET, len(elig)))
     H = sorted(random.Random(1).sample(F, int(round(HELD_SHARE * len(F)))))
-    Fs, Hs = set(F), set(H)
+    Fs, Hs = set(F), set(H)  # noqa: F841
     # placeholders: Ext-A chars unknown to every model, absent from test sentences and the corpus sample
     seen = test_chars | {c for z, _ in pairs for c in z}
     unk_all = lambda c: all(t.unk_token_id in t(c, add_special_tokens=False)['input_ids'] for t in toks.values())

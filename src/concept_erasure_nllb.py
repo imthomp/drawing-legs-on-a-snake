@@ -14,7 +14,7 @@ architectural, not model-specific.
 
 Output: results/concept_erasure_nllb_results.csv
 """
-import os, sys, warnings
+import os, warnings
 warnings.filterwarnings('ignore')
 os.environ.update({'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
                    'TOKENIZERS_PARALLELISM': 'false', 'HF_DATASETS_OFFLINE': '1'})

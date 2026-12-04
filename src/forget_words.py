@@ -140,7 +140,7 @@ def train():
 
 def evaluate():
     from sklearn.linear_model import RidgeCV
-    tok, model, meta = load(); F, H, sub, ent = meta['F'], meta['H'], meta['sub'], meta['entries']
+    tok, model, meta = load(); F, H, sub, ent = meta['F'], meta['H'], meta['sub'], meta['entries']  # noqa: F841
     R = torch.load(OUT / 'rows.pt'); E0, start, W = extend(model, len(F))
     with torch.no_grad(): W[start:] = R['rows'].to(W)
     newmap = {sub[w]: start + k for k, w in enumerate(F)}; vocab = tok.get_vocab()

@@ -115,7 +115,7 @@ def main():
         freq_arr = np.array([freq.get(c, 0) for c in chars])
         quintile_labels = pd.qcut(freq_arr, q=5, labels=['Q1\n(rarest)', 'Q2', 'Q3', 'Q4', 'Q5\n(most freq)'])
 
-        print(f"\n  Frequency-stratified probe accuracy:")
+        print("\n  Frequency-stratified probe accuracy:")
         for q in ['Q1\n(rarest)', 'Q2', 'Q3', 'Q4', 'Q5\n(most freq)']:
             mask = (quintile_labels == q)
             if mask.sum() < 50:

@@ -100,8 +100,8 @@ def main():
     en_sents = [ex['text'] for ex in ds_en]
     print(f"  {len(ja_sents)} sentence pairs")
 
-    print(f"\nLoading NLLB-200...")
-    tok   = AutoTokenizer.from_pretrained(NLLB_ID, src_lang=SRC_LANG)
+    print("\nLoading NLLB-200...")
+    tok   = AutoTokenizer.from_pretrained(NLLB_ID, src_lang=SRC_LANG)  # noqa: F841
     model = AutoModelForSeq2SeqLM.from_pretrained(NLLB_ID).to(device)
     print(f"  Parameters: {sum(p.numel() for p in model.parameters())/1e6:.0f}M")
 

@@ -9,7 +9,6 @@ Output: fullft_results_FINAL_s{seed}.csv (one per seed, aggregated by aggregate_
 """
 import os
 import shutil
-import sys
 import warnings
 warnings.filterwarnings('ignore')
 

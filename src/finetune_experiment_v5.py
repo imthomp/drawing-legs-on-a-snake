@@ -13,11 +13,8 @@ This experiment adds:
 Tests whether our radical results are confounded by decomposition depth.
 """
 import argparse
-import json
 import os
-import pathlib
 import shutil
-import sys
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -138,7 +135,7 @@ def evaluate(preds, refs, srcs=None):
                 batch_size=32, gpus=1)
             res['comet'] = float(np.mean(out.scores))
             res['comet_scores'] = [float(x) for x in out.scores]
-        except Exception as e:
+        except Exception:
             res['comet'] = res['comet_scores'] = None
     else:
         res['comet'] = res['comet_scores'] = None

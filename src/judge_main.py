@@ -16,7 +16,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 import name_recovery as N
 import unk_embedding_init as U
 from analyze_v8 import holm
-from llm_word_judge import JTAG, JUDGE, SYS, TMPL, mark, messages, name_only
+from llm_word_judge import JTAG, JUDGE, mark, messages, name_only
 
 ROOT = Path(__file__).resolve().parent.parent
 CONDS = ['unk', 'lora_unk', 'selpinyin', 'lora_selpinyin', 'lora_selrad', 'lora_compemb', 'mean_cjk', 'lora_mean_cjk', 'qwen', 'qwen05', 'qwen15', 'qwen3', 'selgloss', 'lora_selgloss', 'selvariant', 'lora_selvariant']

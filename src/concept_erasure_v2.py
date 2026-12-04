@@ -16,7 +16,6 @@ Usage: PYTHONPATH=src python src/concept_erasure_v2.py --model opus-mt
 """
 import argparse
 import json
-import os
 import pathlib
 from collections import Counter
 

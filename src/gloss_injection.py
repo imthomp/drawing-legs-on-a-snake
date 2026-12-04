@@ -296,7 +296,7 @@ def main():
         }
 
         # Show a sample
-        print(f"\nSample input:")
+        print("\nSample input:")
         print(f"  unglossed:             {conditions['unglossed'][0][:80]}")
         print(f"  glossed_all:           {conditions['glossed_all'][0][:100]}")
         print(f"  glossed_transparent:   {conditions['glossed_transparent_only'][0][:100]}")

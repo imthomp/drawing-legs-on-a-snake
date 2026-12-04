@@ -34,7 +34,7 @@ for m in ['nllb-600M', 'nllb-3.3B']:
     with torch.no_grad(): model.get_input_embeddings().weight[start:] = R['rows'].to(model.device, torch.bfloat16)
     newmap = dict(zip(R['chars'], range(start, start + len(R['chars']))))
     U.translate(model, tok, src[:32], c['bos'], newmap)  # warm-up
-    sec, mem = timed(lambda: U.translate(model, tok, src, c['bos'], newmap))
+    sec, mem = timed(lambda: U.translate(model, tok, src, c['bos'], newmap))  # noqa: F821
     res[m + '+fix'] = dict(params=sum(p.numel() for p in model.parameters()), peak_gib=mem, seconds=sec, sent_per_s=len(src) / sec)
     print(m, res[m + '+fix'], flush=True); del model; torch.cuda.empty_cache()
 for mid in ['Qwen/Qwen2.5-1.5B-Instruct', 'Qwen/Qwen2.5-7B-Instruct']:
@@ -44,7 +44,7 @@ for mid in ['Qwen/Qwen2.5-1.5B-Instruct', 'Qwen/Qwen2.5-7B-Instruct']:
     def run(ps):
         for i in range(0, len(ps), 32):
             enc = tok(ps[i:i + 32], return_tensors='pt', padding=True).to('cuda')
-            with torch.no_grad(): model.generate(**enc, max_new_tokens=256, do_sample=False, pad_token_id=tok.eos_token_id)
+            with torch.no_grad(): model.generate(**enc, max_new_tokens=256, do_sample=False, pad_token_id=tok.eos_token_id)  # noqa: F821
     run(prompts[:32])
     sec, mem = timed(lambda: run(prompts))
     res[mid.split('/')[-1]] = dict(params=sum(p.numel() for p in model.parameters()), peak_gib=mem, seconds=sec, sent_per_s=len(src) / sec)

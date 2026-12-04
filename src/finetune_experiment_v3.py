@@ -24,7 +24,6 @@ import json
 import os
 import pathlib
 import shutil
-import sys
 
 import numpy as np
 import pandas as pd
@@ -371,7 +370,7 @@ def run(args):
 
                     # ── Hidden-state extraction ───────────────────────────
                     if args.extract_states:
-                        print(f"    [states] extracting encoder hidden states...")
+                        print("    [states] extracting encoder hidden states...")
                         src_texts_base = test_df['chinese'].tolist()  # always use original Chinese
                         enc_texts = apply_rep(src_texts_base, rep)
                         states = extract_hidden_states(model, tokenizer, enc_texts)

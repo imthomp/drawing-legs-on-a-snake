@@ -10,7 +10,6 @@ Output: results/probing/probe_layers_results.csv  (model, layer, probe_acc, prob
         results/probing/probe_layers_plot.pdf
 """
 import os
-import sys
 import warnings
 warnings.filterwarnings('ignore')
 

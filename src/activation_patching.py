@@ -29,7 +29,6 @@ os.environ.update({'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
                    'TOKENIZERS_PARALLELISM': 'false', 'HF_DATASETS_OFFLINE': '1'})
 
 from pathlib import Path
-from collections import Counter
 
 import numpy as np
 import pandas as pd

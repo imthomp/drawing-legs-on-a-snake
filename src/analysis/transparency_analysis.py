@@ -42,7 +42,7 @@ import json
 import os
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -61,7 +61,7 @@ def load_kangxi_radical_map(ids_path: Optional[str] = None) -> Dict[str, str]:
     This is a heuristic — proper radical assignment requires the Kangxi table.
     """
     # Kangxi radical Unicode block: U+2F00–U+2FD5 (214 radicals)
-    kangxi_start = 0x2F00
+    kangxi_start = 0x2F00  # noqa: F841
 
     # Try to load the Unihan kRSKangXi field from ids.txt heuristically
     radical_map: Dict[str, str] = {}

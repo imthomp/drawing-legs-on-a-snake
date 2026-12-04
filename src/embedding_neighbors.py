@@ -12,7 +12,6 @@ Output: results/embedding_neighbors.csv (+ examples json). Usage: PYTHONPATH=src
 import argparse
 import json
 import random
-import re
 from collections import defaultdict
 from pathlib import Path
 

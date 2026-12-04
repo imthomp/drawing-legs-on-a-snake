@@ -2,7 +2,6 @@
 Selection: held-out affected sentences with >=1 name target (see name_recovery.py) on which the untouched model and
 LoRA+new embeddings differ in recovery; 3 drawn at random (seed 0). Writes latex/examples_table.tex and
 results/name_examples.json (counts in both directions)."""
-import glob
 import json
 import random
 import re

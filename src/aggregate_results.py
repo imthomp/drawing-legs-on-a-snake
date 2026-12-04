@@ -11,7 +11,6 @@ Outputs:
 
 import glob
 import pandas as pd
-import numpy as np
 
 # ── Load all per-seed files ───────────────────────────────────────────────────
 seed_files = sorted(glob.glob('finetuned_results_FINAL_s*.csv'))

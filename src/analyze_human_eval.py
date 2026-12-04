@@ -64,7 +64,7 @@ def kripp_ordinal(R):  # R: annotators x units, values 0..2, ordinal metric
             Do += 2 * delta(col[i], col[j]) / (m - 1)
         nu += m
     Do /= nu
-    allv = R.flatten(); De = 0.0
+    De = 0.0
     for a in vals:
         for b in vals:
             De += counts[a] * counts[b] * delta(a, b)

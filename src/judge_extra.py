@@ -17,7 +17,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 import name_recovery as N
 import unk_embedding_init as U
 from analyze_v8 import holm
-from llm_word_judge import JTAG, JUDGE, SYS, TMPL, mark, messages
+from llm_word_judge import JTAG, JUDGE, mark, messages
 
 ROOT = Path(__file__).resolve().parent.parent
 

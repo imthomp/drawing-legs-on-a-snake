@@ -16,7 +16,6 @@ Usage:
     PYTHONPATH=src python src/probe_radicals.py
 """
 import os
-import sys
 import warnings
 warnings.filterwarnings('ignore')
 

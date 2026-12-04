@@ -11,7 +11,7 @@ same radical family should cluster together regardless of which script they appe
 Output: figures/crossscript_tsne.{pdf,png}
          figures/crossscript_embeddings.npz  (cache for replotting)
 """
-import os, sys, warnings, zipfile
+import os, warnings, zipfile
 warnings.filterwarnings('ignore')
 os.environ.update({'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
                    'TOKENIZERS_PARALLELISM': 'false', 'HF_DATASETS_OFFLINE': '1'})
@@ -248,7 +248,7 @@ def make_figure(X_2d, r_labels, s_labels, evr, out_stem):
                      title_fontsize=7, bbox_to_anchor=(1.01, 1.0),
                      loc='upper left', borderaxespad=0, framealpha=0.9,
                      handlelength=1.0)
-    leg2 = ax.legend(handles=script_handles, title='Script origin', fontsize=6.5,
+    leg2 = ax.legend(handles=script_handles, title='Script origin', fontsize=6.5,  # noqa: F841
                      title_fontsize=7, bbox_to_anchor=(1.01, 0.0),
                      loc='lower left', borderaxespad=0, framealpha=0.9)
     ax.add_artist(leg1)
@@ -299,7 +299,7 @@ def main():
                  r_labels=r_labels, s_labels=np.array(s_labels))
         print(f"  Saved embeddings to {CACHE_PATH}")
 
-    print(f"\nComputing per-(radical × script) centroids...")
+    print("\nComputing per-(radical × script) centroids...")
     C, c_radicals, c_scripts = compute_centroids(X, r_labels, s_labels)
     print(f"  {len(C)} centroids")
 

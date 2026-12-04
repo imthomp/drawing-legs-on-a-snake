@@ -5,7 +5,6 @@ labels (ANALYSIS_PLAN.md amendment 3). Output: results/judge_human_items{JTAG}.c
 import csv
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer

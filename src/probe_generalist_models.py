@@ -10,7 +10,7 @@ a property of large multilingual pretraining in general, not of MT-specific mode
 Output: results/probing/generalist_probe_results.csv
         (+ saves reps NPZ for each model in case further analysis is needed)
 """
-import os, sys, warnings
+import os, warnings
 warnings.filterwarnings('ignore')
 os.environ.update({'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
                    'TOKENIZERS_PARALLELISM': 'false', 'HF_DATASETS_OFFLINE': '1'})

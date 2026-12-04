@@ -1019,7 +1019,7 @@ for _, r in J1[J1.system.isin(['gloss-mean', 'gloss_pinyin-mean']) & J1.subset.i
     k = f'ZsCirc{ZI[r.system[:-5]]}Judge' + ('Other' if r.subset == 'other' else 'Name')
     add(k, r.correct, pts(r.correct), 'llm_word_judge.csv'); add(k + 'P', r.p_holm, pval(r.p_holm), 'llm_word_judge.csv')
 
-RV = {'gm_full_ctx': 'FullCtx', 'gm_def_ctx': 'DefCtx', 'gm_full_ctx_py': 'FullCtxPy', 'gm_joint_py_var': 'JointPyVar'} if 'RV' not in globals() else RV
+RV = {'gm_full_ctx': 'FullCtx', 'gm_def_ctx': 'DefCtx', 'gm_full_ctx_py': 'FullCtxPy', 'gm_joint_py_var': 'JointPyVar'} if 'RV' not in globals() else RV  # noqa: F821
 def zs_table():
     # (label, macro stem for a given model-subset, or None) ; ZsJ = zero-data runs, ZR = contextual-prior run, FS = 50-pair reference
     zsj = lambda i: (lambda M, sub: f'ZsJ{M}{ZI[i]}{sub}', lambda M, sub: f'ZsJ{M}{ZI[i]}{sub}DeltaSig')
@@ -1162,7 +1162,7 @@ r_ = GA[GA.set == 'main']; add('GLenientRatio', (r_.gemma_rate / r_.qwen_rate).m
 rates = GC[GC.judge.isna()]
 for (st, m, sy), r in rates.set_index(['set', 'model', 'system']).iterrows():
     if st == 'main':
-        M = V4M[m]; C = JSYS_ALL.get(sy) if 'JSYS_ALL' in globals() else None
+        M = V4M[m]; C = JSYS_ALL.get(sy) if 'JSYS_ALL' in globals() else None  # noqa: F821
         C = C or {'unk': 'Unk', 'lora_unk': 'LoraUnk', 'selpinyin': 'SelPinyin', 'lora_selpinyin': 'LoraSelPinyin', 'lora_selrad': 'LoraSelRad',
                   'lora_compemb': 'LoraCompEmb', 'mean_cjk': 'Emb', 'lora_mean_cjk': 'LoraEmb', 'qwen': 'Qwen', 'qwen05': 'QwenHalfB', 'qwen15': 'QwenOneHalfB', 'qwen3': 'QwenThreeB', 'selgloss': 'SelGloss', 'lora_selgloss': 'LoraSelGloss', 'selvariant': 'SelVariant', 'lora_selvariant': 'LoraSelVariant'}[sy]
         add(f'JG{M}{C}', r.gemma, p1(r.gemma), 'judge_compare.csv (Gemma-2-27B)')

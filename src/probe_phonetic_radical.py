@@ -21,7 +21,6 @@ Usage:
     PYTHONPATH=src python src/probe_phonetic_radical.py [--model mBERT]
 """
 import os
-import sys
 import argparse
 import warnings
 import zipfile
@@ -178,7 +177,7 @@ def main():
     chance_sem   = 1.0 / n_sem_classes
     chance_phono = 1.0 / n_phono_classes
 
-    print(f"\nPhonetic-subset stats:")
+    print("\nPhonetic-subset stats:")
     print(f"  {n_chars} chars with both kRSUnicode + kPhonetic")
     print(f"  {n_sem_classes} semantic radical classes (chance={chance_sem:.4f})")
     print(f"  {n_phono_classes} phonetic series classes (chance={chance_phono:.4f})")

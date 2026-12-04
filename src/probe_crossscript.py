@@ -10,7 +10,7 @@ We probe each partition separately and report probe accuracy vs. chance.
 
 Output: results/probing/crossscript_probe_results.csv
 """
-import os, sys, warnings, zipfile
+import os, warnings, zipfile
 warnings.filterwarnings('ignore')
 os.environ.update({'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
                    'TOKENIZERS_PARALLELISM': 'false', 'HF_DATASETS_OFFLINE': '1'})
@@ -218,7 +218,7 @@ def main():
     ko_chars_all     = [c for c in korean if c in radical_map]
     ko_chars_excl    = [c for c in ko_chars_all if c not in zh_top3000]
 
-    print(f"\nPartitions:")
+    print("\nPartitions:")
     print(f"  Chinese (WMT19 top {N_PROBE}): {len(chinese_chars)} chars")
     print(f"  Japanese (kJapaneseOn, all with radical): {len(ja_chars_all)} chars")
     print(f"  Japanese (excl. Chinese top-3000): {len(ja_chars_excl)} chars")

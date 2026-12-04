@@ -10,7 +10,6 @@ import glob
 import sys
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -83,7 +82,7 @@ def main():
             try:
                 row   = overall.loc[(model, rep)]
                 label = REP_LABELS.get(rep, rep)
-                sign_comet = '+' if row['comet'] >= base['comet'] else ''
+                sign_comet = '+' if row['comet'] >= base['comet'] else ''  # noqa: F841
                 print(f"  {label:40s}  "
                       f"ΔBLEU={row['bleu']-base['bleu']:+.2f}  "
                       f"ΔchrF={row['chrf']-base['chrf']:+.2f}  "
@@ -91,7 +90,7 @@ def main():
             except KeyError:
                 pass
 
-    print(f"\n✓ Saved v6_results_ALL.csv and v6_results_summary.csv")
+    print("\n✓ Saved v6_results_ALL.csv and v6_results_summary.csv")
 
 
 if __name__ == '__main__':

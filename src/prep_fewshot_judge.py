@@ -7,7 +7,6 @@ import glob
 import json
 import re
 import shutil
-import sys
 from pathlib import Path
 
 from transformers import AutoTokenizer

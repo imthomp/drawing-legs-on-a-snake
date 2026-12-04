@@ -12,7 +12,6 @@ irreversibility" claim is unsupported.
 """
 import numpy as np
 import pandas as pd
-import torch
 from datasets import load_dataset
 from sacrebleu import corpus_bleu
 from transformers import MarianMTModel, MarianTokenizer

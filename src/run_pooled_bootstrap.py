@@ -30,7 +30,7 @@ sys.path.insert(0, str(PROJECT_DIR / "src"))
 def parse_pred_filename(stem):
     # handles both regular and unseen: strips _unseen_preds or _preds
     stem = stem.replace('_unseen_preds', '').replace('_preds', '')
-    is_unseen = '_unseen_preds' in Path(stem).name or 'unseen' in stem
+    is_unseen = '_unseen_preds' in Path(stem).name or 'unseen' in stem  # noqa: F841
     parts = stem.split('_')
     seed_part = [p for p in parts if p.startswith('s') and p[1:].isdigit()]
     if not seed_part:

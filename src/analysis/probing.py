@@ -37,7 +37,7 @@ import argparse
 import os
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -75,8 +75,7 @@ def extract_hidden_states(
     if torch is None:
         raise ImportError("PyTorch required for hidden state extraction.")
 
-    from encoder import LinguisticEncoder
-    from finetune_experiment import MODEL_CONFIGS, _make_encoder
+    from finetune_experiment import _make_encoder
 
     # Apply representation preprocessing
     enc = _make_encoder()

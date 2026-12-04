@@ -16,7 +16,6 @@ import json
 import os
 import pathlib
 import shutil
-import sys
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -145,7 +144,7 @@ def evaluate(preds, refs, srcs=None):
             results['comet']        = float(np.mean(out.scores))
             results['comet_std']    = float(np.std(out.scores))
             results['comet_scores'] = [float(x) for x in out.scores]
-        except Exception as e:
+        except Exception:
             results['comet'] = results['comet_std'] = results['comet_scores'] = None
     else:
         results['comet'] = results['comet_std'] = results['comet_scores'] = None

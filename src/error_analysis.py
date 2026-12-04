@@ -199,7 +199,7 @@ def main():
 
     summary_df = pd.DataFrame(all_summaries)
     summary_df.to_csv(OUT_DIR / 'error_summary.csv', index=False)
-    print(f"\n✓ Saved error_summary.csv")
+    print("\n✓ Saved error_summary.csv")
     print(summary_df.to_string(index=False))
 
 

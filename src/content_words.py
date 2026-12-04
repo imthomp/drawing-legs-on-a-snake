@@ -120,11 +120,9 @@ def main():
                 if tg and not (reads & name_syl):
                     items.append((i, ch, best, tg))
             name_only.append(all_name)
-        idx = sorted({i for i, *_ in items})
         hits = {c: np.array([any(gloss_re(g).search(preds[c][i]) for g in tg) for i, _, _, tg in items], float) for c in preds}
         sent = np.array([i for i, *_ in items])
         uniq = np.unique(sent)
-        bi = np.random.default_rng(0).integers(0, len(uniq), (10_000, len(uniq)))
         pos = {s: np.where(sent == s)[0] for s in uniq}
         seen = np.array([w in mined_zh for _, _, w, _ in items])  # word occurs in the mined training pairs (zh side)
         for c in preds:

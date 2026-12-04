@@ -6,7 +6,7 @@ Panel B (right): Concept-erasure COMET drops, opus-mt vs NLLB-600M.
 
 Output: figures/combined_figure.{pdf,png}
 """
-import os, warnings
+import warnings
 warnings.filterwarnings('ignore')
 from pathlib import Path
 
@@ -14,7 +14,6 @@ import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 FIG_DIR     = PROJECT_DIR / 'figures'
@@ -136,5 +135,5 @@ ax_b.annotate('NLLB:\ndistributed', xy=(2 + W/2, 0.586), xytext=(2 + W/2 + 0.48,
 
 plt.savefig(FIG_DIR / 'combined_figure.pdf', bbox_inches='tight', dpi=200)
 plt.savefig(FIG_DIR / 'combined_figure.png', bbox_inches='tight', dpi=200)
-print(f"Saved figures/combined_figure.{{pdf,png}}")
+print("Saved figures/combined_figure.{pdf,png}")
 plt.close()

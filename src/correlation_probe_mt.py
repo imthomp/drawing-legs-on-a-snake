@@ -129,7 +129,7 @@ def get_mt_degradation(model_key, test_sentences, test_refs, apply_radicals, com
             if cfg['src_lang']:
                 gen_kwargs['forced_bos_token_id'] = tok.convert_tokens_to_ids('eng_Latn')
             with torch.no_grad():
-                out = model.generate(**enc, **gen_kwargs)
+                out = model.generate(**enc, **gen_kwargs)  # noqa: F821
             preds.extend(tok.batch_decode(out, skip_special_tokens=True))
         return preds
 
@@ -146,7 +146,7 @@ def get_mt_degradation(model_key, test_sentences, test_refs, apply_radicals, com
 
     # Radical translation (depth-1, same as main experiments)
     radical_src = [apply_radicals(s) for s in test_sentences]
-    print(f"  Translating radicals...")
+    print("  Translating radicals...")
     rad_preds   = translate(radical_src)
     rad_scores  = comet_scores(test_sentences, rad_preds, test_refs)
 
@@ -287,7 +287,7 @@ def main():
     print("SUMMARY")
     print('='*60)
     print(summary.to_string(index=False))
-    print(f"\n✓ Saved correlation_results.csv")
+    print("\n✓ Saved correlation_results.csv")
 
 
 if __name__ == '__main__':

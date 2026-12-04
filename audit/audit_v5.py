@@ -12,12 +12,10 @@ item/prediction/data files directly; does not import the pipeline's analysis scr
   H. cost benchmark sanity
   I. traceability: every macro used in main.tex / tables defined and sourced; no tab characters; scanner clean
 Writes audit/audit_v5_report.md."""
-import csv
 import glob
 import json
 import re
 import subprocess
-from collections import defaultdict
 from pathlib import Path
 
 import numpy as np

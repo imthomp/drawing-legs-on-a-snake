@@ -11,7 +11,6 @@ import glob
 import sys
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -88,7 +87,7 @@ def main():
             print(f"{model:15s} {d_en_bleu:>12} {d_en_comet:>13} "
                   f"{d_ja_bleu:>12} {d_ja_comet:>13}")
 
-    print(f"\n✓ Saved zhja_results_ALL.csv")
+    print("\n✓ Saved zhja_results_ALL.csv")
 
 
 if __name__ == '__main__':

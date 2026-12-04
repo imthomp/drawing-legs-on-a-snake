@@ -12,7 +12,6 @@ Usage:
     PYTHONPATH=src python src/probe_confusion.py [--model mBERT]
 """
 import os
-import sys
 import argparse
 import warnings
 warnings.filterwarnings('ignore')
@@ -157,7 +156,7 @@ def load_radical_map(path):
 
 def run_probe_with_preds(X, y, n_splits=5, seed=42):
     """Return (mean_acc, y_true_all, y_pred_all) across folds."""
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(seed)  # noqa: F841
     skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
     accs, y_true_all, y_pred_all = [], [], []
     for tr_idx, te_idx in skf.split(X, y):
@@ -348,7 +347,7 @@ def main():
                  .reset_index(drop=True))
     top_pairs_out = OUT_DIR / 'probe_top_confusions.csv'
     top_pairs.to_csv(top_pairs_out, index=False)
-    print(f"\nTop 10 confused radical pairs:")
+    print("\nTop 10 confused radical pairs:")
     print(top_pairs.head(10).to_string(index=False))
     print(f"\n  Saved → {top_pairs_out}")
 

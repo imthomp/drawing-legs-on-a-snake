@@ -9,7 +9,6 @@ Usage:
 """
 import glob, sys
 from pathlib import Path
-import numpy as np
 import pandas as pd
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -85,7 +84,7 @@ def main():
             except KeyError:
                 pass
 
-    print(f"\n✓ Saved v5_results_ALL.csv")
+    print("\n✓ Saved v5_results_ALL.csv")
 
 if __name__ == '__main__':
     main()

@@ -7,7 +7,6 @@ Writes human_eval/word_eval/items_zerodata.csv and key_zerodata.csv (same column
 import csv
 import json
 import random
-import re
 from pathlib import Path
 
 import opencc

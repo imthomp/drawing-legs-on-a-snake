@@ -1,0 +1,20 @@
+name: tests
+# ruff + pytest on every push. Light dependencies only: tests that need torch/transformers skip here and run locally
+# in the project .venv (`.venv/bin/python -m pytest`).
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install pytest ruff numpy pandas scipy scikit-learn "sacrebleu>=2.3.0"
+      - name: Ruff
+        run: ruff check .
+      - name: Pytest
+        run: python -m pytest

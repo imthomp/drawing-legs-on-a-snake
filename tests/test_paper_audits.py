@@ -1,0 +1,97 @@
+"""Data audits on the paper's numbers: latex/macros.tex must be exactly the rendering of results/ssot.json, every number
+the LaTeX uses must come from it, and the derived headline quantities must follow from their inputs."""
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from paper_text import read_macros
+
+ROOT = Path(__file__).resolve().parent.parent
+LATEX = ROOT / 'latex'
+BUILTIN = {'Delta', 'IfFontExistsTF'}  # LaTeX/xeCJK commands that look like data macros
+
+
+@pytest.fixture(scope='module')
+def ssot():
+    return json.load(open(ROOT / 'results' / 'ssot.json'))
+
+
+@pytest.fixture(scope='module')
+def macros():
+    return read_macros(LATEX / 'macros.tex')
+
+
+def sources():
+    return [f for f in sorted(LATEX.glob('*.tex')) if f.name != 'macros.tex']
+
+
+def test_macros_are_exactly_the_ssot(ssot, macros):
+    assert set(macros) == set(ssot)
+    assert [k for k in macros if macros[k] != ssot[k]['display']] == []
+
+
+def test_every_ssot_entry_names_its_source(ssot):
+    assert [k for k, v in ssot.items() if not str(v.get('source', '')).strip()] == []
+
+
+def test_every_capitalized_macro_used_is_defined(macros):
+    alltex = ''.join(f.read_text(encoding='utf-8') for f in LATEX.glob('*.tex'))
+    local = set(re.findall(r'\\(?:newcommand|providecommand|def)\{?\\([A-Za-z]+)', alltex))
+    missing = {}
+    for f in sources():
+        used = set(re.findall(r'\\([A-Z][A-Za-z]+)', f.read_text(encoding='utf-8')))
+        und = sorted(used - set(macros) - local - BUILTIN - ({u for u in used if u.startswith('HE')} if f.name == 'sec_human.tex' else set()))
+        if und:
+            missing[f.name] = und
+    assert missing == {}
+
+
+def test_human_eval_numbers_only_render_once_labels_exist():
+    s = (LATEX / 'sec_human.tex').read_text(encoding='utf-8')
+    body = s[s.index('\\ifdefined\\HEKappa'):s.index('\\else')]
+    assert re.findall(r'\\(HE[A-Za-z]+)', body), 'results branch should use HE macros'
+    assert '\\input{sec_human}' in (LATEX / 'main.tex').read_text(encoding='utf-8')
+
+
+def test_table_cells_trace_to_ssot_entries(ssot):
+    for f in sorted(LATEX.glob('table_*.tex')):
+        used = set(re.findall(r'\\([A-Z][A-Za-z]+)', f.read_text(encoding='utf-8'))) - BUILTIN
+        assert [u for u in used if u not in ssot or not ssot[u].get('source')] == [], f.name
+
+
+def raw(ssot, k):
+    return ssot[k]['raw']
+
+
+@pytest.mark.parametrize('J', ['', 'G'])
+def test_recovered_share_on_confirmatory_splits_follows_from_rates(ssot, J):
+    num = den = 0.0
+    for M in ['Nllb', 'NllbBig']:
+        for SP in ['SplitB', 'SplitC']:
+            mean, prior, full = (raw(ssot, f'ZRRef{J}{M}{SP}{x}') for x in ['Mean', 'Prior', 'Full'])
+            assert raw(ssot, f'ZRRef{J}{M}{SP}Recovered') == pytest.approx((prior - mean) / (full - mean), abs=1e-12)
+            num += prior - mean; den += full - mean
+    assert raw(ssot, f'ZRRef{J}RecPooled') == pytest.approx(num / den, abs=1e-12)
+    rec = [raw(ssot, f'ZRRef{J}{M}{SP}Recovered') for M in ['Nllb', 'NllbBig'] for SP in ['SplitB', 'SplitC']]
+    assert (raw(ssot, f'ZRRef{J}RecMin'), raw(ssot, f'ZRRef{J}RecMax')) == pytest.approx((min(rec), max(rec)), abs=1e-12)
+
+
+def test_confirmatory_gain_range_is_min_max_of_the_four_cells(ssot):
+    d = [raw(ssot, f'ZR{M}{SP}FullCtxPyDelta') for M in ['Nllb', 'NllbBig'] for SP in ['SplitB', 'SplitC']]
+    assert (raw(ssot, 'ZRConfMin'), raw(ssot, 'ZRConfMax')) == pytest.approx((min(d), max(d)), abs=1e-12)
+
+
+@pytest.mark.parametrize('M', ['Nllb', 'NllbBig'])
+def test_selection_split_share_uses_the_matched_reference(ssot, M):
+    mean, prior, full = raw(ssot, f'ZR{M}Mean'), raw(ssot, f'ZR{M}FullCtxPy'), raw(ssot, f'FS{M}MeanFiftyAll')
+    assert raw(ssot, f'ZRRecoveredPy{M}') == pytest.approx((prior - mean) / (full - mean), abs=1e-12)
+
+
+def test_reference_rates_reuse_the_split_runs(ssot):
+    # the reference judge runs re-judge the same mean / prior outputs, so their rates must equal the split runs'
+    for M in ['Nllb', 'NllbBig']:
+        for SP in ['SplitB', 'SplitC']:
+            assert raw(ssot, f'ZRRef{M}{SP}Mean') == pytest.approx(raw(ssot, f'ZR{M}{SP}Mean'), abs=1e-12)
+            assert raw(ssot, f'ZRRef{M}{SP}Prior') == pytest.approx(raw(ssot, f'ZR{M}{SP}FullCtxPy'), abs=1e-12)

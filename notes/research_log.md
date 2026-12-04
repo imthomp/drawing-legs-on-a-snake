@@ -2431,3 +2431,6 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
     number to main.tex were both caught.
   - CI (.github/workflows/tests.yml): ruff + pytest with light deps; torch-gated tests skip (simulated: 36 pass, 1 skip).
   - AGENTS.md (repo-specific) and BYU_ORC_AGENTS.md symlink.
+- Later 2026-12-04: user approved raising test coverage (extract dictionary-prior + clustered-bootstrap logic into
+  tested functions; archive superseded scripts). Stopped before any change to hit the session limit; plan and a
+  warning about the failed name-mention heuristic are in HANDOFF.md ("Testing and checks").

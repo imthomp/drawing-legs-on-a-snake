@@ -67,7 +67,7 @@ MODEL_CONFIGS = {
     },
 }
 
-_DATA_DIR     = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
+_DATA_DIR     = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'data')
 _IDS_PATH     = os.path.join(_DATA_DIR, 'ids.txt')
 _SP_MODEL     = os.path.join(_DATA_DIR, 'zh_sp.model')
 

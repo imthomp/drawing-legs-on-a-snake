@@ -11,7 +11,7 @@ often harms unseen character translation; decomposition before inference for uns
 characters only" gives better results.
 
 Usage (SLURM array, task index → seed):
-    PYTHONPATH=src python src/finetune_experiment_v4.py
+    PYTHONPATH=src python src/legacy/finetune_experiment_v4.py
 """
 import argparse
 import json
@@ -79,7 +79,7 @@ MODEL_CONFIGS = {
     },
 }
 
-_DATA_DIR     = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
+_DATA_DIR     = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'data')
 _SP_MODEL     = os.path.join(_DATA_DIR, 'zh_sp.model')
 _IDS_PATH     = os.path.join(_DATA_DIR, 'ids.txt')
 _WUBI_PATH    = os.path.join(_DATA_DIR, 'wubi.txt')

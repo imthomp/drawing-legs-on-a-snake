@@ -11,6 +11,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from cluster_bootstrap import clustered_mean_resamples
+
 ROOT = Path(__file__).resolve().parent.parent
 R = ROOT / 'results'; MARGIN = 0.03
 CELLS = [('nllb-600M', ''), ('nllb-600M', '_s1'), ('nllb-600M', '_s2'), ('nllb-3.3B', ''), ('nllb-3.3B', '_s1'), ('nllb-3.3B', '_s2'), ('nllb-1.3B', '')]
@@ -25,9 +27,7 @@ for jt, J in [('', 'qwen'), ('_gemma-2-27b-it', 'gemma')]:
             assert f.sort_values('idx').src.tolist() == it[it.system == 'mean'].sort_values('idx').src.tolist()
             W['full50'] = (f.set_index('idx').p_yes > .5).astype(float).loc[W.index]
         d = (W['tr_full_ctx_py'] - W['gm_full_ctx_py']).values
-        grp = pd.Series(np.arange(len(d))).groupby(key.values).apply(list).tolist()
-        sm, ct = np.array([d[g].sum() for g in grp]), np.array([len(g) for g in grp])
-        b = np.random.default_rng(0).integers(0, len(grp), (4000, len(grp))); cb = sm[b].sum(1) / ct[b].sum(1)
+        cb = clustered_mean_resamples(d, key.values, 4000, np.random.default_rng(0))
         c = dict(n=len(W), mean=W['mean'].mean(), gm=W['gm_full_ctx_py'].mean(), tr=W['tr_full_ctx_py'].mean(), tr_minus_gm=d.mean(),
                  ci=[float(np.percentile(cb, 2.5)), float(np.percentile(cb, 97.5))], p=float(min(1, 2 * min((cb <= 0).mean(), (cb >= 0).mean()))))
         if 'full50' in W:

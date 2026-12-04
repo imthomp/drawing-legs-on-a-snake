@@ -53,7 +53,7 @@ EOF
 [ $? -ne 0 ] && exit 1
 
 LOG="logs/experiment_v4_${SLURM_ARRAY_JOB_ID}_task${SLURM_ARRAY_TASK_ID}.log"
-PYTHONPATH="$PROJECT_DIR/src" $PYTHON src/finetune_experiment_v4.py \
+PYTHONPATH="$PROJECT_DIR/src" $PYTHON src/legacy/finetune_experiment_v4.py \
     --save_predictions --predictions_dir results/predictions_v4 \
     2>&1 | tee "$LOG"
 

@@ -11,6 +11,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from cluster_bootstrap import clustered_mean_resamples
+
 ROOT = Path(__file__).resolve().parent.parent
 R = ROOT / 'results'
 MARGIN, B = 0.03, 5000
@@ -28,10 +30,8 @@ def load(fp, sysfilter=None):
 
 def bounds(diff, key, mask):
     diff, key = diff[mask], key[mask]
-    groups = pd.Series(np.arange(len(diff))).groupby(key.values).apply(list).tolist()
-    n = len(groups); sums = np.array([diff[g].sum() for g in groups]); cnts = np.array([len(g) for g in groups])
-    idx = rng.integers(0, n, (B, n))
-    cb = sums[idx].sum(1) / cnts[idx].sum(1)
+    n = key.nunique()
+    cb = clustered_mean_resamples(diff, key.values, B, rng)
     sb = diff[rng.integers(0, len(diff), (B, len(diff)))].mean(1)
     d = diff.mean(); se = cb.std(ddof=1)
     lo90, hi90 = np.percentile(cb, [5, 95])

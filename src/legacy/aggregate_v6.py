@@ -4,7 +4,7 @@ aggregate_v6.py — Aggregate v6 constructive intervention results.
 Key question: do gloss_train, domain_sp, or selective_oov improve on baseline?
 
 Usage:
-    python src/aggregate_v6.py
+    python src/legacy/aggregate_v6.py
 """
 import glob
 import sys
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 
 REP_ORDER  = ['baseline', 'gloss_train', 'domain_sp', 'selective_oov']
 REP_LABELS = {

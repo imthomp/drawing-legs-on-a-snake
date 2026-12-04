@@ -6,7 +6,7 @@ Combines per-seed CSVs, prints summary, and highlights the key comparison:
 on both regular and unseen-character test sets.
 
 Usage:
-    python src/aggregate_v4.py
+    python src/legacy/aggregate_v4.py
 """
 import glob
 import sys
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 
 
 def main():

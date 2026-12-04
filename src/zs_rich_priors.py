@@ -22,6 +22,7 @@ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 import content_words as CW
 import unk_embedding_init as U
+from prior_math import combine_meaning_pinyin, rescale_row, stack_variant_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 ONLY_STRUCT = False
@@ -97,7 +98,7 @@ def main():
         cx = dict(zip(ok, contextual([txt[k] for k in ok])))
         feats[f'{src}_static'] = {allc[k]: st[k] for k in ok}; feats[f'{src}_ctx'] = {allc[k]: cx[k] for k in ok}
     tnorm = E0[torch.tensor(list(known.values()))].norm(dim=1).mean().item()
-    scale = lambda v: torch.tensor(v * (tnorm / max(np.linalg.norm(v), 1e-6)), dtype=torch.float32)
+    scale = lambda v: torch.tensor(rescale_row(v, tnorm), dtype=torch.float32)
     mean_init = Z['inits']['mean']
     I = {}
 
@@ -135,22 +136,21 @@ def main():
         fit_map('gm_joint', ['full_static', 'full_ctx', 'def_ctx'])
     else:
         fit_map('gm_joint', ['full_static', 'full_ctx'])
-    unit = lambda v: v / v.norm(dim=1, keepdim=True)
     py = Z['inits']['pinyin']
     for b in ['gm_joint', 'gm_full_ctx']:
-        I[f'{b}_py'] = torch.stack([scale(v.numpy()) for v in (2 * unit(I[b]) + unit(py))])
+        I[f'{b}_py'] = torch.stack([scale(v.numpy()) for v in combine_meaning_pinyin(I[b], py)])
     # pre-registered (notes/prereg_trained_map.md): the same full-entry encoder map, fit on the TRAINED new rows of the
     # zero-data run (rows that moved from the mean init; held-out characters excluded) instead of known pretrained rows
     Rn = torch.load(out / 'mean_cjk_newrows.pt'); m0 = mean_init[0]; Hs_ = set(H)
     tr = {c: Rn['rows'][k].float() for k, c in enumerate(Rn['chars']) if c not in Hs_ and ced.get(c) and (Rn['rows'][k].float() - m0).norm() > 1e-3}
     tc = sorted(tr); Xtr = np.stack(contextual([texts['full'](c) for c in tc])); Ytr = torch.stack([tr[c] for c in tc]).numpy()
-    rnorm = float(np.linalg.norm(Ytr, axis=1).mean()); rscale = lambda v: torch.tensor(v * (rnorm / max(np.linalg.norm(v), 1e-6)), dtype=torch.float32)
+    rnorm = float(np.linalg.norm(Ytr, axis=1).mean()); rscale = lambda v: torch.tensor(rescale_row(v, rnorm), dtype=torch.float32)
     rr = RidgeCV(alphas=ALPHAS).fit(Xtr, Ytr)
     r2 = float(np.mean(cross_val_score(RidgeCV(alphas=ALPHAS), Xtr, Ytr, cv=KFold(5, shuffle=True, random_state=0), scoring='r2')))
     ht = [k for k, c in enumerate(H) if c in feats['full_ctx']]; P = rr.predict(np.stack([feats['full_ctx'][H[k]] for k in ht]))
     mrow = mean_init.clone(); hmask = torch.zeros(len(H), dtype=torch.bool)
     for j, k in enumerate(ht): mrow[k] = rscale(P[j]); hmask[k] = True
-    comb = 2 * unit(mrow) + unit(py); rows = mean_init.clone()
+    comb = combine_meaning_pinyin(mrow, py); rows = mean_init.clone()
     for k in range(len(H)):
         if hmask[k]: rows[k] = rscale(comb[k].numpy())
     I['tr_full_ctx_py'] = rows
@@ -159,9 +159,8 @@ def main():
     var = U.load_variants()
     vrow = {k: E0[known[v]] for k, c in enumerate(H) for v in [next((x for x in var.get(c, []) if x != c and x in known), None)] if v}
     for b in ['gm_joint_py']:
-        rows = I[b].clone()
-        for k, r in vrow.items(): rows[k] = scale(r.numpy())
-        I[f'{b}_var'] = rows
+        rows = stack_variant_rows(I[b].numpy(), {k: r.numpy() for k, r in vrow.items()}, tnorm)
+        I[f'{b}_var'] = torch.tensor(rows, dtype=torch.float32)
     stats['variant_coverage'] = len(vrow) / len(H)
     prev = json.load(open(out / 'zs_rich_priors.json')) if (out / 'zs_rich_priors.json').exists() else {}
     json.dump(prev | stats, open(out / 'zs_rich_priors.json', 'w'), indent=1)

@@ -69,7 +69,7 @@ echo "Starting v3 experiment..."
 echo "========================================================================"
 
 LOG="logs/experiment_v3_${SLURM_ARRAY_JOB_ID}_task${SLURM_ARRAY_TASK_ID}.log"
-PYTHONPATH="$PROJECT_DIR/src" $PYTHON src/finetune_experiment_v3.py \
+PYTHONPATH="$PROJECT_DIR/src" $PYTHON src/legacy/finetune_experiment_v3.py \
     --save_predictions \
     --extract_states \
     --predictions_dir results/predictions_v3 \

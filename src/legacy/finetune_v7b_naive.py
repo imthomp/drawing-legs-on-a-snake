@@ -47,7 +47,7 @@ try:
 except ImportError:
     _PEFT_AVAILABLE = False
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 
 print("=" * 70)
 print("SUBCHAR-MT v7b — NAIVE MODEL: opus-mt-fr-en")

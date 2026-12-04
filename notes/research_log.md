@@ -544,7 +544,7 @@ single command. Implemented CSV → SSOT JSON → LaTeX macros pipeline.
 
 ### What was built
 
-**`scripts/generate_macros.py`** — reads all results CSVs, computes aggregated
+**`src/legacy/generate_macros_v1.py`** — reads all results CSVs, computes aggregated
 values, writes `results/ssot.json` (214 entries, each with `raw`, `display`,
 `source`, and optional `note`) and `latex/macros.tex` (214 `\newcommand`
 definitions). Re-run any time CSVs change.
@@ -789,7 +789,7 @@ fewer than 10× in WMT19 training data. Mean 2.5 rare chars per sentence, max 19
 
 ### v3 experiment results (job 12096851, completed 2026-06-04 ~2:18 AM)
 
-Scripts: src/finetune_experiment_v3.py, scripts/run_finetuning_v3.sh
+Scripts: src/legacy/finetune_experiment_v3.py, scripts/run_finetuning_v3.sh
 - 4 reps × 2 models × 3 train sizes × 5 seeds = 120 conditions
 - All 5 tasks clean, ~38–42 min each on A100
 
@@ -878,7 +878,7 @@ All remaining roadmap items addressed:
 
 **New code**
 - src/encoder.py: added to_selective_decomp() method
-- src/finetune_experiment_v4.py: selective decomp experiment
+- src/legacy/finetune_experiment_v4.py: selective decomp experiment
 - src/finetune_experiment_zhja.py: Zh→Ja CJK extension
 - src/run_probing.py: probing runner (frequency + POS)
 - src/run_pooled_bootstrap.py: pooled cross-seed bootstrap
@@ -908,7 +908,7 @@ SP interesting pattern: strong on low-transparency characters, moderate elsewher
 Additional work done while v4 + zhja jobs run:
 - POS probing: stanza gsdsimp_charlm download attempted; blocked by FIPS/MD5 on cluster;
   monkey-patched stanza.resources.common.get_md5 to skip verification; re-downloading
-- src/aggregate_v4.py: ready to run once v4 jobs finish (~12:05 PM)
+- src/legacy/aggregate_v4.py: ready to run once v4 jobs finish (~12:05 PM)
 - src/aggregate_zhja.py: ready to run once zhja jobs finish (~12:15 PM)
 - src/paper_tables.py: combined results table generator across all experiments
 - Committed all code to git
@@ -2434,3 +2434,21 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - Later 2026-12-04: user approved raising test coverage (extract dictionary-prior + clustered-bootstrap logic into
   tested functions; archive superseded scripts). Stopped before any change to hit the session limit; plan and a
   warning about the failed name-mention heuristic are in HANDOFF.md ("Testing and checks").
+
+## 2026-12-04 (continued) — prior/bootstrap extraction and provenance archive
+
+- Extracted the paper-facing vector arithmetic from `zs_rich_priors.py` into `src/prior_math.py`: norm rescaling,
+  row-wise unit normalization, the 2:1 meaning+pinyin combination, and variant-row stacking. Added toy regression tests
+  against the old inline expressions; the torch combination is checked exactly when torch is installed.
+- Extracted the character-clustered mean resampler shared by `structure_bounds.py` and `trmap_analyze.py` into
+  `src/cluster_bootstrap.py`. Its tests compare all resamples exactly with the former pandas-groupby implementation and
+  cover sorted Unicode cluster order, unequal cluster sizes, and empty input.
+- Re-ran both CPU analyses: `structure_bounds.csv` and `trmap.json` are byte-identical to pre-refactor snapshots.
+  Re-ran `scripts/generate_macros_v2.py`: all 9,177 SSOT entries and `latex/macros.tex` are byte-identical. Numeric-literal
+  scanner remains at zero unexplained literals (the five human-eval `PENDING` markers remain expected).
+- Archived only provenance-confirmed superseded Python producers in `src/legacy/`: the v3/v4 grids replaced by corrected
+  v8, v5--v7 families whose outputs are not read by the current generator/audits, their v4--v6 aggregators, and the old
+  macro generator. Kept the historical SLURM launchers working by updating every source path. Did not move the v2 figure
+  script because it still writes the erasure figure used by the current manuscript.
+- Full local suite: 50 passed. Ruff clean. Repokit remains 0 errors / 1 `tests.count` warning; it counts frozen
+  `src/legacy/` modules too. No GPU experiment was rerun.

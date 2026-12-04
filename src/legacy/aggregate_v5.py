@@ -5,13 +5,13 @@ Key question: does BLEU/COMET vary by IDS decomposition depth?
 Han et al. (arXiv 2512.15556) found rxd2 collapses; we test the same here.
 
 Usage:
-    python src/aggregate_v5.py
+    python src/legacy/aggregate_v5.py
 """
 import glob, sys
 from pathlib import Path
 import pandas as pd
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 
 DEPTH_ORDER = ['baseline', 'radicals_d1', 'radicals_d2', 'radicals_full']
 DEPTH_LABELS = {

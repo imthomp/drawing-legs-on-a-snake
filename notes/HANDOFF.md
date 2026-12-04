@@ -1,24 +1,23 @@
-# Handoff: subchar-mt, "Drawing Legs on a Snake" (written 2026-10-31; last code change 2026-10-20, commit 69681bc)
+# Handoff: subchar-mt, "Drawing Legs on a Snake" (written 2026-10-31; updated 2026-12-04)
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
 ## Testing and checks (added 2026-12-04)
-- `.venv/bin/python -m pytest` runs 41 tests (torch-dependent ones only locally; CI on GitHub runs ruff + pytest with
+- `.venv/bin/python -m pytest` runs 50 tests (torch-dependent ones only locally; CI on GitHub runs ruff + pytest with
   light deps). `uvx ruff check .` uses pyflakes + syntax rules only; do not mass-reformat.
-- `~/tools/repokit/bin/repokit check --run .` on 2026-12-04: **0 errors, 1 warning** (tests.count: thin coverage); pytest 41 passed, ruff clean.
-- Test coverage is still thin (8 test files for ~129 modules); the tests cover what the paper's numbers depend on.
+- `~/tools/repokit/bin/repokit check --run .` on 2026-12-04: **0 errors, 1 warning** (tests.count: thin coverage); pytest 50 passed, ruff clean.
+- Test coverage is still thin (10 test files for 131 modules, including frozen `src/legacy/` provenance); the tests cover what the paper's numbers depend on.
   Large moves into src/ are deliberately not done.
-- **NOT STARTED, approved by the user 2026-12-04 ("go for it"); nothing changed yet (last commit c218d09):**
-  1. Extract the dictionary-prior math from src/zs_rich_priors.py (row rescaling to a target norm, unit-normalize,
-     2:1 meaning+pinyin combination, variant stacking) and the character-clustered bootstrap (inline in
-     src/structure_bounds.py, src/trmap_analyze.py, audit scripts) into a small importable module with tests on toy
-     data. Verify by rerunning the CPU analyses (trmap_analyze, structure_bounds) and checking their outputs and
-     latex/macros.tex are byte-identical; for zs_rich_priors (GPU) test new functions against the old inline expressions.
-  2. Archive superseded scripts so they stop counting as untested code. CAUTION: a name-mention heuristic failed
-     (it called live scripts like make_word_eval_zs.py and zs_extra_priors.py dead). Use provenance instead: keep any
-     script that writes a file scripts/generate_macros_v2.py or audit/*.py reads, plus anything they import; move the
-     rest with `git mv` to src/legacy/ only if every path referring to them is updated in the same commit.
-  3. Leave GPU training scripts untested (reruns + audits cover them).
+- **Approved testability work completed 2026-12-04:**
+  - `src/prior_math.py` now owns row rescaling, unit normalization, the 2:1 meaning+pinyin combination, and variant
+    stacking; toy tests include parity with the old inline expressions (including the torch path when installed).
+  - `src/cluster_bootstrap.py` now owns the character-clustered mean bootstrap used by `structure_bounds.py` and
+    `trmap_analyze.py`; tests prove the resamples match the old pandas implementation exactly.
+  - Both CPU analyses, `results/ssot.json`, and `latex/macros.tex` regenerate byte-identically. GPU training was not
+    rerun; the extracted prior arithmetic is covered by expression-level regression tests as planned.
+  - Provenance, not name mentions, identified the superseded v3--v7 Python producers and old macro generator. They are
+    preserved in `src/legacy/`; historical launchers and all explicit paths were updated. Live figure, packet, prior,
+    and SSOT producers remain in place. See `src/legacy/README.md`.
 
 ## Status
 - **Title:** "Drawing Legs on a Snake: Meaning, Not Structure, for Chinese Characters a Pretrained MT Model Cannot Read"

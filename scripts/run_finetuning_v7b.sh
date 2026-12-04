@@ -66,7 +66,7 @@ EOF
 [ $? -ne 0 ] && exit 1
 
 LOG="logs/v7b_${SLURM_ARRAY_JOB_ID}_task${SLURM_ARRAY_TASK_ID}.log"
-PYTHONPATH="$PROJECT_DIR/src" $PYTHON src/finetune_v7b_naive.py 2>&1 | tee "$LOG"
+PYTHONPATH="$PROJECT_DIR/src" $PYTHON src/legacy/finetune_v7b_naive.py 2>&1 | tee "$LOG"
 
 EXIT_CODE=${PIPESTATUS[0]}
 [ $EXIT_CODE -eq 0 ] && echo "✓ Task $SLURM_ARRAY_TASK_ID done." || \

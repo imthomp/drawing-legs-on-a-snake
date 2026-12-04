@@ -1,0 +1,4 @@
+[[exception]]
+check = "git.large"
+path = "results/llm_word_judge_items_few_"
+reason = "item-level judge outputs (~10-13 MB) that the audits recompute paper numbers from; they predate repokit and are the raw source the SSOT traces to"

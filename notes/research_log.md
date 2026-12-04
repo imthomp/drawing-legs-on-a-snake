@@ -2402,3 +2402,32 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   clean rebuild with pdfLaTeX only: 0 undefined refs, 20 pages, Limitations on p8, fonts Type1, CJK renders.
   Output latex/build/arxiv_src.tar.gz. ctex under pdfLaTeX fails (unisong font missing) — don't use it.
 - Fixed leftovers from renaming: few-pairs figure legend ("static gloss + pinyin"), one appendix "mapped gloss".
+
+## 2026-12-04 — Paused project; latex/ tidy, public-repo finding, tests/ruff/CI (repokit standard)
+
+- **Status since 2026-10-20 (no experiments run):** 2026-11-05 Eric Ringger agreed to pause this work for the thesis
+  and set a lab rule: share work publicly only after workshopping it in the lab (applies to arXiv and to public repos).
+  The annotator mix (1 native + 2 L2 vs a second native reader) is still undecided; the packet is unsent; no human labels.
+- **latex/ tidy (done 2026-11-04, committed 2026-12-03 as 2002fef):** old drafts in latex/archive/, unused figures in
+  latex/figures/archive/, all build output in latex/build/ via latex/latexmkrc, latex/README.md. Rebuilt ARR, arXiv and
+  pdfLaTeX-check PDFs matched the previous ones exactly (text diff 0 lines).
+- **Repo is public** (imthomp/drawing-legs-on-a-snake opens without login, checked 2026-12-03). While public,
+  results/judge_human_items*.csv reveals the system at each packet position, so positions must be re-randomized (and the
+  new mapping kept out of git) before sending the packet. Making it private is the user's decision; recorded in HANDOFF.
+- **Tests and checks (repokit standard, requested via the home-cleanup session):**
+  - pytest + ruff as a dev group (uv.lock: additions only; installed with `uv pip install`, not `uv sync`, so the
+    experiment environment is unchanged); pytest scratch in .pytest_tmp/, never /tmp.
+  - audit/citation_audit.py no longer defaults to /tmp/cited.txt; cited keys come from src/paper_text.py.
+  - ruff limited to pyflakes + syntax (F, E9), no reformat. Reviewed every finding: no real bugs. The 5 undefined-name
+    hits are false positives (names guarded by `in globals()`, names re-bound after `del` in loops); the dead variables
+    in analyze_human_eval.kripp_ordinal and content_words were leftovers. Removed unused imports; macros.tex and
+    ssot.json regenerate byte-identically afterwards.
+  - tests/ (41 tests): scorer matching rules (documents that inflection is suffix-only: "carried" does not match
+    "carry"), human-eval statistics (Fleiss reproduces the textbook 0.210; ordinal Krippendorff matches an independent
+    coincidence-matrix implementation; weighted/Cohen kappa match sklearn), paper audits (macros == SSOT for all 9,177
+    macros, every used macro sourced, headline formulas for recovered shares/pooled/ranges recomputed), the hardcoded
+    scanner, LaTeX parsers, CJK range = the paper's CovCjkRange, IDS parsing, name targets, judge marking, and the chrF
+    statistic-summing the low-resource bootstrap relies on. Mutation check: corrupting one macro and adding a literal
+    number to main.tex were both caught.
+  - CI (.github/workflows/tests.yml): ruff + pytest with light deps; torch-gated tests skip (simulated: 36 pass, 1 skip).
+  - AGENTS.md (repo-specific) and BYU_ORC_AGENTS.md symlink.

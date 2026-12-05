@@ -59,7 +59,7 @@ def mlp_fit_predict(X, Y, Xt, seed=0):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); ap.add_argument('--bf16', action='store_true'); ap.add_argument('--suffix', default=''); ap.add_argument('--only', nargs='*', default=None); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); ap.add_argument('--bf16', action='store_true'); ap.add_argument('--suffix', default=''); ap.add_argument('--only', nargs='*', default=None); ap.add_argument('--save_inits', nargs='*', default=None, help='also save these priors (rows for the held-out chars) to zs_rich_inits.pt, for --init_override'); a = ap.parse_args()
     global ONLY_STRUCT; ONLY_STRUCT = bool(a.only)
     out = ROOT / 'results' / f'unk_v3_zs{a.suffix}' / a.model
     cfg = U.MODELS[a.model]; tok = AutoTokenizer.from_pretrained(cfg['id'], **cfg['tok_kw'])
@@ -162,6 +162,9 @@ def main():
         rows = stack_variant_rows(I[b].numpy(), {k: r.numpy() for k, r in vrow.items()}, tnorm)
         I[f'{b}_var'] = torch.tensor(rows, dtype=torch.float32)
     stats['variant_coverage'] = len(vrow) / len(H)
+    if a.save_inits:  # e.g. gm_full_ctx_py, so training can start held-out rows from the prior (train_unk_embeddings --init_override)
+        torch.save({'chars': H, 'inits': {k: I[k] for k in a.save_inits}}, out / 'zs_rich_inits.pt')
+        print('saved', a.save_inits, 'to', out / 'zs_rich_inits.pt', flush=True)
     prev = json.load(open(out / 'zs_rich_priors.json')) if (out / 'zs_rich_priors.json').exists() else {}
     json.dump(prev | stats, open(out / 'zs_rich_priors.json', 'w'), indent=1)
     R = torch.load(out / 'mean_cjk_newrows.pt'); start = R['start']

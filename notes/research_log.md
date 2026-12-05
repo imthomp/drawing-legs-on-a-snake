@@ -2452,3 +2452,11 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   script because it still writes the erasure figure used by the current manuscript.
 - Full local suite: 50 passed. Ruff clean. Repokit remains 0 errors / 1 `tests.count` warning; it counts frozen
   `src/legacy/` modules too. No GPU experiment was rerun.
+
+## 2026-12-05 — Reframing pitch (no experiments)
+- User asked for main-track odds without a human eval (my estimate: ~10-20% main, ~35-50% Findings; judgment, not
+  computed) and wants to run the human eval only if the paper could reach ~3.5. Wrote `notes/pitch_reframe.md`:
+  reframe around the zero-data dictionary prior, plus one real demonstration (A: fix built from a ~100k-pair WMT19
+  subsample, prior for characters left with no pair; B: Cantonese-only characters, 27 with no pairs, too small for a
+  headline). Open: literature check for 2024-2026 dictionary-based token initialization; Eric's view; timing (next ARR
+  cycle, not Jan 4).

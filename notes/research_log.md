@@ -2460,3 +2460,26 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   subsample, prior for characters left with no pair; B: Cantonese-only characters, 27 with no pairs, too small for a
   headline). Open: literature check for 2024-2026 dictionary-based token initialization; Eric's view; timing (next ARR
   cycle, not Jan 4).
+
+## 2026-12-05 (cont.) — Novelty check and hinge check: the evaluation framing does not hold
+
+- **Novelty check (web search):** the dictionary prior's mechanism has close prior work: DefinitionEMB (arXiv
+  2408.01308; definitions read by the model's own hidden states become token embeddings, encoder PLMs), CoLLEGe (COLM
+  2024; definition/example-based embeddings for a frozen LLM), Dictionaries to the Rescue (Sakajo et al., ACL 2025
+  Findings; bilingual-dictionary init for low-resource languages), Token Distillation (ICLR 2026). Nothing found for
+  unreadable characters in pretrained MT. Conclusion: the prior cannot be the paper's headline method.
+- **Hinge check** (pre-registered in notes/hinge_check_prereg.md, commit b3ad28f; src/hinge_check.py;
+  results/hinge_check.json, _pairs.csv): on the 1,914 NLLB-3.3B-affected sentences, 12 NLLB remedies + 4 Qwen sizes.
+  - COMET-22: 0 significant reversals against both judges (66 pairs); catches 38 of 51 pairs (75%) that both judges find
+    significant. MetricX-24: 0 reversals; 21 of 23 (91%). Kendall tau with the judges 0.73-0.76 (COMET), 0.79 (MetricX)
+    over the NLLB remedies; 0.82-0.83 over all systems.
+  - Segment level: COMET AUC for judge-correct vs wrong, median 0.76 (0.64-0.84); on the 266 sentences the fix repairs,
+    COMET prefers the fix in 70% (MetricX 72%); on the 64 it breaks, 20% (25%).
+  - The only reversals are between the judges and the targeted name/content metrics (e.g. pinyin substitution scores
+    well on names but is judged poorly), not the standard metrics.
+  - **Verdict by the pre-registered rule: No.** COMET's absolute changes are small (0.775 -> 0.784 for the fix) but it
+    ranks the remedies the way the judges do. "Sentence-level metrics mislead on rare tokens" is not supported, so the
+    main-track evaluation framing (and a WMT challenge-set paper built on metric failure) is out.
+- **Implication:** with the method framing capped by prior work and the evaluation framing rejected, the paper is
+  Findings-level. By Isaac's criterion (human eval only if ~3.5 is reachable), the case for an expensive human eval is
+  weak; options in HANDOFF.

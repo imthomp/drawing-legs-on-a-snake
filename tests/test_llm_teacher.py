@@ -1,5 +1,9 @@
-"""Parsing and filtering of LLM-written example pairs (src/llm_teacher_data.py)."""
+"""Parsing/filtering of LLM-written pairs and safety checks on their submission workflow."""
+from pathlib import Path
+
 from llm_teacher_data import filter_pairs, ngrams, parse_pairs
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_parse_pairs_tolerates_fences_and_prose():
@@ -20,3 +24,13 @@ def test_leak_guard_drops_twelve_character_overlap_with_test_sentences():
     novel = '赣南的橙子很好吃，我们常常买。'
     kept, drops = filter_pairs('赣', [(copy, 'x'), (novel, 'y')], leak)
     assert kept == [(novel, 'y')] and drops['leak'] == 1
+
+
+def test_submit_script_places_every_gpu_job_and_packages_once_before_judges():
+    script = (ROOT / 'scripts' / 'slurm' / 'submit_llm_teacher.sh').read_text()
+    # BYU_ORC_AGENTS.md: no partition/QOS chosen by tooling; the A100 is requested as a hardware requirement
+    assert '--gres=gpu:a100:1' in script and 'byurc' not in script and '--partition' not in script and '--qos' not in script
+    assert 'GEN=$(submit_gpu ' in script and 'INIT=$(submit_gpu ' in script and 'J=$(submit_gpu ' in script
+    assert 'submit_gpu 100G 0:40:00 --dependency=afterok:$PK_JOB' in script
+    assert 'PK_JOB=$(sbatch ' in script and script.index('PK_JOB=$(sbatch ') < script.index('for jm in ')
+    assert '$PK_CMD && JUDGE_MODEL=' not in script

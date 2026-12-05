@@ -2483,3 +2483,15 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - **Implication:** with the method framing capped by prior work and the evaluation framing rejected, the paper is
   Findings-level. By Isaac's criterion (human eval only if ~3.5 is reachable), the case for an expensive human eval is
   weak; options in HANDOFF.
+
+## 2026-12-05 (cont.) — Novelty check for the LLM-teacher direction; pilot and breadth audit prepared
+- User asked for a path to main track. Few-pair curve (split 1, NLLB-3.3B): 2 real pairs recover ~66% of the
+  full-training gain, 20 pairs ~87% -> proposal: an LLM writes the few examples (dictionary entry + LLM teacher).
+- Novelty (web): neighbours are MT-Patcher (arXiv 2403.09522; LLM teacher writes data for words a student gets wrong),
+  an LLM vocabulary-expansion paper training only new-token embeddings on model-written sentences (arXiv 2605.04308),
+  and dictionary-guided LLM data for low-resource MT (LexMatcher 2406.01441, Manchu 2502.11862, SynOPUS 2505.14423).
+  Not found: LLM-written examples to teach a closed-vocabulary MT model tokens it cannot read, embedding-only, with a
+  matched full-data reference. NLLB reports only an aggregate <1% unk rate; no per-language unk audits found.
+- Pilot pre-registered (notes/prereg_llm_teacher.md, d7ab33e); code + submit script committed (2e81c53); not yet
+  submitted (venv being moved out of home). FLORES+ devtest (229 varieties) downloaded to scratch for the audit;
+  src/unk_audit.py written. Resume steps in HANDOFF "RESUME HERE (2026-12-05)".

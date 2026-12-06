@@ -4,6 +4,7 @@ notes/prereg_into_zh.md). The zh->en experiments only read the new rows; here th
 encode_target   Chinese reference -> NLLB target ids, with each <unk>-mapped span expanded to per-character new ids
 decode_with_new generated ids (possibly including new ids beyond the original vocabulary) -> text
 char_scores     recall and precision of a set of characters (e.g. the unknown or held-out ones) against references
+writable_ids    new ids the decoder may emit: characters with training data in this run, plus those under test
 """
 from collections import Counter
 
@@ -39,3 +40,11 @@ def char_scores(hyps, refs, chars):
         match += sum(min(n, hc[c]) for c, n in rc.items())
     return dict(recall=match / ref_n if ref_n else None, precision=match / hyp_n if hyp_n else None,
                 ref_occurrences=ref_n, hyp_occurrences=hyp_n, matched=match)
+
+
+def writable_ids(newmap, train_targets, extra_chars=()):
+    """New ids the decoder may generate: characters that occur in the run's training targets (so their rows were trained)
+    plus `extra_chars` (e.g. held-out characters under test). Every other new row stays at its untrained initialization
+    and would compete at the tied output layer with thousands of identical rows, so it is masked as in the zh->en fix."""
+    seen = {c for t in train_targets for c in t if c in newmap}
+    return sorted(newmap[c] for c in seen | {c for c in extra_chars if c in newmap})

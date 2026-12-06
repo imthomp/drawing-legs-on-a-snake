@@ -1,7 +1,7 @@
 """Target-side encoding, decoding with new ids, and the character recall/precision metric (src/into_zh.py)."""
 import pytest
 
-from into_zh import char_scores, decode_with_new, encode_target
+from into_zh import char_scores, decode_with_new, encode_target, writable_ids
 
 
 def test_char_scores_matches_within_sentence_with_counts():
@@ -34,3 +34,9 @@ def test_target_encoding_expands_unknown_characters_and_decodes_back(nllb):
 
 def test_target_encoding_without_newmap_keeps_unk(nllb):
     assert nllb.unk_token_id in encode_target(nllb, '大鹏去了赣南。', None)
+
+
+def test_writable_ids_are_trained_characters_plus_those_under_test():
+    newmap = {'鹏': 100, '赣': 101, '亩': 102, '乍': 103}
+    assert writable_ids(newmap, ['大鹏飞', '五亩地', 'no new chars']) == [100, 102]
+    assert writable_ids(newmap, ['大鹏飞'], extra_chars='乍X') == [100, 103]  # characters outside newmap are ignored

@@ -1,5 +1,8 @@
-"""Dictionary lookup order, romanization and the written-Cantonese register check (src/cantonese.py)."""
-from cantonese import ZERO_CHARS, dictionary_text, jyutping_plain, parse_cccanto, register_score
+"""Cantonese dictionary/data rules and judge statistics fixed by the preregistration."""
+import pytest
+
+from cantonese import ZERO_CHARS, dictionary_text, jyutping_plain, parse_cccanto, register_score, select_teacher_pairs
+from cantonese_judge import paired_bootstrap
 
 CANTO = parse_cccanto([
     '# comment line',
@@ -35,3 +38,15 @@ def test_register_score_separates_cantonese_from_mandarin():
 
 def test_zero_chars_are_the_27_preregistered():
     assert len(ZERO_CHARS) == 27 and len(set(ZERO_CHARS)) == 27
+
+
+def test_teacher_pair_selection_uses_generation_rank_and_fixed_characters():
+    pairs = [{'char': '揸', 'rank': 0}, {'char': '揸', 'rank': 2}, {'char': '孥', 'rank': 1}, {'char': '鵭', 'rank': 0}]
+    assert select_teacher_pairs(pairs, {'揸', '孥'}, 2) == [pairs[0], pairs[2]]
+
+
+def test_paired_bootstrap_is_paired_and_reproducible():
+    a, b = [1, 0, 1, 1], [0, 0, 0, 1]
+    first = paired_bootstrap(a, b, B=1000, seed=17)
+    assert first == paired_bootstrap(a, b, B=1000, seed=17)
+    assert first['diff'] == pytest.approx(0.5) and first['ci'][0] >= 0

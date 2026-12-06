@@ -7,6 +7,7 @@ dictionary_text   per character: CC-Canto single-character glosses, else CC-CEDI
                   CC-Canto words containing it (the pre-registered order), with its source
 jyutping_plain    toneless Jyutping reading (first single-character reading), else None
 register_score    count of written-Cantonese vs Mandarin markers in a sentence (amendment 1)
+select_teacher_pairs select the fixed first-n pairs for the experiment's zero-data characters
 """
 import re
 
@@ -53,3 +54,9 @@ def jyutping_plain(ch, canto):
 def register_score(zh):
     """(cantonese_markers, mandarin_markers) counted in a sentence; multi-character markers count once per occurrence."""
     return sum(zh.count(m) for m in CANTO_MARKERS), sum(zh.count(m) for m in MANDARIN_MARKERS if not (m in '么麼' and ('什' + m) in zh))
+
+
+def select_teacher_pairs(pairs, chars, n):
+    """Select preregistered teacher pairs: named characters only and generation rank below n."""
+    chars = set(chars)
+    return [pair for pair in pairs if pair['char'] in chars and pair['rank'] < n]

@@ -19,8 +19,10 @@ Cantonese register check; leak-guard clarification). 27 zero-data characters (sr
 sentences; dictionary coverage 15 CC-Canto / 4 CC-CEDICT / 4 CC-Canto words / 4 none. CC-Canto zip is in data/cccanto_dl/
 (gitignored, CC BY-SA 3.0).
 - Done + tested: src/cantonese.py (tests/test_cantonese.py), src/cantonese_teacher.py (reuses llm_teacher_data; ruff clean).
-- Written, NOT yet run or tested: src/cantonese_zero.py (prior + 27-row teacher training + translation of the 49 sentences,
-  zho_Hans and yue_Hant tags; asserts only the 27 rows change) and src/cantonese_judge.py (both judges, paired bootstrap).
+- Written; supporting pair selection and judge statistics are locally tested, but the full path is NOT yet run on GPU:
+  src/cantonese_zero.py (prior + 27-row teacher training + translation of the 49 sentences, zho_Hans and yue_Hant tags;
+  asserts only the 27 rows change) and src/cantonese_judge.py (both judges, paired bootstrap). `cantonese_zero.py
+  --suffix _smoke --n_pairs 1 --epochs 0.1` keeps smoke outputs separate.
 - Next: run cantonese_teacher.py (GPU a100, ~5 min of generation after loading the 32B model), read
   results/cantonese/teacher_stats.json (register share!), then cantonese_zero.py per model (600M fp32, 3.3B --bf16), then
   cantonese_judge.py with JUDGE_MODEL=Qwen/Qwen2.5-32B-Instruct and google/gemma-2-27b-it. A small smoke test of

@@ -22,7 +22,7 @@ from sklearn.model_selection import KFold, cross_val_score
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 import unk_embedding_init as U
-from cantonese import ZERO_CHARS, dictionary_text, jyutping_plain
+from cantonese import ZERO_CHARS, dictionary_text, jyutping_plain, select_teacher_pairs
 from cantonese_teacher import load_dicts
 from prior_math import combine_meaning_pinyin, rescale_row
 
@@ -33,8 +33,9 @@ BS, MICRO, LR, MAX_LEN = 16, 8, 5e-4, 128  # as train_unk_embeddings
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--model', default='nllb-600M'); ap.add_argument('--bf16', action='store_true')
-    ap.add_argument('--n_pairs', type=int, default=20); ap.add_argument('--epochs', type=float, default=3.0); a = ap.parse_args()
-    out = ROOT / 'results' / 'cantonese' / a.model; out.mkdir(parents=True, exist_ok=True)
+    ap.add_argument('--n_pairs', type=int, default=20); ap.add_argument('--epochs', type=float, default=3.0)
+    ap.add_argument('--suffix', default='', help='output namespace suffix, e.g. _smoke'); a = ap.parse_args()
+    out = ROOT / 'results' / f'cantonese{a.suffix}' / a.model; out.mkdir(parents=True, exist_ok=True)
     cfg = U.MODELS[a.model]; tok = AutoTokenizer.from_pretrained(cfg['id'], **cfg['tok_kw'])
     tok_yue = AutoTokenizer.from_pretrained(cfg['id'], src_lang='yue_Hant', tgt_lang='eng_Latn')
     etok = AutoTokenizer.from_pretrained(cfg['id'], src_lang='eng_Latn')
@@ -108,7 +109,9 @@ def main():
 
     # teacher: train only the 27 rows from the prior, on the LLM-written pairs
     pairs = [json.loads(l) for l in open(ROOT / 'data' / 'cantonese_teacher_pairs.jsonl', encoding='utf-8')]
-    pairs = [p for p in pairs if p['rank'] < a.n_pairs and p['char'] in set(zero)]
+    pairs = select_teacher_pairs(pairs, zero, a.n_pairs)
+    if not pairs:
+        raise ValueError('no Cantonese teacher pairs selected')
     random.Random(0).shuffle(pairs)
     set_rows(prior)
     for p_ in model.parameters():

@@ -2495,3 +2495,12 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - Pilot pre-registered (notes/prereg_llm_teacher.md, d7ab33e); code + submit script committed (2e81c53); not yet
   submitted (venv being moved out of home). FLORES+ devtest (229 varieties) downloaded to scratch for the audit;
   src/unk_audit.py written. Resume steps in HANDOFF "RESUME HERE (2026-12-05)".
+
+## 2026-12-05 (cont.) — Cantonese execution validation
+
+- Reviewed the preregistered Cantonese teacher, zero-data row training, translation, and judge paths before GPU use.
+- Added a pure `select_teacher_pairs` helper and regression tests for the fixed character/rank selection and paired
+  bootstrap. `cantonese_zero.py` now rejects an empty teacher set and accepts an output suffix, so a one-pair,
+  fractional-epoch 600M smoke run cannot overwrite the final experiment.
+- Targeted Cantonese tests pass and ruff is clean. Next: generate the 27-character teacher set, inspect its dictionary
+  coverage and written-Cantonese register share, then run the isolated 600M smoke job before the full models.

@@ -1,0 +1,58 @@
+# The five questions (as of 2026-12-05)
+
+Framing after the LLM-teacher pilot. Numbers are from results/ (pilot_decision.json, unk_audit, pair_frequency, ssot.json);
+the confirmation run (notes/prereg_confirmation.md), the into-Chinese experiment and the human evaluation are still pending,
+so revisit this when they land.
+
+## One sentence each
+
+1. **Problem:** Deployed closed-vocabulary MT models like NLLB can't read many Chinese characters (1,048 of the 3,500 most
+   common), silently dropping their meaning in about a third of sentences, and many of those characters have no parallel
+   data to learn from.
+2. **Who cares:** Anyone deploying these models for their speed, cost or language coverage, especially into low-resource
+   languages where they beat LLMs, and for small corpora or varieties like Cantonese where the gap is worst.
+3. **Prior work:** Sub-character decomposition doesn't help pretrained models, vocabulary-extension methods target
+   language-model subwords rather than tokens an MT model can't read, and switching to an LLM is costlier and weaker into
+   low-resource languages.
+4. **Solution:** Add one trainable embedding per unreadable character, keeping the model frozen, and for characters with no
+   data, train it on a few example sentences an LLM writes from the character's dictionary entry.
+5. **Evidence:** Those LLM-written examples recover about 80% of the gain from real training data, against about half for
+   the dictionary alone, across models, held-out splits and two judges; a fresh-split confirmation run and a human
+   evaluation are still pending.
+
+## Longer version
+
+**1. What is the problem?**
+Deployed closed-vocabulary MT models (NLLB, M2M-100, mBART, OPUS-MT) can't read many Chinese characters: NLLB lacks 1,048
+of the 3,500 most common ones, which touches 32% of sentences in standard Chinese test sets. Each becomes `<unk>`, so its
+meaning is silently lost, and with little parallel data many of these characters have no training examples at all.
+
+**2. Who cares, and why is it important?**
+Anyone deploying these models because they're fast, cheap or cover many languages. Into low-resource languages NLLB beats
+LLMs by a wide margin, so swapping in an LLM is no fix there. The gap is worst where data is scarce: with a 100k-pair corpus,
+15% of the missing characters have no training pair and 45% have fewer than five. Real varieties such as Cantonese have
+their own characters that Mandarin data never covers.
+
+**3. What have others done, and why is it insufficient?**
+- Sub-character input (radicals, components) was built for models trained from scratch; we show it gives pretrained models
+  no robust benefit.
+- Vocabulary extension (WECHSEL, FOCUS; definition-based embeddings such as DefinitionEMB and CoLLEGe) targets subwords in
+  language models, not tokens an MT model literally can't read, and was never tested against a matched full-data reference.
+- LLM-generated training data (MT-Patcher, SynOPUS) targets words or sentences for general quality, not teaching a deployed
+  model new tokens.
+- Switching to a byte-fallback LLM works into English but is costlier and weaker into low-resource languages.
+
+**4. What is the proposed solution?**
+One new embedding per unreadable character, training only those rows (the model stays frozen; every unaffected sentence is
+unchanged). For characters with no parallel data, an LLM writes a handful of example sentence pairs from the character's
+dictionary entry, and the rows are trained on those, starting from the dictionary prior (the entry read by the model's own
+encoder and mapped into its embedding space).
+
+**5. How do you know it's a good solution?**
+- Pilot (pre-registered): LLM-written examples recover about 80% of what training on every real pair gives (79.99% Qwen
+  judge, 74.8% Gemma), against about half for the dictionary alone (54.4% / 48.8%), and beat the dictionary in all 4
+  model/split cells, against a matched full-data reference, under two judges from different model families.
+- Structure (radicals, components) never comes close.
+- Cantonese case study: same direction on a real variety's own characters, but too small (49 sentences) to prove anything.
+- Caveats: the pilot missed its pre-registered bar by 0.0001 (formally PARTIAL); the confirmation run on fresh splits and
+  the human evaluation must back it up; into-Chinese will show whether the fix also works for writing the characters.

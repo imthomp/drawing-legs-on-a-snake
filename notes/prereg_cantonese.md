@@ -18,6 +18,13 @@ FLORES+ sentences contain at least one of them (揸 and 孥 account for 19 of th
    guard against all Cantonese and English FLORES+ dev/devtest sentences as the pilot). Only the 27 rows are trained, from
    the `prior` rows (mean where there is no prior), on these pairs, 3 epochs, the fix's learning rate and batch size.
 
+**Amendment 1 (2026-12-05, before any Cantonese run): written-Cantonese check on the teacher data.** Following the
+"Mandarin wearing a dialect costume" risk in projects/chinese-varieties-mt/notes/plan.md, every generated sentence is
+scored for written-Cantonese markers (係 嘅 唔 咗 啲 喺 佢 冇 嚟 咁 嗰 啱 乜 冇 睇 咩 嘢) against Mandarin markers
+(是 的 不 了 在 他 她 没 这 那 什么 么 们 吗). We report the share of kept pairs with more Cantonese than Mandarin markers,
+overall and per character. The pairs are not filtered by it (fixed now, so the check cannot be tuned to the result); if under
+half of the kept pairs read as Cantonese, the teacher condition is reported as testing Mandarin-register examples.
+
 **Evaluation.** NLLB-600M and NLLB-3.3B (3.3B in bf16 as in the hant runs), the 49 sentences, source tagged `zho_Hans` as
 in the paper's Traditional/Cantonese runs (yue_Hant tag reported as a secondary check). Both judges (Qwen2.5-32B,
 Gemma-2-27B) with the paper's word-level prompt, the 27 characters marked. Primary: judged-correct share per condition;

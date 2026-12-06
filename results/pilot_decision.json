@@ -120,7 +120,12 @@
   }
  },
  "verdict": "PARTIAL",
+ "primary": "synth20_prior",
  "beats_prior_cells_qwen": 4,
  "n_cells": 4,
- "complete": true
+ "complete": true,
+ "splits": [
+  "_s1",
+  "_s2"
+ ]
 }

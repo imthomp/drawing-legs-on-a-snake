@@ -23,10 +23,10 @@ PROMPT = ('You are helping build Chinese-English training data.\n'
           'translation of each. Answer with only a JSON list of {n} objects with keys "zh" and "en".')
 
 
-def heldout_chars():
+def heldout_chars(splits=('_s1', '_s2')):
     H = set()
     for m in ['nllb-600M', 'nllb-3.3B']:
-        for s in ['_s1', '_s2']:
+        for s in splits:
             H |= set(json.load(open(ROOT / 'data' / f'zs_heldout_chars_{m}{s}.json'))['heldout_chars'])
     return sorted(H)
 
@@ -64,14 +64,15 @@ def filter_pairs(ch, pairs, leak_grams):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--n', type=int, default=20); ap.add_argument('--batch', type=int, default=8)
-    ap.add_argument('--limit', type=int, default=None); a = ap.parse_args()
+    ap.add_argument('--limit', type=int, default=None)
+    ap.add_argument('--splits', nargs='+', default=['_s1', '_s2'], help='held-out splits whose characters need examples (done ones are skipped)'); a = ap.parse_args()
     import torch
     from pypinyin import Style, pinyin
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     import content_words as CW
     import unk_embedding_init as U
-    chars = heldout_chars()[:a.limit]
+    chars = heldout_chars(a.splits)[:a.limit]
     ced = CW.load_cedict()
     leak = set().union(*(ngrams(z) for z in U.load_heldout().zh))
     raw_f, pairs_f = ROOT / 'data' / 'llm_teacher_raw.jsonl', ROOT / 'data' / 'llm_teacher_pairs.jsonl'

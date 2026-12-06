@@ -2,31 +2,22 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
-## RESUME HERE (2026-12-05, written before a session limit): pilot + breadth audit NOT YET SUBMITTED
-User approved all three (novelty check, pilot, breadth audit). Novelty check is DONE (see research_log 2026-12-05).
-**Blocker when written:** the housekeeping session was moving `.venv` to /nobackup/autodelete/usr/it238/envs/drawing-legs-on-a-snake
-with a symlink at `.venv` (I replied GO). Before submitting anything, confirm `.venv` is a symlink and
-`.venv/bin/python -c "import torch, transformers"` works. Never create venvs in home.
-1. Run the new tests: `.venv/bin/python -m pytest -q tests/test_llm_teacher.py tests/test_unk_audit.py` (written, not yet run
-   because the venv was moving), then `uvx ruff check .`; commit if anything needed fixing.
-2. **Pilot (LLM teacher), pre-registered in `notes/prereg_llm_teacher.md` (commit d7ab33e):** submit everything with
-   `bash scripts/slurm/submit_llm_teacher.sh` (one command; chains teacher generation -> prior-row export per split ->
-   12 trainings -> packaging + both judges, via Slurm dependencies; no partition per BYU_ORC_AGENTS.md, a100 required).
-   Outputs: data/llm_teacher_pairs.jsonl + results/llm_teacher_stats.json (check leak-guard drops and coverage first),
-   results/unk_v3_synth_s{1,2}/<model>/, results/unk_v3_zs_s{1,2}/<model>/zs_preds_synth*.json,
-   results/llm_word_judge_zsteach_s{1,2}_<model>{,_gemma-2-27b-it}.csv. Then compute the pre-registered decision (pooled
-   recovered share (variant - mean)/(full50 - mean) over the 4 cells, Qwen >= 0.80, Gemma >= 0.70, beats gm_full_ctx_py in
-   all 4 cells) with a small analysis script + test; record GO/PARTIAL/NO in research_log and here.
-   Generation time is an estimate (~1-2 h, limit 3 h; the script resumes on rerun). Training limits = measured reference
-   runtimes + 25%; tighten after the first finishes.
-3. **Breadth audit:** FLORES+ devtest for 229 languages is downloaded to /nobackup/autodelete/usr/it238/flores_plus/devtest
-   (scratch, autodelete). Run `src/unk_audit.py` as a short CPU Slurm job (no partition; e.g. `-c 4 --mem=16G --time=0:30:00`,
-   `--wrap "...; PYTHONPATH=src .venv/bin/python src/unk_audit.py"`) -> results/unk_audit.csv/.json. Question it answers:
-   do closed-vocabulary models (NLLB-200, M2M-100, MADLAD-400, mBART-50) fail to read input in languages beyond Chinese?
-   Do NOT access /nobackup/archive/usr/floresh2 (another user's directory).
-4. Direction context: main-track path = "teach a deployed MT model the characters it cannot read with no parallel data:
-   dictionary entry + LLM-written examples"; needs pilot GO + breadth + human eval. Isaac was told this is new work during
-   Eric's pause.
+## RESUME HERE (2026-12-05 evening): pilot and breadth audit SUBMITTED
+- `.venv` now symlinks to /nobackup/autodelete/usr/it238/envs/drawing-legs-on-a-snake (housekeeping moved it; torch OK).
+  Never create venvs in home.
+- **Pilot (LLM teacher), pre-registered `notes/prereg_llm_teacher.md` (d7ab33e), submitted via
+  `scripts/slurm/submit_llm_teacher.sh` (d8f251c):** teacher 16099559 (running), prior-row export 16099560/567/574/581,
+  trainings 16099561-3, 568-70, 575-7, 582-4, packaging 16099564/571/578/585, judges 16099565-6, 572-3, 579-80, 586-7.
+  Placement: A100 partitions are QOS-gated, so the script picks dw+matrix or cs+cs once via `sbatch --test-only`
+  (chose cs). Logs: logs/snake_*.out. If the teacher times out, rerun `src/llm_teacher_data.py` (resumes) and resubmit
+  the dependants. Next: check results/llm_teacher_stats.json (coverage, leak-guard drops), then when the judges finish,
+  compute the pre-registered decision (pooled recovered share (variant-mean)/(full50-mean) over 4 cells: GO if Qwen >= 0.80,
+  Gemma >= 0.70, synth20_prior beats gm_full_ctx_py in all 4 cells) with a small script + test; record GO/PARTIAL/NO in the
+  research log and here.
+- **Breadth audit** job 16099588 (CPU) -> results/unk_audit.csv/.json from FLORES+ devtest (229 varieties) in
+  /nobackup/autodelete/usr/it238/flores_plus/devtest. Do NOT access /nobackup/archive/usr/floresh2 (another user).
+- Main-track path (context): "teach a deployed MT model the characters it cannot read with no parallel data: dictionary
+  entry + LLM-written examples"; needs pilot GO + breadth + human eval. This is new work during Eric's pause.
 
 ## Testing and checks (added 2026-12-04)
 - `.venv/bin/python -m pytest` runs 50 tests (torch-dependent ones only locally; CI on GitHub runs ruff + pytest with

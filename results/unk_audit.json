@@ -1,0 +1,1043 @@
+{
+ "nllb-200": {
+  "n_langs": 229,
+  "letters_ge_1pct": 18,
+  "letters_ge_5pct": 14,
+  "letters_ge_20pct": 12,
+  "any_char_ge_5pct": 109,
+  "worst": [
+   {
+    "lang": "mni_Mtei",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 964.2521991562958,
+    "distinct_unreadable_letters": 43,
+    "letter_examples": "ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "ccp_Cakm",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 966.9632177686203,
+    "distinct_unreadable_letters": 54,
+    "letter_examples": "𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒𑄓",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "nqo_Nkoo",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 961.7261917560797,
+    "distinct_unreadable_letters": 43,
+    "letter_examples": "ߊߋߌߍߎߏߐߑߒߓߔߕߖߗߘߙߚߛߜߝ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "khk_Mong",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 946.8485013702168,
+    "distinct_unreadable_letters": 34,
+    "letter_examples": "᠋᠌᠍ᠠᠡᠢᠣᠤᠥᠦᠧᠨᠩᠪᠫᠬᠭᠮᠯᠰ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "chv_Cyrl",
+    "letter_affected_share": 0.9980237154150198,
+    "letter_unk_per_1k_chars": 106.11029106304746,
+    "distinct_unreadable_letters": 7,
+    "letter_examples": "ҪӐӑӖӗӲӳ",
+    "affected_share": 0.9990118577075099
+   },
+   {
+    "lang": "mhr_Cyrl",
+    "letter_affected_share": 0.8023715415019763,
+    "letter_unk_per_1k_chars": 19.57371286199423,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ҥӦӧӰӱ",
+    "affected_share": 0.8211462450592886
+   },
+   {
+    "lang": "kaa_Latn",
+    "letter_affected_share": 0.775691699604743,
+    "letter_unk_per_1k_chars": 13.138990777825043,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "Ǵǵ",
+    "affected_share": 0.7776679841897233
+   },
+   {
+    "lang": "kjh_Cyrl",
+    "letter_affected_share": 0.7539525691699605,
+    "letter_unk_per_1k_chars": 16.43287546974213,
+    "distinct_unreadable_letters": 4,
+    "letter_examples": "ӦӧӰӱ",
+    "affected_share": 0.7658102766798419
+   },
+   {
+    "lang": "yue_Hant",
+    "letter_affected_share": 0.2924901185770751,
+    "letter_unk_per_1k_chars": 11.517037185727906,
+    "distinct_unreadable_letters": 236,
+    "letter_examples": "㤿乍亥伽侈侖倖兌兔兜冚冧凈凳刨刪剔剝勳勻",
+    "affected_share": 0.3102766798418972
+   },
+   {
+    "lang": "cmn_Hant",
+    "letter_affected_share": 0.2855731225296443,
+    "letter_unk_per_1k_chars": 11.221851228880576,
+    "distinct_unreadable_letters": 244,
+    "letter_examples": "ㄆ亢亥伽侖俏倖僵僻儕兌兔刪剔剝匯厲叢吋吼",
+    "affected_share": 0.2984189723320158
+   },
+   {
+    "lang": "cmn_Hans",
+    "letter_affected_share": 0.26679841897233203,
+    "letter_unk_per_1k_chars": 10.073238368372401,
+    "distinct_unreadable_letters": 237,
+    "letter_examples": "丛乍亥仑伽侈僻兑兔冻刮剔勋匣卉厕吵吼呕呜",
+    "affected_share": 0.35276679841897235
+   },
+   {
+    "lang": "taq_Tfng",
+    "letter_affected_share": 0.22430830039525693,
+    "letter_unk_per_1k_chars": 3.545722428868171,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ⴴⵌⵞⵤⵦ",
+    "affected_share": 0.2381422924901186
+   },
+   {
+    "lang": "bod_Tibt",
+    "letter_affected_share": 0.06719367588932806,
+    "letter_unk_per_1k_chars": 1.073836450630709,
+    "distinct_unreadable_letters": 11,
+    "letter_examples": "༹༷ཋཪ྄ཻྚྥྰྶྼ",
+    "affected_share": 0.07707509881422925
+   },
+   {
+    "lang": "bjn_Arab",
+    "letter_affected_share": 0.06225296442687747,
+    "letter_unk_per_1k_chars": 1.0934884216026863,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ۑۜݞ",
+    "affected_share": 0.08992094861660078
+   },
+   {
+    "lang": "kbp_Latn",
+    "letter_affected_share": 0.04940711462450593,
+    "letter_unk_per_1k_chars": 0.8680628713497114,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ɭʈʺ",
+    "affected_share": 0.05928853754940711
+   },
+   {
+    "lang": "kor_Hang",
+    "letter_affected_share": 0.03458498023715415,
+    "letter_unk_per_1k_chars": 0.8148536173680229,
+    "distinct_unreadable_letters": 34,
+    "letter_examples": "갠갭궐껐꿩뀝늪댐돗룽묽뭅밎벚벵뿜샨셍셴솅",
+    "affected_share": 0.036561264822134384
+   },
+   {
+    "lang": "jpn_Jpan",
+    "letter_affected_share": 0.024703557312252964,
+    "letter_unk_per_1k_chars": 0.6153954355241411,
+    "distinct_unreadable_letters": 25,
+    "letter_examples": "咆哮峠崗徊徘毅汐潟濤猥睨穣竣聡踵錆錦鐙雹",
+    "affected_share": 0.042490118577075096
+   },
+   {
+    "lang": "sin_Sinh",
+    "letter_affected_share": 0.019762845849802372,
+    "letter_unk_per_1k_chars": 0.1796832184858095,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ඍඓඖඞඪ",
+    "affected_share": 0.025691699604743084
+   },
+   {
+    "lang": "twi_Latn_asan1239",
+    "letter_affected_share": 0.009881422924901186,
+    "letter_unk_per_1k_chars": 0.09356199885854362,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "Ↄ",
+    "affected_share": 0.20948616600790515
+   },
+   {
+    "lang": "dzo_Tibt",
+    "letter_affected_share": 0.009881422924901186,
+    "letter_unk_per_1k_chars": 0.06348198698619267,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "྄ཽ",
+    "affected_share": 0.012845849802371542
+   },
+   {
+    "lang": "tir_Ethi",
+    "letter_affected_share": 0.005928853754940711,
+    "letter_unk_per_1k_chars": 0.09677597743737212,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ሿቩዠጰ፟",
+    "affected_share": 0.06126482213438735
+   },
+   {
+    "lang": "kan_Knda",
+    "letter_affected_share": 0.005928853754940711,
+    "letter_unk_per_1k_chars": 0.06526616357332246,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ೕ",
+    "affected_share": 0.007905138339920948
+   },
+   {
+    "lang": "sat_Olck",
+    "letter_affected_share": 0.003952569169960474,
+    "letter_unk_per_1k_chars": 0.04283315628962067,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ᱻ",
+    "affected_share": 0.022727272727272728
+   },
+   {
+    "lang": "amh_Ethi",
+    "letter_affected_share": 0.003952569169960474,
+    "letter_unk_per_1k_chars": 0.05648600559211455,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ሿዠፗ",
+    "affected_share": 0.06719367588932806
+   },
+   {
+    "lang": "tig_Ethi",
+    "letter_affected_share": 0.003952569169960474,
+    "letter_unk_per_1k_chars": 0.06668622796020165,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ጰ",
+    "affected_share": 0.005928853754940711
+   }
+  ],
+  "n_supported": 201,
+  "supported_letters_ge_1pct": 10,
+  "supported_letters_ge_5pct": 6,
+  "supported_worst": [
+   {
+    "lang": "yue_Hant",
+    "letter_affected_share": 0.2924901185770751,
+    "letter_unk_per_1k_chars": 11.517037185727906,
+    "distinct_unreadable_letters": 236,
+    "letter_examples": "㤿乍亥伽侈侖倖兌兔兜冚冧凈凳刨刪剔剝勳勻",
+    "affected_share": 0.3102766798418972
+   },
+   {
+    "lang": "cmn_Hant",
+    "letter_affected_share": 0.2855731225296443,
+    "letter_unk_per_1k_chars": 11.221851228880576,
+    "distinct_unreadable_letters": 244,
+    "letter_examples": "ㄆ亢亥伽侖俏倖僵僻儕兌兔刪剔剝匯厲叢吋吼",
+    "affected_share": 0.2984189723320158
+   },
+   {
+    "lang": "cmn_Hans",
+    "letter_affected_share": 0.26679841897233203,
+    "letter_unk_per_1k_chars": 10.073238368372401,
+    "distinct_unreadable_letters": 237,
+    "letter_examples": "丛乍亥仑伽侈僻兑兔冻刮剔勋匣卉厕吵吼呕呜",
+    "affected_share": 0.35276679841897235
+   },
+   {
+    "lang": "taq_Tfng",
+    "letter_affected_share": 0.22430830039525693,
+    "letter_unk_per_1k_chars": 3.545722428868171,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ⴴⵌⵞⵤⵦ",
+    "affected_share": 0.2381422924901186
+   },
+   {
+    "lang": "bod_Tibt",
+    "letter_affected_share": 0.06719367588932806,
+    "letter_unk_per_1k_chars": 1.073836450630709,
+    "distinct_unreadable_letters": 11,
+    "letter_examples": "༹༷ཋཪ྄ཻྚྥྰྶྼ",
+    "affected_share": 0.07707509881422925
+   },
+   {
+    "lang": "bjn_Arab",
+    "letter_affected_share": 0.06225296442687747,
+    "letter_unk_per_1k_chars": 1.0934884216026863,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ۑۜݞ",
+    "affected_share": 0.08992094861660078
+   },
+   {
+    "lang": "kbp_Latn",
+    "letter_affected_share": 0.04940711462450593,
+    "letter_unk_per_1k_chars": 0.8680628713497114,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ɭʈʺ",
+    "affected_share": 0.05928853754940711
+   },
+   {
+    "lang": "kor_Hang",
+    "letter_affected_share": 0.03458498023715415,
+    "letter_unk_per_1k_chars": 0.8148536173680229,
+    "distinct_unreadable_letters": 34,
+    "letter_examples": "갠갭궐껐꿩뀝늪댐돗룽묽뭅밎벚벵뿜샨셍셴솅",
+    "affected_share": 0.036561264822134384
+   },
+   {
+    "lang": "jpn_Jpan",
+    "letter_affected_share": 0.024703557312252964,
+    "letter_unk_per_1k_chars": 0.6153954355241411,
+    "distinct_unreadable_letters": 25,
+    "letter_examples": "咆哮峠崗徊徘毅汐潟濤猥睨穣竣聡踵錆錦鐙雹",
+    "affected_share": 0.042490118577075096
+   },
+   {
+    "lang": "sin_Sinh",
+    "letter_affected_share": 0.019762845849802372,
+    "letter_unk_per_1k_chars": 0.1796832184858095,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ඍඓඖඞඪ",
+    "affected_share": 0.025691699604743084
+   },
+   {
+    "lang": "twi_Latn_asan1239",
+    "letter_affected_share": 0.009881422924901186,
+    "letter_unk_per_1k_chars": 0.09356199885854362,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "Ↄ",
+    "affected_share": 0.20948616600790515
+   },
+   {
+    "lang": "dzo_Tibt",
+    "letter_affected_share": 0.009881422924901186,
+    "letter_unk_per_1k_chars": 0.06348198698619267,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "྄ཽ",
+    "affected_share": 0.012845849802371542
+   },
+   {
+    "lang": "tir_Ethi",
+    "letter_affected_share": 0.005928853754940711,
+    "letter_unk_per_1k_chars": 0.09677597743737212,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ሿቩዠጰ፟",
+    "affected_share": 0.06126482213438735
+   },
+   {
+    "lang": "kan_Knda",
+    "letter_affected_share": 0.005928853754940711,
+    "letter_unk_per_1k_chars": 0.06526616357332246,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ೕ",
+    "affected_share": 0.007905138339920948
+   },
+   {
+    "lang": "amh_Ethi",
+    "letter_affected_share": 0.003952569169960474,
+    "letter_unk_per_1k_chars": 0.05648600559211455,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ሿዠፗ",
+    "affected_share": 0.06719367588932806
+   },
+   {
+    "lang": "smo_Latn",
+    "letter_affected_share": 0.0029644268774703555,
+    "letter_unk_per_1k_chars": 0.024597825552221182,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "ḕṑ",
+    "affected_share": 0.8695652173913043
+   },
+   {
+    "lang": "zgh_Tfng",
+    "letter_affected_share": 0.0029644268774703555,
+    "letter_unk_per_1k_chars": 0.04143574869218418,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ⵒ",
+    "affected_share": 0.05237154150197629
+   },
+   {
+    "lang": "epo_Latn",
+    "letter_affected_share": 0.001976284584980237,
+    "letter_unk_per_1k_chars": 0.017926608464944517,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "Ĵ",
+    "affected_share": 0.03458498023715415
+   },
+   {
+    "lang": "taq_Latn",
+    "letter_affected_share": 0.001976284584980237,
+    "letter_unk_per_1k_chars": 0.019236503188450403,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "ƎǍ",
+    "affected_share": 0.024703557312252964
+   },
+   {
+    "lang": "khm_Khmr",
+    "letter_affected_share": 0.001976284584980237,
+    "letter_unk_per_1k_chars": 0.013476271654684015,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "ឦឳ",
+    "affected_share": 0.045454545454545456
+   },
+   {
+    "lang": "fon_Latn",
+    "letter_affected_share": 0.001976284584980237,
+    "letter_unk_per_1k_chars": 0.018933477227760263,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "̵ṵ",
+    "affected_share": 0.3616600790513834
+   },
+   {
+    "lang": "ben_Beng",
+    "letter_affected_share": 0.001976284584980237,
+    "letter_unk_per_1k_chars": 0.018104790527573595,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ৗ",
+    "affected_share": 0.00691699604743083
+   },
+   {
+    "lang": "ilo_Latn",
+    "letter_affected_share": 0.0009881422924901185,
+    "letter_unk_per_1k_chars": 0.007423353871279044,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ӧ",
+    "affected_share": 0.07015810276679842
+   },
+   {
+    "lang": "ewe_Latn",
+    "letter_affected_share": 0.0009881422924901185,
+    "letter_unk_per_1k_chars": 0.009660249041220283,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ƞ",
+    "affected_share": 0.004940711462450593
+   },
+   {
+    "lang": "tha_Thai",
+    "letter_affected_share": 0.0009881422924901185,
+    "letter_unk_per_1k_chars": 0.008142129003891937,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ฌ",
+    "affected_share": 0.004940711462450593
+   }
+  ]
+ },
+ "m2m100-1.2B": {
+  "n_langs": 229,
+  "letters_ge_1pct": 44,
+  "letters_ge_5pct": 37,
+  "letters_ge_20pct": 31,
+  "any_char_ge_5pct": 37,
+  "worst": [
+   {
+    "lang": "tel_Telu",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 890.1165040196037,
+    "distinct_unreadable_letters": 59,
+    "letter_examples": "ంఃఅఆఇఈఉఊఎఏఐఒఓఔకఖగఘచఛ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "asm_Beng",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 104.39366330742628,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ঞৰৱ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "sat_Olck",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 965.9476407497516,
+    "distinct_unreadable_letters": 36,
+    "letter_examples": "ᱚᱛᱜᱝᱞᱟᱠᱡᱢᱣᱤᱥᱦᱧᱨᱩᱪᱫᱬᱭ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "zgh_Tfng",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 959.2168643497178,
+    "distinct_unreadable_letters": 33,
+    "letter_examples": "ⴰⴱⴳⴷⴹⴻⴼⴽⵀⵃⵄⵅⵇⵉⵊⵍⵎⵏⵒⵓ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "khk_Mong",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 946.8485013702168,
+    "distinct_unreadable_letters": 34,
+    "letter_examples": "᠋᠌᠍ᠠᠡᠢᠣᠤᠥᠦᠧᠨᠩᠪᠫᠬᠭᠮᠯᠰ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "dzo_Tibt",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 731.6235518171719,
+    "distinct_unreadable_letters": 59,
+    "letter_examples": "ཀཁགངཅཆཇཉཊཌཎཏཐདནཔཕབམཙ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "nqo_Nkoo",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 961.7261917560797,
+    "distinct_unreadable_letters": 43,
+    "letter_examples": "ߊߋߌߍߎߏߐߑߒߓߔߕߖߗߘߙߚߛߜߝ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "taq_Tfng",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 864.4220085986184,
+    "distinct_unreadable_letters": 39,
+    "letter_examples": "̌ⴰⴱⴳⴴⴶⴷⴹⴻⴼⴾⵀⵂⵃⵄⵆⵈⵉⵋⵌ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "ccp_Cakm",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 966.9981403714019,
+    "distinct_unreadable_letters": 55,
+    "letter_examples": "ৰ𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "bod_Tibt",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 733.4438886472379,
+    "distinct_unreadable_letters": 69,
+    "letter_examples": "༹༷ཀཁགངཅཆཇཉཊཋཌཏཐདནཔཕབ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "mni_Mtei",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 964.2521991562958,
+    "distinct_unreadable_letters": 43,
+    "letter_examples": "ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "chv_Cyrl",
+    "letter_affected_share": 0.9980237154150198,
+    "letter_unk_per_1k_chars": 104.6872375968958,
+    "distinct_unreadable_letters": 6,
+    "letter_examples": "ӐӑӖӗӲӳ",
+    "affected_share": 0.9980237154150198
+   },
+   {
+    "lang": "uig_Arab",
+    "letter_affected_share": 0.9970355731225297,
+    "letter_unk_per_1k_chars": 71.4804708313823,
+    "distinct_unreadable_letters": 4,
+    "letter_examples": "ڭۇۈۋ",
+    "affected_share": 0.9970355731225297
+   },
+   {
+    "lang": "ace_Arab",
+    "letter_affected_share": 0.9950592885375494,
+    "letter_unk_per_1k_chars": 89.22551503800815,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ڠڬڽۏݢ",
+    "affected_share": 0.9950592885375494
+   },
+   {
+    "lang": "bjn_Arab",
+    "letter_affected_share": 0.9861660079051383,
+    "letter_unk_per_1k_chars": 55.767909501737,
+    "distinct_unreadable_letters": 8,
+    "letter_examples": "ڠڬڽۏۑۜݞݢ",
+    "affected_share": 0.9861660079051383
+   },
+   {
+    "lang": "min_Arab",
+    "letter_affected_share": 0.9713438735177866,
+    "letter_unk_per_1k_chars": 47.25940327525611,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ڠڬڽۏݢ",
+    "affected_share": 0.9713438735177866
+   },
+   {
+    "lang": "kas_Arab",
+    "letter_affected_share": 0.8942687747035574,
+    "letter_unk_per_1k_chars": 60.354198532028896,
+    "distinct_unreadable_letters": 9,
+    "letter_examples": "ٕٚٛٮٲۄۅ۪ۭ",
+    "affected_share": 0.8942687747035574
+   },
+   {
+    "lang": "tgk_Cyrl",
+    "letter_affected_share": 0.8863636363636364,
+    "letter_unk_per_1k_chars": 20.822479942934542,
+    "distinct_unreadable_letters": 6,
+    "letter_examples": "ҲҶҷӣӮӯ",
+    "affected_share": 0.8863636363636364
+   },
+   {
+    "lang": "kjh_Cyrl",
+    "letter_affected_share": 0.8369565217391305,
+    "letter_unk_per_1k_chars": 21.543345859790072,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ҷӦӧӰӱ",
+    "affected_share": 0.8369565217391305
+   },
+   {
+    "lang": "mhr_Cyrl",
+    "letter_affected_share": 0.8023715415019763,
+    "letter_unk_per_1k_chars": 19.57371286199423,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ҥӦӧӰӱ",
+    "affected_share": 0.8023715415019763
+   },
+   {
+    "lang": "kaa_Latn",
+    "letter_affected_share": 0.775691699604743,
+    "letter_unk_per_1k_chars": 13.138990777825043,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "Ǵǵ",
+    "affected_share": 0.775691699604743
+   },
+   {
+    "lang": "yue_Hant",
+    "letter_affected_share": 0.6561264822134387,
+    "letter_unk_per_1k_chars": 30.887740251919507,
+    "distinct_unreadable_letters": 116,
+    "letter_examples": "㤿乜侖俾倖冚冧刨咆咩哋啡啱啲喐喱喺嗌嗮嗰",
+    "affected_share": 0.6561264822134387
+   },
+   {
+    "lang": "vie_Latn",
+    "letter_affected_share": 0.5642292490118577,
+    "letter_unk_per_1k_chars": 8.31175033522529,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ầậẵ",
+    "affected_share": 0.5642292490118577
+   },
+   {
+    "lang": "ory_Orya",
+    "letter_affected_share": 0.5424901185770751,
+    "letter_unk_per_1k_chars": 8.027256536664687,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ଙଞୗ",
+    "affected_share": 0.5424901185770751
+   },
+   {
+    "lang": "twi_Latn_asan1239",
+    "letter_affected_share": 0.4150197628458498,
+    "letter_unk_per_1k_chars": 21.846726733469932,
+    "distinct_unreadable_letters": 4,
+    "letter_examples": "ͻԑↃↄ",
+    "affected_share": 0.4150197628458498
+   }
+  ]
+ },
+ "madlad-3b": {
+  "n_langs": 229,
+  "letters_ge_1pct": 10,
+  "letters_ge_5pct": 7,
+  "letters_ge_20pct": 5,
+  "any_char_ge_5pct": 7,
+  "worst": [
+   {
+    "lang": "mni_Mtei",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 964.2521991562958,
+    "distinct_unreadable_letters": 43,
+    "letter_examples": "ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "nqo_Nkoo",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 887.8735100809197,
+    "distinct_unreadable_letters": 40,
+    "letter_examples": "ߊߋߌߍߎߐߑߓߔߕߖߗߘߙߚߛߜߝߟߠ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "ccp_Cakm",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 966.9632177686203,
+    "distinct_unreadable_letters": 54,
+    "letter_examples": "𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒𑄓",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "khk_Mong",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 116.32494942393504,
+    "distinct_unreadable_letters": 14,
+    "letter_examples": "᠋᠍ᠤᠧᠩᠫᠱᠵᠸᠹᠼᠽᠾᡀ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "sat_Olck",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 965.9476407497516,
+    "distinct_unreadable_letters": 36,
+    "letter_examples": "ᱚᱛᱜᱝᱞᱟᱠᱡᱢᱣᱤᱥᱦᱧᱨᱩᱪᱫᱬᱭ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "yue_Hant",
+    "letter_affected_share": 0.1422924901185771,
+    "letter_unk_per_1k_chars": 4.541576755156321,
+    "distinct_unreadable_letters": 41,
+    "letter_examples": "㤿冚喐嗌嗮嘢噉囄囓孥孭屙慳憸揈揸搵撠樖櫸",
+    "affected_share": 0.1422924901185771
+   },
+   {
+    "lang": "bjn_Arab",
+    "letter_affected_share": 0.06126482213438735,
+    "letter_unk_per_1k_chars": 1.0838115329159368,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "ۑݞ",
+    "affected_share": 0.06126482213438735
+   },
+   {
+    "lang": "kor_Hang",
+    "letter_affected_share": 0.02865612648221344,
+    "letter_unk_per_1k_chars": 0.6596434045360184,
+    "distinct_unreadable_letters": 28,
+    "letter_examples": "껐꿩뀝넛늪댈묽뭅밎벚벵샨셍셴솅쌌얌웡웸쟌",
+    "affected_share": 0.02865612648221344
+   },
+   {
+    "lang": "cmn_Hant",
+    "letter_affected_share": 0.020750988142292492,
+    "letter_unk_per_1k_chars": 0.577410689629202,
+    "distinct_unreadable_letters": 18,
+    "letter_examples": "嚙搥樅櫸犒猁猞玆莢蜉蝽銫鐙雹餚饗麋齧",
+    "affected_share": 0.020750988142292492
+   },
+   {
+    "lang": "cmn_Hans",
+    "letter_affected_share": 0.018774703557312252,
+    "letter_unk_per_1k_chars": 0.4740347467469366,
+    "distinct_unreadable_letters": 17,
+    "letter_examples": "抿拴捶榉猁猞蜉蝽袤讷诩铯镫雹馐鲑麋",
+    "affected_share": 0.018774703557312252
+   },
+   {
+    "lang": "jpn_Jpan",
+    "letter_affected_share": 0.00691699604743083,
+    "letter_unk_per_1k_chars": 0.14066181383408938,
+    "distinct_unreadable_letters": 6,
+    "letter_examples": "穣贄鐙雹鮫齧",
+    "affected_share": 0.00691699604743083
+   },
+   {
+    "lang": "kas_Arab",
+    "letter_affected_share": 0.004940711462450593,
+    "letter_unk_per_1k_chars": 0.048098659971333196,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "۪",
+    "affected_share": 0.004940711462450593
+   },
+   {
+    "lang": "smo_Latn",
+    "letter_affected_share": 0.0029644268774703555,
+    "letter_unk_per_1k_chars": 0.024597825552221182,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "ḕṑ",
+    "affected_share": 0.0029644268774703555
+   },
+   {
+    "lang": "amh_Ethi",
+    "letter_affected_share": 0.001976284584980237,
+    "letter_unk_per_1k_chars": 0.028243002796057275,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ፗ",
+    "affected_share": 0.001976284584980237
+   },
+   {
+    "lang": "scn_Latn",
+    "letter_affected_share": 0.0009881422924901185,
+    "letter_unk_per_1k_chars": 0.017082045062434874,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ḑ",
+    "affected_share": 0.0009881422924901185
+   },
+   {
+    "lang": "tir_Ethi",
+    "letter_affected_share": 0.0009881422924901185,
+    "letter_unk_per_1k_chars": 0.027650279267820606,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "፟",
+    "affected_share": 0.0009881422924901185
+   },
+   {
+    "lang": "taq_Tfng",
+    "letter_affected_share": 0.0009881422924901185,
+    "letter_unk_per_1k_chars": 0.01932273803197913,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ⵦ",
+    "affected_share": 0.0009881422924901185
+   },
+   {
+    "lang": "twi_Latn_akua1239",
+    "letter_affected_share": 0.0009881422924901185,
+    "letter_unk_per_1k_chars": 0.009657077189017971,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ℇ",
+    "affected_share": 0.0009881422924901185
+   },
+   {
+    "lang": "fon_Latn",
+    "letter_affected_share": 0.0009881422924901185,
+    "letter_unk_per_1k_chars": 0.009466738613880131,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ṵ",
+    "affected_share": 0.0009881422924901185
+   },
+   {
+    "lang": "min_Arab",
+    "letter_affected_share": 0.0009881422924901185,
+    "letter_unk_per_1k_chars": 0.009347192103492111,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ﮎ",
+    "affected_share": 0.0009881422924901185
+   },
+   {
+    "lang": "bod_Tibt",
+    "letter_affected_share": 0.0009881422924901185,
+    "letter_unk_per_1k_chars": 0.00679643323183993,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ྼ",
+    "affected_share": 0.0009881422924901185
+   },
+   {
+    "lang": "nso_Latn",
+    "letter_affected_share": 0.0,
+    "letter_unk_per_1k_chars": 0.0,
+    "distinct_unreadable_letters": 0,
+    "letter_examples": "",
+    "affected_share": 0.0
+   },
+   {
+    "lang": "nya_Latn_MZ",
+    "letter_affected_share": 0.0,
+    "letter_unk_per_1k_chars": 0.0,
+    "distinct_unreadable_letters": 0,
+    "letter_examples": "",
+    "affected_share": 0.0
+   },
+   {
+    "lang": "nus_Latn",
+    "letter_affected_share": 0.0,
+    "letter_unk_per_1k_chars": 0.0,
+    "distinct_unreadable_letters": 0,
+    "letter_examples": "",
+    "affected_share": 0.0
+   },
+   {
+    "lang": "nya_Latn",
+    "letter_affected_share": 0.0,
+    "letter_unk_per_1k_chars": 0.0,
+    "distinct_unreadable_letters": 0,
+    "letter_examples": "",
+    "affected_share": 0.0
+   }
+  ]
+ },
+ "mbart-50": {
+  "n_langs": 229,
+  "letters_ge_1pct": 32,
+  "letters_ge_5pct": 28,
+  "letters_ge_20pct": 18,
+  "any_char_ge_5pct": 28,
+  "worst": [
+   {
+    "lang": "sat_Olck",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 965.9476407497516,
+    "distinct_unreadable_letters": 36,
+    "letter_examples": "ᱚᱛᱜᱝᱞᱟᱠᱡᱢᱣᱤᱥᱦᱧᱨᱩᱪᱫᱬᱭ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "mni_Mtei",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 964.2521991562958,
+    "distinct_unreadable_letters": 43,
+    "letter_examples": "ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "taq_Tfng",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 864.3253949084585,
+    "distinct_unreadable_letters": 38,
+    "letter_examples": "ⴰⴱⴳⴴⴶⴷⴹⴻⴼⴾⵀⵂⵃⵄⵆⵈⵉⵋⵌⵍ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "bod_Tibt",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 676.7684319269248,
+    "distinct_unreadable_letters": 67,
+    "letter_examples": "༹༷ཁགངཅཆཇཉཊཋཌཏཐདནཔཕབབྷ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "dzo_Tibt",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 680.9903189969846,
+    "distinct_unreadable_letters": 57,
+    "letter_examples": "ཁགངཅཆཇཉཊཌཎཏཐདནཔཕབམཙཚ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "khk_Mong",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 676.2773146620372,
+    "distinct_unreadable_letters": 31,
+    "letter_examples": "᠋᠌᠍ᠡᠣᠤᠥᠦᠧᠨᠩᠪᠫᠬᠮᠯᠰᠱᠲᠳ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "nqo_Nkoo",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 961.7261917560797,
+    "distinct_unreadable_letters": 43,
+    "letter_examples": "ߊߋߌߍߎߏߐߑߒߓߔߕߖߗߘߙߚߛߜߝ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "ccp_Cakm",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 966.9632177686203,
+    "distinct_unreadable_letters": 54,
+    "letter_examples": "𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒𑄓",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "zgh_Tfng",
+    "letter_affected_share": 1.0,
+    "letter_unk_per_1k_chars": 959.2168643497178,
+    "distinct_unreadable_letters": 33,
+    "letter_examples": "ⴰⴱⴳⴷⴹⴻⴼⴽⵀⵃⵄⵅⵇⵉⵊⵍⵎⵏⵒⵓ",
+    "affected_share": 1.0
+   },
+   {
+    "lang": "ace_Arab",
+    "letter_affected_share": 0.9950592885375494,
+    "letter_unk_per_1k_chars": 89.22551503800815,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ڠڬڽۏݢ",
+    "affected_share": 0.9950592885375494
+   },
+   {
+    "lang": "bjn_Arab",
+    "letter_affected_share": 0.9861660079051383,
+    "letter_unk_per_1k_chars": 55.758232613050254,
+    "distinct_unreadable_letters": 7,
+    "letter_examples": "ڠڬڽۏۑݞݢ",
+    "affected_share": 0.9861660079051383
+   },
+   {
+    "lang": "chv_Cyrl",
+    "letter_affected_share": 0.983201581027668,
+    "letter_unk_per_1k_chars": 52.21103617737787,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ӐӖӗӲӳ",
+    "affected_share": 0.983201581027668
+   },
+   {
+    "lang": "min_Arab",
+    "letter_affected_share": 0.9713438735177866,
+    "letter_unk_per_1k_chars": 47.25940327525611,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ڠڬڽۏݢ",
+    "affected_share": 0.9713438735177866
+   },
+   {
+    "lang": "kjh_Cyrl",
+    "letter_affected_share": 0.6541501976284585,
+    "letter_unk_per_1k_chars": 12.124206297784113,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ҷӰӱ",
+    "affected_share": 0.6541501976284585
+   },
+   {
+    "lang": "mhr_Cyrl",
+    "letter_affected_share": 0.6235177865612648,
+    "letter_unk_per_1k_chars": 9.198109182750558,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "Ӱӱ",
+    "affected_share": 0.6235177865612648
+   },
+   {
+    "lang": "kas_Arab",
+    "letter_affected_share": 0.6175889328063241,
+    "letter_unk_per_1k_chars": 18.652660336883013,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ٚٛۄ",
+    "affected_share": 0.6175889328063241
+   },
+   {
+    "lang": "tgk_Cyrl",
+    "letter_affected_share": 0.5375494071146245,
+    "letter_unk_per_1k_chars": 7.253404291130008,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ҶҷӮ",
+    "affected_share": 0.5375494071146245
+   },
+   {
+    "lang": "twi_Latn_asan1239",
+    "letter_affected_share": 0.3567193675889328,
+    "letter_unk_per_1k_chars": 17.093777191455917,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ƐԑↃ",
+    "affected_share": 0.3567193675889328
+   },
+   {
+    "lang": "kab_Latn",
+    "letter_affected_share": 0.1956521739130435,
+    "letter_unk_per_1k_chars": 2.2284733131187666,
+    "distinct_unreadable_letters": 4,
+    "letter_examples": "ƐƔǦẓ",
+    "affected_share": 0.1956521739130435
+   },
+   {
+    "lang": "nus_Latn",
+    "letter_affected_share": 0.17687747035573123,
+    "letter_unk_per_1k_chars": 1.6192217289109427,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ŊƐƔ",
+    "affected_share": 0.17687747035573123
+   },
+   {
+    "lang": "kbp_Latn",
+    "letter_affected_share": 0.17588932806324112,
+    "letter_unk_per_1k_chars": 1.6181366145548017,
+    "distinct_unreadable_letters": 6,
+    "letter_examples": "ŊƉƐƖɭʈ",
+    "affected_share": 0.17588932806324112
+   },
+   {
+    "lang": "taq_Latn",
+    "letter_affected_share": 0.1442687747035573,
+    "letter_unk_per_1k_chars": 1.808231299714338,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ƎƔǍǦẓ",
+    "affected_share": 0.1442687747035573
+   },
+   {
+    "lang": "fon_Latn",
+    "letter_affected_share": 0.10869565217391304,
+    "letter_unk_per_1k_chars": 1.0508079861406947,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ƉƐ̠ᴐṵ",
+    "affected_share": 0.10869565217391304
+   },
+   {
+    "lang": "twi_Latn_akua1239",
+    "letter_affected_share": 0.1067193675889328,
+    "letter_unk_per_1k_chars": 1.323019574895462,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ƐϽԐԑℇ",
+    "affected_share": 0.1067193675889328
+   },
+   {
+    "lang": "bak_Cyrl",
+    "letter_affected_share": 0.09683794466403162,
+    "letter_unk_per_1k_chars": 0.9202005521203312,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "Ҡ",
+    "affected_share": 0.09683794466403162
+   }
+  ]
+ }
+}

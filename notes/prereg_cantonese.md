@@ -21,7 +21,8 @@ FLORES+ sentences contain at least one of them (揸 and 孥 account for 19 of th
 **Amendment 1 (2026-12-05, before any Cantonese run): written-Cantonese check on the teacher data.** Following the
 "Mandarin wearing a dialect costume" risk in projects/chinese-varieties-mt/notes/plan.md, every generated sentence is
 scored for written-Cantonese markers (係 嘅 唔 咗 啲 喺 佢 冇 嚟 咁 嗰 啱 乜 冇 睇 咩 嘢) against Mandarin markers
-(是 的 不 了 在 他 她 没 这 那 什么 么 们 吗). We report the share of kept pairs with more Cantonese than Mandarin markers,
+(是 的 不 了 在 他 她 没/沒 这/這 那 什么/什麼 么/麼 们/們 吗/嗎; both scripts, since the teacher writes Traditional — corrected
+before any data existed). We report the share of kept pairs with more Cantonese than Mandarin markers,
 overall and per character. The pairs are not filtered by it (fixed now, so the check cannot be tuned to the result); if under
 half of the kept pairs read as Cantonese, the teacher condition is reported as testing Mandarin-register examples.
 

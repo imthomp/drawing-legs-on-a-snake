@@ -23,7 +23,8 @@ dependents. byurc's requeue tool picks standby when it is the only free slot, so
   untouched/full/zs/synth/few50). Outputs results/into_zh/<model>/<mode>[_s1].json. Smoke tests showed: 5 steps ->
   degenerate output (identical mean rows flood the output); 1,000 steps -> output identical to untouched, new characters
   never written (recall 0). Whether full training (~30k steps) teaches writing is the open question. Analyse with
-  into_zh.char_scores (unknown chars on all affected sentences for untouched/full; held-out chars for zs/prior/synth/few50)
+  `PYTHONPATH=src .venv/bin/python src/into_zh_analyze.py` (-> results/into_zh_summary.json; tested; baselines: untouched recall 0 on 3,399
+  occurrences, chrF 18.1 / 21.0), which uses into_zh.char_scores (unknown chars on all affected sentences for untouched/full; held-out chars for zs/prior/synth/few50)
   plus chrF; delete results/into_zh/nllb-600M/smoke_*.json (smoke only).
 
 ## RESUME HERE (2026-12-05, ~18:30): three experiments; pilot running, two being built

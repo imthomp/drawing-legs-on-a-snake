@@ -1,0 +1,126 @@
+{
+ "cells": {
+  "qwen|nllb-600M_s1": {
+   "synth20_prior": 0.7000000000000001,
+   "synth10_prior": 0.78,
+   "synth20_mean": 0.84,
+   "gm_full_ctx_py": 0.6,
+   "full50_gain": 0.06510416666666666,
+   "rate_mean": 0.055989583333333336,
+   "rate_gm_full_ctx_py": 0.09505208333333333,
+   "rate_full50": 0.12109375,
+   "rate_synth20_prior": 0.1015625,
+   "rate_synth10_prior": 0.10677083333333333,
+   "rate_synth20_mean": 0.11067708333333333
+  },
+  "qwen|nllb-600M_s2": {
+   "synth20_prior": 0.9705882352941176,
+   "synth10_prior": 1.0,
+   "synth20_mean": 0.8529411764705881,
+   "gm_full_ctx_py": 0.5147058823529411,
+   "full50_gain": 0.09115281501340483,
+   "rate_mean": 0.05361930294906166,
+   "rate_gm_full_ctx_py": 0.10053619302949061,
+   "rate_full50": 0.1447721179624665,
+   "rate_synth20_prior": 0.14209115281501342,
+   "rate_synth10_prior": 0.1447721179624665,
+   "rate_synth20_mean": 0.13136729222520108
+  },
+  "qwen|nllb-3.3B_s1": {
+   "synth20_prior": 0.6857142857142856,
+   "synth10_prior": 0.7714285714285714,
+   "synth20_mean": 0.8142857142857142,
+   "gm_full_ctx_py": 0.4857142857142857,
+   "full50_gain": 0.09114583333333333,
+   "rate_mean": 0.10807291666666667,
+   "rate_gm_full_ctx_py": 0.15234375,
+   "rate_full50": 0.19921875,
+   "rate_synth20_prior": 0.17057291666666666,
+   "rate_synth10_prior": 0.17838541666666666,
+   "rate_synth20_mean": 0.18229166666666666
+  },
+  "qwen|nllb-3.3B_s2": {
+   "synth20_prior": 0.8133333333333335,
+   "synth10_prior": 0.8800000000000002,
+   "synth20_mean": 0.8400000000000002,
+   "gm_full_ctx_py": 0.5866666666666667,
+   "full50_gain": 0.10053619302949061,
+   "rate_mean": 0.09785522788203753,
+   "rate_gm_full_ctx_py": 0.15683646112600536,
+   "rate_full50": 0.19839142091152814,
+   "rate_synth20_prior": 0.17962466487935658,
+   "rate_synth10_prior": 0.1863270777479893,
+   "rate_synth20_mean": 0.18230563002680966
+  },
+  "gemma|nllb-600M_s1": {
+   "synth20_prior": 0.8100000000000002,
+   "synth10_prior": 0.8100000000000002,
+   "synth20_mean": 0.8599999999999999,
+   "gm_full_ctx_py": 0.38999999999999996,
+   "full50_gain": 0.13020833333333334,
+   "rate_mean": 0.14713541666666666,
+   "rate_gm_full_ctx_py": 0.19791666666666666,
+   "rate_full50": 0.27734375,
+   "rate_synth20_prior": 0.2526041666666667,
+   "rate_synth10_prior": 0.2526041666666667,
+   "rate_synth20_mean": 0.2591145833333333
+  },
+  "gemma|nllb-600M_s2": {
+   "synth20_prior": 0.7314814814814816,
+   "synth10_prior": 0.9351851851851856,
+   "synth20_mean": 0.7407407407407409,
+   "gm_full_ctx_py": 0.43518518518518534,
+   "full50_gain": 0.14477211796246647,
+   "rate_mean": 0.15281501340482573,
+   "rate_gm_full_ctx_py": 0.2158176943699732,
+   "rate_full50": 0.2975871313672922,
+   "rate_synth20_prior": 0.2587131367292225,
+   "rate_synth10_prior": 0.28820375335120646,
+   "rate_synth20_mean": 0.26005361930294907
+  },
+  "gemma|nllb-3.3B_s1": {
+   "synth20_prior": 0.6864406779661018,
+   "synth10_prior": 0.8728813559322034,
+   "synth20_mean": 0.7881355932203391,
+   "gm_full_ctx_py": 0.48305084745762716,
+   "full50_gain": 0.15364583333333331,
+   "rate_mean": 0.23828125,
+   "rate_gm_full_ctx_py": 0.3125,
+   "rate_full50": 0.3919270833333333,
+   "rate_synth20_prior": 0.34375,
+   "rate_synth10_prior": 0.3723958333333333,
+   "rate_synth20_mean": 0.359375
+  },
+  "gemma|nllb-3.3B_s2": {
+   "synth20_prior": 0.7686567164179107,
+   "synth10_prior": 0.6865671641791046,
+   "synth20_mean": 0.7164179104477614,
+   "gm_full_ctx_py": 0.6044776119402986,
+   "full50_gain": 0.17962466487935658,
+   "rate_mean": 0.23324396782841822,
+   "rate_gm_full_ctx_py": 0.3418230563002681,
+   "rate_full50": 0.4128686327077748,
+   "rate_synth20_prior": 0.37131367292225204,
+   "rate_synth10_prior": 0.35656836461126007,
+   "rate_synth20_mean": 0.36193029490616624
+  }
+ },
+ "pooled": {
+  "qwen": {
+   "synth20_prior": 0.7998936511758569,
+   "synth10_prior": 0.8642848543221767,
+   "synth20_mean": 0.8366542258608235,
+   "gm_full_ctx_py": 0.5438638735050967
+  },
+  "gemma": {
+   "synth20_prior": 0.7478908644299309,
+   "synth10_prior": 0.8192284294257415,
+   "synth20_mean": 0.7710597904064462,
+   "gm_full_ctx_py": 0.4875977089335522
+  }
+ },
+ "verdict": "PARTIAL",
+ "beats_prior_cells_qwen": 4,
+ "n_cells": 4,
+ "complete": true
+}

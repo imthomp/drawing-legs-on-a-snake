@@ -2526,3 +2526,15 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
     significant, but one judge sits at the floor and 49 sentences cannot carry a claim. The teacher did not beat the prior
     here (it covered only 14 characters). Usable as an illustrative case ("the method transfers to a real variety's own
     characters"), not as evidence.
+
+## 2026-12-05 (night) — LLM-teacher pilot: pre-registered verdict PARTIAL (by 0.0001)
+- src/pilot_decision.py on all four cells (results/pilot_decision.json). Pooled recovered share of the full-training gain:
+  synth20_prior (primary) 0.7999 Qwen / 0.748 Gemma; the dictionary prior alone 0.544 / 0.488. synth20_prior beats the
+  prior in 4/4 cells (Qwen). GO required >= 0.80 Qwen, >= 0.70 Gemma and 4/4 cells: it misses the Qwen bar by 0.0001,
+  so the verdict is PARTIAL as pre-registered (not rounded up).
+- Per cell (Qwen / Gemma): 600M s1 0.70/0.81, 600M s2 0.97/0.73, 3.3B s1 0.69/0.69, 3.3B s2 0.81/0.77.
+- Secondary (not part of the rule, unplanned observation): synth10_prior pooled 0.864/0.819 and synth20_mean 0.837/0.771,
+  both above the primary. Fewer examples and starting from the mean did no worse, so the prior start may not help once
+  examples exist. Any claim about these needs a fresh confirmatory split, since picking them now would be selection.
+- Reading: LLM-written examples recover about 80% of what every real pair gives, versus about half for the dictionary
+  prior, consistently across models, splits and both judges. Substantively a strong result; formally PARTIAL.

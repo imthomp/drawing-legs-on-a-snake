@@ -7,7 +7,7 @@ Job names: every Slurm job for this project is `DL_<desc>` (AGENTS.md). `.venv` 
 Placement: A100 partitions are QOS-gated, so pick `--partition=dw,dwmatrix --qos=matrix` or `--partition=cs --qos=cs` by
 `sbatch --test-only` start estimate (see scripts/slurm/submit_llm_teacher.sh); never byurc.
 
-**1. Pilot (LLM teacher, zh->en), RUNNING.** Pre-registered notes/prereg_llm_teacher.md. Teacher DONE: 8,800 pairs parsed,
+**1. Pilot (LLM teacher, zh->en): DONE, verdict PARTIAL by 0.0001** (results/pilot_decision.json; research_log 2026-12-05 night): synth20_prior pooled 0.7999 Qwen / 0.748 Gemma vs prior 0.544 / 0.488, beats the prior in 4/4 cells; GO needed 0.80. Secondary: synth10_prior 0.86/0.82, synth20_mean 0.84/0.77 (unplanned; needs a fresh split to claim). Earlier notes: Pre-registered notes/prereg_llm_teacher.md. Teacher DONE: 8,800 pairs parsed,
 8,189 kept (611 lacked the character), 0 leak-guard drops, 357/440 characters with the full 20 (results/llm_teacher_stats.json).
 Trainings started ~17:45 (16099561-3, 568-70, 575-7, 582-4; ~2.5-3 h each), then packaging 16099564/571/578/585 and judges
 16099565-6/572-3/579-80/586-7. When judges finish: compute the pre-registered decision (pooled recovered share

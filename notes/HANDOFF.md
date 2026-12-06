@@ -16,6 +16,7 @@ Details and history are in notes/research_log.md. This file is the current state
   research log and here.
 - **Breadth audit** job 16099588 (CPU) -> results/unk_audit.csv/.json from FLORES+ devtest (229 varieties) in
   /nobackup/autodelete/usr/it238/flores_plus/devtest. Do NOT access /nobackup/archive/usr/floresh2 (another user).
+- **Into-Chinese experiment (user asked to queue it after the pilot; PAUSED 2026-12-05 because the user prioritized Cantonese):** src/into_zh.py (target encoding with new ids, decoding, char recall/precision; tests pass incl. a real NLLB round trip). Still to write: src/train_into_zh.py (no output masking, en->zh), notes/prereg_into_zh.md, submit script with afterany on the pilot judges.
 - Main-track path (context): "teach a deployed MT model the characters it cannot read with no parallel data: dictionary
   entry + LLM-written examples"; needs pilot GO + breadth + human eval. This is new work during Eric's pause.
 

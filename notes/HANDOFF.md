@@ -2,23 +2,39 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
-## RESUME HERE (2026-12-05 evening): pilot and breadth audit SUBMITTED
-- `.venv` now symlinks to /nobackup/autodelete/usr/it238/envs/drawing-legs-on-a-snake (housekeeping moved it; torch OK).
-  Never create venvs in home.
-- **Pilot (LLM teacher), pre-registered `notes/prereg_llm_teacher.md` (d7ab33e), submitted via
-  `scripts/slurm/submit_llm_teacher.sh` (d8f251c):** teacher 16099559 (running), prior-row export 16099560/567/574/581,
-  trainings 16099561-3, 568-70, 575-7, 582-4, packaging 16099564/571/578/585, judges 16099565-6, 572-3, 579-80, 586-7.
-  Placement: A100 partitions are QOS-gated, so the script picks dw+matrix or cs+cs once via `sbatch --test-only`
-  (chose cs). Logs: logs/snake_*.out (job names are now DL_*, renamed 2026-12-05; log file names kept). If the teacher times out, rerun `src/llm_teacher_data.py` (resumes) and resubmit
-  the dependants. Next: check results/llm_teacher_stats.json (coverage, leak-guard drops), then when the judges finish,
-  compute the pre-registered decision (pooled recovered share (variant-mean)/(full50-mean) over 4 cells: GO if Qwen >= 0.80,
-  Gemma >= 0.70, synth20_prior beats gm_full_ctx_py in all 4 cells) with a small script + test; record GO/PARTIAL/NO in the
-  research log and here.
-- **Breadth audit** job 16099588 (CPU) -> results/unk_audit.csv/.json from FLORES+ devtest (229 varieties) in
-  /nobackup/autodelete/usr/it238/flores_plus/devtest. Do NOT access /nobackup/archive/usr/floresh2 (another user).
-- **Into-Chinese experiment (user asked to queue it after the pilot; PAUSED 2026-12-05 because the user prioritized Cantonese):** src/into_zh.py (target encoding with new ids, decoding, char recall/precision; tests pass incl. a real NLLB round trip). Still to write: src/train_into_zh.py (no output masking, en->zh), notes/prereg_into_zh.md, submit script with afterany on the pilot judges.
-- Main-track path (context): "teach a deployed MT model the characters it cannot read with no parallel data: dictionary
-  entry + LLM-written examples"; needs pilot GO + breadth + human eval. This is new work during Eric's pause.
+## RESUME HERE (2026-12-05, ~18:30): three experiments; pilot running, two being built
+Job names: every Slurm job for this project is `DL_<desc>` (AGENTS.md). `.venv` -> /nobackup/autodelete/usr/it238/envs/drawing-legs-on-a-snake.
+Placement: A100 partitions are QOS-gated, so pick `--partition=dw,dwmatrix --qos=matrix` or `--partition=cs --qos=cs` by
+`sbatch --test-only` start estimate (see scripts/slurm/submit_llm_teacher.sh); never byurc.
+
+**1. Pilot (LLM teacher, zh->en), RUNNING.** Pre-registered notes/prereg_llm_teacher.md. Teacher DONE: 8,800 pairs parsed,
+8,189 kept (611 lacked the character), 0 leak-guard drops, 357/440 characters with the full 20 (results/llm_teacher_stats.json).
+Trainings started ~17:45 (16099561-3, 568-70, 575-7, 582-4; ~2.5-3 h each), then packaging 16099564/571/578/585 and judges
+16099565-6/572-3/579-80/586-7. When judges finish: compute the pre-registered decision (pooled recovered share
+(variant-mean)/(full50-mean) over 4 cells; GO if Qwen >= 0.80, Gemma >= 0.70, synth20_prior beats gm_full_ctx_py in all 4
+cells) with a small script + test; record GO/PARTIAL/NO in research_log and here.
+
+**2. Cantonese case study (user priority), BEING BUILT.** Pre-registered notes/prereg_cantonese.md (+ amendment 1: written-
+Cantonese register check; leak-guard clarification). 27 zero-data characters (src/cantonese.ZERO_CHARS), 49 FLORES+ yue
+sentences; dictionary coverage 15 CC-Canto / 4 CC-CEDICT / 4 CC-Canto words / 4 none. CC-Canto zip is in data/cccanto_dl/
+(gitignored, CC BY-SA 3.0).
+- Done + tested: src/cantonese.py (tests/test_cantonese.py), src/cantonese_teacher.py (reuses llm_teacher_data; ruff clean).
+- Written, NOT yet run or tested: src/cantonese_zero.py (prior + 27-row teacher training + translation of the 49 sentences,
+  zho_Hans and yue_Hant tags; asserts only the 27 rows change) and src/cantonese_judge.py (both judges, paired bootstrap).
+- Next: run cantonese_teacher.py (GPU a100, ~5 min of generation after loading the 32B model), read
+  results/cantonese/teacher_stats.json (register share!), then cantonese_zero.py per model (600M fp32, 3.3B --bf16), then
+  cantonese_judge.py with JUDGE_MODEL=Qwen/Qwen2.5-32B-Instruct and google/gemma-2-27b-it. A small smoke test of
+  cantonese_zero.py on 600M first is wise (new code). Report as a case study (49 sentences).
+
+**3. Into-Chinese (en->zh), user asked to queue it after the pilot; PARTLY BUILT.** Design in notes/prereg_cantonese.md
+("Into-Chinese" section). Done + tested: src/into_zh.py (target encoding with new ids, decoding, char recall/precision;
+tests/test_into_zh.py incl. a real NLLB round trip). Still to write: src/train_into_zh.py (copy of the fix's loop with the
+output masking REMOVED, en src / zh target via into_zh.encode_target, decode via decode_with_new, generation without
+suppress_tokens, forced bos zho_Hans), and a submit script depending (afterany) on the pilot judges.
+
+**Other state:** breadth audit done (results/unk_audit.*; NLLB-supported varieties with >=5% letter gaps: 6, mostly
+Chinese-script). Metric-encoder audit (results/metric_encoder_audit.*) belongs to Eric's ACL 2027 encoder paper, not this
+project; Isaac emailed him the table (2026-12-05). Do NOT access /nobackup/archive/usr/floresh2 (another user).
 
 ## Testing and checks (added 2026-12-04)
 - `.venv/bin/python -m pytest` runs 50 tests (torch-dependent ones only locally; CI on GitHub runs ruff + pytest with

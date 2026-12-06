@@ -14,19 +14,22 @@ Trainings started ~17:45 (16099561-3, 568-70, 575-7, 582-4; ~2.5-3 h each), then
 (variant-mean)/(full50-mean) over 4 cells; GO if Qwen >= 0.80, Gemma >= 0.70, synth20_prior beats gm_full_ctx_py in all 4
 cells) with a small script + test; record GO/PARTIAL/NO in research_log and here.
 
-**2. Cantonese case study (user priority), BEING BUILT.** Pre-registered notes/prereg_cantonese.md (+ amendment 1: written-
+**2. Cantonese case study (user priority), TEACHER COVERAGE DECISION NEEDED.** Pre-registered notes/prereg_cantonese.md (+ amendment 1: written-
 Cantonese register check; leak-guard clarification). 27 zero-data characters (src/cantonese.ZERO_CHARS), 49 FLORES+ yue
 sentences; dictionary coverage 15 CC-Canto / 4 CC-CEDICT / 4 CC-Canto words / 4 none. CC-Canto zip is in data/cccanto_dl/
 (gitignored, CC BY-SA 3.0).
+- Teacher job 16101059 completed: 205 retained pairs for only 14/27 characters; written-Cantonese register share 84.4%,
+  so the register gate passes but coverage is poor. For most missing characters, Qwen returned valid JSON with a related
+  or lookalike glyph instead of the requested rare character, and the preregistered character filter correctly removed
+  every pair. The 600M smoke job was NOT submitted. User choice: (a) run the fixed end-to-end method as preregistered,
+  where 13 rows receive no teacher data, or (b) make a disclosed post-result amendment to strengthen/retry the prompt.
 - Done + tested: src/cantonese.py (tests/test_cantonese.py), src/cantonese_teacher.py (reuses llm_teacher_data; ruff clean).
 - Written; supporting pair selection and judge statistics are locally tested, but the full path is NOT yet run on GPU:
   src/cantonese_zero.py (prior + 27-row teacher training + translation of the 49 sentences, zho_Hans and yue_Hant tags;
   asserts only the 27 rows change) and src/cantonese_judge.py (both judges, paired bootstrap). `cantonese_zero.py
   --suffix _smoke --n_pairs 1 --epochs 0.1` keeps smoke outputs separate.
-- Next: run cantonese_teacher.py (GPU a100, ~5 min of generation after loading the 32B model), read
-  results/cantonese/teacher_stats.json (register share!), then cantonese_zero.py per model (600M fp32, 3.3B --bf16), then
-  cantonese_judge.py with JUDGE_MODEL=Qwen/Qwen2.5-32B-Instruct and google/gemma-2-27b-it. A small smoke test of
-  cantonese_zero.py on 600M first is wise (new code). Report as a case study (49 sentences).
+- After the coverage decision: run the isolated `cantonese_zero.py` 600M smoke first, then full 600M fp32 and 3.3B
+  `--bf16`, then `cantonese_judge.py` with Qwen2.5-32B-Instruct and Gemma-2-27B. Report as a 49-sentence case study.
 
 **3. Into-Chinese (en->zh), user asked to queue it after the pilot; PARTLY BUILT.** Design in notes/prereg_cantonese.md
 ("Into-Chinese" section). Done + tested: src/into_zh.py (target encoding with new ids, decoding, char recall/precision;

@@ -2504,3 +2504,8 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   fractional-epoch 600M smoke run cannot overwrite the final experiment.
 - Targeted Cantonese tests pass and ruff is clean. Next: generate the 27-character teacher set, inspect its dictionary
   coverage and written-Cantonese register share, then run the isolated 600M smoke job before the full models.
+- Teacher job 16101059 completed. It retained 205 pairs and the fixed register check passes (84.4% have more Cantonese
+  than Mandarin markers), but only 14/27 characters have any retained pair. Inspection showed that most failed responses
+  were valid JSON with 19--20 sentences but consistently substituted another glyph for the requested rare character;
+  the preregistered exact-character filter correctly dropped them. The 600M smoke was not submitted: proceeding would
+  test the end-to-end method as fixed (13 rows get no teacher data), while a retry needs a disclosed post-result amendment.

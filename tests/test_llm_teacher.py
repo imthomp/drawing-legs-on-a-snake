@@ -28,8 +28,9 @@ def test_leak_guard_drops_twelve_character_overlap_with_test_sentences():
 
 def test_submit_script_places_every_gpu_job_and_packages_once_before_judges():
     script = (ROOT / 'scripts' / 'slurm' / 'submit_llm_teacher.sh').read_text()
-    # BYU_ORC_AGENTS.md: no partition/QOS chosen by tooling; the A100 is requested as a hardware requirement
-    assert '--gres=gpu:a100:1' in script and 'byurc' not in script and '--partition' not in script and '--qos' not in script
+    # A100 required; only QOS-gated A100 partition/QOS pairs are allowed, chosen once by Slurm's start estimate
+    assert '--gres=gpu:a100:1' in script and 'byurc' not in script and '--test-only' in script
+    assert '"--partition=dw,dwmatrix --qos=matrix" "--partition=cs --qos=cs"' in script
     assert 'GEN=$(submit_gpu ' in script and 'INIT=$(submit_gpu ' in script and 'J=$(submit_gpu ' in script
     assert 'submit_gpu 100G 0:40:00 --dependency=afterok:$PK_JOB' in script
     assert 'PK_JOB=$(sbatch ' in script and script.index('PK_JOB=$(sbatch ') < script.index('for jm in ')

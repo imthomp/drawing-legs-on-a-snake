@@ -26,6 +26,10 @@ before any data existed). We report the share of kept pairs with more Cantonese 
 overall and per character. The pairs are not filtered by it (fixed now, so the check cannot be tuned to the result); if under
 half of the kept pairs read as Cantonese, the teacher condition is reported as testing Mandarin-register examples.
 
+**Clarification (2026-12-05, before any run):** the 12-character leak guard is applied, as in the pilot, to the Chinese side
+only, against the Cantonese and Taiwanese-Mandarin FLORES+ dev/devtest sentences (a 12-character English substring is not
+a meaningful leak test); "and English" in item 3 above was a wording error.
+
 **Evaluation.** NLLB-600M and NLLB-3.3B (3.3B in bf16 as in the hant runs), the 49 sentences, source tagged `zho_Hans` as
 in the paper's Traditional/Cantonese runs (yue_Hant tag reported as a secondary check). Both judges (Qwen2.5-32B,
 Gemma-2-27B) with the paper's word-level prompt, the 27 characters marked. Primary: judged-correct share per condition;

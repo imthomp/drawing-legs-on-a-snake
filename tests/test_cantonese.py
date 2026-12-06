@@ -5,7 +5,7 @@ CANTO = parse_cccanto([
     '# comment line',
     '揸 揸 [zha1] {zaa1} /to hold/to drive (a car)/',
     '揸車 揸车 [zha1 che1] {zaa1 ce1} /to drive a car/',
-    '孭 孭 [mie1] {me1} /to carry on the back/',
+    '孭 孭 [mie1] {me1} /to carry on the back/ # adapted from cc-cedict',
     '喐手 喐手 [yu4 shou3] {juk1 sau2} /to start doing; to make a move/',
     'malformed line',
 ])

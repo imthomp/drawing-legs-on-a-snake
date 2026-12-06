@@ -1,0 +1,290 @@
+{
+ "infoxlm (CometKiwi-22)": {
+  "letters_ge_1pct": 32,
+  "letters_ge_5pct": 28,
+  "worst": [
+   {
+    "lang": "sat_Olck",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 36,
+    "letter_examples": "ᱚᱛᱜᱝᱞᱟᱠᱡᱢᱣᱤᱥᱦᱧᱨᱩᱪᱫᱬᱭ"
+   },
+   {
+    "lang": "mni_Mtei",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 43,
+    "letter_examples": "ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ"
+   },
+   {
+    "lang": "taq_Tfng",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 38,
+    "letter_examples": "ⴰⴱⴳⴴⴶⴷⴹⴻⴼⴾⵀⵂⵃⵄⵆⵈⵉⵋⵌⵍ"
+   },
+   {
+    "lang": "bod_Tibt",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 67,
+    "letter_examples": "༹༷ཁགངཅཆཇཉཊཋཌཏཐདནཔཕབབྷ"
+   },
+   {
+    "lang": "dzo_Tibt",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 57,
+    "letter_examples": "ཁགངཅཆཇཉཊཌཎཏཐདནཔཕབམཙཚ"
+   },
+   {
+    "lang": "khk_Mong",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 31,
+    "letter_examples": "᠋᠌᠍ᠡᠣᠤᠥᠦᠧᠨᠩᠪᠫᠬᠮᠯᠰᠱᠲᠳ"
+   },
+   {
+    "lang": "nqo_Nkoo",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 43,
+    "letter_examples": "ߊߋߌߍߎߏߐߑߒߓߔߕߖߗߘߙߚߛߜߝ"
+   },
+   {
+    "lang": "ccp_Cakm",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 54,
+    "letter_examples": "𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒𑄓"
+   },
+   {
+    "lang": "zgh_Tfng",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 33,
+    "letter_examples": "ⴰⴱⴳⴷⴹⴻⴼⴽⵀⵃⵄⵅⵇⵉⵊⵍⵎⵏⵒⵓ"
+   },
+   {
+    "lang": "ace_Arab",
+    "letter_affected_share": 0.9950592885375494,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ڠڬڽۏݢ"
+   },
+   {
+    "lang": "bjn_Arab",
+    "letter_affected_share": 0.9861660079051383,
+    "distinct_unreadable_letters": 7,
+    "letter_examples": "ڠڬڽۏۑݞݢ"
+   },
+   {
+    "lang": "chv_Cyrl",
+    "letter_affected_share": 0.983201581027668,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ӐӖӗӲӳ"
+   },
+   {
+    "lang": "min_Arab",
+    "letter_affected_share": 0.9713438735177866,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ڠڬڽۏݢ"
+   },
+   {
+    "lang": "kjh_Cyrl",
+    "letter_affected_share": 0.6541501976284585,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ҷӰӱ"
+   },
+   {
+    "lang": "mhr_Cyrl",
+    "letter_affected_share": 0.6235177865612648,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "Ӱӱ"
+   }
+  ]
+ },
+ "mt5 (MetricX)": {
+  "letters_ge_1pct": 14,
+  "letters_ge_5pct": 11,
+  "worst": [
+   {
+    "lang": "ccp_Cakm",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 54,
+    "letter_examples": "𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒𑄓"
+   },
+   {
+    "lang": "nqo_Nkoo",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 25,
+    "letter_examples": "ߊߌߍߎߏߑߒߓߔߕߖߗߙߚߛߜߝߟߠߢ"
+   },
+   {
+    "lang": "sat_Olck",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 33,
+    "letter_examples": "ᱚᱛᱜᱝᱞᱠᱡᱢᱣᱤᱥᱦᱧᱩᱪᱫᱬᱭᱮᱯ"
+   },
+   {
+    "lang": "taq_Tfng",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 11,
+    "letter_examples": "ⴴⴶⴾⵂⵆⵈⵋⵌⵗⵞⵦ"
+   },
+   {
+    "lang": "mni_Mtei",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 43,
+    "letter_examples": "ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ"
+   },
+   {
+    "lang": "ace_Arab",
+    "letter_affected_share": 0.849802371541502,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ݢ"
+   },
+   {
+    "lang": "bjn_Arab",
+    "letter_affected_share": 0.37648221343873517,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "ݞݢ"
+   },
+   {
+    "lang": "bod_Tibt",
+    "letter_affected_share": 0.283596837944664,
+    "distinct_unreadable_letters": 12,
+    "letter_examples": "༷ཊཋཌཪ྄ཻྚྥྰྶྼ"
+   },
+   {
+    "lang": "min_Arab",
+    "letter_affected_share": 0.2628458498023715,
+    "distinct_unreadable_letters": 1,
+    "letter_examples": "ݢ"
+   },
+   {
+    "lang": "dzo_Tibt",
+    "letter_affected_share": 0.17687747035573123,
+    "distinct_unreadable_letters": 4,
+    "letter_examples": "ཊཌཎ྄"
+   },
+   {
+    "lang": "yue_Hant",
+    "letter_affected_share": 0.08201581027667984,
+    "distinct_unreadable_letters": 29,
+    "letter_examples": "㤿冚喐嗮噉囄孥孭屙揈揸攞樖櫸燶瞓脷詬踭迺"
+   },
+   {
+    "lang": "chv_Cyrl",
+    "letter_affected_share": 0.029644268774703556,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "ӐӖ"
+   },
+   {
+    "lang": "khk_Mong",
+    "letter_affected_share": 0.022727272727272728,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "ᠾᡀ"
+   },
+   {
+    "lang": "cmn_Hant",
+    "letter_affected_share": 0.01383399209486166,
+    "distinct_unreadable_letters": 12,
+    "letter_examples": "嚙搥暸櫸猁猞蝽諳迺鈾銫颶"
+   },
+   {
+    "lang": "kor_Hang",
+    "letter_affected_share": 0.00691699604743083,
+    "distinct_unreadable_letters": 6,
+    "letter_examples": "밎솅쟌쬠켕켝"
+   }
+  ]
+ },
+ "xlm-r (COMET-22, CometKiwi-23, xCOMET)": {
+  "letters_ge_1pct": 32,
+  "letters_ge_5pct": 28,
+  "worst": [
+   {
+    "lang": "sat_Olck",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 36,
+    "letter_examples": "ᱚᱛᱜᱝᱞᱟᱠᱡᱢᱣᱤᱥᱦᱧᱨᱩᱪᱫᱬᱭ"
+   },
+   {
+    "lang": "mni_Mtei",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 43,
+    "letter_examples": "ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ"
+   },
+   {
+    "lang": "taq_Tfng",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 38,
+    "letter_examples": "ⴰⴱⴳⴴⴶⴷⴹⴻⴼⴾⵀⵂⵃⵄⵆⵈⵉⵋⵌⵍ"
+   },
+   {
+    "lang": "bod_Tibt",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 67,
+    "letter_examples": "༹༷ཁགངཅཆཇཉཊཋཌཏཐདནཔཕབབྷ"
+   },
+   {
+    "lang": "dzo_Tibt",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 57,
+    "letter_examples": "ཁགངཅཆཇཉཊཌཎཏཐདནཔཕབམཙཚ"
+   },
+   {
+    "lang": "khk_Mong",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 31,
+    "letter_examples": "᠋᠌᠍ᠡᠣᠤᠥᠦᠧᠨᠩᠪᠫᠬᠮᠯᠰᠱᠲᠳ"
+   },
+   {
+    "lang": "nqo_Nkoo",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 43,
+    "letter_examples": "ߊߋߌߍߎߏߐߑߒߓߔߕߖߗߘߙߚߛߜߝ"
+   },
+   {
+    "lang": "ccp_Cakm",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 54,
+    "letter_examples": "𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒𑄓"
+   },
+   {
+    "lang": "zgh_Tfng",
+    "letter_affected_share": 1.0,
+    "distinct_unreadable_letters": 33,
+    "letter_examples": "ⴰⴱⴳⴷⴹⴻⴼⴽⵀⵃⵄⵅⵇⵉⵊⵍⵎⵏⵒⵓ"
+   },
+   {
+    "lang": "ace_Arab",
+    "letter_affected_share": 0.9950592885375494,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ڠڬڽۏݢ"
+   },
+   {
+    "lang": "bjn_Arab",
+    "letter_affected_share": 0.9861660079051383,
+    "distinct_unreadable_letters": 7,
+    "letter_examples": "ڠڬڽۏۑݞݢ"
+   },
+   {
+    "lang": "chv_Cyrl",
+    "letter_affected_share": 0.983201581027668,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ӐӖӗӲӳ"
+   },
+   {
+    "lang": "min_Arab",
+    "letter_affected_share": 0.9713438735177866,
+    "distinct_unreadable_letters": 5,
+    "letter_examples": "ڠڬڽۏݢ"
+   },
+   {
+    "lang": "kjh_Cyrl",
+    "letter_affected_share": 0.6541501976284585,
+    "distinct_unreadable_letters": 3,
+    "letter_examples": "ҷӰӱ"
+   },
+   {
+    "lang": "mhr_Cyrl",
+    "letter_affected_share": 0.6235177865612648,
+    "distinct_unreadable_letters": 2,
+    "letter_examples": "Ӱӱ"
+   }
+  ]
+ }
+}

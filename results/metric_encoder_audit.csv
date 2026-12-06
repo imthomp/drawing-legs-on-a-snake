@@ -1,0 +1,688 @@
+n_sent,affected_share,unk_per_1k_chars,distinct_unreadable,examples,letter_affected_share,letter_unk_per_1k_chars,distinct_unreadable_letters,letter_examples,encoder,lang
+1012,0.9950592885375494,90.67974000220337,7,ڠڬڽۏݢ⁏⹁,0.9950592885375494,89.22551503800815,5,ڠڬڽۏݢ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ace_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ace_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",acm_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",acq_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",aeb_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",afr_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",als_Latn
+1012,0.001976284584980237,0.028243002796057275,1,ፗ,0.001976284584980237,0.028243002796057275,1,ፗ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",amh_Ethi
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",apc_Arab_nort3139
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",apc_Arab_sout3123
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",apd_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",arb_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",arb_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",arg_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ars_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ary_Arab
+1012,0.0009881422924901185,0.010506850466504162,1,ڠ,0.0009881422924901185,0.010506850466504162,1,ڠ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",arz_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",asm_Beng
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ast_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",awa_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ayr_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",azb_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",azj_Latn
+1012,0.09683794466403162,0.9202005521203312,1,Ҡ,0.09683794466403162,0.9202005521203312,1,Ҡ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",bak_Cyrl
+1012,0.08794466403162056,2.341607011440423,3,ŊƐƝ,0.08794466403162056,2.341607011440423,3,ŊƐƝ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",bam_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ban_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",bel_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",bem_Latn
+1012,0.001976284584980237,0.018104790527573595,1,ৗ,0.001976284584980237,0.018104790527573595,1,ৗ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ben_Beng
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",bho_Deva
+1012,0.9861660079051383,55.758232613050254,7,ڠڬڽۏۑݞݢ,0.9861660079051383,55.758232613050254,7,ڠڬڽۏۑݞݢ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",bjn_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",bjn_Latn
+1012,1.0,931.5259351892126,72,་།༠༡༢༹༷ཁགངཅཆཇཉཊཋཌཏཐད,1.0,676.7684319269248,67,༹༷ཁགངཅཆཇཉཊཋཌཏཐདནཔཕབབྷ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",bod_Tibt
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",bos_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",bug_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",bul_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",cat_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",cat_Latn_vale1252
+1012,1.0,984.6864386802748,66,𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒𑄓,1.0,966.9632177686203,54,𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒𑄓,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ccp_Cakm
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ceb_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ces_Latn
+1012,0.983201581027668,52.21103617737787,5,ӐӖӗӲӳ,0.983201581027668,52.21103617737787,5,ӐӖӗӲӳ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",chv_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",cjk_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ckb_Arab
+1012,0.00691699604743083,0.16591216136142778,5,蝣蝽铯镫馐,0.00691699604743083,0.16591216136142778,5,蝣蝽铯镫馐,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",cmn_Hans
+1012,0.004940711462450593,0.12552406296286997,4,樅蝣蝽齧,0.004940711462450593,0.12552406296286997,4,樅蝣蝽齧,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",cmn_Hant
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",crh_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",cym_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",dan_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",deu_Latn
+1012,0.010869565217391304,0.12331423831037072,2,ŊƔ,0.010869565217391304,0.12331423831037072,2,ŊƔ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",dik_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",dyu_Latn
+1012,1.0,948.4145373750198,73,་༌།༔༠༡༢༣༤༥༦༧༨༩༼༽ཁགངཅ,1.0,680.9903189969846,57,ཁགངཅཆཇཉཊཌཎཏཐདནཔཕབམཙཚ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",dzo_Tibt
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ekk_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ell_Grek
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",eng_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",epo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",eus_Latn
+1012,0.08399209486166008,0.9853454022044689,7,ŊƉƑƔƞƲᴐ,0.08399209486166008,0.9853454022044689,7,ŊƉƑƔƞƲᴐ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ewe_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",fao_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",fij_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",fil_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",fin_Latn
+1012,0.10869565217391304,1.0508079861406947,5,ƉƐ̠ᴐṵ,0.10869565217391304,1.0508079861406947,5,ƉƐ̠ᴐṵ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",fon_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",fra_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",frp_Latn_savo1253
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",fur_Latn
+1012,0.021739130434782608,0.23820867079561697,1,Ɓ,0.021739130434782608,0.23820867079561697,1,Ɓ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",fuv_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",gaz_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",gla_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",gle_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",glg_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",gug_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",guj_Gujr
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",hat_Latn
+1012,0.004940711462450593,0.04316372865553618,2,ƁƳ,0.004940711462450593,0.04316372865553618,2,ƁƳ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",hau_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",heb_Hebr
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",hin_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",hne_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",hrv_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",hun_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",hye_Armn
+1012,0.001976284584980237,0.018074521251118362,1,ǹ,0.001976284584980237,0.018074521251118362,1,ǹ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ibo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ilo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ind_Latn
+1012,0.0009881422924901185,0.009053870529651425,1,ḿ,0.0009881422924901185,0.009053870529651425,1,ḿ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",isl_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ita_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",jav_Latn
+1012,0.0009881422924901185,0.017582726729261172,1,齧,0.0009881422924901185,0.017582726729261172,1,齧,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",jpn_Jpan
+1012,0.003952569169960474,0.04013130964515896,1,Ǵ,0.003952569169960474,0.04013130964515896,1,Ǵ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kaa_Latn
+1012,0.1956521739130435,2.2284733131187666,4,ƐƔǦẓ,0.1956521739130435,2.2284733131187666,4,ƐƔǦẓ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kab_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kac_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kam_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kan_Knda
+1012,0.6175889328063241,18.652660336883013,3,ٚٛۄ,0.6175889328063241,18.652660336883013,3,ٚٛۄ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kas_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kas_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kat_Geor
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kaz_Cyrl
+1012,0.17588932806324112,1.6181366145548017,6,ŊƉƐƖɭʈ,0.17588932806324112,1.6181366145548017,6,ŊƉƐƖɭʈ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kbp_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kea_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",khk_Cyrl
+1012,1.0,701.6657818844427,37,᠁᠂᠃᠄᠊᠋᠌᠍᠎ᠡᠣᠤᠥᠦᠧᠨᠩᠪᠫᠬ,1.0,676.2773146620372,31,᠋᠌᠍ᠡᠣᠤᠥᠦᠧᠨᠩᠪᠫᠬᠮᠯᠰᠱᠲᠳ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",khk_Mong
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",khm_Khmr
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kik_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kin_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kir_Cyrl
+1012,0.6541501976284585,12.124206297784113,3,ҷӰӱ,0.6541501976284585,12.124206297784113,3,ҷӰӱ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kjh_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kmb_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kmr_Latn
+1012,0.0029644268774703555,0.030461491597705233,1,ۧ,0.0029644268774703555,0.030461491597705233,1,ۧ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",knc_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",knc_Latn
+1012,0.007905138339920948,0.17461148943600488,7,뭅밎솅웸쬠켕켝,0.007905138339920948,0.17461148943600488,7,뭅밎솅웸쬠켕켝,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",kor_Hang
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ktu_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lao_Laoo
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lij_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lim_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lin_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lit_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lld_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lld_Latn_gard1241
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lmo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lmo_Latn_east2276
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ltg_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ltz_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lua_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lug_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",luo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lus_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",lvs_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mag_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mai_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mal_Mlym
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mar_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mfe_Latn
+1012,0.6235177865612648,9.198109182750558,2,Ӱӱ,0.6235177865612648,9.198109182750558,2,Ӱӱ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mhr_Cyrl
+1012,0.9713438735177866,47.25940327525611,5,ڠڬڽۏݢ,0.9713438735177866,47.25940327525611,5,ڠڬڽۏݢ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",min_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",min_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mkd_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mlt_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mni_Beng
+1012,1.0,974.1801948763824,46,ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ,1.0,964.2521991562958,43,ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mni_Mtei
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mos_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mri_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",mya_Mymr
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",myv_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",nld_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",nno_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",nob_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",nob_Latn_radical
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",npi_Deva
+1012,1.0,980.7197482816207,54,߀߁߂߃߄߆߇߈߉ߊߋߌߍߎߏߐߑߒߓߔ,1.0,961.7261917560797,43,ߊߋߌߍߎߏߐߑߒߓߔߕߖߗߘߙߚߛߜߝ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",nqo_Nkoo
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",nso_Latn
+1012,0.17687747035573123,1.6192217289109427,3,ŊƐƔ,0.17687747035573123,1.6192217289109427,3,ŊƐƔ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",nus_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",nya_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",nya_Latn_MZ
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",oci_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",oci_Latn_aran1260
+1012,0.0009881422924901185,0.008603704755267618,1,ୗ,0.0009881422924901185,0.008603704755267618,1,ୗ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ory_Orya
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",pag_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",pan_Guru
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",pap_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",pbt_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",pes_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",plt_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",pol_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",por_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",prs_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",quy_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ron_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",run_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",rus_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",sag_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",san_Deva
+1012,1.0,982.4041393962239,47,᱐᱑᱒᱓᱔᱕᱖᱗᱘᱙ᱚᱛᱜᱝᱞᱟᱠᱡᱢᱣ,1.0,965.9476407497516,36,ᱚᱛᱜᱝᱞᱟᱠᱡᱢᱣᱤᱥᱦᱧᱨᱩᱪᱫᱬᱭ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",sat_Olck
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",scn_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",seh_Latn_MZ
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",shn_Mymr
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",sin_Sinh
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",slk_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",slv_Latn
+1012,0.0029644268774703555,0.024597825552221182,2,ḕṑ,0.0029644268774703555,0.024597825552221182,2,ḕṑ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",smo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",sna_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",snd_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",som_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",sot_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",spa_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",srd_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",srp_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ssw_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",sun_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",swe_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",swh_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",szl_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tam_Taml
+1012,0.1442687747035573,1.808231299714338,5,ƎƔǍǦẓ,0.1442687747035573,1.808231299714338,5,ƎƔǍǦẓ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",taq_Latn
+1012,1.0,864.3253949084585,38,ⴰⴱⴳⴴⴶⴷⴹⴻⴼⴾⵀⵂⵃⵄⵆⵈⵉⵋⵌⵍ,1.0,864.3253949084585,38,ⴰⴱⴳⴴⴶⴷⴹⴻⴼⴾⵀⵂⵃⵄⵆⵈⵉⵋⵌⵍ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",taq_Tfng
+1012,0.022727272727272728,0.20654222497611854,1,Җ,0.022727272727272728,0.20654222497611854,1,Җ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tat_Cyrl
+1012,0.0009881422924901185,0.042990413137870255,1,ౖ,0.0009881422924901185,0.042990413137870255,1,ౖ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tel_Telu
+1012,0.5375494071146245,7.253404291130008,3,ҶҷӮ,0.5375494071146245,7.253404291130008,3,ҶҷӮ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tgk_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tha_Thai
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tig_Ethi
+1012,0.007905138339920948,0.11060111707128242,2,ቘቚ,0.007905138339920948,0.11060111707128242,2,ቘቚ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tir_Ethi
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tpi_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tsn_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tso_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tso_Latn_MZ
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tuk_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tum_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tur_Latn
+1012,0.1067193675889328,1.323019574895462,5,ƐϽԐԑℇ,0.1067193675889328,1.323019574895462,5,ƐϽԐԑℇ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",twi_Latn_akua1239
+1012,0.3567193675889328,17.093777191455917,3,ƐԑↃ,0.3567193675889328,17.093777191455917,3,ƐԑↃ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",twi_Latn_asan1239
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",tyv_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",uig_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ukr_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",umb_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",urd_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",uzn_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",vec_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",vie_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",vmw_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",war_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",wol_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",xho_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",ydd_Hebr
+1012,0.038537549407114624,0.4286410131514856,1,ǹ,0.038537549407114624,0.4286410131514856,1,ǹ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",yor_Latn
+1012,0.06324110671936758,1.906960405480002,23,㤿冚喐嗮噉囄囓孥孭屙憸揈撠撳樖燶蝣踭韞鯭,0.06324110671936758,1.906960405480002,23,㤿冚喐嗮噉囄囓孥孭屙憸揈撠撳樖燶蝣踭韞鯭,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",yue_Hant
+1012,1.0,959.2168643497178,33,ⴰⴱⴳⴷⴹⴻⴼⴽⵀⵃⵄⵅⵇⵉⵊⵍⵎⵏⵒⵓ,1.0,959.2168643497178,33,ⴰⴱⴳⴷⴹⴻⴼⴽⵀⵃⵄⵅⵇⵉⵊⵍⵎⵏⵒⵓ,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",zgh_Tfng
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",zsm_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,"xlm-r (COMET-22, CometKiwi-23, xCOMET)",zul_Latn
+1012,0.9950592885375494,90.67974000220337,7,ڠڬڽۏݢ⁏⹁,0.9950592885375494,89.22551503800815,5,ڠڬڽۏݢ,infoxlm (CometKiwi-22),ace_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ace_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),acm_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),acq_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),aeb_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),afr_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),als_Latn
+1012,0.001976284584980237,0.028243002796057275,1,ፗ,0.001976284584980237,0.028243002796057275,1,ፗ,infoxlm (CometKiwi-22),amh_Ethi
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),apc_Arab_nort3139
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),apc_Arab_sout3123
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),apd_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),arb_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),arb_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),arg_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ars_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ary_Arab
+1012,0.0009881422924901185,0.010506850466504162,1,ڠ,0.0009881422924901185,0.010506850466504162,1,ڠ,infoxlm (CometKiwi-22),arz_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),asm_Beng
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ast_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),awa_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ayr_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),azb_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),azj_Latn
+1012,0.09683794466403162,0.9202005521203312,1,Ҡ,0.09683794466403162,0.9202005521203312,1,Ҡ,infoxlm (CometKiwi-22),bak_Cyrl
+1012,0.08794466403162056,2.341607011440423,3,ŊƐƝ,0.08794466403162056,2.341607011440423,3,ŊƐƝ,infoxlm (CometKiwi-22),bam_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ban_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),bel_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),bem_Latn
+1012,0.001976284584980237,0.018104790527573595,1,ৗ,0.001976284584980237,0.018104790527573595,1,ৗ,infoxlm (CometKiwi-22),ben_Beng
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),bho_Deva
+1012,0.9861660079051383,55.758232613050254,7,ڠڬڽۏۑݞݢ,0.9861660079051383,55.758232613050254,7,ڠڬڽۏۑݞݢ,infoxlm (CometKiwi-22),bjn_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),bjn_Latn
+1012,1.0,931.5259351892126,72,་།༠༡༢༹༷ཁགངཅཆཇཉཊཋཌཏཐད,1.0,676.7684319269248,67,༹༷ཁགངཅཆཇཉཊཋཌཏཐདནཔཕབབྷ,infoxlm (CometKiwi-22),bod_Tibt
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),bos_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),bug_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),bul_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),cat_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),cat_Latn_vale1252
+1012,1.0,984.6864386802748,66,𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒𑄓,1.0,966.9632177686203,54,𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒𑄓,infoxlm (CometKiwi-22),ccp_Cakm
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ceb_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ces_Latn
+1012,0.983201581027668,52.21103617737787,5,ӐӖӗӲӳ,0.983201581027668,52.21103617737787,5,ӐӖӗӲӳ,infoxlm (CometKiwi-22),chv_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),cjk_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ckb_Arab
+1012,0.00691699604743083,0.16591216136142778,5,蝣蝽铯镫馐,0.00691699604743083,0.16591216136142778,5,蝣蝽铯镫馐,infoxlm (CometKiwi-22),cmn_Hans
+1012,0.004940711462450593,0.12552406296286997,4,樅蝣蝽齧,0.004940711462450593,0.12552406296286997,4,樅蝣蝽齧,infoxlm (CometKiwi-22),cmn_Hant
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),crh_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),cym_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),dan_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),deu_Latn
+1012,0.010869565217391304,0.12331423831037072,2,ŊƔ,0.010869565217391304,0.12331423831037072,2,ŊƔ,infoxlm (CometKiwi-22),dik_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),dyu_Latn
+1012,1.0,948.4145373750198,73,་༌།༔༠༡༢༣༤༥༦༧༨༩༼༽ཁགངཅ,1.0,680.9903189969846,57,ཁགངཅཆཇཉཊཌཎཏཐདནཔཕབམཙཚ,infoxlm (CometKiwi-22),dzo_Tibt
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ekk_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ell_Grek
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),eng_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),epo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),eus_Latn
+1012,0.08399209486166008,0.9853454022044689,7,ŊƉƑƔƞƲᴐ,0.08399209486166008,0.9853454022044689,7,ŊƉƑƔƞƲᴐ,infoxlm (CometKiwi-22),ewe_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),fao_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),fij_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),fil_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),fin_Latn
+1012,0.10869565217391304,1.0508079861406947,5,ƉƐ̠ᴐṵ,0.10869565217391304,1.0508079861406947,5,ƉƐ̠ᴐṵ,infoxlm (CometKiwi-22),fon_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),fra_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),frp_Latn_savo1253
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),fur_Latn
+1012,0.021739130434782608,0.23820867079561697,1,Ɓ,0.021739130434782608,0.23820867079561697,1,Ɓ,infoxlm (CometKiwi-22),fuv_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),gaz_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),gla_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),gle_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),glg_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),gug_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),guj_Gujr
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),hat_Latn
+1012,0.004940711462450593,0.04316372865553618,2,ƁƳ,0.004940711462450593,0.04316372865553618,2,ƁƳ,infoxlm (CometKiwi-22),hau_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),heb_Hebr
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),hin_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),hne_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),hrv_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),hun_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),hye_Armn
+1012,0.001976284584980237,0.018074521251118362,1,ǹ,0.001976284584980237,0.018074521251118362,1,ǹ,infoxlm (CometKiwi-22),ibo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ilo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ind_Latn
+1012,0.0009881422924901185,0.009053870529651425,1,ḿ,0.0009881422924901185,0.009053870529651425,1,ḿ,infoxlm (CometKiwi-22),isl_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ita_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),jav_Latn
+1012,0.0009881422924901185,0.017582726729261172,1,齧,0.0009881422924901185,0.017582726729261172,1,齧,infoxlm (CometKiwi-22),jpn_Jpan
+1012,0.003952569169960474,0.04013130964515896,1,Ǵ,0.003952569169960474,0.04013130964515896,1,Ǵ,infoxlm (CometKiwi-22),kaa_Latn
+1012,0.1956521739130435,2.2284733131187666,4,ƐƔǦẓ,0.1956521739130435,2.2284733131187666,4,ƐƔǦẓ,infoxlm (CometKiwi-22),kab_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),kac_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),kam_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),kan_Knda
+1012,0.6175889328063241,18.652660336883013,3,ٚٛۄ,0.6175889328063241,18.652660336883013,3,ٚٛۄ,infoxlm (CometKiwi-22),kas_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),kas_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),kat_Geor
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),kaz_Cyrl
+1012,0.17588932806324112,1.6181366145548017,6,ŊƉƐƖɭʈ,0.17588932806324112,1.6181366145548017,6,ŊƉƐƖɭʈ,infoxlm (CometKiwi-22),kbp_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),kea_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),khk_Cyrl
+1012,1.0,701.6657818844427,37,᠁᠂᠃᠄᠊᠋᠌᠍᠎ᠡᠣᠤᠥᠦᠧᠨᠩᠪᠫᠬ,1.0,676.2773146620372,31,᠋᠌᠍ᠡᠣᠤᠥᠦᠧᠨᠩᠪᠫᠬᠮᠯᠰᠱᠲᠳ,infoxlm (CometKiwi-22),khk_Mong
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),khm_Khmr
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),kik_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),kin_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),kir_Cyrl
+1012,0.6541501976284585,12.124206297784113,3,ҷӰӱ,0.6541501976284585,12.124206297784113,3,ҷӰӱ,infoxlm (CometKiwi-22),kjh_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),kmb_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),kmr_Latn
+1012,0.0029644268774703555,0.030461491597705233,1,ۧ,0.0029644268774703555,0.030461491597705233,1,ۧ,infoxlm (CometKiwi-22),knc_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),knc_Latn
+1012,0.007905138339920948,0.17461148943600488,7,뭅밎솅웸쬠켕켝,0.007905138339920948,0.17461148943600488,7,뭅밎솅웸쬠켕켝,infoxlm (CometKiwi-22),kor_Hang
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ktu_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lao_Laoo
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lij_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lim_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lin_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lit_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lld_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lld_Latn_gard1241
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lmo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lmo_Latn_east2276
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ltg_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ltz_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lua_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lug_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),luo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lus_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),lvs_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),mag_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),mai_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),mal_Mlym
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),mar_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),mfe_Latn
+1012,0.6235177865612648,9.198109182750558,2,Ӱӱ,0.6235177865612648,9.198109182750558,2,Ӱӱ,infoxlm (CometKiwi-22),mhr_Cyrl
+1012,0.9713438735177866,47.25940327525611,5,ڠڬڽۏݢ,0.9713438735177866,47.25940327525611,5,ڠڬڽۏݢ,infoxlm (CometKiwi-22),min_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),min_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),mkd_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),mlt_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),mni_Beng
+1012,1.0,974.1801948763824,46,ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ,1.0,964.2521991562958,43,ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ,infoxlm (CometKiwi-22),mni_Mtei
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),mos_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),mri_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),mya_Mymr
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),myv_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),nld_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),nno_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),nob_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),nob_Latn_radical
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),npi_Deva
+1012,1.0,980.7197482816207,54,߀߁߂߃߄߆߇߈߉ߊߋߌߍߎߏߐߑߒߓߔ,1.0,961.7261917560797,43,ߊߋߌߍߎߏߐߑߒߓߔߕߖߗߘߙߚߛߜߝ,infoxlm (CometKiwi-22),nqo_Nkoo
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),nso_Latn
+1012,0.17687747035573123,1.6192217289109427,3,ŊƐƔ,0.17687747035573123,1.6192217289109427,3,ŊƐƔ,infoxlm (CometKiwi-22),nus_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),nya_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),nya_Latn_MZ
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),oci_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),oci_Latn_aran1260
+1012,0.0009881422924901185,0.008603704755267618,1,ୗ,0.0009881422924901185,0.008603704755267618,1,ୗ,infoxlm (CometKiwi-22),ory_Orya
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),pag_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),pan_Guru
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),pap_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),pbt_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),pes_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),plt_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),pol_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),por_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),prs_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),quy_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ron_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),run_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),rus_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),sag_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),san_Deva
+1012,1.0,982.4041393962239,47,᱐᱑᱒᱓᱔᱕᱖᱗᱘᱙ᱚᱛᱜᱝᱞᱟᱠᱡᱢᱣ,1.0,965.9476407497516,36,ᱚᱛᱜᱝᱞᱟᱠᱡᱢᱣᱤᱥᱦᱧᱨᱩᱪᱫᱬᱭ,infoxlm (CometKiwi-22),sat_Olck
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),scn_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),seh_Latn_MZ
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),shn_Mymr
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),sin_Sinh
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),slk_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),slv_Latn
+1012,0.0029644268774703555,0.024597825552221182,2,ḕṑ,0.0029644268774703555,0.024597825552221182,2,ḕṑ,infoxlm (CometKiwi-22),smo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),sna_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),snd_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),som_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),sot_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),spa_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),srd_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),srp_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ssw_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),sun_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),swe_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),swh_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),szl_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),tam_Taml
+1012,0.1442687747035573,1.808231299714338,5,ƎƔǍǦẓ,0.1442687747035573,1.808231299714338,5,ƎƔǍǦẓ,infoxlm (CometKiwi-22),taq_Latn
+1012,1.0,864.3253949084585,38,ⴰⴱⴳⴴⴶⴷⴹⴻⴼⴾⵀⵂⵃⵄⵆⵈⵉⵋⵌⵍ,1.0,864.3253949084585,38,ⴰⴱⴳⴴⴶⴷⴹⴻⴼⴾⵀⵂⵃⵄⵆⵈⵉⵋⵌⵍ,infoxlm (CometKiwi-22),taq_Tfng
+1012,0.022727272727272728,0.20654222497611854,1,Җ,0.022727272727272728,0.20654222497611854,1,Җ,infoxlm (CometKiwi-22),tat_Cyrl
+1012,0.0009881422924901185,0.042990413137870255,1,ౖ,0.0009881422924901185,0.042990413137870255,1,ౖ,infoxlm (CometKiwi-22),tel_Telu
+1012,0.5375494071146245,7.253404291130008,3,ҶҷӮ,0.5375494071146245,7.253404291130008,3,ҶҷӮ,infoxlm (CometKiwi-22),tgk_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),tha_Thai
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),tig_Ethi
+1012,0.007905138339920948,0.11060111707128242,2,ቘቚ,0.007905138339920948,0.11060111707128242,2,ቘቚ,infoxlm (CometKiwi-22),tir_Ethi
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),tpi_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),tsn_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),tso_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),tso_Latn_MZ
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),tuk_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),tum_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),tur_Latn
+1012,0.1067193675889328,1.323019574895462,5,ƐϽԐԑℇ,0.1067193675889328,1.323019574895462,5,ƐϽԐԑℇ,infoxlm (CometKiwi-22),twi_Latn_akua1239
+1012,0.3567193675889328,17.093777191455917,3,ƐԑↃ,0.3567193675889328,17.093777191455917,3,ƐԑↃ,infoxlm (CometKiwi-22),twi_Latn_asan1239
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),tyv_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),uig_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ukr_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),umb_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),urd_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),uzn_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),vec_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),vie_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),vmw_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),war_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),wol_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),xho_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),ydd_Hebr
+1012,0.038537549407114624,0.4286410131514856,1,ǹ,0.038537549407114624,0.4286410131514856,1,ǹ,infoxlm (CometKiwi-22),yor_Latn
+1012,0.06324110671936758,1.906960405480002,23,㤿冚喐嗮噉囄囓孥孭屙憸揈撠撳樖燶蝣踭韞鯭,0.06324110671936758,1.906960405480002,23,㤿冚喐嗮噉囄囓孥孭屙憸揈撠撳樖燶蝣踭韞鯭,infoxlm (CometKiwi-22),yue_Hant
+1012,1.0,959.2168643497178,33,ⴰⴱⴳⴷⴹⴻⴼⴽⵀⵃⵄⵅⵇⵉⵊⵍⵎⵏⵒⵓ,1.0,959.2168643497178,33,ⴰⴱⴳⴷⴹⴻⴼⴽⵀⵃⵄⵅⵇⵉⵊⵍⵎⵏⵒⵓ,infoxlm (CometKiwi-22),zgh_Tfng
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),zsm_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,infoxlm (CometKiwi-22),zul_Latn
+1012,0.8537549407114624,26.462487606037236,3,ݢ⁏⹁,0.849802371541502,25.00826264184202,1,ݢ,mt5 (MetricX),ace_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ace_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),acm_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),acq_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),aeb_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),afr_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),als_Latn
+1012,0.001976284584980237,0.028243002796057275,1,ፗ,0.001976284584980237,0.028243002796057275,1,ፗ,mt5 (MetricX),amh_Ethi
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),apc_Arab_nort3139
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),apc_Arab_sout3123
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),apd_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),arb_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),arb_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),arg_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ars_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ary_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),arz_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),asm_Beng
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ast_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),awa_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ayr_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),azb_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),azj_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),bak_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),bam_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ban_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),bel_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),bem_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ben_Beng
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),bho_Deva
+1012,0.37648221343873517,8.138263385556275,2,ݞݢ,0.37648221343873517,8.138263385556275,2,ݞݢ,mt5 (MetricX),bjn_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),bjn_Latn
+1012,0.283596837944664,3.676870378425402,13,༢༷ཊཋཌཪ྄ཻྚྥྰྶྼ,0.283596837944664,3.6700739451935624,12,༷ཊཋཌཪ྄ཻྚྥྰྶྼ,mt5 (MetricX),bod_Tibt
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),bos_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),bug_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),bul_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),cat_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),cat_Latn_vale1252
+1012,1.0,984.6864386802748,66,𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒𑄓,1.0,966.9632177686203,54,𑄀𑄁𑄂𑄃𑄄𑄅𑄆𑄇𑄈𑄉𑄊𑄋𑄌𑄍𑄎𑄏𑄐𑄑𑄒𑄓,mt5 (MetricX),ccp_Cakm
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ceb_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ces_Latn
+1012,0.029644268774703556,0.27400408354472894,2,ӐӖ,0.029644268774703556,0.27400408354472894,2,ӐӖ,mt5 (MetricX),chv_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),cjk_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ckb_Arab
+1012,0.005928853754940711,0.16591216136142778,5,猁猞蝽铯镫,0.005928853754940711,0.16591216136142778,5,猁猞蝽铯镫,mt5 (MetricX),cmn_Hans
+1012,0.01383399209486166,0.4267818140737579,12,嚙搥暸櫸猁猞蝽諳迺鈾銫颶,0.01383399209486166,0.4267818140737579,12,嚙搥暸櫸猁猞蝽諳迺鈾銫颶,mt5 (MetricX),cmn_Hant
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),crh_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),cym_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),dan_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),deu_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),dik_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),dyu_Latn
+1012,0.31620553359683795,4.919853991429932,12,༢༣༤༥༦༧༨༩ཊཌཎ྄,0.17687747035573123,1.7965402317092525,4,ཊཌཎ྄,mt5 (MetricX),dzo_Tibt
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ekk_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ell_Grek
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),eng_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),epo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),eus_Latn
+1012,0.0009881422924901185,0.009660249041220283,1,ƞ,0.0009881422924901185,0.009660249041220283,1,ƞ,mt5 (MetricX),ewe_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),fao_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),fij_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),fil_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),fin_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),fon_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),fra_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),frp_Latn_savo1253
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),fur_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),fuv_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),gaz_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),gla_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),gle_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),glg_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),gug_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),guj_Gujr
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),hat_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),hau_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),heb_Hebr
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),hin_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),hne_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),hrv_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),hun_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),hye_Armn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ibo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ilo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ind_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),isl_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ita_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),jav_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),jpn_Jpan
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kaa_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kab_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kac_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kam_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kan_Knda
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kas_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kas_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kat_Geor
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kaz_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kbp_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kea_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),khk_Cyrl
+1012,0.022727272727272728,0.19369556795844872,2,ᠾᡀ,0.022727272727272728,0.19369556795844872,2,ᠾᡀ,mt5 (MetricX),khk_Mong
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),khm_Khmr
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kik_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kin_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kir_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kjh_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kmb_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),kmr_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),knc_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),knc_Latn
+1012,0.00691699604743083,0.15521021283200434,6,밎솅쟌쬠켕켝,0.00691699604743083,0.15521021283200434,6,밎솅쟌쬠켕켝,mt5 (MetricX),kor_Hang
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ktu_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lao_Laoo
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lij_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lim_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lin_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lit_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lld_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lld_Latn_gard1241
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lmo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lmo_Latn_east2276
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ltg_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ltz_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lua_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lug_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),luo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lus_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),lvs_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),mag_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),mai_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),mal_Mlym
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),mar_Deva
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),mfe_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),mhr_Cyrl
+1012,0.2628458498023715,3.589321767740971,1,ݢ,0.2628458498023715,3.589321767740971,1,ݢ,mt5 (MetricX),min_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),min_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),mkd_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),mlt_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),mni_Beng
+1012,1.0,974.1801948763824,46,ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ,1.0,964.2521991562958,43,ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯔ,mt5 (MetricX),mni_Mtei
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),mos_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),mri_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),mya_Mymr
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),myv_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),nld_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),nno_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),nob_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),nob_Latn_radical
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),npi_Deva
+1012,1.0,662.265895456598,30,߄߆߇߈߉ߊߌߍߎߏߑߒߓߔߕߖߗߙߚߛ,1.0,660.4382136022534,25,ߊߌߍߎߏߑߒߓߔߕߖߗߙߚߛߜߝߟߠߢ,mt5 (MetricX),nqo_Nkoo
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),nso_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),nus_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),nya_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),nya_Latn_MZ
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),oci_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),oci_Latn_aran1260
+1012,0.001976284584980237,0.025811114265802855,2,ଊୗ,0.001976284584980237,0.025811114265802855,2,ଊୗ,mt5 (MetricX),ory_Orya
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),pag_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),pan_Guru
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),pap_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),pbt_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),pes_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),plt_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),pol_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),por_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),prs_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),quy_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ron_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),run_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),rus_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),sag_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),san_Deva
+1012,1.0,755.6282767364562,44,᱐᱑᱒᱓᱔᱕᱖᱗᱘᱙ᱚᱛᱜᱝᱞᱠᱡᱢᱣᱤ,1.0,739.171778089984,33,ᱚᱛᱜᱝᱞᱠᱡᱢᱣᱤᱥᱦᱧᱩᱪᱫᱬᱭᱮᱯ,mt5 (MetricX),sat_Olck
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),scn_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),seh_Latn_MZ
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),shn_Mymr
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),sin_Sinh
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),slk_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),slv_Latn
+1012,0.0029644268774703555,0.024597825552221182,2,ḕṑ,0.0029644268774703555,0.024597825552221182,2,ḕṑ,mt5 (MetricX),smo_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),sna_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),snd_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),som_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),sot_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),spa_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),srd_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),srp_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ssw_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),sun_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),swe_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),swh_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),szl_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tam_Taml
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),taq_Latn
+1012,1.0,91.40621226027729,11,ⴴⴶⴾⵂⵆⵈⵋⵌⵗⵞⵦ,1.0,91.40621226027729,11,ⴴⴶⴾⵂⵆⵈⵋⵌⵗⵞⵦ,mt5 (MetricX),taq_Tfng
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tat_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tel_Telu
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tgk_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tha_Thai
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tig_Ethi
+1012,0.0009881422924901185,0.027650279267820606,1,፟,0.0009881422924901185,0.027650279267820606,1,፟,mt5 (MetricX),tir_Ethi
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tpi_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tsn_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tso_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tso_Latn_MZ
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tuk_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tum_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tur_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),twi_Latn_akua1239
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),twi_Latn_asan1239
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),tyv_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),uig_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ukr_Cyrl
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),umb_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),urd_Arab
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),uzn_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),vec_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),vie_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),vmw_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),war_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),wol_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),xho_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),ydd_Hebr
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),yor_Latn
+1012,0.08201581027667984,2.534250012545792,29,㤿冚喐嗮噉囄孥孭屙揈揸攞樖櫸燶瞓脷詬踭迺,0.08201581027667984,2.534250012545792,29,㤿冚喐嗮噉囄孥孭屙揈揸攞樖櫸燶瞓脷詬踭迺,mt5 (MetricX),yue_Hant
+1012,0.0029644268774703555,0.04143574869218418,1,ⵒ,0.0029644268774703555,0.04143574869218418,1,ⵒ,mt5 (MetricX),zgh_Tfng
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),zsm_Latn
+1012,0.0,0.0,0,,0.0,0.0,0,,mt5 (MetricX),zul_Latn

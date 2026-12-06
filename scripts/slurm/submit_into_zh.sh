@@ -2,14 +2,14 @@
 # Into-Chinese (en->zh) experiment (design: notes/prereg_cantonese.md "Into-Chinese"; src/train_into_zh.py).
 # Per NLLB size: untouched baseline; full (every mined pair, reversed); and on held-out split 2 (_s1): zs (mean, then
 # the prior swapped in), synth (20 LLM pairs, prior start), few50 (every real pair of the held-out characters).
-# Placement: byurc picks the soonest A100 (standby allowed; this cluster requeues preempted jobs).
+# Placement: byurc picks the soonest A100. CAUTION: standby jobs here are cancelled on preemption (not requeued); prefer safe QOS.
 set -e
 cd "$(dirname "$0")/../.."
 git -C ~/tools/byurc pull -q 2>/dev/null || true
 E0='module purge; module load python/3.12 cuda/12.8.1-jesavxf cudnn/8.9.7.29-12-3s4v3zq; export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 OMP_NUM_THREADS=8 PYTHONPATH=src:. PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; cd '"$PWD"'; P=.venv/bin/python'
 submit_gpu() {  # mem walltime [sbatch args...]
   local mem=$1 walltime=$2 place; shift 2
-  place=$("$HOME/tools/byurc/bin/byurc" pick-partition --tier a100 --eta --walltime "$walltime" --mem "$mem" --cpus 8 --queue-anyway --format sbatch 2>/dev/null | tail -1)
+  place=$("$HOME/tools/byurc/bin/byurc" pick-partition --tier a100 --eta --walltime "$walltime" --mem "$mem" --cpus 8 --queue-anyway --prefer safe --format sbatch 2>/dev/null | tail -1)
   case "$place" in --partition*) ;; *) echo "byurc gave no placement: $place" >&2; exit 1;; esac
   sbatch --parsable --nodes=1 -c 8 $place --mem="$mem" --time="$walltime" "$@"
 }

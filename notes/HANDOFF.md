@@ -4,8 +4,9 @@ Details and history are in notes/research_log.md. This file is the current state
 
 ## RESUME HERE (2026-12-05, ~22:45): confirmation run + into-Chinese RUNNING
 Placement: Isaac OK'd byurc (2026-12-05): `~/tools/byurc/bin/byurc pick-partition --tier a100 ...`; move pending jobs with
-`~/tools/byurc/bin/requeue_to_available.sh <id> --tier a100 --mem .. --cpus 8 --walltime ..` (standby/cssp1 is preemptible but
-this cluster REQUEUES preempted jobs, so chains don't stall). Job names DL_*.
+`~/tools/byurc/bin/requeue_to_available.sh <id> --tier a100 --mem .. --cpus 8 --walltime ..` (NEVER use standby/gstandby/cssp1 for jobs in a
+dependency chain: preempted jobs are CANCELLED, not requeued (JobRequeue=0), and kill_invalid_depend then cancels all
+dependents. byurc's requeue tool picks standby when it is the only free slot, so check its target first). Job names DL_*.
 - **Pilot DONE: PARTIAL by 0.0001** (pooled 0.7999 Qwen / 0.748 Gemma; prior alone 0.544 / 0.488; 4/4 cells beat prior).
 - **Cantonese DONE** (illustrative only; see research_log).
 - **Confirmation run RUNNING** (pre-registered notes/prereg_confirmation.md, primary synth10_prior, splits _s3/_s4; submitted by
@@ -13,6 +14,11 @@ this cluster REQUEUES preempted jobs, so chains don't stall). Job names DL_*.
   (IDs in logs/ and squeue, names DL_*_s3/_s4_<model>). Five pending trainings were moved to cssp1/standby at 22:35.
   When all judges finish: `python src/pilot_decision.py --splits _s3 _s4 --primary synth10_prior --out confirmation_decision.json`
   -> CONFIRMED if pooled >= 0.80 Qwen, >= 0.70 Gemma and 4/4 cells beat the prior. Record in research_log + here.
+- **22:50 repair:** standby jobs 16106698 (few50_s3_600M) and 16106730 (zs_s4_600M) were preempted and cancelled, which cancelled
+  their dependents. Rebuilt on safe A100 queues: s3_600M few50 16107558 -> pack 16107559 -> 2 judges; s4_600M zs 16107568 ->
+  post 16107571 -> synth 16107574/16107577 -> pack 16107578 (+few50 16106735) -> 2 judges. All pending standby jobs moved to
+  matrix/cs. Into-Chinese 600M untouched/full/synth and 3.3B zs resubmitted on H100 (cs2): 16107512/13/14/15 (the others
+  kept their IDs).
 - **Into-Chinese RUNNING** (scripts/slurm/submit_into_zh.sh; 600M 16107425/31/36/41/46, 3.3B 16107451/56/61/66/71 =
   untouched/full/zs/synth/few50). Outputs results/into_zh/<model>/<mode>[_s1].json. Smoke tests showed: 5 steps ->
   degenerate output (identical mean rows flood the output); 1,000 steps -> output identical to untouched, new characters

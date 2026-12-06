@@ -9,7 +9,7 @@ Details and history are in notes/research_log.md. This file is the current state
   `scripts/slurm/submit_llm_teacher.sh` (d8f251c):** teacher 16099559 (running), prior-row export 16099560/567/574/581,
   trainings 16099561-3, 568-70, 575-7, 582-4, packaging 16099564/571/578/585, judges 16099565-6, 572-3, 579-80, 586-7.
   Placement: A100 partitions are QOS-gated, so the script picks dw+matrix or cs+cs once via `sbatch --test-only`
-  (chose cs). Logs: logs/snake_*.out. If the teacher times out, rerun `src/llm_teacher_data.py` (resumes) and resubmit
+  (chose cs). Logs: logs/snake_*.out (job names are now DL_*, renamed 2026-12-05; log file names kept). If the teacher times out, rerun `src/llm_teacher_data.py` (resumes) and resubmit
   the dependants. Next: check results/llm_teacher_stats.json (coverage, leak-guard drops), then when the judges finish,
   compute the pre-registered decision (pooled recovered share (variant-mean)/(full50-mean) over 4 cells: GO if Qwen >= 0.80,
   Gemma >= 0.70, synth20_prior beats gm_full_ctx_py in all 4 cells) with a small script + test; record GO/PARTIAL/NO in the

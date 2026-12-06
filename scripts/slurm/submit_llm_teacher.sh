@@ -22,27 +22,27 @@ submit_gpu() {  # mem walltime [sbatch args...]
   sbatch --parsable --nodes=1 -c 8 --gres=gpu:a100:1 $PLACE --mem="$mem" --time="$walltime" "$@"
 }
 
-GEN=$(submit_gpu 100G 3:00:00 -J snake_teacher -o logs/snake_teacher_%j.out --wrap="$E0; \$P src/llm_teacher_data.py --n 20 --batch 8")
+GEN=$(submit_gpu 100G 3:00:00 -J DL_teacher -o logs/snake_teacher_%j.out --wrap="$E0; \$P src/llm_teacher_data.py --n 20 --batch 8")
 echo "teacher $GEN"
 for m in nllb-600M nllb-3.3B; do
   if [ $m = nllb-3.3B ]; then a=--bf16; b=""; T=2:55:00; else a=""; b=--bf16; T=2:20:00; fi
   for sp in _s1 _s2; do
     R="src/zs_rich_priors.py --model $m --suffix $sp --only none --save_inits gm_full_ctx_py"
-    INIT=$(submit_gpu 96G 0:40:00 -J snake_prior${sp}_$m -o logs/snake_prior${sp}_${m}_%j.out --wrap="$E0; \$P $R $a || \$P $R $b")
+    INIT=$(submit_gpu 96G 0:40:00 -J DL_prior${sp}_$m -o logs/snake_prior${sp}_${m}_%j.out --wrap="$E0; \$P $R $a || \$P $R $b")
     TR=""
     for v in synth20_prior synth10_prior synth20_mean; do
       n=${v#synth}; n=${n%%_*}
       ov=""; dep="afterok:$GEN"
       if [[ $v == *_prior ]]; then ov="--init_override results/unk_v3_zs${sp}/$m/zs_rich_inits.pt gm_full_ctx_py"; dep="afterok:$GEN:$INIT"; fi
       bf=""; [ $m = nllb-3.3B ] && bf=--bf16
-      J=$(submit_gpu 128G "$T" --dependency=$dep -J snake_${v}${sp}_$m -o logs/snake_${v}${sp}_${m}_%j.out --wrap="$E0; \$P src/teacher_train_data.py $m $sp $n && \$P src/train_unk_embeddings.py --model $m --init mean_cjk $bf --data unk_train_pairs_k50_zs_${m}${sp}_synth${n}.jsonl --epochs 3 --eval_at 100000 --out unk_v3_synth${sp}/$m --tag_suffix _$v $ov")
+      J=$(submit_gpu 128G "$T" --dependency=$dep -J DL_${v}${sp}_$m -o logs/snake_${v}${sp}_${m}_%j.out --wrap="$E0; \$P src/teacher_train_data.py $m $sp $n && \$P src/train_unk_embeddings.py --model $m --init mean_cjk $bf --data unk_train_pairs_k50_zs_${m}${sp}_synth${n}.jsonl --epochs 3 --eval_at 100000 --out unk_v3_synth${sp}/$m --tag_suffix _$v $ov")
       TR="$TR:$J"
     done
     PK_CMD="\$P src/prep_ref_judge.py $m $sp unk_v3_synth${sp} 'mean_cjk_synth20_prior' synth20_prior && \$P src/prep_ref_judge.py $m $sp unk_v3_synth${sp} 'mean_cjk_synth10_prior' synth10_prior && \$P src/prep_ref_judge.py $m $sp unk_v3_synth${sp} 'mean_cjk_synth20_mean' synth20_mean"
     PK_JOB=$(sbatch --parsable --dependency=afterok$TR --nodes=1 -c 1 --mem=8G --time=0:15:00 \
-      -J snake_pack${sp}_$m -o logs/snake_pack${sp}_${m}_%j.out --wrap="$E0; $PK_CMD")
+      -J DL_pack${sp}_$m -o logs/snake_pack${sp}_${m}_%j.out --wrap="$E0; $PK_CMD")
     for jm in Qwen/Qwen2.5-32B-Instruct google/gemma-2-27b-it; do
-      submit_gpu 100G 0:40:00 --dependency=afterok:$PK_JOB -J snake_judge${sp}_$m \
+      submit_gpu 100G 0:40:00 --dependency=afterok:$PK_JOB -J DL_judge${sp}_$m \
         -o logs/snake_judge${sp}_${m}_%j.out --wrap="$E0; JUDGE_MODEL=$jm \$P src/llm_word_judge.py --only_zs --model $m --suffix $sp --tag _zsteach${sp}_$m --zs_variants mean gm_full_ctx_py full50 synth20_prior synth10_prior synth20_mean" >/dev/null
     done
     echo "$m$sp prior=$INIT trains=$TR package=$PK_JOB"

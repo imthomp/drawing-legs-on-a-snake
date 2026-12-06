@@ -35,3 +35,4 @@ def test_submit_script_places_every_gpu_job_and_packages_once_before_judges():
     assert 'submit_gpu 100G 0:40:00 --dependency=afterok:$PK_JOB' in script
     assert 'PK_JOB=$(sbatch ' in script and script.index('PK_JOB=$(sbatch ') < script.index('for jm in ')
     assert '$PK_CMD && JUDGE_MODEL=' not in script
+    assert '-J snake_' not in script and '-J DL_' in script  # project job-name prefix

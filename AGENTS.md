@@ -2,6 +2,7 @@
 
 - Start with `notes/HANDOFF.md` (current state, open decisions); history is in `notes/research_log.md`. Add a dated
   `## YYYY-MM-DD` research-log entry every working session and keep the handoff current.
+- Name every Slurm job `DL_<desc>` (e.g. `DL_teacher`, `DL_judge_s1_nllb-3.3B`).
 - Follow `BYU_ORC_AGENTS.md` (cluster rules). Never use /tmp; scratch goes under ~/nobackup/... and is deleted when done.
 - Layout (legacy, kept as is until after submission): experiment and analysis code in `src/` (flat modules, imported
   with `PYTHONPATH=src`), entry points and the macro generator in `scripts/`, independent audits in `audit/`, the paper

@@ -14,7 +14,7 @@ Trainings started ~17:45 (16099561-3, 568-70, 575-7, 582-4; ~2.5-3 h each), then
 (variant-mean)/(full50-mean) over 4 cells; GO if Qwen >= 0.80, Gemma >= 0.70, synth20_prior beats gm_full_ctx_py in all 4
 cells) with a small script + test; record GO/PARTIAL/NO in research_log and here.
 
-**2. Cantonese case study (user priority), JUDGES RUNNING.** Pre-registered notes/prereg_cantonese.md (+ amendment 1: written-
+**2. Cantonese case study: DONE (results in research_log 2026-12-05 evening; results/cantonese/).** Short version: right direction everywhere, significant only for NLLB-3.3B under Gemma (prior +14 pts, teacher +12 pts); Qwen judge at the floor; 49 sentences; teacher covered 14/27 characters. Treat as an illustrative case study. Earlier notes: Pre-registered notes/prereg_cantonese.md (+ amendment 1: written-
 Cantonese register check; leak-guard clarification). 27 zero-data characters (src/cantonese.ZERO_CHARS), 49 FLORES+ yue
 sentences; dictionary coverage 15 CC-Canto / 4 CC-CEDICT / 4 CC-Canto words / 4 none. CC-Canto zip is in data/cccanto_dl/
 (gitignored, CC BY-SA 3.0).

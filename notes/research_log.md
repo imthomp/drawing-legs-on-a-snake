@@ -2516,3 +2516,13 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   teacher pairs, 39 steps, six conditions, and the same row-isolation assertion.
 - Submitted the two preregistered judges over both model outputs: Qwen job 16101774 and Gemma job 16101779. Await their
   per-condition rates and paired sentence-bootstrap comparisons before interpreting the case study.
+- **Cantonese case study: results (2026-12-05 evening).** 49 FLORES+ yue sentences with one of the 27 zero-data characters;
+  teacher covered 14/27 characters (205 pairs, 84% read as written Cantonese); prior had dictionary text for 23/27
+  (CV R^2 0.10-0.11). Judged-correct, primary zho_Hans tag:
+  - Qwen judge at the floor: 600M 2% in every condition; 3.3B mean 2%, prior 6%, teacher 4% (none significant).
+  - Gemma judge: 600M mean 10%, prior 14%, teacher 16% (n.s.); 3.3B mean 22%, prior 37% (+14 pts, p=0.016), teacher 35%
+    (+12 pts, p=0.037). yue_Hant tag: same direction, p 0.06-0.09.
+  - Verdict (qualitative, as pre-registered): every difference points the right way and the 3.3B/Gemma cell is
+    significant, but one judge sits at the floor and 49 sentences cannot carry a claim. The teacher did not beat the prior
+    here (it covered only 14 characters). Usable as an illustrative case ("the method transfers to a real variety's own
+    characters"), not as evidence.

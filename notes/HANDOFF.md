@@ -2,6 +2,24 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
+## RESUME HERE (2026-12-05, ~22:45): confirmation run + into-Chinese RUNNING
+Placement: Isaac OK'd byurc (2026-12-05): `~/tools/byurc/bin/byurc pick-partition --tier a100 ...`; move pending jobs with
+`~/tools/byurc/bin/requeue_to_available.sh <id> --tier a100 --mem .. --cpus 8 --walltime ..` (standby/cssp1 is preemptible but
+this cluster REQUEUES preempted jobs, so chains don't stall). Job names DL_*.
+- **Pilot DONE: PARTIAL by 0.0001** (pooled 0.7999 Qwen / 0.748 Gemma; prior alone 0.544 / 0.488; 4/4 cells beat prior).
+- **Cantonese DONE** (illustrative only; see research_log).
+- **Confirmation run RUNNING** (pre-registered notes/prereg_confirmation.md, primary synth10_prior, splits _s3/_s4; submitted by
+  scripts/slurm/submit_confirmation.sh: split jobs 16106680-83, teacher 16106688, zs/few50/post/synth/pack/judges per cell
+  (IDs in logs/ and squeue, names DL_*_s3/_s4_<model>). Five pending trainings were moved to cssp1/standby at 22:35.
+  When all judges finish: `python src/pilot_decision.py --splits _s3 _s4 --primary synth10_prior --out confirmation_decision.json`
+  -> CONFIRMED if pooled >= 0.80 Qwen, >= 0.70 Gemma and 4/4 cells beat the prior. Record in research_log + here.
+- **Into-Chinese RUNNING** (scripts/slurm/submit_into_zh.sh; 600M 16107425/31/36/41/46, 3.3B 16107451/56/61/66/71 =
+  untouched/full/zs/synth/few50). Outputs results/into_zh/<model>/<mode>[_s1].json. Smoke tests showed: 5 steps ->
+  degenerate output (identical mean rows flood the output); 1,000 steps -> output identical to untouched, new characters
+  never written (recall 0). Whether full training (~30k steps) teaches writing is the open question. Analyse with
+  into_zh.char_scores (unknown chars on all affected sentences for untouched/full; held-out chars for zs/prior/synth/few50)
+  plus chrF; delete results/into_zh/nllb-600M/smoke_*.json (smoke only).
+
 ## RESUME HERE (2026-12-05, ~18:30): three experiments; pilot running, two being built
 Job names: every Slurm job for this project is `DL_<desc>` (AGENTS.md). `.venv` -> /nobackup/autodelete/usr/it238/envs/drawing-legs-on-a-snake.
 Placement: A100 partitions are QOS-gated, so pick `--partition=dw,dwmatrix --qos=matrix` or `--partition=cs --qos=cs` by

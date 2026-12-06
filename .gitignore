@@ -71,3 +71,6 @@ reviews/*/*.pdf
 .pytest_tmp/
 .pytest_cache/
 .ruff_cache/
+
+# Downloaded dictionaries (CC-Canto, CC BY-SA 3.0, cantonese.org): kept locally, not redistributed via git
+data/cccanto_dl/

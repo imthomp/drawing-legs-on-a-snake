@@ -2509,3 +2509,10 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   were valid JSON with 19--20 sentences but consistently substituted another glyph for the requested rare character;
   the preregistered exact-character filter correctly dropped them. The 600M smoke was not submitted: proceeding would
   test the end-to-end method as fixed (13 rows get no teacher data), while a retry needs a disclosed post-result amendment.
+- User chose the fixed preregistered path (no prompt retry). Submitted isolated 600M smoke job 16101557 with one pair per
+  covered character and a fractional epoch; outputs are namespaced under `results/cantonese_smoke/`.
+- Smoke completed in 2:23 and passed: 49 aligned sentences, six conditions, one training step, and the assertion that
+  only allowed embedding rows changed. Full jobs 16101651 (600M fp32) and 16101656 (3.3B bf16) then completed with 205
+  teacher pairs, 39 steps, six conditions, and the same row-isolation assertion.
+- Submitted the two preregistered judges over both model outputs: Qwen job 16101774 and Gemma job 16101779. Await their
+  per-condition rates and paired sentence-bootstrap comparisons before interpreting the case study.

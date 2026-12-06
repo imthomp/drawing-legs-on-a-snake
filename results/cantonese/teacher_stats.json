@@ -1,0 +1,94 @@
+{
+ "teacher": "Qwen/Qwen2.5-32B-Instruct",
+ "chars": 27,
+ "chars_with_pairs": 14,
+ "kept_pairs": 205,
+ "cantonese_register_share": 0.8439024390243902,
+ "per_char": {
+  "冚": {
+   "kept": 16,
+   "cantonese_share": 1.0
+  },
+  "凑": {
+   "kept": 6,
+   "cantonese_share": 1.0
+  },
+  "喐": {
+   "kept": 12,
+   "cantonese_share": 1.0
+  },
+  "嗮": {
+   "kept": 15,
+   "cantonese_share": 0.9333333333333333
+  },
+  "噏": {
+   "kept": 6,
+   "cantonese_share": 1.0
+  },
+  "噚": {
+   "kept": 20,
+   "cantonese_share": 0.95
+  },
+  "囄": {
+   "kept": 8,
+   "cantonese_share": 0.875
+  },
+  "囓": {
+   "kept": 20,
+   "cantonese_share": 1.0
+  },
+  "揸": {
+   "kept": 20,
+   "cantonese_share": 0.7
+  },
+  "攰": {
+   "kept": 17,
+   "cantonese_share": 0.7647058823529411
+  },
+  "樖": {
+   "kept": 20,
+   "cantonese_share": 0.6
+  },
+  "葱": {
+   "kept": 20,
+   "cantonese_share": 0.7
+  },
+  "踭": {
+   "kept": 6,
+   "cantonese_share": 1.0
+  },
+  "鯭": {
+   "kept": 19,
+   "cantonese_share": 0.7368421052631579
+  }
+ },
+ "dictionary_source": {
+  "㤿": null,
+  "冚": "cc-canto",
+  "凑": "cc-canto",
+  "唙": null,
+  "喐": "cc-canto-words",
+  "嗮": "cc-canto-words",
+  "噏": "cc-canto",
+  "噚": "cc-canto",
+  "囄": null,
+  "囓": "cc-cedict",
+  "孥": "cc-canto",
+  "孭": "cc-canto",
+  "憸": "cc-cedict",
+  "抆": "cc-canto",
+  "揈": "cc-canto",
+  "揸": "cc-canto",
+  "摼": null,
+  "撠": "cc-canto",
+  "攰": "cc-cedict",
+  "樖": "cc-canto-words",
+  "欬": "cc-canto",
+  "燶": "cc-canto",
+  "葱": "cc-canto",
+  "蜎": "cc-cedict",
+  "踭": "cc-canto",
+  "鯭": "cc-canto-words",
+  "鼆": "cc-canto"
+ }
+}

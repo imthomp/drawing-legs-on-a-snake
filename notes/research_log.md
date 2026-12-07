@@ -2559,3 +2559,19 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   - Recovered share of few50's held-out recall: synth 62% (600M) / 49% (3.3B); prior 41% / 24% but at ~0.4% precision.
   - Reading: the fix works for writing too; LLM-written examples teach the decoder to write unseen characters with
     real-data precision (~80%), recovering about half to 60% of real-data recall; the prior alone is unusable on the output side.
+
+## 2026-12-07 (cont.) — Contamination check, clustered CIs, independent audit; reviewer experiments submitted
+- **Framing:** independent reviewer (notes/framing_comparison.md) preferred "Parts, definitions or usage?" (Overall ~3.5,
+  borderline main) over the LLM-teacher framing (~3, Findings); main objection: parts/definition/usage not information- or
+  mechanism-matched. Two experiments pre-registered (notes/prereg_review_experiments.md) and submitted
+  (scripts/slurm/submit_review_experiments.sh): A writing test for every initialization family (+ writing replication on
+  _s2); B information/mechanism matching (synth10_mean, nodict10_mean, def10_mean). Safe placement only (no standby).
+- **Contamination (src/contamination_check.py, thresholds fixed before running):** 1 of 1,583 held-out sentences has a
+  near-duplicate LLM example (LCS median 2 chars, max 9; chrF max 23); dropping it changes no pooled share at 3 decimals.
+- **Clustered CIs (src/recovered_ci.py):** confirmation synth10_prior 0.66-0.88 (Qwen) / 0.67-0.87 (Gemma) vs prior
+  0.45-0.63 / 0.44-0.62; all 8 cells synth10_prior 0.72-0.90 / 0.72-0.87 vs prior 0.47-0.61 / 0.44-0.57. Usage vs
+  definition intervals do not overlap; the 80% bar lies inside synth10's interval. All-8-cell pooling is descriptive (not
+  pre-registered): synth10_prior 0.809 / 0.791.
+- **Independent audit audit/audit_v8.py: 0 flags** (training data, items == preds, both decisions' pooled shares,
+  contamination recount with DP LCS, into-Chinese recall/precision). Note for the paper: incidental occurrences mean a
+  held-out character can appear in up to 22 (n=10) / 43 (n=20) training pairs, not exactly n.

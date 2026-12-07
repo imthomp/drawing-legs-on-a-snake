@@ -2575,3 +2575,15 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - **Independent audit audit/audit_v8.py: 0 flags** (training data, items == preds, both decisions' pooled shares,
   contamination recount with DP LCS, into-Chinese recall/precision). Note for the paper: incidental occurrences mean a
   held-out character can appear in up to 22 (n=10) / 43 (n=20) training pairs, not exactly n.
+
+## 2026-12-07 — Framing Y draft and preregistered reviewer analyses
+
+- Isaac authorized drafting the abstract and outline. Added `latex/framing_y_draft.tex` using SSOT macros for the
+  coverage, pooled pilot and confirmation recovery, and first writing-split results. The descriptive pooled shares
+  use the designated primary arm of each run and pool the gains before dividing within judge.
+- Added `src/reviewer_analysis.py` to apply the preregistered writing thresholds and information contrasts. It checks
+  recall, precision and chrF against the writing summary, verifies the added training rows against the assigned
+  sources, and checks judge alignment and aggregates against raw predictions and judgment items.
+- Queued CPU jobs 16146927 and 16146928 after the corresponding writing and information GPU dependencies. Their
+  reports will be written to `results/reviewer_writing.json` and `results/reviewer_information.json` after validation.
+- No-dictionary teacher job 16145478 completed and all dependent no-dictionary training jobs started.

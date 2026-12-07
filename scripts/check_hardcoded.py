@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 TEX = Path(__file__).resolve().parent.parent / 'latex' / 'main.tex'
-EXTRA = [TEX.parent / 'sec_human.tex']  # hand-written section files \input by main.tex
+EXTRA = [TEX.parent / name for name in ('sec_human.tex', 'framing_y_draft.tex')]
 ALLOW = [
     r'opus-mt-zh-en', r'nllb-200-distilled-600M', r'NLLB-200', r'NLLB-600M', r'600M', r'Llama-3\.1-8B',
     r'Aya Expanse 8B', r'Qwen2\.5-32B', r'WMT19', r'WMT22', r'newstest2018', r'FLORES-101', r'UTF-8',

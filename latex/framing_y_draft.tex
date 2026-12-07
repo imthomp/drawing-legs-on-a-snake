@@ -1,0 +1,23 @@
+% Draft fragment. Load macros.tex in the manuscript before including this file.
+\section*{Working title}
+Parts, Definitions or Usage? What a Pretrained Translation Model Needs to Learn an Unreadable Character
+
+\begin{abstract}
+When a pretrained translation model maps a character to its unknown token, what evidence helps it learn to read and write that character?
+NLLB-200 cannot encode \TierOneUnkNllb{} of \TierOneSize{} common Chinese characters as distinct input, and unreadable characters affect \CovNllbHeldAffectedPct{} of sentences in our evaluation pool.
+We add an embedding for each unreadable character and freeze the rest of the model. For characters with no parallel training examples, we compare character structure, dictionary-derived initialization, and training on example pairs written by a large language model.
+Structure gives no robust reading benefit. Across the pilot and confirmatory splits, dictionary initialization recovers \DraftDefinitionRecovery{} of the gain from training on all available real pairs, while synthetic examples recover \DraftUsageRecovery{} under word-level evaluation by separate LLM judges.
+In the initial English-to-Chinese writing test, synthetic examples give \DraftWritingRecall{} character recall at \DraftWritingPrecision{} precision. Real pairs give \DraftRealWritingRecall{} recall at \DraftRealWritingPrecision{} precision. Dictionary initialization produces frequent false emissions.
+These results motivate testing new embeddings both where the model reads them and where it must generate them.
+\end{abstract}
+
+\section*{Outline}
+\begin{enumerate}
+\item \textbf{Introduction.} Open with the distinction between collapsing a character to an unknown token and translating a character incorrectly. State the question about evidence for reading and writing when real training examples are absent. Introduce the frozen-model intervention and the matched real-data reference.
+\item \textbf{Vocabulary gaps and experimental setup.} Define unreadability, document the tokenizer audit, and explain the split construction, leakage checks, reference training, and evaluation metrics. Identify the model judges and the role of human calibration.
+\item \textbf{Reading with real parallel data.} Establish the reference gain from new embedding rows. Show the different behavior for names and ordinary words, and place pinyin substitution and LoRA in this comparison.
+\item \textbf{Parts, definitions, and usage without parallel data.} Report the bounded structure results, the dictionary prior, and the synthetic pilot and confirmation. State the preregistered outcomes and distinguish them from the descriptive pooled estimate. Present the information-matched arms in this section once the preregistered comparison is complete.
+\item \textbf{Writing the missing characters.} Report occurrence-level recall, precision, emissions, and chrF against the mean and real-data references. Place the independent split and initialization-family results alongside the original writing result. Apply the preregistered generation-failure criteria.
+\item \textbf{Scope and limitations.} Distinguish real coverage gaps from simulated ones, use Cantonese as an illustrative case, and discuss uneven teacher coverage, residual contamination risk, and judge calibration. Limit simulated cross-model and cross-language conclusions to the interventions actually tested.
+\item \textbf{Conclusion.} Summarize which evidence helps in each translation direction and state the deployment implications within the tested setting.
+\end{enumerate}

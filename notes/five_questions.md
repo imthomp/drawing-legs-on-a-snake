@@ -1,8 +1,9 @@
 # The five questions (as of 2026-12-05; updated 2026-12-07 with the confirmation and into-Chinese results)
 
-Framing after the LLM-teacher pilot. Numbers are from results/ (pilot_decision.json, unk_audit, pair_frequency, ssot.json);
-the confirmation run (notes/prereg_confirmation.md), the into-Chinese experiment and the human evaluation are still pending,
-so revisit this when they land.
+Current framing asks what information helps a frozen translation model learn an unreadable character for reading and writing.
+The pilot, confirmation and first writing test inform the draft in `latex/framing_y_draft.tex`. The preregistered
+reviewer extensions test additional writing initializations and compare dictionary-guided usage, usage without dictionary
+access, and definition-only training. Human evaluation is pending. The earlier pitch is preserved below for context.
 
 ## One sentence each
 

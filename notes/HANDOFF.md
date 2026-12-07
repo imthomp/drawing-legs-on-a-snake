@@ -2,7 +2,25 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
-## RESUME HERE (2026-12-07, later): reviewer experiments RUNNING; rewrite waits on Isaac's abstract/outline
+## RESUME HERE (2026-12-07): reviewer experiments running and abstract and outline drafted
+Isaac authorized drafting from Framing Y. The draft is in `latex/framing_y_draft.tex` and uses generated macros for
+all empirical quantities. The abstract currently uses completed pilot, confirmation, and initial writing results.
+
+Reviewer analysis jobs are queued with successful-completion dependencies on the existing GPU jobs:
+
+- Writing analysis: 16146927. Runs `into_zh_analyze.py` and the independent raw-prediction checks in
+  `reviewer_analysis.py writing`, then writes `results/reviewer_writing.json`.
+- Information-matching analysis: 16146928. Runs `reviewer_analysis.py information`, which checks training rows and
+  independently recomputes rates from the raw judge items, then writes `results/reviewer_information.json`.
+
+The no-dictionary teacher job 16145478 completed successfully. All dependent no-dictionary training jobs have started.
+The generation counts and filter outcomes are in `results/llm_teacher_nodict_stats.json`.
+
+After both reports exist, check their Slurm exit states, review the preregistered contrasts, and use the verified results
+to update the draft and `notes/five_questions.md`. The preregistration gives no numeric tolerance for deciding whether
+definition-only and usage recovered shares are similar. Report the observed difference without inventing a cutoff.
+
+### Earlier scheduler snapshot
 **Status at Mon 2026-12-07 09:05:** 17 DL_ jobs running, 16 pending, none failed. DL_defpairs done
 (data/definition_pairs.jsonl); DL_teacher_nodict writing data/llm_teacher_nodict_pairs.jsonl (resumable: rerun
 `src/llm_teacher_data.py --splits _s1 _s2 --no_dict --prefix llm_teacher_nodict` if it times out, then resubmit the
@@ -19,8 +37,6 @@ nodict10_mean trainings). Check with `squeue -u $USER`; never move jobs to stand
     results/llm_word_judge_zsinfo_s{1,2}_<model>{,_gemma-2-27b-it}.csv (adapt pilot_decision.read_rates / decide, or a
     small script + test); apply the pre-stated interpretation (B).
   - rerun audit_v8-style checks for the new arms; update five_questions.md, research_log, this block.
-- Rewrite: Isaac's standing rule is that HE writes the abstract and outline first; ask for them (or explicit OK to start from
-  Framing Y) before drafting.
 
 ## HISTORY (superseded resume block, 2026-12-07): all experiments finished; decisions pending with Isaac
 - **Pilot:** PARTIAL by 0.0001 (synth20_prior 0.7999 / 0.748). **Confirmation:** NOT CONFIRMED by the pre-registered rule

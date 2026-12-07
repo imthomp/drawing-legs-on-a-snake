@@ -45894,5 +45894,53 @@
   "raw": 4,
   "display": "4",
   "source": "paperA_checks.json"
+ },
+ "DraftUsageRecovery": {
+  "raw": {
+   "qwen": 0.7836036214601816,
+   "gemma": 0.7576281575279482
+  },
+  "display": "76\\%--78\\%",
+  "source": "pilot_decision.json + confirmation_decision.json (pooled across cells within judge)"
+ },
+ "DraftDefinitionRecovery": {
+  "raw": {
+   "qwen": 0.5429685295116624,
+   "gemma": 0.5089316167725515
+  },
+  "display": "51\\%--54\\%",
+  "source": "pilot_decision.json + confirmation_decision.json (pooled across cells within judge)"
+ },
+ "DraftWritingRecall": {
+  "raw": [
+   0.18822393822393824,
+   0.1525096525096525
+  ],
+  "display": "15\\%--19\\%",
+  "source": "into_zh_summary.json (_s1, synth, recall)"
+ },
+ "DraftWritingPrecision": {
+  "raw": [
+   0.8057851239669421,
+   0.797979797979798
+  ],
+  "display": "80\\%--81\\%",
+  "source": "into_zh_summary.json (_s1, synth, precision)"
+ },
+ "DraftRealWritingRecall": {
+  "raw": [
+   0.30212355212355213,
+   0.30984555984555984
+  ],
+  "display": "30\\%--31\\%",
+  "source": "into_zh_summary.json (_s1, few50, recall)"
+ },
+ "DraftRealWritingPrecision": {
+  "raw": [
+   0.7944162436548223,
+   0.7945544554455446
+  ],
+  "display": "79\\%",
+  "source": "into_zh_summary.json (_s1, few50, precision)"
  }
 }

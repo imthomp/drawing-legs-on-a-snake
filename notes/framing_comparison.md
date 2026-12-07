@@ -54,6 +54,23 @@ teaches the model to write the character at the precision of real data. Simulati
 that definitions help reading in Japanese and German and across model families too. The results suggest that methods which initialize new
 tokens from definitions or subword structure should be judged on generation, not only on reading.
 
-## Reviewer verdict
+## Reviewer verdict (independent agent, read only this file; 2026-12-07)
 
-(appended below by the comparison)
+- **X:** Soundness 3.5, Excitement 2.5-3, Overall 3 (Findings). Objection: "LLM data augmentation for OOV items applied to
+  NLLB"; most exposed to "this is known" (synthetic data + fine-tuning; WECHSEL/FOCUS/OFA; distillation into small MT).
+- **Y:** Soundness 3-3.5, Excitement 3.5, Overall 3.5 (borderline main). Objection: parts / definition / usage are not
+  information- or mechanism-matched (the LLM writes the examples FROM the dictionary entry, and usage is trained while the
+  definition only initializes), so the ranking may reflect LLM knowledge rather than the kind of information.
+- **Overclaims flagged:** "at the precision of real data" (the file gave no real-data precision; NOTE: results do have it,
+  few50 precision 79-80% vs LLM examples 80-81%, so the claim holds but the number must be shown, with recall); X's
+  low-resource-target payoff (untested for zero-data characters); "silently dropping" (32% are affected, dropping not
+  shown); Y's "or subword structure should be judged on generation" (only definition rows were tested on generation);
+  "definitions help ... too" should say "partially" (14-56%).
+- **Recommendation: Y with X's payoff:** keep Y's title and question; add the scale (32%) and the frozen, deployable fix;
+  drop the low-resource payoff unless tested; report recall and precision; narrow to definition-based initialization (or
+  test the others); state the missed pre-registered thresholds in the body.
+- **Experiments it says would most strengthen Y:**
+  1. Separate usage from LLM knowledge: examples from the same LLM WITHOUT the dictionary entry; and the dictionary entry
+     through the SAME training path (templated or paraphrased definition sentences as training pairs).
+  2. Generation test for other initialization families (structure, mean-of-subwords, FOCUS/WECHSEL-style), ideally also on
+     one simulated-gap language.

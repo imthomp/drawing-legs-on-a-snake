@@ -1,4 +1,4 @@
-# The five questions (as of 2026-12-05)
+# The five questions (as of 2026-12-05; updated 2026-12-07 with the confirmation and into-Chinese results)
 
 Framing after the LLM-teacher pilot. Numbers are from results/ (pilot_decision.json, unk_audit, pair_frequency, ssot.json);
 the confirmation run (notes/prereg_confirmation.md), the into-Chinese experiment and the human evaluation are still pending,
@@ -16,9 +16,9 @@ so revisit this when they land.
    low-resource languages.
 4. **Solution:** Add one trainable embedding per unreadable character, keeping the model frozen, and for characters with no
    data, train it on a few example sentences an LLM writes from the character's dictionary entry.
-5. **Evidence:** Those LLM-written examples recover about 80% of the gain from real training data, against about half for
-   the dictionary alone, across models, held-out splits and two judges; a fresh-split confirmation run and a human
-   evaluation are still pending.
+5. **Evidence:** Across 8 model/split cells and two judges, those LLM-written examples recover about three quarters of the
+   gain from real training data (vs about half for the dictionary alone), and they also teach the model to write the
+   characters into Chinese at real-data precision; a human evaluation is still pending.
 
 ## Longer version
 
@@ -56,3 +56,10 @@ encoder and mapped into its embedding space).
 - Cantonese case study: same direction on a real variety's own characters, but too small (49 sentences) to prove anything.
 - Caveats: the pilot missed its pre-registered bar by 0.0001 (formally PARTIAL); the confirmation run on fresh splits and
   the human evaluation must back it up; into-Chinese will show whether the fix also works for writing the characters.
+
+## Update 2026-12-07
+- Confirmation on fresh splits (pre-registered, primary 10 examples): 77.3% (Qwen) / 76.6% (Gemma) of the full-data gain,
+  beating the prior in 4/4 cells; formally NOT CONFIRMED (bar 80%). Together with the pilot: about three quarters, robustly.
+- Into-Chinese: the fix makes NLLB write 38-44% of the characters it could not produce (from 0%); for characters with no
+  data, LLM-written examples reach 15-19% recall at ~80% precision (about half to 60% of real data), while the dictionary
+  prior alone floods the output and lowers chrF.

@@ -2,6 +2,18 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
+## RESUME HERE (2026-12-07): all experiments finished; decisions pending with Isaac
+- **Pilot:** PARTIAL by 0.0001 (synth20_prior 0.7999 / 0.748). **Confirmation:** NOT CONFIRMED by the pre-registered rule
+  (synth10_prior 0.773 Qwen / 0.766 Gemma vs 0.80 / 0.70; 4/4 cells beat the prior). Across 8 cells LLM-written examples
+  recover ~75-80% of the full-data gain vs ~50-55% for the dictionary prior; claim "about three quarters", never ">= 80%".
+- **Into-Chinese:** the full fix makes NLLB write 38% / 44% (600M / 3.3B) of the characters it could not produce, at 46-53%
+  precision; for held-out characters LLM examples give 19% / 15% recall at ~80% precision (49-62% of real-data recall),
+  while the dictionary prior alone floods the output (precision < 1%, chrF -5.3 on 600M).
+- **Cantonese:** illustrative case only (49 sentences; 3.3B/Gemma significant; Qwen judge at floor).
+- Results: results/pilot_decision.json, confirmation_decision.json, into_zh_summary.json, cantonese/; research_log 2026-12-07.
+- Next (Isaac's call): paper framing around LLM-written examples ("about three quarters of real data, no parallel data;
+  works for reading and writing"); then human eval (now worth it), lab workshop, next ARR cycle.
+
 ## RESUME HERE (2026-12-05, ~22:45): confirmation run + into-Chinese RUNNING
 Placement: Isaac OK'd byurc (2026-12-05): `~/tools/byurc/bin/byurc pick-partition --tier a100 ...`; move pending jobs with
 `~/tools/byurc/bin/requeue_to_available.sh <id> --tier a100 --mem .. --cpus 8 --walltime ..` (NEVER use standby/gstandby/cssp1 for jobs in a

@@ -148,7 +148,7 @@ Cantonese has characters that Mandarin data never covers. Of the Cantonese chara
 
 \section{Human Evaluation}
 \label{sec:human}
-\PENDINGNOTE{redesigned human evaluation: at least two native annotators, blind to system, on zero-data reading (mean, dictionary prior, definitions, usage, reference) and on writing (held-out character emissions of the prior, usage, and reference rows); judge calibration per system}
+\PENDINGNOTE{two native annotators, blind to system, judge the marked word in a stratified sample from the experiment of Table~\ref{tab:info}; primary test: usage minus definitions under human labels; plan in human\_eval/usage\_eval/ANALYSIS\_PLAN.md}
 
 \section{Conclusion}
 
@@ -189,6 +189,20 @@ A linear probe on frozen encoder states recovers the Kangxi radical of held-out 
 \paragraph{Forgetting.} Other models have too few unreadable characters with data to hold out. We therefore simulate missing tokens by replacing \FPZhNllbForgot{} known tokens with distinct characters the model cannot read. The dictionary entry closes \FPZhNllbGlossCtxGap{} of the gap to the original embedding on NLLB and \FPZhMtmGlossCtxGap{} on M2M-100 (Table~\ref{tab:forget}).
 
 \paragraph{Truncation.} Inputs are truncated at \MaxLen{} source tokens; re-running with \TruncLongLen{} tokens changes each representation's $\Delta$COMET by \TruncShiftMin{} to \TruncShiftMax.
+
+\section{LLM Teacher Prompts}
+\label{app:prompts}
+\emph{Purpose.} The exact prompts that produced the usage examples, for reproduction.
+
+Qwen2.5-32B-Instruct decodes greedily. With the dictionary (the usage arm of Tables~\ref{tab:usage} and~\ref{tab:info}):
+\begin{quote}\small\ttfamily
+You are helping build Chinese-English training data.\\
+Character: \{ch\}\\
+Pinyin: \{py\}\\
+Dictionary entry (CC-CEDICT): \{gloss\}\par\smallskip
+Write \{n\} different, natural Chinese sentences (simplified characters) that each use the character \{ch\}, preferably inside a common word, covering its main senses and varied topics. Give a faithful English translation of each. Answer with only a JSON list of \{n\} objects with keys "zh" and "en".  % reportkit: allow straight-quote (verbatim prompt text)
+\end{quote}
+Without the dictionary, the pinyin and dictionary lines are removed and nothing else changes. We request $n=$~\YTeachRequested{} and train on the first ten or twenty kept pairs.
 
 \section{Human Evaluation Details}
 \label{app:human}

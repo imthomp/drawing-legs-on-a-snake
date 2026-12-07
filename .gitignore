@@ -74,3 +74,6 @@ reviews/*/*.pdf
 
 # Downloaded dictionaries (CC-Canto, CC BY-SA 3.0, cantonese.org): kept locally, not redistributed via git
 data/cccanto_dl/
+
+# usage human eval: the sampling seed and weights file would let anyone rebuild the hidden key
+human_eval/usage_eval/sample.json

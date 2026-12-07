@@ -37,7 +37,12 @@ No DL_ jobs queued or running. Everything committed and pushed. Nothing is waiti
 
 **Next:**
 1. Isaac reviews the abstract and paper.
-2. Human eval: redesign pending, discussed with Isaac 2026-12-07 (see research_log).
+2. Human eval (Isaac approved the design 2026-12-07): plan human_eval/usage_eval/ANALYSIS_PLAN.md (committed before
+   annotation). The packet is built: human_eval/usage_eval/items.csv (200 items, 862 outputs) + INSTRUCTIONS.md. Send it to
+   >= 2 native annotators. key.csv and sample.json (secret seed + weights) are gitignored and exist only on the cluster
+   copy: do NOT delete or regenerate them, or the labels cannot be decoded. Score with
+   `PYTHONPATH=src .venv/bin/python src/usage_eval.py score human_eval/usage_eval/annotator_*.csv`, then add HE macros and
+   replace the PENDINGNOTE in §9 of latex/main.tex.
 3. Then the next ARR cycle.
 
 ## HISTORY (superseded resume block, 2026-12-07 midday): reviewer experiments running

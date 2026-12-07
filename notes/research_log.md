@@ -2607,3 +2607,7 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - latex/main.tex rewritten ("Parts, Definitions, or Usage?"). Abstract written by Claude at Isaac's request. All numbers
   are Y* macros (SSOT); 3 generated tables added; reportkit config added; all gates at 0. The old paper is archived.
 - Note: in both runs synth20 < synth10 (all 8 cells: 69%/73% vs 81%/79%). More LLM examples did not help.
+- Human eval redesigned and approved by Isaac: src/usage_eval.py (stratified sample of 200 items from the
+  information-matching experiment, 5 systems, yes/no on the marked word, >= 2 native annotators). The plan was committed
+  before annotation. Dry run with judge labels: the primary contrast (usage - definitions) is detectable under both judges.
+  The LLM teacher prompts were added as an appendix.

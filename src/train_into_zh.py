@@ -46,6 +46,7 @@ def main():
     ap.add_argument('--mode', choices=['untouched', 'full', 'zs', 'synth', 'few50'], required=True)
     ap.add_argument('--data', default=None); ap.add_argument('--heldout_split', default=None)
     ap.add_argument('--init_override', nargs=2, default=None); ap.add_argument('--epochs', type=float, default=3.0)
+    ap.add_argument('--swap_variants', nargs='*', default=None, help='zs mode: initializations to swap into the held-out rows after training (zs_inits.pt names, or gm_full_ctx_py)');
     ap.add_argument('--tag', default=None); ap.add_argument('--max_steps', type=int, default=None, help='smoke tests only')
     ap.add_argument('--limit_eval', type=int, default=None, help='smoke tests only'); a = ap.parse_args()
     tag = a.tag or (a.mode + (a.heldout_split or ''))
@@ -117,12 +118,15 @@ def main():
     assert torch.equal(W[:start].detach().float().cpu(), E0), 'pre-existing embeddings changed'
     res['train_steps'] = steps; res['n_pairs'] = len(pairs)
     res['predictions'][a.mode] = translate(model, tok, srcs, inv, a.bf16)
-    if a.mode == 'zs' and H:  # same trained rows, held-out rows swapped to the recommended prior
-        Z = torch.load(ROOT / 'results' / f'unk_v3_zs{a.heldout_split}' / a.model / 'zs_rich_inits.pt')
-        idx = [newmap[c] for c in Z['chars'] if c in newmap]
-        with torch.no_grad():
-            W[torch.tensor(idx, device=W.device)] = Z['inits']['gm_full_ctx_py'][[k for k, c in enumerate(Z['chars']) if c in newmap]].to(W)
-        res['predictions']['prior'] = translate(model, tok, srcs, inv, a.bf16)
+    if a.mode == 'zs' and H:  # same trained rows; held-out rows swapped to each initialization in turn
+        zdir = ROOT / 'results' / f'unk_v3_zs{a.heldout_split}' / a.model
+        for v in (a.swap_variants or ['gm_full_ctx_py']):
+            Z = torch.load(zdir / ('zs_rich_inits.pt' if v == 'gm_full_ctx_py' else 'zs_inits.pt'))
+            idx = [newmap[c] for c in Z['chars'] if c in newmap]
+            with torch.no_grad():
+                W[torch.tensor(idx, device=W.device)] = Z['inits'][v][[k for k, c in enumerate(Z['chars']) if c in newmap]].to(W)
+            res['predictions']['prior' if v == 'gm_full_ctx_py' else v] = translate(model, tok, srcs, inv, a.bf16)
+            print('swapped', v, flush=True)
     json.dump(res, open(out_dir / f'{tag}.json', 'w'), ensure_ascii=False)
     print('done', tag, len(srcs), 'sentences', flush=True)
 

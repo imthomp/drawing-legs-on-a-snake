@@ -36,3 +36,18 @@ def test_submit_script_places_every_gpu_job_and_packages_once_before_judges():
     assert 'PK_JOB=$(sbatch ' in script and script.index('PK_JOB=$(sbatch ') < script.index('for jm in ')
     assert '$PK_CMD && JUDGE_MODEL=' not in script
     assert '-J snake_' not in script and '-J DL_' in script  # project job-name prefix
+
+
+def test_no_dict_prompt_omits_pinyin_and_entry():
+    from llm_teacher_data import make_prompt
+    full = make_prompt('鹏', 5, False, {'鹏': ['roc (bird)']}, 'péng')
+    bare = make_prompt('鹏', 5, True, {'鹏': ['roc (bird)']}, 'péng')
+    assert 'roc (bird)' in full and 'péng' in full
+    assert 'roc' not in bare and 'péng' not in bare and '鹏' in bare
+
+
+def test_definition_pairs_cycle_senses_and_skip_missing():
+    from definition_pairs import definition_pairs
+    p = definition_pairs('鹏', ['roc', 'a large bird'], 3)
+    assert [(x['zh'], x['en'], x['rank']) for x in p] == [('鹏', 'roc', 0), ('鹏', 'a large bird', 1), ('鹏', 'roc', 2)]
+    assert definition_pairs('㤿', [], 10) == []

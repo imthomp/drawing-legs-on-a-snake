@@ -21,6 +21,18 @@ PROMPT = ('You are helping build Chinese-English training data.\n'
           'Write {n} different, natural Chinese sentences (simplified characters) that each use the character {ch}, '
           'preferably inside a common word, covering its main senses and varied topics. Give a faithful English '
           'translation of each. Answer with only a JSON list of {n} objects with keys "zh" and "en".')
+PROMPT_NODICT = ('You are helping build Chinese-English training data.\n'
+                 'Character: {ch}\n\n'
+                 'Write {n} different, natural Chinese sentences (simplified characters) that each use the character {ch}, '
+                 'preferably inside a common word, covering its main senses and varied topics. Give a faithful English '
+                 'translation of each. Answer with only a JSON list of {n} objects with keys "zh" and "en".')
+
+
+def make_prompt(c, n, no_dict, ced, py):
+    """The teacher prompt for one character: with pinyin and the CC-CEDICT entry, or (no_dict) the character alone."""
+    if no_dict:
+        return PROMPT_NODICT.format(ch=c, n=n)
+    return PROMPT.format(ch=c, py=py, gloss='; '.join(ced.get(c, [])) or '(no entry)', n=n)
 
 
 def heldout_chars(splits=('_s1', '_s2')):
@@ -65,7 +77,9 @@ def filter_pairs(ch, pairs, leak_grams):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--n', type=int, default=20); ap.add_argument('--batch', type=int, default=8)
     ap.add_argument('--limit', type=int, default=None)
-    ap.add_argument('--splits', nargs='+', default=['_s1', '_s2'], help='held-out splits whose characters need examples (done ones are skipped)'); a = ap.parse_args()
+    ap.add_argument('--splits', nargs='+', default=['_s1', '_s2'], help='held-out splits whose characters need examples (done ones are skipped)')
+    ap.add_argument('--no_dict', action='store_true', help='prompt with the character only (no pinyin, no dictionary entry)')
+    ap.add_argument('--prefix', default='llm_teacher', help='output files data/<prefix>_raw.jsonl, _pairs.jsonl, results/<prefix>_stats.json'); a = ap.parse_args()
     import torch
     from pypinyin import Style, pinyin
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -75,7 +89,7 @@ def main():
     chars = heldout_chars(a.splits)[:a.limit]
     ced = CW.load_cedict()
     leak = set().union(*(ngrams(z) for z in U.load_heldout().zh))
-    raw_f, pairs_f = ROOT / 'data' / 'llm_teacher_raw.jsonl', ROOT / 'data' / 'llm_teacher_pairs.jsonl'
+    raw_f, pairs_f = ROOT / 'data' / f'{a.prefix}_raw.jsonl', ROOT / 'data' / f'{a.prefix}_pairs.jsonl'
     done = {json.loads(l)['char'] for l in open(raw_f, encoding='utf-8')} if raw_f.exists() else set()
     todo = [c for c in chars if c not in done]
     print(len(chars), 'chars,', len(todo), 'to generate', flush=True)
@@ -83,9 +97,9 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(TEACHER, torch_dtype=torch.bfloat16, device_map='cuda').eval()
     for i in range(0, len(todo), a.batch):
         batch = todo[i:i + a.batch]
-        prompts = [tok.apply_chat_template([{'role': 'user', 'content': PROMPT.format(
-            ch=c, py=' / '.join(sorted(set(pinyin(c, style=Style.TONE, heteronym=True)[0]))),
-            gloss='; '.join(ced.get(c, [])) or '(no entry)', n=a.n)}], tokenize=False, add_generation_prompt=True) for c in batch]
+        prompts = [tok.apply_chat_template([{'role': 'user', 'content': make_prompt(
+            c, a.n, a.no_dict, ced, ' / '.join(sorted(set(pinyin(c, style=Style.TONE, heteronym=True)[0]))))}],
+            tokenize=False, add_generation_prompt=True) for c in batch]
         enc = tok(prompts, return_tensors='pt', padding=True).to('cuda')
         with torch.no_grad():
             g = model.generate(**enc, max_new_tokens=2400, do_sample=False, pad_token_id=tok.eos_token_id)
@@ -104,7 +118,7 @@ def main():
         st['chars'] += 1; st['parsed_pairs'] += len(p); st['kept_pairs'] += len(kept); st['chars_unparsed'] += not p
         st['chars_with_n_kept'] += len(kept) >= a.n
         for k, v in drops.items(): st['drops'][k] += v
-    json.dump(st | {'teacher': TEACHER, 'n_requested': a.n, 'leak_ngram': LEAK_N}, open(ROOT / 'results' / 'llm_teacher_stats.json', 'w'), indent=1)
+    json.dump(st | {'teacher': TEACHER, 'n_requested': a.n, 'leak_ngram': LEAK_N}, open(ROOT / 'results' / f'{a.prefix}_stats.json', 'w'), indent=1)
     print(st, flush=True)
 
 

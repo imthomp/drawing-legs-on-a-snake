@@ -42,17 +42,27 @@ def test_every_capitalized_macro_used_is_defined(macros):
     missing = {}
     for f in sources():
         used = set(re.findall(r'\\([A-Z][A-Za-z]+)', f.read_text(encoding='utf-8')))
-        und = sorted(used - set(macros) - local - BUILTIN - ({u for u in used if u.startswith('HE')} if f.name == 'sec_human.tex' else set()))
+        und = sorted(used - set(macros) - local - BUILTIN)
         if und:
             missing[f.name] = und
     assert missing == {}
 
 
-def test_human_eval_numbers_only_render_once_labels_exist():
-    s = (LATEX / 'sec_human.tex').read_text(encoding='utf-8')
-    body = s[s.index('\\ifdefined\\HEKappa'):s.index('\\else')]
-    assert re.findall(r'\\(HE[A-Za-z]+)', body), 'results branch should use HE macros'
-    assert '\\input{sec_human}' in (LATEX / 'main.tex').read_text(encoding='utf-8')
+def test_human_eval_is_marked_pending_until_labels_exist():
+    # the old three-annotator section (archive/sec_human_framing_x.tex) was superseded by the 2026-12-07 redesign
+    s = (LATEX / 'main.tex').read_text(encoding='utf-8')
+    sec = s[s.index('\\section{Human Evaluation}'):s.index('\\section{Conclusion}')]
+    assert '\\PENDINGNOTE{' in sec
+
+
+def test_information_shares_agree_across_two_independent_scripts():
+    """reviewer_analysis.py and coverage_matched.py compute the pooled shares separately; the paper uses both."""
+    import json
+    R = LATEX.parent / 'results'
+    info, cm = json.loads((R / 'reviewer_information.json').read_text()), json.loads((R / 'coverage_matched.json').read_text())
+    for j in ('qwen', 'gemma'):
+        for s, v in cm[j]['all']['shares'].items():
+            assert abs(v['point'] - info['pooled'][j][s]) < 1e-12, (j, s)
 
 
 def test_table_cells_trace_to_ssot_entries(ssot):

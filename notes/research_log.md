@@ -2599,3 +2599,11 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - Caveats: def10 coverage 228-237/258 characters (vs synth 249-251); def inputs are bare characters, not sentences;
   nodict >= synth may not hold for characters the teacher doesn't know.
 - audit/audit_v9.py (independent recompute): 0 flags. Codex's COMET-22 mtscore rerun of VNllbBigHeldLoraEmb passed.
+
+## 2026-12-07 (night) — Coverage-matched check; paper rewritten around Framing Y
+- Coverage-matched robustness check (descriptive; prereg addendum written first): usage minus definitions is 26-31
+  points on matched sentences (CIs exclude 0). Dictionary-in-prompt contrast CIs mostly include 0; def10 vs prior CIs include 0.
+  Wording in the paper: "the dictionary in the prompt adds nothing", "definitions trained do no better than the prior".
+- latex/main.tex rewritten ("Parts, Definitions, or Usage?"). Abstract written by Claude at Isaac's request. All numbers
+  are Y* macros (SSOT); 3 generated tables added; reportkit config added; all gates at 0. The old paper is archived.
+- Note: in both runs synth20 < synth10 (all 8 cells: 69%/73% vs 81%/79%). More LLM examples did not help.

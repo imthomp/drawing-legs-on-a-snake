@@ -44,7 +44,7 @@ def mark(z):
     return ''.join(f'\\underline{{{c}}}' if c in unknown else c for c in z)
 
 
-L = [r'\begin{table*}[t]', r'\centering\small', r'\begin{tabular}{p{0.11\textwidth}p{0.84\textwidth}}', r'\toprule']
+L = [r'\begin{table*}[t]', r'\centering\small', r'\begin{tabular}{p{0.11\textwidth}p{0.83\textwidth}}', r'\toprule']
 for k, r in enumerate(ex):
     L += [f'Source & {esc(mark(r["zh"]), 400)} \\\\', f'Reference & {esc(r["ref"])} \\\\',
           f'Untouched & {esc(r["a"])} \\\\', f'+ new emb. & {esc(r["b"])} \\\\']

@@ -700,7 +700,7 @@ hyp = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{ll}', r'\topr
        r'Seeds (whole-input grid) & \SeedList \\', r'Test / validation / pool & \NTestSents{} / \NValSents{} / \NPoolSents \\',
        r'\bottomrule', r'\end{tabular}', r'\caption{Fine-tuning and evaluation settings.}', r'\label{tab:hyper}', r'\end{table}']
 APP.append('\n'.join(hyp))
-W_ = r'>{\raggedright\arraybackslash}p{0.52\columnwidth}'
+W_ = r'>{\raggedright\arraybackslash}p{0.44\columnwidth}'
 stat = [r'\begin{table}[h]', r'\centering\small', r'\begin{tabular}{l' + W_ + '}', r'\toprule',
         r'Bootstrap resamples & \NBoot \\', r'\midrule',
         r'$p$-values (coverage) & two-sided, from the bootstrap standard error (normal approximation), so not floored at the bootstrap resolution \\', r'\midrule',
@@ -1111,7 +1111,7 @@ def fewshot_table():
     inits = [('mean', 'mean'), ('static gloss + pinyin', 'gloss_mapped2_pinyin1'), ('static gloss + pinyin (1:1)', 'gloss_mapped_pinyin'),
              ('static gloss or pinyin, by character', 'perchar'), ('radical', 'radical'), (r'pred.\ structure', 'pred_struct'), (r'pred.\ glyph', 'pred_glyph')]
     ns = sorted(FJ.n.unique())
-    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{ll' + 'r' * len(ns) + '}', r'\toprule',
+    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{ll' + 'r' * len(ns) + '}', r'\toprule',
          r'& & \multicolumn{%d}{c}{pairs per held-out character} \\' % len(ns), r'\cmidrule(lr){3-%d}' % (2 + len(ns)),
          'model & initialization & ' + ' & '.join(str(n) for n in ns) + r' \\', r'\midrule']
     for m, mn in [('nllb-600M', 'NLLB-600M'), ('nllb-3.3B', 'NLLB-3.3B')]:
@@ -1305,7 +1305,7 @@ FPS = pd.read_csv(R / 'forget_pilot.csv'); nm = FPS[(FPS.judge == 'qwen') & (FPS
 if len(nm): add('FPNameOnlyShare', nm.n.iloc[0] / FPL[FPL.setting == 'zh-nllb'].n.iloc[0], pct(nm.n.iloc[0] / FPL[FPL.setting == 'zh-nllb'].n.iloc[0]), 'forget_pilot.csv')
 def forget_table():
     cols = [('struct', 'structure'), ('Reading', 'sound'), ('GlossMap', 'static gloss'), ('GlossCtx', 'dict.\\ entry'), ('GlossMapShuf', 'shuffled')]
-    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{lrr' + 'r' * len(cols) + 'rr}', r'\toprule',
+    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{2.5pt}', r'\begin{tabular}{lrr' + 'r' * len(cols) + 'rr}', r'\toprule',
          r'setting & sentences & mean & ' + ' & '.join(c for _, c in cols) + r' & true emb. & gap closed \\', r'\midrule']
     for st, lab in [('ZhNllb', 'Chinese, NLLB-600M'), ('ZhMadlad', 'Chinese, MADLAD-400 3B'), ('ZhMtm', 'Chinese, M2M-100 1.2B'),
                     ('JaNllb', 'Japanese, NLLB-600M'), ('DeNllb', 'German, NLLB-600M')]:
@@ -1427,7 +1427,7 @@ _mr = [SSOT['SBMargin']['raw'] / 100 / SSOT[f'ZsJ{M}MeanAll']['raw'] for M in ['
 add('SBMarginRelMin', min(_mr), pct(min(_mr)), 'SBMargin / ZsJ*MeanAll'); add('SBMarginRelMax', max(_mr), pct(max(_mr)), 'SBMargin / ZsJ*MeanAll')
 # confirmatory-splits table: every number behind the headline ranges (ZRConf*, ZRRef*)
 def zsconf_table():
-    L = [r'\begin{table}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{llrrrrr}', r'\toprule',
+    L = [r'\begin{table*}[t]', r'\centering\small', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{llrrrrr}', r'\toprule',
          r'model & split & mean & + prior & all pairs & recovered & Gemma rec. \\', r'\midrule']
     for M, lab in [('Nllb', 'NLLB-600M'), ('NllbBig', 'NLLB-3.3B')]:
         L.append(f'{lab} & 1 (selection) & \\ZR{M}Mean & \\ZR{M}FullCtxPyDelta\\ZR{M}FullCtxPyDeltaSig & \\FS{M}MeanFiftyAll & \\ZRRecoveredPy{M} & -- \\\\')
@@ -1437,7 +1437,7 @@ def zsconf_table():
           r'\caption{The recommended prior (dictionary entry + pinyin) on the split where it was selected and on two splits fixed in advance. '
           r'Mean: judged correct (\%, Qwen judge) with the mean initialization; + prior: change in points ($^{*}$Holm $p<0.05$); all pairs: the same characters '
           r'trained on every mined pair from the mean initialization; recovered: (prior $-$ mean) / (all pairs $-$ mean). Pooled: summed gains over summed '
-          r'full-training gains. Split 1 is optimistic because the prior was chosen there.}', r'\label{tab:zsconf}', r'\end{table}']
+          r'full-training gains. Split 1 is optimistic because the prior was chosen there.}', r'\label{tab:zsconf}', r'\end{table*}']
     return '\n'.join(L)
 (ROOT / 'latex' / 'table_zsconf.tex').write_text('% AUTO-GENERATED\n' + zsconf_table() + '\n')
 # MADLAD-400 3B (almost no gap) on the NLLB-affected sentences (madlad_heldout.py; judge_main ONLY_CONDS, OUT_TAG=_madlad)
@@ -1515,12 +1515,12 @@ if (R / 'lowres' / 'lowres_stats.json').exists():
     for t, (T, name) in LT.items():
         rows.append(name + ' & ' + ' & '.join(f'\\LR{M}{T}Untouched & \\LR{M}{T}Fix\\LR{M}{T}FixDeltaSig & \\LR{M}{T}Qwen' for M in LM.values()) + r' \\')
     (ROOT / 'latex' / 'table_lowres.tex').write_text('% AUTO-GENERATED\n' + '\n'.join([
-        r'\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{lcccccc}', r'\toprule',
+        r'\begin{table*}[t]\centering\small\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{lcccccc}', r'\toprule',
         r' & \multicolumn{3}{c}{NLLB-600M (\LRNllbN{} sent.)} & \multicolumn{3}{c}{NLLB-3.3B (\LRNllbBigN{} sent.)} \\',
         r'\cmidrule(lr){2-4}\cmidrule(lr){5-7}', r'Target & untouched & + fix & Qwen-7B & untouched & + fix & Qwen-7B \\', r'\midrule'] + rows + [
         r'\bottomrule', r'\end{tabular}',
         r'\caption{Chinese into other languages: chrF++ on FLORES+ devtest sentences containing a character the model cannot read. The fix\textquotesingle s rows were trained on Chinese--English pairs only and are used unchanged. $^{*}$: + fix differs from untouched (paired bootstrap, Holm over models and targets). Qwen-7B: Qwen2.5-7B-Instruct, zero-shot.}',
-        r'\label{tab:lowres}', r'\end{table}']) + '\n')
+        r'\label{tab:lowres}', r'\end{table*}']) + '\n')
 CK = json.load(open(R / 'paperA_checks.json'))
 add('UnaffectedIdentical', min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B']), pct(min(CK['unaffected_identical_nllb-600M'], CK['unaffected_identical_nllb-3.3B'])), 'paperA_checks.json')
 add('UnaffectedN', CK['newstest_unaffected_n'], comma(CK['newstest_unaffected_n']), 'paperA_checks.json'); add('NewsSampleN', CK['newstest_n'], comma(CK['newstest_n']), 'paperA_checks.json')
@@ -1575,6 +1575,232 @@ if (R / 'into_zh_summary.json').is_file():
         values = [cell['heldout_s1'][condition][metric] for cell in writing.values()]
         display = '--'.join(dict.fromkeys(pct(v) for v in sorted(values)))
         add(macro, values, display, f'into_zh_summary.json (_s1, {condition}, {metric})')
+
+
+# ── Framing Y: reviewer experiments (information matching, writing families, coverage-matched robustness) ──
+def jrange(vals, f=pct):
+    """Display values as 'min--max' (one value if equal at display precision)."""
+    vals = sorted(vals)
+    shown = list(dict.fromkeys([f(vals[0]), f(vals[-1])]))
+    return '--'.join(shown)
+
+
+if (R / 'reviewer_information.json').is_file():
+    INFO = json.loads((R / 'reviewer_information.json').read_text())
+    for macro, s in [('YSynthMean', 'synth10_mean'), ('YNodictMean', 'nodict10_mean'), ('YDefMean', 'def10_mean'), ('YPriorInfo', 'gm_full_ctx_py')]:
+        vals = {j: INFO['pooled'][j][s] for j in INFO['pooled']}
+        add(macro, vals, jrange(vals.values()), f'reviewer_information.json (pooled {s}, Qwen/Gemma)')
+    for macro, c in [('YDefMinusSynth', 'def10_mean-synth10_mean'), ('YSynthMinusNodict', 'synth10_mean-nodict10_mean'), ('YDefMinusPrior', 'def10_mean-gm_full_ctx_py')]:
+        vals = {j: -INFO['contrasts'][j][c] for j in INFO['contrasts']}  # displayed as a positive gap in points
+        add(macro, vals, jrange(vals.values(), lambda v: f'{100 * v:.0f}'), f'reviewer_information.json (minus {c}, points)')
+    add('YUsageCriterion', INFO['usage_criterion_met'], 'met' if INFO['usage_criterion_met'] else 'not met', 'reviewer_information.json')
+
+if (R / 'coverage_matched.json').is_file():
+    CM = json.loads((R / 'coverage_matched.json').read_text())
+    judges = [j for j in CM if j != 'covered_chars']
+    for macro, sub, c in [('YDefSynthGapMatched', 'matched', 'def10_mean-synth10_mean'), ('YDefPriorGapMatched', 'matched', 'def10_mean-gm_full_ctx_py')]:
+        vals = {j: -CM[j][sub]['contrasts'][c]['point'] for j in judges}
+        add(macro, vals, jrange(vals.values(), lambda v: f'{100 * v:.0f}'), f'coverage_matched.json ({sub}, minus {c}, points)')
+    for macro, sub, s in [('YSynthMatched', 'matched', 'synth10_mean'), ('YNodictMatched', 'matched', 'nodict10_mean'), ('YDefMatched', 'matched', 'def10_mean')]:
+        vals = {j: CM[j][sub]['shares'][s]['point'] for j in judges}
+        add(macro, vals, jrange(vals.values()), f'coverage_matched.json ({sub} pooled {s})')
+    # clustered CI bounds of the definition-minus-usage gap (all sentences), widest over judges, in points
+    hi = max(-CM[j]['all']['contrasts']['def10_mean-synth10_mean']['ci'][0] for j in judges)
+    lo = min(-CM[j]['all']['contrasts']['def10_mean-synth10_mean']['ci'][1] for j in judges)
+    add('YDefSynthGapCILo', lo, f'{100 * lo:.0f}', 'coverage_matched.json (all; lowest lower CI bound of usage-minus-definition gap over judges)')
+    add('YDefSynthGapCIHi', hi, f'{100 * hi:.0f}', 'coverage_matched.json (all; highest upper CI bound over judges)')
+    sent = sum(v['sentences'] for v in CM[judges[0]]['counts'].values()); kept = sum(v['matched'] for v in CM[judges[0]]['counts'].values())
+    add('YMatchedSentShare', kept / sent, pct(kept / sent), 'coverage_matched.json (matched / all judged sentences, 4 cells)')
+
+if (R / 'reviewer_writing.json').is_file():
+    WR = json.loads((R / 'reviewer_writing.json').read_text())['cells']
+    fams = ['radical', 'pred_struct', 'pred_glyph', 'pinyin', 'gloss', 'gloss_mapped', 'prior']
+    broken = [f for f in fams if all(WR[c][f]['low_precision'] or WR[c][f]['chrf_drop'] for c in WR)]
+    silent = [f for f in fams if all(WR[c][f]['emissions'] == 0 for c in WR)]
+    add('YFamiliesTested', len(fams), str(len(fams)), 'reviewer_writing.json')
+    add('YFamiliesBroken', len(broken), str(len(broken)), 'reviewer_writing.json (break generation in every cell)')
+    add('YWritingCells', len(WR), str(len(WR)), 'reviewer_writing.json')
+    worst = max(WR[c][f]['precision'] for c in WR for f in broken)
+    add('YBrokenMaxPrecision', worst, pct(worst, 1), 'reviewer_writing.json (highest precision of any broken family in any cell)')
+    em = [WR[c][f]['emissions'] for c in WR for f in broken]
+    add('YBrokenMinEmissions', min(em), comma(min(em)), 'reviewer_writing.json'); add('YBrokenMaxEmissions', max(em), comma(max(em)), 'reviewer_writing.json')
+    add('YSilentFamilies', len(silent), str(len(silent)), 'reviewer_writing.json (families with zero emissions in every cell)')
+    for macro, sys_, met in [('YWriteSynthRecall', 'synth', 'recall'), ('YWriteSynthPrecision', 'synth', 'precision'),
+                             ('YWriteRealRecall', 'few50', 'recall'), ('YWriteRealPrecision', 'few50', 'precision')]:
+        vals = [WR[c][sys_][met] for c in WR]
+        add(macro, vals, jrange(vals), f'reviewer_writing.json ({sys_} {met}, range over {len(WR)} cells)')
+    sh = [(WR[c]['synth']['recall'] - WR[c]['mean']['recall']) / (WR[c]['few50']['recall'] - WR[c]['mean']['recall']) for c in WR]
+    add('YWriteRecovered', sh, jrange(sh), 'reviewer_writing.json (synth recall / few50 recall, range over cells)')
+
+
+# ── Framing Y: teacher data, pilot/confirmation, CIs, contamination, full writing fix, Cantonese, breadth ──
+J2 = {'qwen': 'Q', 'gemma': 'G'}
+if (R / 'llm_teacher_stats.json').is_file():
+    TS = json.loads((R / 'llm_teacher_stats.json').read_text())
+    add('YTeachChars', TS['chars'], comma(TS['chars']), 'llm_teacher_stats.json')
+    add('YTeachKept', TS['kept_pairs'], comma(TS['kept_pairs']), 'llm_teacher_stats.json')
+    add('YTeachParsed', TS['parsed_pairs'], comma(TS['parsed_pairs']), 'llm_teacher_stats.json')
+    add('YTeachNoCharShare', TS['drops']['no_char'] / TS['parsed_pairs'], pct(TS['drops']['no_char'] / TS['parsed_pairs']), 'llm_teacher_stats.json (pairs dropped: character missing)')
+    add('YTeachRequested', TS['n_requested'], str(TS['n_requested']), 'llm_teacher_stats.json')
+    add('YTeachFullChars', TS['chars_with_n_kept'], comma(TS['chars_with_n_kept']), 'llm_teacher_stats.json (characters with all requested pairs kept)')
+    add('YLeakN', TS['leak_ngram'], str(TS['leak_ngram']), 'llm_teacher_stats.json (leak-guard n-gram length)')
+for run, fname in [('Pilot', 'pilot_decision.json'), ('Conf', 'confirmation_decision.json')]:
+    if (R / fname).is_file():
+        DEC = json.loads((R / fname).read_text())
+        for j, J in J2.items():
+            for v, V in [('synth10_prior', 'SynthTen'), ('synth20_prior', 'SynthTwenty'), ('gm_full_ctx_py', 'Prior')]:
+                if v in DEC['pooled'][j]:
+                    add(f'Y{run}{V}{J}', DEC['pooled'][j][v], pct(DEC['pooled'][j][v]), f'{fname} (pooled {v}, {j})')
+        add(f'Y{run}Verdict', DEC['verdict'], DEC['verdict'], fname)
+        add(f'Y{run}Primary', DEC['primary'], {'synth10_prior': 'ten', 'synth20_prior': 'twenty'}[DEC['primary']], fname)
+        beats = {j: sum(c[f"rate_{DEC['primary']}"] > c['rate_gm_full_ctx_py'] for k, c in DEC['cells'].items() if k.startswith(j + '|')) for j in J2}
+        add(f'Y{run}BeatsPrior', beats, str(min(beats.values())), f'{fname} (cells where the primary beats the prior, min over judges)')
+        add(f'Y{run}Cells', DEC['n_cells'], str(DEC['n_cells']), fname)
+# pre-registered bars (src/pilot_decision.py, notes/prereg_llm_teacher.md); design constants, recorded for traceability
+add('YBarQ', 0.80, pct(0.80), 'pilot_decision.py GO bar (Qwen judge)'); add('YBarG', 0.70, pct(0.70), 'pilot_decision.py GO bar (Gemma judge)')
+if (R / 'recovered_ci.json').is_file():
+    RC = json.loads((R / 'recovered_ci.json').read_text())
+    for run, RR in [('confirmation', 'Conf'), ('all8', 'All')]:
+        for j, J in J2.items():
+            for v, V in [('synth10_prior', 'SynthTen'), ('gm_full_ctx_py', 'Prior')]:
+                lo, hi = RC[f'{run}|{j}']['pooled_ci'][v]
+                add(f'Y{RR}CI{V}{J}', [lo, hi], f'{pct(lo)}--{pct(hi)}', f'recovered_ci.json ({run}, {j}, {v}, character-clustered 95% CI)')
+if (R / 'contamination_check.json').is_file():
+    CC = json.loads((R / 'contamination_check.json').read_text())
+    s = CC['similarity']
+    add('YContamSents', s['sentences'], comma(s['sentences']), 'contamination_check.json')
+    nd = round(s['near_duplicate_share'] * s['sentences'])
+    add('YContamNearDup', nd, str(nd), 'contamination_check.json (near-duplicate sentences)')
+    add('YContamLcsMax', s['lcs_percentiles']['100'], f"{s['lcs_percentiles']['100']:.0f}", 'contamination_check.json (max longest common substring, characters)')
+    add('YContamLcsMed', s['lcs_percentiles']['50'], f"{s['lcs_percentiles']['50']:.0f}", 'contamination_check.json')
+    add('YContamChrfMax', s['chrf_percentiles']['100'], f"{s['chrf_percentiles']['100']:.0f}", 'contamination_check.json')
+    add('YContamLcsMin', CC['thresholds']['lcs_min'], str(CC['thresholds']['lcs_min']), 'contamination_check.json (threshold)')
+    add('YContamChrfMin', CC['thresholds']['chrf_min'], f"{CC['thresholds']['chrf_min']:.0f}", 'contamination_check.json (threshold)')
+    sh = max(abs(CC['pooled'][f'{j}|all'][v] - CC['pooled'][f'{j}|clean'][v]) for j in J2 for v in ('synth10_prior', 'synth20_prior', 'gm_full_ctx_py'))
+    add('YContamMaxShift', sh, f'{100 * sh:.1f}', 'contamination_check.json (max change in pooled share when near-duplicates are dropped, points)')
+    for j, J in J2.items():
+        for v, V in [('synth10_prior', 'SynthTen'), ('synth20_prior', 'SynthTwenty'), ('gm_full_ctx_py', 'Prior')]:
+            add(f'YAll{V}{J}', CC['pooled'][f'{j}|all'][v], pct(CC['pooled'][f'{j}|all'][v]), f'contamination_check.json (all 8 cells pooled, {v}, {j}; descriptive)')
+if (R / 'into_zh_summary.json').is_file():
+    IZ = json.loads((R / 'into_zh_summary.json').read_text())
+    for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]:
+        a = IZ[m]['all_affected']
+        add(f'YIzN{M}', a['n'], comma(a['n']), 'into_zh_summary.json')
+        add(f'YIzFullRecall{M}', a['full']['recall'], pct(a['full']['recall']), 'into_zh_summary.json (all affected, full fix)')
+        add(f'YIzFullPrecision{M}', a['full']['precision'], pct(a['full']['precision']), 'into_zh_summary.json')
+        add(f'YIzUntouchedChrf{M}', a['untouched']['chrf'], f1(a['untouched']['chrf']), 'into_zh_summary.json'); add(f'YIzFullChrf{M}', a['full']['chrf'], f1(a['full']['chrf']), 'into_zh_summary.json')
+        add(f'YIzRefOcc{M}', a['full']['ref_occurrences'], comma(a['full']['ref_occurrences']), 'into_zh_summary.json')
+CANT = R / 'cantonese'
+if (CANT / 'teacher_stats.json').is_file():
+    CT = json.loads((CANT / 'teacher_stats.json').read_text())
+    add('YYueZeroChars', CT['chars'], str(CT['chars']), 'cantonese/teacher_stats.json')
+    add('YYueTeachChars', CT['chars_with_pairs'], str(CT['chars_with_pairs']), 'cantonese/teacher_stats.json')
+    add('YYueRegister', CT['cantonese_register_share'], pct(CT['cantonese_register_share']), 'cantonese/teacher_stats.json')
+    for m, M in [('nllb-600M', 'Nllb'), ('nllb-3.3B', 'NllbBig')]:
+        for jf, J in [('judge.json', 'Q'), ('judge_gemma-2-27b-it.json', 'G')]:
+            if (CANT / m / jf).is_file():
+                CJ = json.loads((CANT / m / jf).read_text())
+                if m == 'nllb-3.3B' and J == 'G':
+                    add('YYueN', CJ['n'], str(CJ['n']), f'cantonese/{m}/{jf}')
+                for k, K in [('mean', 'Mean'), ('prior', 'Prior'), ('teacher', 'Teacher')]:
+                    add(f'YYue{M}{J}{K}', CJ['rates'][k], pct(CJ['rates'][k]), f'cantonese/{m}/{jf}')
+                for k, K in [('prior-mean', 'PriorDelta'), ('teacher-mean', 'TeacherDelta')]:
+                    tt = CJ['tests'][k]
+                    add(f'YYue{M}{J}{K}', tt['diff'], sgn(100 * tt['diff'], lambda x: f'{x:.0f}'), f'cantonese/{m}/{jf}')
+                    add(f'YYue{M}{J}{K}P', tt['p'], pval(tt['p']), f'cantonese/{m}/{jf}')
+if (R / 'unk_audit.json').is_file():
+    UA = json.loads((R / 'unk_audit.json').read_text())['nllb-200']
+    add('YAuditSupported', UA['n_supported'], str(UA['n_supported']), 'unk_audit.json')
+    add('YAuditFivePct', UA['supported_letters_ge_5pct'], str(UA['supported_letters_ge_5pct']), 'unk_audit.json (supported varieties with >= 5% of sentences containing an unreadable letter)')
+    w = {x['lang']: x for x in UA['supported_worst']}
+    for lang, L in [('yue_Hant', 'Yue'), ('cmn_Hant', 'CmnHant'), ('cmn_Hans', 'CmnHans')]:
+        add(f'YAudit{L}', w[lang]['letter_affected_share'], pct(w[lang]['letter_affected_share']), f'unk_audit.json ({lang})')
+    chinese = sum(1 for x in UA['supported_worst'][:UA['supported_letters_ge_5pct']] if x['lang'] in ('yue_Hant', 'cmn_Hant', 'cmn_Hans'))
+    add('YAuditFivePctChinese', chinese, str(chinese), 'unk_audit.json (of those, Chinese varieties)')
+
+
+# ── Framing Y tables ──
+def cell_range(vals, f):
+    vals = [v for v in vals if v is not None]
+    if not vals:
+        return '--'
+    lo, hi = min(vals), max(vals)
+    return f(lo) if f(lo) == f(hi) else f'{f(lo)}--{f(hi)}'
+
+
+if all((R / f).is_file() for f in ['pilot_decision.json', 'confirmation_decision.json', 'contamination_check.json', 'recovered_ci.json']):
+    P_, C_ = [json.loads((R / f).read_text())['pooled'] for f in ['pilot_decision.json', 'confirmation_decision.json']]
+    A_ = json.loads((R / 'contamination_check.json').read_text())['pooled']
+    RC_ = json.loads((R / 'recovered_ci.json').read_text())
+    rows = []
+    for v, name in [('gm_full_ctx_py', 'Dictionary prior (no examples)'), ('synth10_prior', 'Usage: 10 LLM examples'), ('synth20_prior', 'Usage: 20 LLM examples')]:
+        cells = [pct(P_[j][v]) for j in J2] + [pct(C_[j][v]) for j in J2] + [pct(A_[f'{j}|all'][v]) for j in J2]
+        ci_ = [f"{pct(RC_[f'all8|{j}']['pooled_ci'][v][0])}--{pct(RC_[f'all8|{j}']['pooled_ci'][v][1])}" if v in RC_[f'all8|{j}']['pooled_ci'] else '--' for j in J2]
+        rows.append(f'{name} & ' + ' & '.join(cells) + ' & ' + ' & '.join(ci_) + r' \\')
+    T = [r'\begin{table*}[t]', r'\centering\small\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{lcccccccc}', r'\toprule',
+         r' & \multicolumn{2}{c}{Pilot ($s_1,s_2$)} & \multicolumn{2}{c}{Confirmation ($s_3,s_4$)} & \multicolumn{2}{c}{All 8 cells} & \multicolumn{2}{c}{95\% CI (all 8)} \\',
+         r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}', r'Start + training & Qwen & Gemma & Qwen & Gemma & Qwen & Gemma & Qwen & Gemma \\', r'\midrule',
+         *rows, r'\bottomrule', r'\end{tabular}',
+         r'\caption{Characters with no parallel data: share of the gain from training on every real pair (full50) that each condition recovers, pooled over NLLB-600M and NLLB-3.3B and two held-out splits per run, under each judge. Usage rows start from the dictionary prior and train on LLM-written example pairs. CIs resample characters. The all-8 pooling was not pre-registered and is descriptive.}',
+         r'\label{tab:usage}', r'\end{table*}']
+    (ROOT / 'latex' / 'table_usage.tex').write_text('% AUTO-GENERATED by scripts/generate_macros_v2.py\n' + '\n'.join(T) + '\n')
+
+if (R / 'coverage_matched.json').is_file():
+    CM_ = json.loads((R / 'coverage_matched.json').read_text())
+    rows = []
+    for v, name in [('gm_full_ctx_py', r'Dictionary prior (initialized, no training)'), ('def10_mean', r'Definitions: 10 pairs (character $\to$ sense)'),
+                    ('synth10_mean', r'Usage: 10 LLM examples, dictionary in prompt'), ('nodict10_mean', r'Usage: 10 LLM examples, no dictionary')]:
+        cells = []
+        for sub in ['all', 'matched']:
+            for j in J2:
+                x = CM_[j][sub]['shares'][v]
+                cells.append(f"{pct(x['point'])} {{\\scriptsize({pct(x['ci'][0])}--{pct(x['ci'][1])})}}")
+        rows.append(f'{name} & ' + ' & '.join(cells) + r' \\')
+    T = [r'\begin{table*}[t]', r'\centering\small', r'\begin{tabular}{lcccc}', r'\toprule',
+         r' & \multicolumn{2}{c}{All sentences} & \multicolumn{2}{c}{Coverage-matched} \\', r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
+         r'Information, training path & Qwen & Gemma & Qwen & Gemma \\', r'\midrule', *rows, r'\bottomrule', r'\end{tabular}',
+         r'\caption{Matching information and mechanism (pre-registered; pilot splits, both models). Recovered share of the full-data gain, with character-clustered 95\% CIs. The three trained arms start from the mean embedding and train on ten pairs per held-out character. Coverage-matched: sentences whose held-out characters have pairs in all three arms (descriptive, added after the results).}',
+         r'\label{tab:info}', r'\end{table*}']
+    (ROOT / 'latex' / 'table_info.tex').write_text('% AUTO-GENERATED by scripts/generate_macros_v2.py\n' + '\n'.join(T) + '\n')
+
+if (R / 'reviewer_writing.json').is_file():
+    WR_ = json.loads((R / 'reviewer_writing.json').read_text())['cells']
+    cs = list(WR_)
+    rows, groups = [], [('Mean', [('mean', 'mean (no information)')]),
+                         ('Parts', [('radical', 'radical prior'), ('pred_struct', 'components'), ('pred_glyph', 'glyph')]),
+                         ('Sound', [('pinyin', 'pinyin')]),
+                         ('Definition', [('gloss', 'gloss (raw)'), ('gloss_mapped', 'gloss (mapped)'), ('prior', 'dictionary prior')]),
+                         ('Usage', [('synth', '20 LLM examples, prior start')]), ('Real data', [('few50', 'every real pair')])]
+    for g, items in groups:
+        for k, (s, name) in enumerate(items):
+            rec = cell_range([WR_[c][s]['recall'] for c in cs], pct)
+            pre = cell_range([WR_[c][s]['precision'] for c in cs], lambda x: pct(x, 2) if x < 0.01 else (pct(x, 1) if x < 0.1 else pct(x)))
+            em = cell_range([WR_[c][s]['emissions'] for c in cs], comma)
+            dch = cell_range([WR_[c][s]['chrf'] - WR_[c]['mean']['chrf'] for c in cs], lambda x: sgn(x, f1))
+            rows.append(f"{g if k == 0 else ''} & {name} & {rec} & {pre} & {em} & {dch} \\\\")
+        rows.append(r'\addlinespace[2pt]')
+    T = [r'\begin{table*}[t]', r'\centering\small', r'\begin{tabular}{llcccc}', r'\toprule',
+         r'Family & Row & Recall & Precision & Emissions & $\Delta$chrF vs.\ mean \\', r'\midrule', *rows[:-1], r'\bottomrule', r'\end{tabular}',
+         r'\caption{Writing characters with no parallel data (English$\to$Chinese, pre-registered). Recall and precision of the held-out characters in the output, number of held-out characters emitted, and chrF change against the mean row; ranges over NLLB-600M and NLLB-3.3B on two held-out splits. Every row except usage and real data is swapped into the same trained model.}',
+         r'\label{tab:writing}', r'\end{table*}']
+    (ROOT / 'latex' / 'table_writing.tex').write_text('% AUTO-GENERATED by scripts/generate_macros_v2.py\n' + '\n'.join(T) + '\n')
+
+
+# ── Framing Y: held-out character coverage of each information arm (pilot splits, both models) ──
+ARM_SRC = {'Synth': 'llm_teacher_pairs.jsonl', 'Nodict': 'llm_teacher_nodict_pairs.jsonl', 'Def': 'definition_pairs.jsonl'}
+if all((ROOT / 'data' / f).is_file() for f in ARM_SRC.values()):
+    for A, f in ARM_SRC.items():
+        have = {json.loads(l)['char'] for l in open(ROOT / 'data' / f, encoding='utf-8') if json.loads(l)['rank'] < 10}
+        cov, size = [], set()
+        for m in ['nllb-600M', 'nllb-3.3B']:
+            for sp in ['_s1', '_s2']:
+                H = set(json.load(open(ROOT / 'data' / f'zs_heldout_chars_{m}{sp}.json'))['heldout_chars'])
+                cov.append(len(H & have)); size.add(len(H))
+        add(f'YCov{A}', cov, cell_range(cov, str), f'data/{f} (held-out characters with >= 1 pair of rank < 10, range over 4 cells)')
+    add('YHeldPerSplit', sorted(size), cell_range(list(size), str), 'data/zs_heldout_chars_*_s{1,2}.json')
+if (R / 'llm_teacher_nodict_stats.json').is_file():
+    TN = json.loads((R / 'llm_teacher_nodict_stats.json').read_text())
+    add('YNodictChars', TN['chars'], comma(TN['chars']), 'llm_teacher_nodict_stats.json')
 
 # ── write ────────────────────────────────────────────────────────────────────
 json.dump(SSOT, open(R / 'ssot.json', 'w'), indent=1, ensure_ascii=False)

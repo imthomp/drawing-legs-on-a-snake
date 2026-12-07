@@ -45942,5 +45942,783 @@
   ],
   "display": "79\\%",
   "source": "into_zh_summary.json (_s1, few50, precision)"
+ },
+ "YSynthMean": {
+  "raw": {
+   "qwen": 0.8533891163014686,
+   "gemma": 0.7834046900288107
+  },
+  "display": "78\\%--85\\%",
+  "source": "reviewer_information.json (pooled synth10_mean, Qwen/Gemma)"
+ },
+ "YNodictMean": {
+  "raw": {
+   "qwen": 0.9023697728549642,
+   "gemma": 0.8507765062384501
+  },
+  "display": "85\\%--90\\%",
+  "source": "reviewer_information.json (pooled nodict10_mean, Qwen/Gemma)"
+ },
+ "YDefMean": {
+  "raw": {
+   "qwen": 0.45602576450758486,
+   "gemma": 0.39491052673867383
+  },
+  "display": "39\\%--46\\%",
+  "source": "reviewer_information.json (pooled def10_mean, Qwen/Gemma)"
+ },
+ "YPriorInfo": {
+  "raw": {
+   "qwen": 0.5438638735050967,
+   "gemma": 0.4875977089335522
+  },
+  "display": "49\\%--54\\%",
+  "source": "reviewer_information.json (pooled gm_full_ctx_py, Qwen/Gemma)"
+ },
+ "YDefMinusSynth": {
+  "raw": {
+   "qwen": 0.39736335179388377,
+   "gemma": 0.3884941632901369
+  },
+  "display": "39--40",
+  "source": "reviewer_information.json (minus def10_mean-synth10_mean, points)"
+ },
+ "YSynthMinusNodict": {
+  "raw": {
+   "qwen": 0.048980656553495594,
+   "gemma": 0.06737181620963939
+  },
+  "display": "5--7",
+  "source": "reviewer_information.json (minus synth10_mean-nodict10_mean, points)"
+ },
+ "YDefMinusPrior": {
+  "raw": {
+   "qwen": 0.08783810899751182,
+   "gemma": 0.09268718219487837
+  },
+  "display": "9",
+  "source": "reviewer_information.json (minus def10_mean-gm_full_ctx_py, points)"
+ },
+ "YUsageCriterion": {
+  "raw": true,
+  "display": "met",
+  "source": "reviewer_information.json"
+ },
+ "YDefSynthGapMatched": {
+  "raw": {
+   "qwen": 0.31106449106449097,
+   "gemma": 0.2626181972826018
+  },
+  "display": "26--31",
+  "source": "coverage_matched.json (matched, minus def10_mean-synth10_mean, points)"
+ },
+ "YDefPriorGapMatched": {
+  "raw": {
+   "qwen": 0.04387723387723376,
+   "gemma": 0.0780633654601396
+  },
+  "display": "4--8",
+  "source": "coverage_matched.json (matched, minus def10_mean-gm_full_ctx_py, points)"
+ },
+ "YSynthMatched": {
+  "raw": {
+   "qwen": 0.8473581973581973,
+   "gemma": 0.7264375697033081
+  },
+  "display": "73\\%--85\\%",
+  "source": "coverage_matched.json (matched pooled synth10_mean)"
+ },
+ "YNodictMatched": {
+  "raw": {
+   "qwen": 0.9441414141414141,
+   "gemma": 0.8705351912203123
+  },
+  "display": "87\\%--94\\%",
+  "source": "coverage_matched.json (matched pooled nodict10_mean)"
+ },
+ "YDefMatched": {
+  "raw": {
+   "qwen": 0.5362937062937063,
+   "gemma": 0.4638193724207063
+  },
+  "display": "46\\%--54\\%",
+  "source": "coverage_matched.json (matched pooled def10_mean)"
+ },
+ "YDefSynthGapCILo": {
+  "raw": 0.21408914403004223,
+  "display": "21",
+  "source": "coverage_matched.json (all; lowest lower CI bound of usage-minus-definition gap over judges)"
+ },
+ "YDefSynthGapCIHi": {
+  "raw": 0.5957786192816147,
+  "display": "60",
+  "source": "coverage_matched.json (all; highest upper CI bound over judges)"
+ },
+ "YMatchedSentShare": {
+  "raw": 0.8302509907529723,
+  "display": "83\\%",
+  "source": "coverage_matched.json (matched / all judged sentences, 4 cells)"
+ },
+ "YFamiliesTested": {
+  "raw": 7,
+  "display": "7",
+  "source": "reviewer_writing.json"
+ },
+ "YFamiliesBroken": {
+  "raw": 6,
+  "display": "6",
+  "source": "reviewer_writing.json (break generation in every cell)"
+ },
+ "YWritingCells": {
+  "raw": 4,
+  "display": "4",
+  "source": "reviewer_writing.json"
+ },
+ "YBrokenMaxPrecision": {
+  "raw": 0.005422236538358297,
+  "display": "0.5\\%",
+  "source": "reviewer_writing.json (highest precision of any broken family in any cell)"
+ },
+ "YBrokenMinEmissions": {
+  "raw": 4332,
+  "display": "4,332",
+  "source": "reviewer_writing.json"
+ },
+ "YBrokenMaxEmissions": {
+  "raw": 119154,
+  "display": "119,154",
+  "source": "reviewer_writing.json"
+ },
+ "YSilentFamilies": {
+  "raw": 1,
+  "display": "1",
+  "source": "reviewer_writing.json (families with zero emissions in every cell)"
+ },
+ "YWriteSynthRecall": {
+  "raw": [
+   0.18822393822393824,
+   0.188911704312115,
+   0.1525096525096525,
+   0.19609856262833675
+  ],
+  "display": "15\\%--20\\%",
+  "source": "reviewer_writing.json (synth recall, range over 4 cells)"
+ },
+ "YWriteSynthPrecision": {
+  "raw": [
+   0.8057851239669421,
+   0.8177777777777778,
+   0.797979797979798,
+   0.8526785714285714
+  ],
+  "display": "80\\%--85\\%",
+  "source": "reviewer_writing.json (synth precision, range over 4 cells)"
+ },
+ "YWriteRealRecall": {
+  "raw": [
+   0.30212355212355213,
+   0.2782340862422998,
+   0.30984555984555984,
+   0.337782340862423
+  ],
+  "display": "28\\%--34\\%",
+  "source": "reviewer_writing.json (few50 recall, range over 4 cells)"
+ },
+ "YWriteRealPrecision": {
+  "raw": [
+   0.7944162436548223,
+   0.7569832402234636,
+   0.7945544554455446,
+   0.8123456790123457
+  ],
+  "display": "76\\%--81\\%",
+  "source": "reviewer_writing.json (few50 precision, range over 4 cells)"
+ },
+ "YWriteRecovered": {
+  "raw": [
+   0.6230031948881789,
+   0.6789667896678967,
+   0.49221183800623053,
+   0.5805471124620061
+  ],
+  "display": "49\\%--68\\%",
+  "source": "reviewer_writing.json (synth recall / few50 recall, range over cells)"
+ },
+ "YTeachChars": {
+  "raw": 656,
+  "display": "656",
+  "source": "llm_teacher_stats.json"
+ },
+ "YTeachKept": {
+  "raw": 12127,
+  "display": "12,127",
+  "source": "llm_teacher_stats.json"
+ },
+ "YTeachParsed": {
+  "raw": 13120,
+  "display": "13,120",
+  "source": "llm_teacher_stats.json"
+ },
+ "YTeachNoCharShare": {
+  "raw": 0.0756859756097561,
+  "display": "8\\%",
+  "source": "llm_teacher_stats.json (pairs dropped: character missing)"
+ },
+ "YTeachRequested": {
+  "raw": 20,
+  "display": "20",
+  "source": "llm_teacher_stats.json"
+ },
+ "YTeachFullChars": {
+  "raw": 528,
+  "display": "528",
+  "source": "llm_teacher_stats.json (characters with all requested pairs kept)"
+ },
+ "YLeakN": {
+  "raw": 12,
+  "display": "12",
+  "source": "llm_teacher_stats.json (leak-guard n-gram length)"
+ },
+ "YPilotSynthTenQ": {
+  "raw": 0.8642848543221767,
+  "display": "86\\%",
+  "source": "pilot_decision.json (pooled synth10_prior, qwen)"
+ },
+ "YPilotSynthTwentyQ": {
+  "raw": 0.7998936511758569,
+  "display": "80\\%",
+  "source": "pilot_decision.json (pooled synth20_prior, qwen)"
+ },
+ "YPilotPriorQ": {
+  "raw": 0.5438638735050967,
+  "display": "54\\%",
+  "source": "pilot_decision.json (pooled gm_full_ctx_py, qwen)"
+ },
+ "YPilotSynthTenG": {
+  "raw": 0.8192284294257415,
+  "display": "82\\%",
+  "source": "pilot_decision.json (pooled synth10_prior, gemma)"
+ },
+ "YPilotSynthTwentyG": {
+  "raw": 0.7478908644299309,
+  "display": "75\\%",
+  "source": "pilot_decision.json (pooled synth20_prior, gemma)"
+ },
+ "YPilotPriorG": {
+  "raw": 0.4875977089335522,
+  "display": "49\\%",
+  "source": "pilot_decision.json (pooled gm_full_ctx_py, gemma)"
+ },
+ "YPilotVerdict": {
+  "raw": "PARTIAL",
+  "display": "PARTIAL",
+  "source": "pilot_decision.json"
+ },
+ "YPilotPrimary": {
+  "raw": "synth20_prior",
+  "display": "twenty",
+  "source": "pilot_decision.json"
+ },
+ "YPilotBeatsPrior": {
+  "raw": {
+   "qwen": 4,
+   "gemma": 4
+  },
+  "display": "4",
+  "source": "pilot_decision.json (cells where the primary beats the prior, min over judges)"
+ },
+ "YPilotCells": {
+  "raw": 4,
+  "display": "4",
+  "source": "pilot_decision.json"
+ },
+ "YConfSynthTenQ": {
+  "raw": 0.7727347792579543,
+  "display": "77\\%",
+  "source": "confirmation_decision.json (pooled synth10_prior, qwen)"
+ },
+ "YConfSynthTwentyQ": {
+  "raw": 0.6193870810462244,
+  "display": "62\\%",
+  "source": "confirmation_decision.json (pooled synth20_prior, qwen)"
+ },
+ "YConfPriorQ": {
+  "raw": 0.5423711486135795,
+  "display": "54\\%",
+  "source": "confirmation_decision.json (pooled gm_full_ctx_py, qwen)"
+ },
+ "YConfSynthTenG": {
+  "raw": 0.7663335362656042,
+  "display": "77\\%",
+  "source": "confirmation_decision.json (pooled synth10_prior, gemma)"
+ },
+ "YConfSynthTwentyG": {
+  "raw": 0.7231300594933122,
+  "display": "72\\%",
+  "source": "confirmation_decision.json (pooled synth20_prior, gemma)"
+ },
+ "YConfPriorG": {
+  "raw": 0.5280046533776167,
+  "display": "53\\%",
+  "source": "confirmation_decision.json (pooled gm_full_ctx_py, gemma)"
+ },
+ "YConfVerdict": {
+  "raw": "PARTIAL",
+  "display": "PARTIAL",
+  "source": "confirmation_decision.json"
+ },
+ "YConfPrimary": {
+  "raw": "synth10_prior",
+  "display": "ten",
+  "source": "confirmation_decision.json"
+ },
+ "YConfBeatsPrior": {
+  "raw": {
+   "qwen": 4,
+   "gemma": 4
+  },
+  "display": "4",
+  "source": "confirmation_decision.json (cells where the primary beats the prior, min over judges)"
+ },
+ "YConfCells": {
+  "raw": 4,
+  "display": "4",
+  "source": "confirmation_decision.json"
+ },
+ "YBarQ": {
+  "raw": 0.8,
+  "display": "80\\%",
+  "source": "pilot_decision.py GO bar (Qwen judge)"
+ },
+ "YBarG": {
+  "raw": 0.7,
+  "display": "70\\%",
+  "source": "pilot_decision.py GO bar (Gemma judge)"
+ },
+ "YConfCISynthTenQ": {
+  "raw": [
+   0.6620232951829494,
+   0.8796426843775397
+  ],
+  "display": "66\\%--88\\%",
+  "source": "recovered_ci.json (confirmation, qwen, synth10_prior, character-clustered 95% CI)"
+ },
+ "YConfCIPriorQ": {
+  "raw": [
+   0.45161045065552646,
+   0.6307189986786608
+  ],
+  "display": "45\\%--63\\%",
+  "source": "recovered_ci.json (confirmation, qwen, gm_full_ctx_py, character-clustered 95% CI)"
+ },
+ "YConfCISynthTenG": {
+  "raw": [
+   0.6700084791781689,
+   0.8655350585293866
+  ],
+  "display": "67\\%--87\\%",
+  "source": "recovered_ci.json (confirmation, gemma, synth10_prior, character-clustered 95% CI)"
+ },
+ "YConfCIPriorG": {
+  "raw": [
+   0.4346495466844473,
+   0.6184326434074852
+  ],
+  "display": "43\\%--62\\%",
+  "source": "recovered_ci.json (confirmation, gemma, gm_full_ctx_py, character-clustered 95% CI)"
+ },
+ "YAllCISynthTenQ": {
+  "raw": [
+   0.7226195965321245,
+   0.9025049555309406
+  ],
+  "display": "72\\%--90\\%",
+  "source": "recovered_ci.json (all8, qwen, synth10_prior, character-clustered 95% CI)"
+ },
+ "YAllCIPriorQ": {
+  "raw": [
+   0.47080819498296456,
+   0.6096735084920927
+  ],
+  "display": "47\\%--61\\%",
+  "source": "recovered_ci.json (all8, qwen, gm_full_ctx_py, character-clustered 95% CI)"
+ },
+ "YAllCISynthTenG": {
+  "raw": [
+   0.7184566594956325,
+   0.8646601170672698
+  ],
+  "display": "72\\%--86\\%",
+  "source": "recovered_ci.json (all8, gemma, synth10_prior, character-clustered 95% CI)"
+ },
+ "YAllCIPriorG": {
+  "raw": [
+   0.4407698328233509,
+   0.5723154440950078
+  ],
+  "display": "44\\%--57\\%",
+  "source": "recovered_ci.json (all8, gemma, gm_full_ctx_py, character-clustered 95% CI)"
+ },
+ "YContamSents": {
+  "raw": 1583,
+  "display": "1,583",
+  "source": "contamination_check.json"
+ },
+ "YContamNearDup": {
+  "raw": 1,
+  "display": "1",
+  "source": "contamination_check.json (near-duplicate sentences)"
+ },
+ "YContamLcsMax": {
+  "raw": 9.0,
+  "display": "9",
+  "source": "contamination_check.json (max longest common substring, characters)"
+ },
+ "YContamLcsMed": {
+  "raw": 2.0,
+  "display": "2",
+  "source": "contamination_check.json"
+ },
+ "YContamChrfMax": {
+  "raw": 23.451585088404997,
+  "display": "23",
+  "source": "contamination_check.json"
+ },
+ "YContamLcsMin": {
+  "raw": 8,
+  "display": "8",
+  "source": "contamination_check.json (threshold)"
+ },
+ "YContamChrfMin": {
+  "raw": 50.0,
+  "display": "50",
+  "source": "contamination_check.json (threshold)"
+ },
+ "YContamMaxShift": {
+  "raw": 0.0025353600024188294,
+  "display": "0.3",
+  "source": "contamination_check.json (max change in pooled share when near-duplicates are dropped, points)"
+ },
+ "YAllSynthTenQ": {
+  "raw": 0.8093726529694606,
+  "display": "81\\%",
+  "source": "contamination_check.json (all 8 cells pooled, synth10_prior, qwen; descriptive)"
+ },
+ "YAllSynthTwentyQ": {
+  "raw": 0.6916248909646471,
+  "display": "69\\%",
+  "source": "contamination_check.json (all 8 cells pooled, synth20_prior, qwen; descriptive)"
+ },
+ "YAllPriorQ": {
+  "raw": 0.5429685295116624,
+  "display": "54\\%",
+  "source": "contamination_check.json (all 8 cells pooled, gm_full_ctx_py, qwen; descriptive)"
+ },
+ "YAllSynthTenG": {
+  "raw": 0.7913011809946157,
+  "display": "79\\%",
+  "source": "contamination_check.json (all 8 cells pooled, synth10_prior, gemma; descriptive)"
+ },
+ "YAllSynthTwentyG": {
+  "raw": 0.7348177469793276,
+  "display": "73\\%",
+  "source": "contamination_check.json (all 8 cells pooled, synth20_prior, gemma; descriptive)"
+ },
+ "YAllPriorG": {
+  "raw": 0.5089316167725515,
+  "display": "51\\%",
+  "source": "contamination_check.json (all 8 cells pooled, gm_full_ctx_py, gemma; descriptive)"
+ },
+ "YIzNNllb": {
+  "raw": 1914,
+  "display": "1,914",
+  "source": "into_zh_summary.json"
+ },
+ "YIzFullRecallNllb": {
+  "raw": 0.38275963518681966,
+  "display": "38\\%",
+  "source": "into_zh_summary.json (all affected, full fix)"
+ },
+ "YIzFullPrecisionNllb": {
+  "raw": 0.46298932384341634,
+  "display": "46\\%",
+  "source": "into_zh_summary.json"
+ },
+ "YIzUntouchedChrfNllb": {
+  "raw": 18.067546651711904,
+  "display": "18.1",
+  "source": "into_zh_summary.json"
+ },
+ "YIzFullChrfNllb": {
+  "raw": 18.854515264865906,
+  "display": "18.9",
+  "source": "into_zh_summary.json"
+ },
+ "YIzRefOccNllb": {
+  "raw": 3399,
+  "display": "3,399",
+  "source": "into_zh_summary.json"
+ },
+ "YIzNNllbBig": {
+  "raw": 1914,
+  "display": "1,914",
+  "source": "into_zh_summary.json"
+ },
+ "YIzFullRecallNllbBig": {
+  "raw": 0.43777581641659313,
+  "display": "44\\%",
+  "source": "into_zh_summary.json (all affected, full fix)"
+ },
+ "YIzFullPrecisionNllbBig": {
+  "raw": 0.5285968028419183,
+  "display": "53\\%",
+  "source": "into_zh_summary.json"
+ },
+ "YIzUntouchedChrfNllbBig": {
+  "raw": 21.026755946583815,
+  "display": "21.0",
+  "source": "into_zh_summary.json"
+ },
+ "YIzFullChrfNllbBig": {
+  "raw": 21.941165944969157,
+  "display": "21.9",
+  "source": "into_zh_summary.json"
+ },
+ "YIzRefOccNllbBig": {
+  "raw": 3399,
+  "display": "3,399",
+  "source": "into_zh_summary.json"
+ },
+ "YYueZeroChars": {
+  "raw": 27,
+  "display": "27",
+  "source": "cantonese/teacher_stats.json"
+ },
+ "YYueTeachChars": {
+  "raw": 14,
+  "display": "14",
+  "source": "cantonese/teacher_stats.json"
+ },
+ "YYueRegister": {
+  "raw": 0.8439024390243902,
+  "display": "84\\%",
+  "source": "cantonese/teacher_stats.json"
+ },
+ "YYueNllbQMean": {
+  "raw": 0.02040816326530612,
+  "display": "2\\%",
+  "source": "cantonese/nllb-600M/judge.json"
+ },
+ "YYueNllbQPrior": {
+  "raw": 0.02040816326530612,
+  "display": "2\\%",
+  "source": "cantonese/nllb-600M/judge.json"
+ },
+ "YYueNllbQTeacher": {
+  "raw": 0.02040816326530612,
+  "display": "2\\%",
+  "source": "cantonese/nllb-600M/judge.json"
+ },
+ "YYueNllbQPriorDelta": {
+  "raw": 0.0,
+  "display": "0",
+  "source": "cantonese/nllb-600M/judge.json"
+ },
+ "YYueNllbQPriorDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "cantonese/nllb-600M/judge.json"
+ },
+ "YYueNllbQTeacherDelta": {
+  "raw": 0.0,
+  "display": "0",
+  "source": "cantonese/nllb-600M/judge.json"
+ },
+ "YYueNllbQTeacherDeltaP": {
+  "raw": 1.0,
+  "display": "$p=1.000$",
+  "source": "cantonese/nllb-600M/judge.json"
+ },
+ "YYueNllbGMean": {
+  "raw": 0.10204081632653061,
+  "display": "10\\%",
+  "source": "cantonese/nllb-600M/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbGPrior": {
+  "raw": 0.14285714285714285,
+  "display": "14\\%",
+  "source": "cantonese/nllb-600M/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbGTeacher": {
+  "raw": 0.16326530612244897,
+  "display": "16\\%",
+  "source": "cantonese/nllb-600M/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbGPriorDelta": {
+  "raw": 0.04081632653061224,
+  "display": "$+$4",
+  "source": "cantonese/nllb-600M/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbGPriorDeltaP": {
+  "raw": 0.446,
+  "display": "$p=0.446$",
+  "source": "cantonese/nllb-600M/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbGTeacherDelta": {
+  "raw": 0.061224489795918366,
+  "display": "$+$6",
+  "source": "cantonese/nllb-600M/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbGTeacherDeltaP": {
+  "raw": 0.2408,
+  "display": "$p=0.241$",
+  "source": "cantonese/nllb-600M/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbBigQMean": {
+  "raw": 0.02040816326530612,
+  "display": "2\\%",
+  "source": "cantonese/nllb-3.3B/judge.json"
+ },
+ "YYueNllbBigQPrior": {
+  "raw": 0.061224489795918366,
+  "display": "6\\%",
+  "source": "cantonese/nllb-3.3B/judge.json"
+ },
+ "YYueNllbBigQTeacher": {
+  "raw": 0.04081632653061224,
+  "display": "4\\%",
+  "source": "cantonese/nllb-3.3B/judge.json"
+ },
+ "YYueNllbBigQPriorDelta": {
+  "raw": 0.04081632653061224,
+  "display": "$+$4",
+  "source": "cantonese/nllb-3.3B/judge.json"
+ },
+ "YYueNllbBigQPriorDeltaP": {
+  "raw": 0.2646,
+  "display": "$p=0.265$",
+  "source": "cantonese/nllb-3.3B/judge.json"
+ },
+ "YYueNllbBigQTeacherDelta": {
+  "raw": 0.02040816326530612,
+  "display": "$+$2",
+  "source": "cantonese/nllb-3.3B/judge.json"
+ },
+ "YYueNllbBigQTeacherDeltaP": {
+  "raw": 0.7176,
+  "display": "$p=0.718$",
+  "source": "cantonese/nllb-3.3B/judge.json"
+ },
+ "YYueN": {
+  "raw": 49,
+  "display": "49",
+  "source": "cantonese/nllb-3.3B/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbBigGMean": {
+  "raw": 0.22448979591836735,
+  "display": "22\\%",
+  "source": "cantonese/nllb-3.3B/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbBigGPrior": {
+  "raw": 0.3673469387755102,
+  "display": "37\\%",
+  "source": "cantonese/nllb-3.3B/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbBigGTeacher": {
+  "raw": 0.3469387755102041,
+  "display": "35\\%",
+  "source": "cantonese/nllb-3.3B/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbBigGPriorDelta": {
+  "raw": 0.14285714285714285,
+  "display": "$+$14",
+  "source": "cantonese/nllb-3.3B/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbBigGPriorDeltaP": {
+  "raw": 0.0158,
+  "display": "$p=0.016$",
+  "source": "cantonese/nllb-3.3B/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbBigGTeacherDelta": {
+  "raw": 0.12244897959183673,
+  "display": "$+$12",
+  "source": "cantonese/nllb-3.3B/judge_gemma-2-27b-it.json"
+ },
+ "YYueNllbBigGTeacherDeltaP": {
+  "raw": 0.0366,
+  "display": "$p=0.037$",
+  "source": "cantonese/nllb-3.3B/judge_gemma-2-27b-it.json"
+ },
+ "YAuditSupported": {
+  "raw": 201,
+  "display": "201",
+  "source": "unk_audit.json"
+ },
+ "YAuditFivePct": {
+  "raw": 6,
+  "display": "6",
+  "source": "unk_audit.json (supported varieties with >= 5% of sentences containing an unreadable letter)"
+ },
+ "YAuditYue": {
+  "raw": 0.2924901185770751,
+  "display": "29\\%",
+  "source": "unk_audit.json (yue_Hant)"
+ },
+ "YAuditCmnHant": {
+  "raw": 0.2855731225296443,
+  "display": "29\\%",
+  "source": "unk_audit.json (cmn_Hant)"
+ },
+ "YAuditCmnHans": {
+  "raw": 0.26679841897233203,
+  "display": "27\\%",
+  "source": "unk_audit.json (cmn_Hans)"
+ },
+ "YAuditFivePctChinese": {
+  "raw": 3,
+  "display": "3",
+  "source": "unk_audit.json (of those, Chinese varieties)"
+ },
+ "YCovSynth": {
+  "raw": [
+   249,
+   251,
+   249,
+   251
+  ],
+  "display": "249--251",
+  "source": "data/llm_teacher_pairs.jsonl (held-out characters with >= 1 pair of rank < 10, range over 4 cells)"
+ },
+ "YCovNodict": {
+  "raw": [
+   243,
+   249,
+   243,
+   249
+  ],
+  "display": "243--249",
+  "source": "data/llm_teacher_nodict_pairs.jsonl (held-out characters with >= 1 pair of rank < 10, range over 4 cells)"
+ },
+ "YCovDef": {
+  "raw": [
+   228,
+   237,
+   228,
+   237
+  ],
+  "display": "228--237",
+  "source": "data/definition_pairs.jsonl (held-out characters with >= 1 pair of rank < 10, range over 4 cells)"
+ },
+ "YHeldPerSplit": {
+  "raw": [
+   258
+  ],
+  "display": "258",
+  "source": "data/zs_heldout_chars_*_s{1,2}.json"
+ },
+ "YNodictChars": {
+  "raw": 440,
+  "display": "440",
+  "source": "llm_teacher_nodict_stats.json"
  }
 }

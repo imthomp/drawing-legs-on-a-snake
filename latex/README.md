@@ -6,8 +6,8 @@ The current paper is `main.tex`.
 
 | File | Contents |
 |---|---|
-| `main.tex` | The paper: all sections except §8 |
-| `sec_human.tex` | §8 Human Evaluation (shows a placeholder until `results/human_eval.json` exists) |
+| `main.tex` | The paper (Framing Y, rewritten 2026-12-07; the previous framing is in `archive/main_framing_x_2026-12-07.tex`) |
+
 | `custom.bib` | Bibliography |
 
 ## Generated: do not edit by hand

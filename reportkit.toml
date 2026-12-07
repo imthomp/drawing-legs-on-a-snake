@@ -1,0 +1,111 @@
+# Minimal reportkit config (2026-12-07): prose style and the PDF build gate. The SSOT pipeline is
+# scripts/generate_macros_v2.py + scripts/check_hardcoded.py, not reportkit's gen/check.
+mode = "paper"
+files = ["latex/main.tex"]
+
+[structure]
+mains = ["latex/main.tex"]
+purpose = '\\emph\{Purpose\.\}'
+
+[[pdf.documents]]
+name = "paper"
+pdf = "latex/build/main.pdf"
+pages = 8
+[hyphen]
+# kept names: each is defined once and then used as a name throughout
+allow = ["closed-vocabulary", "zero-data", "real-data", "full-data", "opus-mt", "byte-fallback", "content-word", "mean-initialized", "phono-semantic", "English-to-Chinese"]
+
+[[keep]]
+check = "not-contrast"
+text = "chosen from the tokenizer, not the test sets"
+reason = "readers will suspect the rows were selected from the test sets (leakage)"
+
+[[keep]]
+check = "not-contrast"
+text = "We use the judges for comparisons, not absolute accuracy"
+reason = "readers will otherwise read the judged rates as accuracies"
+
+[[keep]]
+check = "not-contrast"
+text = "this is an illustration, not a test"
+reason = "readers will otherwise count the 49-sentence Cantonese result as evidence"
+
+[[pdf.anon.allow]]
+text = "isaacmthomp@gmail.com"
+reason = "the acl [review] option replaces the author block in the ARR PDF; the source itself is not submitted"
+
+[[pdf.placement.allow]]
+label = "fig:fewshot"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:zs"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:breadth"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "fig:erasure"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:gemma"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:init"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:zsbounds"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:zs-rob"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:fewshot"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:remedies-app"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:lowres"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:zsconf"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:init-app"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:unk"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:decomp"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:examples"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:probemt"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:hyper"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
+
+[[pdf.placement.allow]]
+label = "tab:stats"
+reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"

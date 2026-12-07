@@ -25,3 +25,11 @@ Pre-stated comparisons: (1) synth10_mean vs nodict10_mean: does the dictionary i
 synth10_mean: same mechanism, definition-only vs usage sentences; (3) def10_mean vs gm_full_ctx_py: definition trained vs
 initialized. Interpretation fixed now: if nodict10 >= def10 and synth10 > def10 (pooled, both judges), the gain comes from
 usage, not from the dictionary's information; if def10 ~ synth10, the training path, not usage, is what matters.
+
+## Addendum (2026-12-07, after the results; NOT pre-registered, descriptive only)
+Audit v9 found the arms cover different numbers of held-out characters (def10 228-237 of 258; synth10 249-251; nodict10
+243-249), because characters without a CC-CEDICT entry, or whose teacher answer was filtered out, get no pairs. To check
+that the B ordering is not a coverage artifact, src/coverage_matched.py recomputes the pooled shares on the sentences
+whose marked held-out characters all have at least one pair in all three arms, and gives character-clustered 95% CIs (as
+in src/recovered_ci.py) for the pooled shares and the three pre-stated contrasts, on all sentences and on the matched
+subset. Decided before looking at the matched numbers; reported as a robustness check, not as a test.

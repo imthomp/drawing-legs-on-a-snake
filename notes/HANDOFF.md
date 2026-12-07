@@ -25,12 +25,20 @@ No DL_ jobs queued or running. Everything committed and pushed. Nothing is waiti
   (audit/mtscore_comet.py, job 16146931): 1,914 pairs, delta matches to 6e-10, passed
   (audit/mtscore_comet_full_comparison.json).
 
-**Next (in order):**
-1. Revise `latex/framing_y_draft.tex` (Codex's abstract and outline). Add the reviewer results: usage, not dictionary
-   information, drives the gain, and only usage-trained rows can be written. New numbers need SSOT macros
-   (scripts/generate_macros_v2.py reading results/reviewer_*.json), and then run scripts/check_hardcoded.py.
-2. Full paper rewrite around Framing Y once Isaac approves the abstract.
-3. Human-eval redesign (>=2 native annotators; cover zero-data and writing), lab workshop, then the next ARR cycle.
+**Done later on 2026-12-07 (evening):**
+- Coverage-matched robustness check (prereg addendum, descriptive): src/coverage_matched.py -> results/coverage_matched.json.
+  Usage beats definitions by 26-31 points on the 83% of sentences all arms cover (CIs exclude 0). Dictionary in the prompt:
+  no evidence that it helps (most CIs include 0; Gemma matched: no-dictionary significantly better). def10 vs prior: CIs include 0.
+- **Paper rewritten around Framing Y** in latex/main.tex ("Parts, Definitions, or Usage? ..."); the old paper is
+  latex/archive/main_framing_x_2026-12-07.tex. New generated tables: table_usage, table_info, table_writing; new Y* macros
+  in scripts/generate_macros_v2.py. New citations checked against arXiv/Crossref. The body is 5.3 of 8 pages.
+  Gates: check_hardcoded 0, reportkit prose 0 / pdf 0 (reportkit.toml added), repokit OK, pytest + ruff clean.
+- Isaac has not yet reviewed the abstract or paper.
+
+**Next:**
+1. Isaac reviews the abstract and paper.
+2. Human eval: redesign pending, discussed with Isaac 2026-12-07 (see research_log).
+3. Then the next ARR cycle.
 
 ## HISTORY (superseded resume block, 2026-12-07 midday): reviewer experiments running
 Isaac authorized drafting from Framing Y. The draft is in `latex/framing_y_draft.tex` and uses generated macros for

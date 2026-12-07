@@ -2538,3 +2538,24 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   examples exist. Any claim about these needs a fresh confirmatory split, since picking them now would be selection.
 - Reading: LLM-written examples recover about 80% of what every real pair gives, versus about half for the dictionary
   prior, consistently across models, splits and both judges. Substantively a strong result; formally PARTIAL.
+
+## 2026-12-07 — Confirmation verdict and into-Chinese results
+- **Confirmation (pre-registered notes/prereg_confirmation.md; results/confirmation_decision.json): NOT CONFIRMED by the rule.**
+  Primary synth10_prior pooled recovered share 0.773 (Qwen) / 0.766 (Gemma) vs the 0.80 / 0.70 bars; beats the prior alone in
+  4/4 cells (Qwen). Prior alone 0.542 / 0.528. Per cell (Qwen / Gemma): 600M s3 0.79/0.82, 600M s4 0.74/0.75, 3.3B s3
+  0.91/0.91, 3.3B s4 0.69/0.60. synth20_prior pooled 0.619 / 0.723.
+  Reading: across 8 cells (pilot + confirmation) LLM-written examples recover ~75-80% of the full-data gain vs ~50-55% for
+  the dictionary prior, consistently, but the pre-registered 80% (Qwen) bar was missed both times (0.7999, 0.773). The
+  defensible claim is "about three quarters", not ">= 80%". 10 vs 20 examples: 10 did better in the confirmation, 20 not.
+  Fixed a display crash in pilot_decision.py (cells without synth20_mean) with a regression test.
+- **Into-Chinese (en->zh; results/into_zh_summary.json):**
+  - Full fix (rows trained on every mined pair, reversed): the model now WRITES characters it could not read before:
+    recall 38% (600M) / 44% (3.3B) of 3,399 occurrences (untouched 0%), precision 46% / 53%; chrF +0.8 / +0.9.
+  - Held-out characters (split 2, 768 sentences, 1,036 occurrences), recall / precision / chrF:
+    mean 0 / - / unchanged; prior swapped in after training 12% / 0.3% (600M), 7% / 0.5% (3.3B) with chrF -5.3 / -1.8:
+    the untrained prior rows flood the output (44k / 15k emissions), so the dictionary prior alone HURTS when writing;
+    LLM examples (synth20, prior start) 19% / 81% (600M), 15% / 80% (3.3B), chrF unchanged or +0.1-0.2;
+    every real pair (few50) 30% / 79%, 31% / 80%.
+  - Recovered share of few50's held-out recall: synth 62% (600M) / 49% (3.3B); prior 41% / 24% but at ~0.4% precision.
+  - Reading: the fix works for writing too; LLM-written examples teach the decoder to write unseen characters with
+    real-data precision (~80%), recovering about half to 60% of real-data recall; the prior alone is unusable on the output side.

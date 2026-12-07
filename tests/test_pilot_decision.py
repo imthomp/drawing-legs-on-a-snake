@@ -1,5 +1,5 @@
 """The pre-registered pilot decision rule (src/pilot_decision.py)."""
-from pilot_decision import decide
+from pilot_decision import decide, format_cell
 
 
 def cell(mean, prior, full, s20p, s10p=None, s20m=None):
@@ -28,3 +28,7 @@ def test_no_when_pooled_share_low_or_not_above_prior():
 def test_pooled_share_is_sum_of_gains_over_sum_of_full_gains():
     out = decide(rates([cell(0.0, 0.0, 0.10, 0.10), cell(0.0, 0.0, 0.30, 0.0)] * 2, [cell(0.0, 0.0, 0.1, 0.1)] * 4))
     assert abs(out['pooled']['qwen']['synth20_prior'] - 0.25) < 1e-12  # (0.1+0+0.1+0) / (0.1+0.3+0.1+0.3)
+
+
+def test_format_cell_skips_variants_a_run_did_not_include():  # regression: confirmation run had no synth20_mean
+    assert format_cell({'synth10_prior': 0.7712, 'gm_full_ctx_py': 0.5}) == {'synth10_prior': 0.77, 'gm_full_ctx_py': 0.5}

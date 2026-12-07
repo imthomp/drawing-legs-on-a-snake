@@ -48,6 +48,11 @@ def decide(rates, primary='synth20_prior'):
     return out
 
 
+def format_cell(c):
+    """Rounded recovered shares of the variants present in a cell (runs need not include every variant)."""
+    return {v: round(c[v], 2) for v in VARIANTS if v in c}
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument('--splits', nargs='+', default=['_s1', '_s2'])
@@ -68,7 +73,7 @@ def main():
         json.dump(out, open(ROOT / 'results' / a.out, 'w'), indent=1)
     print(json.dumps({k: v for k, v in out.items() if k != 'cells'}, indent=1))
     for k, c in out['cells'].items():
-        print(k, {v: round(c[v], 2) for v in VARIANTS}, 'full50 gain', round(c['full50_gain'], 3))
+        print(k, format_cell(c), 'full50 gain', round(c['full50_gain'], 3))
 
 
 if __name__ == '__main__':

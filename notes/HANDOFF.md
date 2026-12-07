@@ -2,6 +2,21 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
+## RESUME HERE (2026-12-07, later): reviewer experiments RUNNING; rewrite waits on Isaac's abstract/outline
+- Framing chosen with an independent reviewer: **"Parts, definitions or usage?"** (notes/framing_comparison.md).
+- Done today: contamination check (1/1,583 near-duplicates; no effect), clustered CIs (results/recovered_ci.json; usage
+  0.72-0.90 vs definition 0.47-0.61 over 8 cells), independent audit v8 (0 flags). See research_log 2026-12-07.
+- RUNNING (scripts/slurm/submit_review_experiments.sh; names DL_intozh_swaps*, DL_intozh_synth_s2*, DL_intozh_few50_s2*,
+  DL_teacher_nodict, DL_defpairs, DL_{synth,nodict,def}10_mean*, DL_packinfo*, DL_judgeinfo*). When done:
+  - writing test: `PYTHONPATH=src .venv/bin/python src/into_zh_analyze.py` (now covers _s1 and _s2 and every swapped
+    initialization); apply the pre-stated reading in notes/prereg_review_experiments.md (A);
+  - information matching: pooled recovered shares of synth10_mean / nodict10_mean / def10_mean from
+    results/llm_word_judge_zsinfo_s{1,2}_<model>{,_gemma-2-27b-it}.csv (adapt pilot_decision.read_rates / decide, or a
+    small script + test); apply the pre-stated interpretation (B).
+  - rerun audit_v8-style checks for the new arms; update five_questions.md, research_log, this block.
+- Rewrite: Isaac's standing rule is that HE writes the abstract and outline first; ask for them (or explicit OK to start from
+  Framing Y) before drafting.
+
 ## RESUME HERE (2026-12-07): all experiments finished; decisions pending with Isaac
 - **Pilot:** PARTIAL by 0.0001 (synth20_prior 0.7999 / 0.748). **Confirmation:** NOT CONFIRMED by the pre-registered rule
   (synth10_prior 0.773 Qwen / 0.766 Gemma vs 0.80 / 0.70; 4/4 cells beat the prior). Across 8 cells LLM-written examples

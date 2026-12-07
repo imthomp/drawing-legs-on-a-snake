@@ -64,3 +64,12 @@ encoder and mapped into its embedding space).
 - Into-Chinese: the fix makes NLLB write 38-44% of the characters it could not produce (from 0%); for characters with no
   data, LLM-written examples reach 15-19% recall at ~80% precision (about half to 60% of real data), while the dictionary
   prior alone floods the output and lowers chrF.
+
+## Update 2026-12-07 (evening): reviewer experiments
+- Usage, not dictionary information, drives the gain: LLM examples written with no dictionary entry recover 90% / 85%
+  of the full-data gain (with the entry: 85% / 78%), while training on the dictionary definitions alone recovers 46% /
+  39%, below the encoder-read prior (54% / 49%).
+- Only usage-trained rows can be written: every structure or definition initialization floods the output (precision
+  < 1%) in all 4 cells, and the LLM-example writing result replicates on a second split.
+- Revised one-sentence answer 4: add one trainable embedding per unreadable character, keeping the model frozen, and for
+  characters with no data, train it on a few example sentences an LLM writes (a dictionary entry is not needed).

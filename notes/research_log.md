@@ -2587,3 +2587,15 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - Queued CPU jobs 16146927 and 16146928 after the corresponding writing and information GPU dependencies. Their
   reports will be written to `results/reviewer_writing.json` and `results/reviewer_information.json` after validation.
 - No-dictionary teacher job 16145478 completed and all dependent no-dictionary training jobs started.
+
+## 2026-12-07 (evening) — Reviewer experiments finished; audit v9
+- All 39 jobs completed; analyses 16146927 (writing) and 16146928 (information) wrote results/reviewer_*.json.
+- **B, information matching** (pooled over 4 cells, Qwen / Gemma): nodict10_mean 0.902 / 0.851, synth10_mean 0.853 /
+  0.783, prior 0.544 / 0.488, def10_mean 0.456 / 0.395. Usage criterion met. The dictionary in the teacher prompt adds
+  nothing (no-dictionary is slightly better). Definition-only training is worse than the encoder-read prior. So usage
+  sentences drive the gain, not the dictionary's information or the training path.
+- **A, writing:** all six structure/definition initializations break generation in 4/4 cells (precision < 1%, chrF
+  drop); pinyin never emits anything. The synth writing result replicates on _s2.
+- Caveats: def10 coverage 228-237/258 characters (vs synth 249-251); def inputs are bare characters, not sentences;
+  nodict >= synth may not hold for characters the teacher doesn't know.
+- audit/audit_v9.py (independent recompute): 0 flags. Codex's COMET-22 mtscore rerun of VNllbBigHeldLoraEmb passed.

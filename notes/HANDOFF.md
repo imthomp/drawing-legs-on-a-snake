@@ -2,7 +2,37 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
-## RESUME HERE (2026-12-07): reviewer experiments running and abstract and outline drafted
+## RESUME HERE (2026-12-07, evening): ALL experiments done and audited; next = rewrite around Framing Y
+No DL_ jobs queued or running. Everything committed and pushed. Nothing is waiting on the cluster.
+
+**Reviewer experiments (notes/prereg_review_experiments.md), both preregistered readings favour usage:**
+- B, information matching (results/reviewer_information.json; 4 cells, pooled within judge, Qwen / Gemma):
+  nodict10_mean 0.902 / 0.851, synth10_mean 0.853 / 0.783, prior 0.544 / 0.488, def10_mean 0.456 / 0.395.
+  Usage criterion met. Asking the teacher with no dictionary entry is at least as good as with it, so the gain comes from
+  usage sentences, not from the dictionary's information. Definitions trained through the same path do worse than the
+  encoder-read prior.
+- A, writing (results/reviewer_writing.json): every structure and definition initialization (radical, pred_struct,
+  pred_glyph, gloss, gloss_mapped, prior) "breaks generation" in 4/4 cells (precision < 1%, chrF drops). pinyin never
+  emits (0 emissions, so it is not "broken", it just never writes). The writing result replicates on _s2 (600M synth recall 0.189
+  at 0.818 precision; 3.3B 0.196 at 0.853).
+- Caveats to state in the paper: def10 covers 228-237 of 258 held-out characters (characters without a CC-CEDICT
+  entry get no pairs) vs 249-251 for synth10 and 243-249 for nodict10. def10 inputs are the isolated character, so
+  "definition vs usage" also differs in input format (bare character vs sentence). The preregistration gives no
+  similarity tolerance, so report the observed differences. nodict >= synth probably holds only because Qwen already
+  knows these common characters (Cantonese: the teacher covered only 14/27).
+- Independent audits: audit/audit_v9.py (fresh code, 0 flags: training rows, items == preds, pooled shares, usage
+  criterion, writing recall/precision/emissions for every family). Codex's COMET-22 rerun via mtscore
+  (audit/mtscore_comet.py, job 16146931): 1,914 pairs, delta matches to 6e-10, passed
+  (audit/mtscore_comet_full_comparison.json).
+
+**Next (in order):**
+1. Revise `latex/framing_y_draft.tex` (Codex's abstract and outline). Add the reviewer results: usage, not dictionary
+   information, drives the gain, and only usage-trained rows can be written. New numbers need SSOT macros
+   (scripts/generate_macros_v2.py reading results/reviewer_*.json), and then run scripts/check_hardcoded.py.
+2. Full paper rewrite around Framing Y once Isaac approves the abstract.
+3. Human-eval redesign (>=2 native annotators; cover zero-data and writing), lab workshop, then the next ARR cycle.
+
+## HISTORY (superseded resume block, 2026-12-07 midday): reviewer experiments running
 Isaac authorized drafting from Framing Y. The draft is in `latex/framing_y_draft.tex` and uses generated macros for
 all empirical quantities. The abstract currently uses completed pilot, confirmation, and initial writing results.
 

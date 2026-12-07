@@ -1,0 +1,44 @@
+{
+  "pairs": 1914,
+  "segment_max_abs_error": 7.152557373046875e-07,
+  "segment_mean_abs_error": 2.802726243356926e-09,
+  "segments_over_tolerance": 0,
+  "saved_paired_delta": 0.008775638609096921,
+  "mtscore_paired_delta": 0.00877563801741027,
+  "abs_delta_error": 5.916866510635721e-10,
+  "passed": true,
+  "mtscore_meta": {
+    "metric": {
+      "name": "COMET-22",
+      "family": "COMET-22",
+      "backend": "comet",
+      "model": "Unbabel/wmt22-comet-da",
+      "needs_ref": true,
+      "higher_better": true,
+      "ranked": true,
+      "params": {}
+    },
+    "model_revision": "2760a223ac957f30acfb18c8aa649b01cf1d75f2",
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.6",
+      "unbabel-comet": "2.2.6",
+      "sacrebleu": "2.6.0",
+      "bert_score": "0.3.12",
+      "bleurt-pytorch": "0.0.1"
+    },
+    "items": "/nobackup/archive/usr/it238/scratch_mtscore_comet.XC2tQxF9/full.parquet",
+    "items_sha256": "838d4a7803f9c0b9f4e47a653a4337cc55155182a2d5d52a4b1078a1eb03359c",
+    "n_items": 3828,
+    "chunk": 20000,
+    "batch_size": 64,
+    "host": "cs-2-2",
+    "slurm_job": "16146931",
+    "shard": 0,
+    "nshards": 1,
+    "n_done": 3828,
+    "n_null": 0,
+    "n_shard_items": 3828,
+    "complete": true
+  }
+}

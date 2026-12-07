@@ -35,15 +35,63 @@
     "ref_occurrences": 1036,
     "hyp_occurrences": 0,
     "matched": 0,
-    "chrf": 18.279031562741956
+    "chrf": 18.417088714113362
+   },
+   "radical": {
+    "recall": 0.01447876447876448,
+    "precision": 0.00013416935750767002,
+    "ref_occurrences": 1036,
+    "hyp_occurrences": 111799,
+    "matched": 15,
+    "chrf": 6.626775475527717
+   },
+   "pred_struct": {
+    "recall": 0.004826254826254826,
+    "precision": 0.00010964190952349626,
+    "ref_occurrences": 1036,
+    "hyp_occurrences": 45603,
+    "matched": 5,
+    "chrf": 12.666870769356867
+   },
+   "pred_glyph": {
+    "recall": 0.009652509652509652,
+    "precision": 0.0002148643131862229,
+    "ref_occurrences": 1036,
+    "hyp_occurrences": 46541,
+    "matched": 10,
+    "chrf": 12.58720386461116
+   },
+   "pinyin": {
+    "recall": 0.0,
+    "precision": null,
+    "ref_occurrences": 1036,
+    "hyp_occurrences": 0,
+    "matched": 0,
+    "chrf": 18.417088714113362
+   },
+   "gloss": {
+    "recall": 0.0009652509652509653,
+    "precision": 2.9184298847220195e-05,
+    "ref_occurrences": 1036,
+    "hyp_occurrences": 34265,
+    "matched": 1,
+    "chrf": 14.179631125231996
+   },
+   "gloss_mapped": {
+    "recall": 0.07046332046332046,
+    "precision": 0.0006126525336958893,
+    "ref_occurrences": 1036,
+    "hyp_occurrences": 119154,
+    "matched": 73,
+    "chrf": 6.220194952722786
    },
    "prior": {
-    "recall": 0.12355212355212356,
-    "precision": 0.0029009156014867194,
+    "recall": 0.1274131274131274,
+    "precision": 0.002938492019322811,
     "ref_occurrences": 1036,
-    "hyp_occurrences": 44124,
-    "matched": 128,
-    "chrf": 13.011574354068076
+    "hyp_occurrences": 44921,
+    "matched": 132,
+    "chrf": 12.981015483909031
    },
    "synth": {
     "recall": 0.18822393822393824,
@@ -62,15 +110,63 @@
     "chrf": 18.92359809345399
    },
    "recovered_share": {
-    "prior": 0.40894568690095845,
+    "radical": 0.04792332268370607,
+    "pred_struct": 0.01597444089456869,
+    "pred_glyph": 0.03194888178913738,
+    "pinyin": 0.0,
+    "gloss": 0.003194888178913738,
+    "gloss_mapped": 0.23322683706070285,
+    "prior": 0.4217252396166134,
     "synth": 0.6230031948881789
    },
    "vs_mean": {
-    "prior": {
-     "diff": 0.12355212355212356,
+    "radical": {
+     "diff": 0.01447876447876448,
      "ci": [
-      0.10236051098297225,
-      0.14634610475505322
+      0.006653205499458616,
+      0.024877531727160732
+     ]
+    },
+    "pred_struct": {
+     "diff": 0.004826254826254826,
+     "ci": [
+      0.0009643201542912247,
+      0.009506156074597136
+     ]
+    },
+    "pred_glyph": {
+     "diff": 0.009652509652509652,
+     "ci": [
+      0.0029555197116991443,
+      0.0171596085694118
+     ]
+    },
+    "pinyin": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "gloss": {
+     "diff": 0.0009652509652509653,
+     "ci": [
+      0.0,
+      0.002973760111095942
+     ]
+    },
+    "gloss_mapped": {
+     "diff": 0.07046332046332046,
+     "ci": [
+      0.05009697911131869,
+      0.08956692913385826
+     ]
+    },
+    "prior": {
+     "diff": 0.1274131274131274,
+     "ci": [
+      0.10515092906598841,
+      0.15111189786493576
      ]
     },
     "synth": {
@@ -85,6 +181,172 @@
      "ci": [
       0.2702919404089942,
       0.3342832056194125
+     ]
+    }
+   }
+  },
+  "heldout_s2": {
+   "n": 746,
+   "untouched": {
+    "recall": 0.0,
+    "precision": null,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 0,
+    "matched": 0,
+    "chrf": 17.481480450019188
+   },
+   "mean": {
+    "recall": 0.0,
+    "precision": null,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 0,
+    "matched": 0,
+    "chrf": 17.388674875216932
+   },
+   "radical": {
+    "recall": 0.017453798767967144,
+    "precision": 0.00016154321280942652,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 105235,
+    "matched": 17,
+    "chrf": 6.29111949527973
+   },
+   "pred_struct": {
+    "recall": 0.007186858316221766,
+    "precision": 0.0001464680281218614,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 47792,
+    "matched": 7,
+    "chrf": 11.910035927339377
+   },
+   "pred_glyph": {
+    "recall": 0.00513347022587269,
+    "precision": 0.00010796804145972792,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 46310,
+    "matched": 5,
+    "chrf": 12.000222182113705
+   },
+   "pinyin": {
+    "recall": 0.0,
+    "precision": null,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 0,
+    "matched": 0,
+    "chrf": 17.388674875216932
+   },
+   "gloss": {
+    "recall": 0.001026694045174538,
+    "precision": 2.808199943836001e-05,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 35610,
+    "matched": 1,
+    "chrf": 13.264248511573381
+   },
+   "gloss_mapped": {
+    "recall": 0.03490759753593429,
+    "precision": 0.00029822468598694827,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 114008,
+    "matched": 34,
+    "chrf": 6.046343180291674
+   },
+   "prior": {
+    "recall": 0.11498973305954825,
+    "precision": 0.002536059597400539,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 44163,
+    "matched": 112,
+    "chrf": 11.98623809022131
+   },
+   "synth": {
+    "recall": 0.188911704312115,
+    "precision": 0.8177777777777778,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 225,
+    "matched": 184,
+    "chrf": 17.76129821748623
+   },
+   "few50": {
+    "recall": 0.2782340862422998,
+    "precision": 0.7569832402234636,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 358,
+    "matched": 271,
+    "chrf": 17.971198872575208
+   },
+   "recovered_share": {
+    "radical": 0.06273062730627306,
+    "pred_struct": 0.025830258302583026,
+    "pred_glyph": 0.01845018450184502,
+    "pinyin": 0.0,
+    "gloss": 0.003690036900369004,
+    "gloss_mapped": 0.12546125461254612,
+    "prior": 0.4132841328413284,
+    "synth": 0.6789667896678967
+   },
+   "vs_mean": {
+    "radical": {
+     "diff": 0.017453798767967144,
+     "ci": [
+      0.008039797785315748,
+      0.02887777828670888
+     ]
+    },
+    "pred_struct": {
+     "diff": 0.007186858316221766,
+     "ci": [
+      0.002024240327816508,
+      0.01372626828509181
+     ]
+    },
+    "pred_glyph": {
+     "diff": 0.00513347022587269,
+     "ci": [
+      0.0010256147540983606,
+      0.010173198964887817
+     ]
+    },
+    "pinyin": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "gloss": {
+     "diff": 0.001026694045174538,
+     "ci": [
+      0.0,
+      0.003131605814098075
+     ]
+    },
+    "gloss_mapped": {
+     "diff": 0.03490759753593429,
+     "ci": [
+      0.023516182546638287,
+      0.04690908152347341
+     ]
+    },
+    "prior": {
+     "diff": 0.11498973305954825,
+     "ci": [
+      0.0941707576501391,
+      0.13687786042683678
+     ]
+    },
+    "synth": {
+     "diff": 0.188911704312115,
+     "ci": [
+      0.1610224032586558,
+      0.2168436595562225
+     ]
+    },
+    "few50": {
+     "diff": 0.2782340862422998,
+     "ci": [
+      0.2487509972404232,
+      0.308964467571502
      ]
     }
    }
@@ -126,15 +388,63 @@
     "ref_occurrences": 1036,
     "hyp_occurrences": 0,
     "matched": 0,
-    "chrf": 21.233114561478324
+    "chrf": 21.21184339281814
+   },
+   "radical": {
+    "recall": 0.013513513513513514,
+    "precision": 0.00020177562550443906,
+    "ref_occurrences": 1036,
+    "hyp_occurrences": 69384,
+    "matched": 14,
+    "chrf": 12.829555321969345
+   },
+   "pred_struct": {
+    "recall": 0.0009652509652509653,
+    "precision": 0.00019619383951343929,
+    "ref_occurrences": 1036,
+    "hyp_occurrences": 5097,
+    "matched": 1,
+    "chrf": 20.533277788959136
+   },
+   "pred_glyph": {
+    "recall": 0.0019305019305019305,
+    "precision": 0.00043449923962633063,
+    "ref_occurrences": 1036,
+    "hyp_occurrences": 4603,
+    "matched": 2,
+    "chrf": 20.614762328120122
+   },
+   "pinyin": {
+    "recall": 0.0,
+    "precision": null,
+    "ref_occurrences": 1036,
+    "hyp_occurrences": 0,
+    "matched": 0,
+    "chrf": 21.21184339281814
+   },
+   "gloss": {
+    "recall": 0.0,
+    "precision": 0.0,
+    "ref_occurrences": 1036,
+    "hyp_occurrences": 4332,
+    "matched": 0,
+    "chrf": 20.663016063953464
+   },
+   "gloss_mapped": {
+    "recall": 0.0637065637065637,
+    "precision": 0.0010347584779643478,
+    "ref_occurrences": 1036,
+    "hyp_occurrences": 63783,
+    "matched": 66,
+    "chrf": 13.56673270478807
    },
    "prior": {
-    "recall": 0.07335907335907337,
-    "precision": 0.005194805194805195,
+    "recall": 0.07528957528957529,
+    "precision": 0.00518237990831174,
     "ref_occurrences": 1036,
-    "hyp_occurrences": 14630,
-    "matched": 76,
-    "chrf": 19.160943891315846
+    "hyp_occurrences": 15051,
+    "matched": 78,
+    "chrf": 19.16173763597571
    },
    "synth": {
     "recall": 0.1525096525096525,
@@ -153,15 +463,63 @@
     "chrf": 21.6009530346336
    },
    "recovered_share": {
-    "prior": 0.23676012461059193,
+    "radical": 0.04361370716510904,
+    "pred_struct": 0.0031152647975077885,
+    "pred_glyph": 0.006230529595015577,
+    "pinyin": 0.0,
+    "gloss": 0.0,
+    "gloss_mapped": 0.205607476635514,
+    "prior": 0.2429906542056075,
     "synth": 0.49221183800623053
    },
    "vs_mean": {
-    "prior": {
-     "diff": 0.07335907335907337,
+    "radical": {
+     "diff": 0.013513513513513514,
      "ci": [
-      0.0556640625,
-      0.09211807777066894
+      0.005813812782818163,
+      0.02339238339751818
+     ]
+    },
+    "pred_struct": {
+     "diff": 0.0009652509652509653,
+     "ci": [
+      0.0,
+      0.0029585798816568047
+     ]
+    },
+    "pred_glyph": {
+     "diff": 0.0019305019305019305,
+     "ci": [
+      0.0,
+      0.005888125613346418
+     ]
+    },
+    "pinyin": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "gloss": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "gloss_mapped": {
+     "diff": 0.0637065637065637,
+     "ci": [
+      0.04378677714903244,
+      0.08293176048868584
+     ]
+    },
+    "prior": {
+     "diff": 0.07528957528957529,
+     "ci": [
+      0.05711374491626186,
+      0.0943422431865828
      ]
     },
     "synth": {
@@ -176,6 +534,172 @@
      "ci": [
       0.27813885775660785,
       0.3424531532695787
+     ]
+    }
+   }
+  },
+  "heldout_s2": {
+   "n": 746,
+   "untouched": {
+    "recall": 0.0,
+    "precision": null,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 0,
+    "matched": 0,
+    "chrf": 20.41684850578184
+   },
+   "mean": {
+    "recall": 0.0,
+    "precision": null,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 0,
+    "matched": 0,
+    "chrf": 20.38005963834165
+   },
+   "radical": {
+    "recall": 0.015400410677618069,
+    "precision": 0.0002635740643120717,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 56910,
+    "matched": 15,
+    "chrf": 13.331157001204804
+   },
+   "pred_struct": {
+    "recall": 0.003080082135523614,
+    "precision": 0.00043706293706293706,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 6864,
+    "matched": 3,
+    "chrf": 19.41817450772925
+   },
+   "pred_glyph": {
+    "recall": 0.003080082135523614,
+    "precision": 0.00047192071731949034,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 6357,
+    "matched": 3,
+    "chrf": 19.494797179581152
+   },
+   "pinyin": {
+    "recall": 0.0,
+    "precision": null,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 0,
+    "matched": 0,
+    "chrf": 20.38005963834165
+   },
+   "gloss": {
+    "recall": 0.0,
+    "precision": 0.0,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 5587,
+    "matched": 0,
+    "chrf": 19.577108527431562
+   },
+   "gloss_mapped": {
+    "recall": 0.023613963039014373,
+    "precision": 0.00043784504092899296,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 52530,
+    "matched": 23,
+    "chrf": 13.879871003723283
+   },
+   "prior": {
+    "recall": 0.10369609856262833,
+    "precision": 0.005422236538358297,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 18627,
+    "matched": 101,
+    "chrf": 17.803095401637115
+   },
+   "synth": {
+    "recall": 0.19609856262833675,
+    "precision": 0.8526785714285714,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 224,
+    "matched": 191,
+    "chrf": 20.811282316145835
+   },
+   "few50": {
+    "recall": 0.337782340862423,
+    "precision": 0.8123456790123457,
+    "ref_occurrences": 974,
+    "hyp_occurrences": 405,
+    "matched": 329,
+    "chrf": 21.202873822208062
+   },
+   "recovered_share": {
+    "radical": 0.04559270516717325,
+    "pred_struct": 0.009118541033434652,
+    "pred_glyph": 0.009118541033434652,
+    "pinyin": 0.0,
+    "gloss": 0.0,
+    "gloss_mapped": 0.06990881458966565,
+    "prior": 0.3069908814589666,
+    "synth": 0.5805471124620061
+   },
+   "vs_mean": {
+    "radical": {
+     "diff": 0.015400410677618069,
+     "ci": [
+      0.007193508243558685,
+      0.024819670235793605
+     ]
+    },
+    "pred_struct": {
+     "diff": 0.003080082135523614,
+     "ci": [
+      0.0,
+      0.007128309572301426
+     ]
+    },
+    "pred_glyph": {
+     "diff": 0.003080082135523614,
+     "ci": [
+      0.0,
+      0.007187042973424134
+     ]
+    },
+    "pinyin": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "gloss": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "gloss_mapped": {
+     "diff": 0.023613963039014373,
+     "ci": [
+      0.013568526773119675,
+      0.035197051876476246
+     ]
+    },
+    "prior": {
+     "diff": 0.10369609856262833,
+     "ci": [
+      0.0820310558003648,
+      0.1268601932453123
+     ]
+    },
+    "synth": {
+     "diff": 0.19609856262833675,
+     "ci": [
+      0.16632017058916443,
+      0.2249002087376863
+     ]
+    },
+    "few50": {
+     "diff": 0.337782340862423,
+     "ci": [
+      0.30466084532232185,
+      0.37100997942386826
      ]
     }
    }

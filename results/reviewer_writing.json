@@ -1,0 +1,359 @@
+{
+  "cells": {
+    "nllb-600M_s1": {
+      "mean": {
+        "recall": 0.0,
+        "precision": null,
+        "chrf": 18.417088714113362,
+        "emissions": 0
+      },
+      "radical": {
+        "recall": 0.01447876447876448,
+        "precision": 0.00013416935750767002,
+        "chrf": 6.626775475527717,
+        "emissions": 111799,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "pred_struct": {
+        "recall": 0.004826254826254826,
+        "precision": 0.00010964190952349626,
+        "chrf": 12.666870769356867,
+        "emissions": 45603,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "pred_glyph": {
+        "recall": 0.009652509652509652,
+        "precision": 0.0002148643131862229,
+        "chrf": 12.58720386461116,
+        "emissions": 46541,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "pinyin": {
+        "recall": 0.0,
+        "precision": null,
+        "chrf": 18.417088714113362,
+        "emissions": 0,
+        "low_precision": false,
+        "chrf_drop": false
+      },
+      "gloss": {
+        "recall": 0.0009652509652509653,
+        "precision": 2.9184298847220195e-05,
+        "chrf": 14.179631125231996,
+        "emissions": 34265,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "gloss_mapped": {
+        "recall": 0.07046332046332046,
+        "precision": 0.0006126525336958893,
+        "chrf": 6.220194952722786,
+        "emissions": 119154,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "prior": {
+        "recall": 0.1274131274131274,
+        "precision": 0.002938492019322811,
+        "chrf": 12.981015483909031,
+        "emissions": 44921,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "synth": {
+        "recall": 0.18822393822393824,
+        "precision": 0.8057851239669421,
+        "chrf": 18.448107527697346,
+        "emissions": 242
+      },
+      "few50": {
+        "recall": 0.30212355212355213,
+        "precision": 0.7944162436548223,
+        "chrf": 18.92359809345399,
+        "emissions": 394
+      }
+    },
+    "nllb-600M_s2": {
+      "mean": {
+        "recall": 0.0,
+        "precision": null,
+        "chrf": 17.388674875216932,
+        "emissions": 0
+      },
+      "radical": {
+        "recall": 0.017453798767967144,
+        "precision": 0.00016154321280942652,
+        "chrf": 6.29111949527973,
+        "emissions": 105235,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "pred_struct": {
+        "recall": 0.007186858316221766,
+        "precision": 0.0001464680281218614,
+        "chrf": 11.910035927339377,
+        "emissions": 47792,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "pred_glyph": {
+        "recall": 0.00513347022587269,
+        "precision": 0.00010796804145972792,
+        "chrf": 12.000222182113705,
+        "emissions": 46310,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "pinyin": {
+        "recall": 0.0,
+        "precision": null,
+        "chrf": 17.388674875216932,
+        "emissions": 0,
+        "low_precision": false,
+        "chrf_drop": false
+      },
+      "gloss": {
+        "recall": 0.001026694045174538,
+        "precision": 2.808199943836001e-05,
+        "chrf": 13.264248511573381,
+        "emissions": 35610,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "gloss_mapped": {
+        "recall": 0.03490759753593429,
+        "precision": 0.00029822468598694827,
+        "chrf": 6.046343180291674,
+        "emissions": 114008,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "prior": {
+        "recall": 0.11498973305954825,
+        "precision": 0.002536059597400539,
+        "chrf": 11.98623809022131,
+        "emissions": 44163,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "synth": {
+        "recall": 0.188911704312115,
+        "precision": 0.8177777777777778,
+        "chrf": 17.76129821748623,
+        "emissions": 225
+      },
+      "few50": {
+        "recall": 0.2782340862422998,
+        "precision": 0.7569832402234636,
+        "chrf": 17.971198872575208,
+        "emissions": 358
+      }
+    },
+    "nllb-3.3B_s1": {
+      "mean": {
+        "recall": 0.0,
+        "precision": null,
+        "chrf": 21.21184339281814,
+        "emissions": 0
+      },
+      "radical": {
+        "recall": 0.013513513513513514,
+        "precision": 0.00020177562550443906,
+        "chrf": 12.829555321969345,
+        "emissions": 69384,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "pred_struct": {
+        "recall": 0.0009652509652509653,
+        "precision": 0.00019619383951343929,
+        "chrf": 20.533277788959136,
+        "emissions": 5097,
+        "low_precision": true,
+        "chrf_drop": false
+      },
+      "pred_glyph": {
+        "recall": 0.0019305019305019305,
+        "precision": 0.00043449923962633063,
+        "chrf": 20.614762328120122,
+        "emissions": 4603,
+        "low_precision": true,
+        "chrf_drop": false
+      },
+      "pinyin": {
+        "recall": 0.0,
+        "precision": null,
+        "chrf": 21.21184339281814,
+        "emissions": 0,
+        "low_precision": false,
+        "chrf_drop": false
+      },
+      "gloss": {
+        "recall": 0.0,
+        "precision": 0.0,
+        "chrf": 20.663016063953464,
+        "emissions": 4332,
+        "low_precision": true,
+        "chrf_drop": false
+      },
+      "gloss_mapped": {
+        "recall": 0.0637065637065637,
+        "precision": 0.0010347584779643478,
+        "chrf": 13.56673270478807,
+        "emissions": 63783,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "prior": {
+        "recall": 0.07528957528957529,
+        "precision": 0.00518237990831174,
+        "chrf": 19.16173763597571,
+        "emissions": 15051,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "synth": {
+        "recall": 0.1525096525096525,
+        "precision": 0.797979797979798,
+        "chrf": 21.399433939455086,
+        "emissions": 198
+      },
+      "few50": {
+        "recall": 0.30984555984555984,
+        "precision": 0.7945544554455446,
+        "chrf": 21.6009530346336,
+        "emissions": 404
+      }
+    },
+    "nllb-3.3B_s2": {
+      "mean": {
+        "recall": 0.0,
+        "precision": null,
+        "chrf": 20.38005963834165,
+        "emissions": 0
+      },
+      "radical": {
+        "recall": 0.015400410677618069,
+        "precision": 0.0002635740643120717,
+        "chrf": 13.331157001204804,
+        "emissions": 56910,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "pred_struct": {
+        "recall": 0.003080082135523614,
+        "precision": 0.00043706293706293706,
+        "chrf": 19.41817450772925,
+        "emissions": 6864,
+        "low_precision": true,
+        "chrf_drop": false
+      },
+      "pred_glyph": {
+        "recall": 0.003080082135523614,
+        "precision": 0.00047192071731949034,
+        "chrf": 19.494797179581152,
+        "emissions": 6357,
+        "low_precision": true,
+        "chrf_drop": false
+      },
+      "pinyin": {
+        "recall": 0.0,
+        "precision": null,
+        "chrf": 20.38005963834165,
+        "emissions": 0,
+        "low_precision": false,
+        "chrf_drop": false
+      },
+      "gloss": {
+        "recall": 0.0,
+        "precision": 0.0,
+        "chrf": 19.577108527431562,
+        "emissions": 5587,
+        "low_precision": true,
+        "chrf_drop": false
+      },
+      "gloss_mapped": {
+        "recall": 0.023613963039014373,
+        "precision": 0.00043784504092899296,
+        "chrf": 13.879871003723283,
+        "emissions": 52530,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "prior": {
+        "recall": 0.10369609856262833,
+        "precision": 0.005422236538358297,
+        "chrf": 17.803095401637115,
+        "emissions": 18627,
+        "low_precision": true,
+        "chrf_drop": true
+      },
+      "synth": {
+        "recall": 0.19609856262833675,
+        "precision": 0.8526785714285714,
+        "chrf": 20.811282316145835,
+        "emissions": 224
+      },
+      "few50": {
+        "recall": 0.337782340862423,
+        "precision": 0.8123456790123457,
+        "chrf": 21.202873822208062,
+        "emissions": 405
+      }
+    }
+  },
+  "non_definition_failures": [
+    [
+      "nllb-600M_s1",
+      "radical"
+    ],
+    [
+      "nllb-600M_s1",
+      "pred_struct"
+    ],
+    [
+      "nllb-600M_s1",
+      "pred_glyph"
+    ],
+    [
+      "nllb-600M_s2",
+      "radical"
+    ],
+    [
+      "nllb-600M_s2",
+      "pred_struct"
+    ],
+    [
+      "nllb-600M_s2",
+      "pred_glyph"
+    ],
+    [
+      "nllb-3.3B_s1",
+      "radical"
+    ],
+    [
+      "nllb-3.3B_s1",
+      "pred_struct"
+    ],
+    [
+      "nllb-3.3B_s1",
+      "pred_glyph"
+    ],
+    [
+      "nllb-3.3B_s2",
+      "radical"
+    ],
+    [
+      "nllb-3.3B_s2",
+      "pred_struct"
+    ],
+    [
+      "nllb-3.3B_s2",
+      "pred_glyph"
+    ]
+  ],
+  "generation_warning_generalizes": true
+}

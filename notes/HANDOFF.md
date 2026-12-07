@@ -6,6 +6,11 @@ Details and history are in notes/research_log.md. This file is the current state
 Isaac authorized drafting from Framing Y. The draft is in `latex/framing_y_draft.tex` and uses generated macros for
 all empirical quantities. The abstract currently uses completed pilot, confirmation, and initial writing results.
 
+- Independent COMET-22 scoring audit: `audit/mtscore_comet.py` checks `VNllbBigHeldLoraEmb` (new embeddings
+  + LoRA vs. untouched NLLB-3.3B on affected held-out sentences) through the existing mtscore parquet CLI.
+  The fixed slice passed and Slurm job 16146931 advanced to the full comparison. Audit artifacts are under
+  `/nobackup/archive/usr/it238/scratch_mtscore_comet.XC2tQxF9/`.
+
 Reviewer analysis jobs are queued with successful-completion dependencies on the existing GPU jobs:
 
 - Writing analysis: 16146927. Runs `into_zh_analyze.py` and the independent raw-prediction checks in

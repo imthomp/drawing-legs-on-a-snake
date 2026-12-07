@@ -3,6 +3,11 @@
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
 ## RESUME HERE (2026-12-07, later): reviewer experiments RUNNING; rewrite waits on Isaac's abstract/outline
+**Status at Mon 2026-12-07 09:05:** 17 DL_ jobs running, 16 pending, none failed. DL_defpairs done
+(data/definition_pairs.jsonl); DL_teacher_nodict writing data/llm_teacher_nodict_pairs.jsonl (resumable: rerun
+`src/llm_teacher_data.py --splits _s1 _s2 --no_dict --prefix llm_teacher_nodict` if it times out, then resubmit the
+nodict10_mean trainings). Check with `squeue -u $USER`; never move jobs to standby (preemption cancels them).
+
 - Framing chosen with an independent reviewer: **"Parts, definitions or usage?"** (notes/framing_comparison.md).
 - Done today: contamination check (1/1,583 near-duplicates; no effect), clustered CIs (results/recovered_ci.json; usage
   0.72-0.90 vs definition 0.47-0.61 over 8 cells), independent audit v8 (0 flags). See research_log 2026-12-07.
@@ -17,7 +22,7 @@ Details and history are in notes/research_log.md. This file is the current state
 - Rewrite: Isaac's standing rule is that HE writes the abstract and outline first; ask for them (or explicit OK to start from
   Framing Y) before drafting.
 
-## RESUME HERE (2026-12-07): all experiments finished; decisions pending with Isaac
+## HISTORY (superseded resume block, 2026-12-07): all experiments finished; decisions pending with Isaac
 - **Pilot:** PARTIAL by 0.0001 (synth20_prior 0.7999 / 0.748). **Confirmation:** NOT CONFIRMED by the pre-registered rule
   (synth10_prior 0.773 Qwen / 0.766 Gemma vs 0.80 / 0.70; 4/4 cells beat the prior). Across 8 cells LLM-written examples
   recover ~75-80% of the full-data gain vs ~50-55% for the dictionary prior; claim "about three quarters", never ">= 80%".
@@ -29,7 +34,7 @@ Details and history are in notes/research_log.md. This file is the current state
 - Next (Isaac's call): paper framing around LLM-written examples ("about three quarters of real data, no parallel data;
   works for reading and writing"); then human eval (now worth it), lab workshop, next ARR cycle.
 
-## RESUME HERE (2026-12-05, ~22:45): confirmation run + into-Chinese RUNNING
+## HISTORY (superseded resume block, 2026-12-05, ~22:45): confirmation run + into-Chinese RUNNING
 Placement: Isaac OK'd byurc (2026-12-05): `~/tools/byurc/bin/byurc pick-partition --tier a100 ...`; move pending jobs with
 `~/tools/byurc/bin/requeue_to_available.sh <id> --tier a100 --mem .. --cpus 8 --walltime ..` (NEVER use standby/gstandby/cssp1 for jobs in a
 dependency chain: preempted jobs are CANCELLED, not requeued (JobRequeue=0), and kill_invalid_depend then cancels all
@@ -54,7 +59,7 @@ dependents. byurc's requeue tool picks standby when it is the only free slot, so
   occurrences, chrF 18.1 / 21.0), which uses into_zh.char_scores (unknown chars on all affected sentences for untouched/full; held-out chars for zs/prior/synth/few50)
   plus chrF; delete results/into_zh/nllb-600M/smoke_*.json (smoke only).
 
-## RESUME HERE (2026-12-05, ~18:30): three experiments; pilot running, two being built
+## HISTORY (superseded resume block, 2026-12-05, ~18:30): three experiments; pilot running, two being built
 Job names: every Slurm job for this project is `DL_<desc>` (AGENTS.md). `.venv` -> /nobackup/autodelete/usr/it238/envs/drawing-legs-on-a-snake.
 Placement: A100 partitions are QOS-gated, so pick `--partition=dw,dwmatrix --qos=matrix` or `--partition=cs --qos=cs` by
 `sbatch --test-only` start estimate (see scripts/slurm/submit_llm_teacher.sh); never byurc.

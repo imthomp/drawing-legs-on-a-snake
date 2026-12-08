@@ -14,12 +14,16 @@ pytest, ruff, audit_v10 0 flags, audit_chuvash 0 flags. Body 7.93 of 8 pages (no
   emitted. results/llm_newtok/ per-arm predictions (37 MB) are tracked like results/unk_v3/ (the audit reads them).
 - MetricX cross-check (other session, audit/mtscore_metricx_report.md): corpus delta reproduces; never make
   per-segment MetricX claims. Cleanup done (legacy CSVs -> results/legacy/, model dirs symlinked to archive).
-**Next (Isaac's approved main-track list):**
-1. Generation method for LLM rows: pre-register an output calibration fit without parallel data (e.g. a per-row output
-   bias set so the row's emission rate on monolingual text matches the character's expected frequency), then run it.
-2. Reframe abstract/intro around the method headline (10 LLM-written examples ~3/4 of the gain, ~5-10 real pairs,
+**Running (2026-12-08): g, output calibration for new LLM rows (notes/prereg_llm_calibration.md, pre-registered;
+src/llm_newtok_calib.py; analysis src/llm_newtok_calib_analyze.py written before results).** Jobs DL_calib_{s1,s2}_<llm>
+(6 GPU jobs; 1.5B ~0:45, 7B/Llama ~2-2.5h) + 12 DL_judgecalib judge jobs (afterok). Smoke test OK; caution from the
+calibration curve only: raw rows already score F1 0.76 on the teacher examples, so b* is small (-0.75 on 1.5B s1) and
+reading 1 may fail. When all judges finish: `PYTHONPATH=src .venv/bin/python src/llm_newtok_calib_analyze.py`, record
+the outcome in the prereg, add an audit_v10 section, macros, and update sec:llm (whatever the outcome).
+**Next after g (Isaac's approved main-track list):**
+1. Reframe abstract/intro around the method headline (10 LLM-written examples ~3/4 of the gain, ~5-10 real pairs,
    frozen model, trained NLLB rows safe to generate).
-3. Third mock panel; state the +-3-point equivalence margin relative to the reference gain; seeds only if asked.
+2. Third mock panel; state the +-3-point equivalence margin relative to the reference gain; seeds only if asked.
 Isaac: read the paper, human-eval packet, renew cluster account (expires ~Jan 5).
 
 ## Earlier (2026-12-08, late) (2026-12-08, late): a2 and e done and written in; d rerun for 7B/Llama running

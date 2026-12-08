@@ -2,7 +2,38 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
-## RESUME HERE (2026-12-08): follow-ups a-d finished, audited (v10, 0 flags) and written into the paper
+## RESUME HERE (2026-12-08, late): a2 and e done and written in; d rerun for 7B/Llama running
+**Running:** DL_newtok_{s1,s2}_{qwen2.5-7b,llama3.1-8b} (4 GPU jobs, 2:30 limit, started ~now) + 8 judge jobs
+(afterok). First attempt ran out of GPU memory on real50; fixed with token-weighted gradient accumulation
+(src/llm_newtok.py micro_batches, MAX_TRAIN_TOKENS=3072; same update). Qwen2.5-1.5B rerun + judges are done.
+When they finish: `PYTHONPATH=src .venv/bin/python src/llm_newtok_analyze.py`, regenerate macros, rewrite the LLM
+section + Table (sec:llm, table_llm.tex) and the intro LLM bullet, add Llama to audit/audit_v10.py section C (LLMS
+list), rerun the audit (C currently shows 17 expected DIFFs: llm_newtok.json is from the old truncated run).
+
+**New results today (all pre-registered, audited in audit_v10 D/E, in the paper):**
+- a2, definitional sentences with pinyin forbidden: 58-61% recovered (vs 58-63% with pinyin), usage 20-24 points
+  ahead, CIs exclude 0 (both judges). 0.6% of pairs still give pinyin (was 39%). Covers fewer chars (190-202 vs
+  252-255 of 258). Pinyin does not explain the gap.
+- e, writing with trained rows: pre-registered prediction FAILED. 0 of 24 trained arm-cells break generation; all
+  >= 82% precision. Recall: definitions 1-2%, definitional sentences 4-8%, usage 11-18%, real 28-34%. Writing claim
+  narrowed (abstract, intro, sec:writing, conclusion): untrained priors break writing; trained rows are safe; usage is
+  written most often.
+- Stats: every pooled CI now uses one shared character draw across cells (recovered_ci.joint_resamples); CIs widened
+  (all-8 synth10 Qwen 69-93%); defsent - def CI now includes 0 under Qwen (text never claimed it excluded 0).
+- Framing fixes: pre-registration scope stated exactly; confirmation splits share 227/443 characters with the pilot
+  (stated); abstract headlines the confirmation run; few-seed claim is for <= 2 real pairs (fixed); Qwen is both teacher
+  and judge (disclosed; Gemma teacher wins under Qwen judge); all four Cantonese cells reported; real-pair equivalent
+  (10 LLM examples ~ 5-10 real pairs, descriptive); def10 median 2 distinct senses (32% one sense); contamination check
+  over all teacher files (2 near-duplicates of 1,583, all in nodict). Table info caption dagger bug fixed.
+
+**Still to do (Isaac approved the main-track list):** missing citations (a la carte, HiCE, Herbelot & Baroni; CoLLEGe
+-> COLM 2024, Pei -> ACL 2025, Gemma-4; verify via Crossref/ACL); absolute accuracy columns in Tables usage/info/llm;
+main-text figure (reading share vs writing recall per evidence type); generation calibration for LLM rows (after d);
+monolingual-embedding (FOCUS-style) baseline: pre-register then run; more languages: present the low-resource
+diacritic-letter option (Chuvash, Meadow Mari, Khakas, Karakalpak; Tamasheq) to Isaac. Isaac: read paper, human-eval
+packet, renew cluster account (expires ~Jan 5).
+
+## Earlier state (2026-12-08, afternoon)
 No DL_ jobs queued or running. Everything committed and pushed.
 
 **Results (notes/prereg_followup_experiments.md; results/followup_abc.json, results/llm_newtok.json):**

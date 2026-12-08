@@ -2641,3 +2641,15 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - Audit v10 (fresh code): training data, items == preds, pooled shares, LLM writing metrics all match; 0 flags.
 - Paper: abstract, intro bullets, information section (a, b), usage section (c), new section "Beyond NLLB" with a
   generated table (d), conclusion and limitations updated. Gates all 0.
+
+## 2026-12-08 (late): statistics, framing, a2, e
+- Pooled CIs now use one shared character draw across cells (the two NLLB sizes share sentences; splits share
+  characters). Intervals widen; no reported conclusion flips. Multi-character share corrected to 16% (distinct chars).
+- Framing fixes from panel 2 triage: exact pre-registration scope; confirmation/pilot overlap 227/443 stated;
+  few-seed claim limited to <= 2 real pairs; Qwen teacher = judge disclosed; all Cantonese cells; real-pair equivalent
+  (10 LLM examples ~ 5-10 real pairs, from a separate single-seed run, descriptive); def10 senses; contamination over
+  every teacher file (2/1,583 near-duplicates, nodict only).
+- a2 (pinyin forbidden): defsentnp 58-61% vs defsent 58-63%; usage still +20-24, CIs exclude 0. Pinyin is not the cause.
+- e (trained writing): prediction failed. No trained arm breaks generation (0/24); recall def 1-2%, defsent 4-8%,
+  usage 11-18%, real 28-34%. The breakage seen before belongs to untrained swaps. Writing claim narrowed accordingly.
+- d rerun: 7B/Llama OOM on real50 after the truncation fix; added token-weighted gradient accumulation; resubmitted.

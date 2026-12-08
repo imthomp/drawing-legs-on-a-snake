@@ -35,6 +35,19 @@ def writing_metrics(w, H):
 
 
 def main():
+    """Pre-registered readings on the 4 Qwen cells; the Llama-3.1-8B cells (added with the bug-fix rerun, descriptive)
+    are analysed the same way and pooled with them under 'all6'."""
+    global LLMS
+    res = {}
+    for name, llms in [('qwen', ['qwen2.5-1.5b', 'qwen2.5-7b']), ('all6', ['qwen2.5-1.5b', 'qwen2.5-7b', 'llama3.1-8b'])]:
+        LLMS = llms
+        res[name] = run()
+    out = res['qwen'] | {'all6': {k: res['all6'][k] for k in ('reading', 'writing', 'validity_gate', 'reading_transfers', 'breaks_in_cells')}}
+    json.dump(out, open(ROOT / 'results' / 'llm_newtok.json', 'w'), indent=1, default=lambda o: o.item())
+    print('all6', {j: {k: round(v, 3) for k, v in res['all6']['reading'][j]['point'].items()} for j in JUDGES}, res['all6']['breaks_in_cells'])
+
+
+def run():
     from sacrebleu.metrics import CHRF
     out = {'reading': {}, 'writing': {}}
     for j, jt in JUDGES.items():
@@ -47,7 +60,7 @@ def main():
                 ok['full50'] = ok.pop('real50')
                 cells.append((ok, cl))
                 r = cell_resamples(ok, cl, ['mean', 'full50'], B, rng)
-                diff = diff + (r['full50'] - r['mean']) / (len(LLMS) * len(SPLITS)); diff_pt.append(ok['full50'].mean() - ok['mean'].mean())
+                diff = diff + (r['full50'] - r['mean']) / (len(LLMS) * len(SPLITS))  # noqa: F821; diff_pt.append(ok['full50'].mean() - ok['mean'].mean())
         g, f = {}, sum(ok['full50'].mean() - ok['mean'].mean() for ok, _ in cells)
         for v in VARIANTS:
             g[v] = sum(ok[v].mean() - ok['mean'].mean() for ok, _ in cells) / f
@@ -76,12 +89,12 @@ def main():
             out['writing'][f'{llm}{sp}'] = cell
     out['breaks_in_cells'] = dict(broken)
     out['generation_check_transfers'] = broken['gloss'] >= 3 and broken['synth10'] == 0
-    json.dump(out, open(ROOT / 'results' / 'llm_newtok.json', 'w'), indent=1, default=lambda o: o.item())
     for j in R:
         print(j, {k: round(v, 3) for k, v in R[j]['point'].items()}, 'gate', R[j]['real50_minus_mean'])
     for c, v in out['writing'].items():
         print(c, {a: (round(m['recall'], 3), m['precision'] and round(m['precision'], 3), m['emissions'], round(m['chrf'], 1)) for a, m in v.items()})
     print({k: out[k] for k in ('validity_gate', 'reading_transfers', 'breaks_in_cells', 'generation_check_transfers')})
+    return out
 
 
 if __name__ == '__main__':

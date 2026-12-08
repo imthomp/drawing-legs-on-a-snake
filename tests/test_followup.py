@@ -110,3 +110,24 @@ def test_defsent_np_prompt_forbids_pinyin_and_filter_drops_romanized_english():
     assert {'he', 'she', 'an'} <= ENGLISH_READINGS
     _, d = filter_pairs('鹏', [('鹏', 'x')], set())
     assert 'pinyin' not in d  # other modes unchanged
+
+
+class _Tok:
+    """Character-level stand-in tokenizer: one id per character."""
+    eos_token = '$'
+
+    def __call__(self, text, add_special_tokens=False):
+        return {'input_ids': [ord(c) for c in text]}
+
+    def apply_chat_template(self, msgs, tokenize=False, add_generation_prompt=True):
+        return '<sys>' + msgs[0]['content'] + '<asst>'
+
+
+def test_newtok_examples_never_cut_the_prompt_and_drop_overlong_pairs():
+    import llm_newtok as L
+    tok = _Tok()
+    long_zh = '赣' + '字' * (L.MAX_SIDE + 5)
+    ex, dropped = L.examples(tok, [('赣南', 'Gannan'), (long_zh, 'x')], {'赣'})
+    assert dropped == 1 and len(ex) == 2  # regression: 35% of real50 prompts lost their template and instruction
+    for p, _ in ex:
+        assert ''.join(map(chr, p)).startswith('<sys>Translate')

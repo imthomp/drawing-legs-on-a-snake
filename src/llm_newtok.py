@@ -23,10 +23,11 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LLMS = {'qwen2.5-1.5b': 'Qwen/Qwen2.5-1.5B-Instruct', 'qwen2.5-7b': 'Qwen/Qwen2.5-7B-Instruct'}
+LLMS = {'qwen2.5-1.5b': 'Qwen/Qwen2.5-1.5B-Instruct', 'qwen2.5-7b': 'Qwen/Qwen2.5-7B-Instruct',
+        'llama3.1-8b': 'meta-llama/Llama-3.1-8B-Instruct'}
 ARMS = ['native', 'mean', 'gloss', 'def10', 'synth10', 'gloss_synth10', 'real50']
 TRAIN = {'def10': ('mean', 'def'), 'synth10': ('mean', 'synth'), 'gloss_synth10': ('gloss', 'synth'), 'real50': ('mean', 'real')}
-LR, BS, EPOCHS, MAX_LEN, GEN_BS, MAX_NEW = 1e-3, 16, 3, 160, 48, 384
+LR, BS, EPOCHS, MAX_SIDE, GEN_BS, MAX_NEW = 1e-3, 16, 3, 160, 48, 384  # MAX_SIDE: longest zh or en side kept, in tokens
 READ = 'Translate the following Chinese text into English. Output only the translation.\n\n{x}'
 WRITE = 'Translate the following English text into Simplified Chinese. Output only the translation.\n\n{x}'
 NODE_MODEL = 'nllb-600M'  # the held-out character sets and judged sentences come from this model's splits
@@ -75,15 +76,20 @@ def chat(tok, user):
 
 
 def examples(tok, pairs, H):
-    """(prompt ids, answer ids) for both directions of every pair, held-out characters replaced."""
-    out = []
+    """(prompt ids, answer ids) for both directions of every pair, held-out characters replaced. Prompts are never cut
+    (the chat template and instruction stay intact); a pair whose zh or en side exceeds MAX_SIDE tokens is dropped,
+    the same rule for every arm. Returns (examples, dropped pairs)."""
+    out, dropped = [], 0
     for zh, en in pairs:
         z = replace(zh, H)
+        if max(len(tok(z, add_special_tokens=False)['input_ids']), len(tok(en, add_special_tokens=False)['input_ids'])) > MAX_SIDE:
+            dropped += 1
+            continue
         for user, ans in [(READ.format(x=z), en), (WRITE.format(x=en), z)]:
             p = tok(chat(tok, user), add_special_tokens=False)['input_ids']
             a = tok(ans + tok.eos_token, add_special_tokens=False)['input_ids']
-            out.append((p[-(MAX_LEN // 2):], a[:MAX_LEN // 2]))
-    return out
+            out.append((p, a))
+    return out, dropped
 
 
 def main():
@@ -107,13 +113,17 @@ def main():
     if a.limit:
         test = test.iloc[:a.limit]
     tok = AutoTokenizer.from_pretrained(LLMS[a.llm], padding_side='left')
+    if tok.pad_token is None:
+        tok.pad_token = '<|finetune_right_pad_id|>' if '<|finetune_right_pad_id|>' in tok.get_vocab() else tok.eos_token
     n_old = len(tok)
     tok.add_tokens([placeholder(c) for c in H])
     new_ids = torch.tensor(tok.convert_tokens_to_ids([placeholder(c) for c in H]))
     model = AutoModelForCausalLM.from_pretrained(LLMS[a.llm], torch_dtype=torch.float32, device_map='cuda').eval()
+    if len(tok) > model.get_input_embeddings().weight.shape[0]:  # no spare rows (Llama): add rows; their values are set per arm
+        model.resize_token_embeddings(len(tok), mean_resizing=False)
     E_in, E_out = model.get_input_embeddings().weight, model.get_output_embeddings().weight
     tied = E_in.data_ptr() == E_out.data_ptr()
-    assert new_ids.min().item() == n_old and new_ids.max().item() < E_in.shape[0], 'new tokens must use spare rows'
+    assert new_ids.min().item() == n_old and new_ids.max().item() < E_in.shape[0], 'new tokens must follow the original vocabulary'
     for p in model.parameters():
         p.requires_grad_(False)
     cjk_ids = [i for i in range(n_old) if (s := tok.decode([i])) and len(s) == 1 and is_cjk(s)]
@@ -134,7 +144,7 @@ def main():
                 M[new_ids] = R.to(M.dtype)
 
     def train(pairs):
-        ex = examples(tok, pairs, Hs)
+        ex, dropped = examples(tok, pairs, Hs)
         mask = torch.zeros(E_in.shape[0], 1, device='cuda'); mask[new_ids] = 1
         hooks = enable_row_training(mats, mask)
         opt = torch.optim.Adam(mats, lr=LR)
@@ -156,7 +166,7 @@ def main():
             h.remove()
         for M in mats:
             M.requires_grad_(False)
-        return {'examples': len(ex), 'steps': len(losses), 'final_loss': float(np.mean(losses[-100:])), 'seconds': time.time() - t0}
+        return {'examples': len(ex), 'pairs_dropped_too_long': dropped, 'steps': len(losses), 'final_loss': float(np.mean(losses[-100:])), 'seconds': time.time() - t0}
 
     def generate(users):
         outs = []

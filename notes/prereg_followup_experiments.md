@@ -74,3 +74,12 @@ gm_full_ctx_py, full50, synth10_mean, def10_mean, defsent10_mean, defsentnp10_me
 Pre-stated reading (as a): usage content, not format, explains the gain if synth10_mean > defsentnp10_mean under both
 judges; if defsentnp10_mean >= synth10_mean under both, the earlier format result was a pinyin artifact. Reported with
 the share of defsentnp pairs still naming the character by pinyin (src/pinyin_naming.py) and character coverage.
+
+## d, bug-fix rerun (2026-12-08, before the rerun)
+The mock panel found that src/llm_newtok.py cut every training prompt to its last 80 tokens, which removed the chat
+template and instruction from 34.6% of real50 prompts (synth 0.4%, def 0%); real50 is the denominator of every share.
+Fix: prompts are never cut; a pair whose zh or en side exceeds 160 tokens is dropped, same rule for every arm (real50
+loses 3-12 of ~12,100 pairs; others none). All d cells are rerun with otherwise identical settings and the pre-registered
+readings above are re-applied to the rerun; the first run's numbers are superseded (kept in git history, 8b595f0).
+Added, descriptive only: Llama-3.1-8B-Instruct (another family, untied; new rows appended by resizing the embeddings),
+same two splits, analysed the same way and pooled with the Qwen cells as a secondary summary ("all6").

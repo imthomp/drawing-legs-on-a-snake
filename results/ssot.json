@@ -33720,6 +33720,22 @@
   "display": "4.2\\%",
   "source": "fewshot_judge.csv (max over n<=20)"
  },
+ "YRealFiveShare": {
+  "raw": [
+   0.555555555555555,
+   0.707865168539326
+  ],
+  "display": "56--71\\%",
+  "source": "fewshot_judge.csv: (mean init, n=5 real pairs - n=0) / (n=50 - n=0), all sentences, Qwen judge, range over the two NLLB sizes"
+ },
+ "YRealTenShare": {
+  "raw": [
+   0.6292134831460675,
+   0.7638888888888885
+  ],
+  "display": "63--76\\%",
+  "source": "fewshot_judge.csv: (mean init, n=10 real pairs - n=0) / (n=50 - n=0), all sentences, Qwen judge, range over the two NLLB sizes"
+ },
  "FSFiftyAdded": {
   "raw": 12281,
   "display": "12,281",
@@ -35204,6 +35220,21 @@
   "raw": 0,
   "display": "0",
   "source": "fewseed.csv (Holm over cells)"
+ },
+ "FSeedMaxPairs": {
+  "raw": 2,
+  "display": "2",
+  "source": "fewseed.csv"
+ },
+ "YConfHeldChars": {
+  "raw": 443,
+  "display": "443",
+  "source": "data/zs_heldout_chars_nllb-600M_s3/_s4.json"
+ },
+ "YConfSharedPilot": {
+  "raw": 227,
+  "display": "227",
+  "source": "data/zs_heldout_chars_nllb-600M_s1.._s4.json (confirmation held-out chars also held out in the pilot)"
  },
  "FSeedPositive": {
   "raw": 16,

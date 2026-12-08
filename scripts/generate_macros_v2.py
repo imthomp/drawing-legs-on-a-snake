@@ -1107,6 +1107,11 @@ for _, r in FJ.iterrows():
         add(k + 'P', r.p_holm, pval(r.p_holm), 'fewshot_judge.csv')
 v = FJ[(FJ.model == 'nllb-600M') & (FJ.init == 'mean') & (FJ.subset == 'name_only') & (FJ.n <= 20)].correct.max()
 add('FSNllbMeanNameMaxLeTwenty', v, p1(v), 'fewshot_judge.csv (max over n<=20)')
+_fm = FJ[(FJ.init == 'mean') & (FJ.subset == 'all')].set_index(['model', 'n']).correct
+for _n, _w in [(5, 'Five'), (10, 'Ten')]:
+    _sh = sorted((_fm[m, _n] - _fm[m, 0]) / (_fm[m, 50] - _fm[m, 0]) for m in ['nllb-600M', 'nllb-3.3B'])
+    add(f'YReal{_w}Share', _sh, f'{pct(_sh[0])}--{pct(_sh[1])}'.replace('\\%--', '--'),
+        f'fewshot_judge.csv: (mean init, n={_n} real pairs - n=0) / (n=50 - n=0), all sentences, Qwen judge, range over the two NLLB sizes')
 def fewshot_table():
     inits = [('mean', 'mean'), ('static gloss + pinyin', 'gloss_mapped2_pinyin1'), ('static gloss + pinyin (1:1)', 'gloss_mapped_pinyin'),
              ('static gloss or pinyin, by character', 'perchar'), ('radical', 'radical'), (r'pred.\ structure', 'pred_struct'), (r'pred.\ glyph', 'pred_glyph')]
@@ -1274,6 +1279,11 @@ for j, J_ in [('qwen', 'Qwen'), ('gemma', 'Gemma')]:
     add(f'FSeed{J_}Max', q.delta_avg.max(), f1(100 * q.delta_avg.max()), 'fewseed.csv'); add(f'FSeed{J_}Cells', len(q), str(len(q)), 'fewseed.csv')
     add(f'FSeed{J_}Seeds', int(q.seeds.max()), str(int(q.seeds.max())), 'fewseed.csv')
     hp = holm(q.p.values); add(f'FSeed{J_}SigHolm', int((hp < .05).sum()), str(int((hp < .05).sum())), 'fewseed.csv (Holm over cells)')
+add('FSeedMaxPairs', int(FSD.n_pairs.max()), str(int(FSD.n_pairs.max())), 'fewseed.csv')
+_H = lambda sp: set(json.load(open(ROOT / 'data' / f'zs_heldout_chars_nllb-600M{sp}.json'))['heldout_chars'])
+_pilot, _conf = _H('_s1') | _H('_s2'), _H('_s3') | _H('_s4')
+add('YConfHeldChars', len(_conf), str(len(_conf)), 'data/zs_heldout_chars_nllb-600M_s3/_s4.json')
+add('YConfSharedPilot', len(_conf & _pilot), str(len(_conf & _pilot)), 'data/zs_heldout_chars_nllb-600M_s1.._s4.json (confirmation held-out chars also held out in the pilot)')
 add('FSeedPositive', int((FSD.delta_avg > 0).sum()), str(int((FSD.delta_avg > 0).sum())), 'fewseed.csv'); add('FSeedAll', len(FSD), str(len(FSD)), 'fewseed.csv')
 
 # generalization: forgetting pilot (forget_pilot.py / forget_analyze.py) and init fidelity (init_fidelity.py)

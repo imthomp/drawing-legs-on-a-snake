@@ -51,3 +51,12 @@ CI excluding 0 for a model, that model's recovered shares are not reported (the 
   form inside an <unk> span to its new row, exactly as for the Chinese characters. Same effect, same code path.
 - FLORES+ chv dev is not available locally; only devtest matches are removed (0 found).
 - prep result: 203,178 training pairs, 1,000 dev; every form has 10 real pairs (Ӳ occurs in only 195 training pairs).
+
+## Outcome (2026-12-08; src/chuvash_analysis.py written before results; audit/audit_chuvash.py 0 flags)
+None of the three readings holds. full - mean: +5.4 (600M) / +6.5 (3.3B) chrF++, so the fix works. parts - mean: -0.1
+(CI -0.7..+0.5) on 600M, +3.3 (CI +2.6..+3.9) on 3.3B -> mixed. usage10_mean - mean: +1.0 (CI excl. 0) / +0.3 (CI incl. 0)
+-> fails; the Gemma-4 teacher produced usable pairs for 4 of 7 forms only (repetition loops, truncated JSON for ӳ Ҫ Ӳ;
+Latin breve letters and duplicates in the kept pairs). Not anticipated: the mean row is worse than leaving the letter
+<unk> (unk - mean +1.8 / +4.1), and on 3.3B no zero-data arm beats unk. Audit note: 4 of 1,000 dev pairs duplicate a
+training pair (corpus duplicates); dev is never read. Paper: Appendix "An Alphabetic Script: Chuvash" + one sentence
+in Limitations.

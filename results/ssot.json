@@ -46358,6 +46358,194 @@
   "display": "98\\%",
   "source": "followup_focus.json (held-out characters with a bert-base-chinese token)"
  },
+ "YChvSmallUnk": {
+  "raw": 16.470416911828003,
+  "display": "16.5",
+  "source": "chuvash/analysis.json (nllb-600M unk chrF++)"
+ },
+ "YChvSmallStrip": {
+  "raw": 17.15897641608303,
+  "display": "17.2",
+  "source": "chuvash/analysis.json (nllb-600M strip chrF++)"
+ },
+ "YChvSmallMean": {
+  "raw": 14.635234157590627,
+  "display": "14.6",
+  "source": "chuvash/analysis.json (nllb-600M mean chrF++)"
+ },
+ "YChvSmallParts": {
+  "raw": 14.525746002907194,
+  "display": "14.5",
+  "source": "chuvash/analysis.json (nllb-600M parts chrF++)"
+ },
+ "YChvSmallUsagetenmean": {
+  "raw": 15.652110035868224,
+  "display": "15.7",
+  "source": "chuvash/analysis.json (nllb-600M usage10_mean chrF++)"
+ },
+ "YChvSmallUsagetenparts": {
+  "raw": 14.565973113393408,
+  "display": "14.6",
+  "source": "chuvash/analysis.json (nllb-600M usage10_parts chrF++)"
+ },
+ "YChvSmallRealtenmean": {
+  "raw": 16.496234305048453,
+  "display": "16.5",
+  "source": "chuvash/analysis.json (nllb-600M real10_mean chrF++)"
+ },
+ "YChvSmallFull": {
+  "raw": 20.069298222497327,
+  "display": "20.1",
+  "source": "chuvash/analysis.json (nllb-600M full chrF++)"
+ },
+ "YChvSmallPartsDelta": {
+  "raw": -0.10948815468343298,
+  "display": "$-$0.1",
+  "source": "chuvash/analysis.json (nllb-600M parts-mean, chrF++ points)"
+ },
+ "YChvSmallPartsDeltaCI": {
+  "raw": [
+   -0.6731250101993894,
+   0.4566448372604882
+  ],
+  "display": "$-$0.7 to $+$0.5",
+  "source": "chuvash/analysis.json (nllb-600M parts-mean 95% CI)"
+ },
+ "YChvSmallUsageDelta": {
+  "raw": 1.016875878277597,
+  "display": "$+$1.0",
+  "source": "chuvash/analysis.json (nllb-600M usage10_mean-mean, chrF++ points)"
+ },
+ "YChvSmallUsageDeltaCI": {
+  "raw": [
+   0.5768346650319786,
+   1.4805697858110922
+  ],
+  "display": "$+$0.6 to $+$1.5",
+  "source": "chuvash/analysis.json (nllb-600M usage10_mean-mean 95% CI)"
+ },
+ "YChvSmallFullDelta": {
+  "raw": 5.4340640649067,
+  "display": "$+$5.4",
+  "source": "chuvash/analysis.json (nllb-600M full-mean, chrF++ points)"
+ },
+ "YChvSmallFullDeltaCI": {
+  "raw": [
+   4.849128933569436,
+   6.03473304240879
+  ],
+  "display": "$+$4.8 to $+$6.0",
+  "source": "chuvash/analysis.json (nllb-600M full-mean 95% CI)"
+ },
+ "YChvBigUnk": {
+  "raw": 20.54450165351361,
+  "display": "20.5",
+  "source": "chuvash/analysis.json (nllb-3.3B unk chrF++)"
+ },
+ "YChvBigStrip": {
+  "raw": 19.136496982216762,
+  "display": "19.1",
+  "source": "chuvash/analysis.json (nllb-3.3B strip chrF++)"
+ },
+ "YChvBigMean": {
+  "raw": 16.429172240834983,
+  "display": "16.4",
+  "source": "chuvash/analysis.json (nllb-3.3B mean chrF++)"
+ },
+ "YChvBigParts": {
+  "raw": 19.6851060238721,
+  "display": "19.7",
+  "source": "chuvash/analysis.json (nllb-3.3B parts chrF++)"
+ },
+ "YChvBigUsagetenmean": {
+  "raw": 16.776781859379405,
+  "display": "16.8",
+  "source": "chuvash/analysis.json (nllb-3.3B usage10_mean chrF++)"
+ },
+ "YChvBigUsagetenparts": {
+  "raw": 19.57288898660968,
+  "display": "19.6",
+  "source": "chuvash/analysis.json (nllb-3.3B usage10_parts chrF++)"
+ },
+ "YChvBigRealtenmean": {
+  "raw": 17.90232050645822,
+  "display": "17.9",
+  "source": "chuvash/analysis.json (nllb-3.3B real10_mean chrF++)"
+ },
+ "YChvBigFull": {
+  "raw": 22.912642833061756,
+  "display": "22.9",
+  "source": "chuvash/analysis.json (nllb-3.3B full chrF++)"
+ },
+ "YChvBigPartsDelta": {
+  "raw": 3.255933783037115,
+  "display": "$+$3.3",
+  "source": "chuvash/analysis.json (nllb-3.3B parts-mean, chrF++ points)"
+ },
+ "YChvBigPartsDeltaCI": {
+  "raw": [
+   2.5677301112190327,
+   3.923170128860285
+  ],
+  "display": "$+$2.6 to $+$3.9",
+  "source": "chuvash/analysis.json (nllb-3.3B parts-mean 95% CI)"
+ },
+ "YChvBigUsageDelta": {
+  "raw": 0.3476096185444213,
+  "display": "$+$0.3",
+  "source": "chuvash/analysis.json (nllb-3.3B usage10_mean-mean, chrF++ points)"
+ },
+ "YChvBigUsageDeltaCI": {
+  "raw": [
+   -0.036691094514465034,
+   0.7326463597606493
+  ],
+  "display": "0.0 to $+$0.7",
+  "source": "chuvash/analysis.json (nllb-3.3B usage10_mean-mean 95% CI)"
+ },
+ "YChvBigFullDelta": {
+  "raw": 6.483470592226773,
+  "display": "$+$6.5",
+  "source": "chuvash/analysis.json (nllb-3.3B full-mean, chrF++ points)"
+ },
+ "YChvBigFullDeltaCI": {
+  "raw": [
+   5.867497880744452,
+   7.1378740375712395
+  ],
+  "display": "$+$5.9 to $+$7.1",
+  "source": "chuvash/analysis.json (nllb-3.3B full-mean 95% CI)"
+ },
+ "YChvUsageForms": {
+  "raw": 4,
+  "display": "4",
+  "source": "chuvash/usage_stats.json (letter forms with usable teacher pairs)"
+ },
+ "YChvForms": {
+  "raw": 7,
+  "display": "7",
+  "source": "chuvash/usage_stats.json (letter forms)"
+ },
+ "YChvTrainPairs": {
+  "raw": 203178,
+  "display": "203,178",
+  "source": "chuvash/prep.json"
+ },
+ "YChvReadingPartsHelp": {
+  "raw": false,
+  "display": "fails",
+  "source": "chuvash/analysis.json (pre-registered reading)"
+ },
+ "YChvReadingUsageHelps": {
+  "raw": false,
+  "display": "fails",
+  "source": "chuvash/analysis.json (pre-registered reading)"
+ },
+ "YChvReadingCombine": {
+  "raw": false,
+  "display": "fails",
+  "source": "chuvash/analysis.json (pre-registered reading)"
+ },
  "YDefsentPinyin": {
   "raw": 0.38743334106190586,
   "display": "39\\%",

@@ -8,6 +8,9 @@ LLM-written examples for the held-out characters it contains, the most similar o
 FIXED BEFORE LOOKING: a test sentence is near-duplicated if its closest example shares >= 8 consecutive characters with it
 or reaches chrF >= 50. The robustness check recomputes each cell's judged-correct rates and the pooled recovered shares of
 the synthetic variants after dropping near-duplicated sentences, from the judge item files (no retraining).
+Extension (2026-12-08, after the main check; descriptive): the same near-duplicate test for the other teacher files
+(Gemma teacher, no-dictionary, definitional sentences, definitional sentences without pinyin; ranks 0-9, the ten examples
+each arm trains on) against the same held-out sentences, reported as counts only.
 Writes results/contamination_check.json. Usage: PYTHONPATH=src python src/contamination_check.py"""
 import json
 from collections import defaultdict
@@ -37,14 +40,48 @@ def near_duplicate(lcs, chrf_score):
     return lcs >= LCS_MIN or chrf_score >= CHRF_MIN
 
 
+OTHER_TEACHERS = ['llm_teacher_gemma_pairs.jsonl', 'llm_teacher_nodict_pairs.jsonl', 'llm_teacher_defsent_pairs.jsonl',
+                  'llm_teacher_defsentnp_pairs.jsonl']
+
+
+def load_examples(name, max_rank):
+    ex = defaultdict(list)
+    for line in open(ROOT / 'data' / name, encoding='utf-8'):
+        p = json.loads(line)
+        if p['rank'] < max_rank:
+            ex[p['char']].append(p['zh'])
+    return ex
+
+
+def test_sentences():
+    """{source sentence: held-out characters it contains} over every cell judged for the teacher arms."""
+    out = {}
+    for m, sp in CELLS:
+        H = set(json.load(open(ROOT / 'data' / f'zs_heldout_chars_{m}{sp}.json'))['heldout_chars'])
+        f = ROOT / 'results' / f'llm_word_judge_items_zsteach{sp}_{m}.jsonl'
+        if f.exists():
+            for line in open(f, encoding='utf-8'):
+                z = json.loads(line)['src'].replace('【', '').replace('】', '')
+                out[z] = out.get(z, set()) | (set(z) & H)
+    return out
+
+
+def other_teachers(chrf):
+    sents, res = test_sentences(), {}
+    for name in OTHER_TEACHERS:
+        if not (ROOT / 'data' / name).exists():
+            continue
+        ex = load_examples(name, 10)
+        sim = [closest(z, [e for c in hs for e in ex.get(c, [])], chrf) for z, hs in sents.items()]
+        res[name] = dict(sentences=len(sim), near_duplicates=sum(near_duplicate(*x) for x in sim),
+                         lcs_max=max(x[0] for x in sim), chrf_max=max(x[1] for x in sim))
+    return res
+
+
 def main():
     from sacrebleu.metrics import CHRF
     chrf = CHRF()
-    ex = defaultdict(list)
-    for line in open(ROOT / 'data' / 'llm_teacher_pairs.jsonl', encoding='utf-8'):
-        p = json.loads(line)
-        if p['rank'] < 20:
-            ex[p['char']].append(p['zh'])
+    ex = load_examples('llm_teacher_pairs.jsonl', 20)
     out = {'thresholds': {'lcs_min': LCS_MIN, 'chrf_min': CHRF_MIN}, 'cells': {}, 'pooled': {}}
     cache = {}
     all_lcs, all_chrf = [], []
@@ -83,6 +120,7 @@ def main():
     out['similarity'] = dict(sentences=len(all_lcs), lcs_percentiles={q: float(np.percentile(all_lcs, q)) for q in [50, 90, 99, 100]},
                              chrf_percentiles={q: float(np.percentile(all_chrf, q)) for q in [50, 90, 99, 100]},
                              near_duplicate_share=float(np.mean([near_duplicate(a, b) for a, b in zip(all_lcs, all_chrf)])))
+    out['other_teachers'] = other_teachers(chrf)
     json.dump(out, open(ROOT / 'results' / 'contamination_check.json', 'w'), indent=1)
     print(json.dumps({k: v for k, v in out.items() if k != 'cells'}, indent=1))
 

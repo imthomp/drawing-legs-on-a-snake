@@ -1765,6 +1765,14 @@ if (R / 'recovered_ci.json').is_file():
             for v, V in [('synth10_prior', 'SynthTen'), ('gm_full_ctx_py', 'Prior')]:
                 lo, hi = RC[f'{run}|{j}']['pooled_ci'][v]
                 add(f'Y{RR}CI{V}{J}', [lo, hi], f'{pct(lo)}--{pct(hi)}', f'recovered_ci.json ({run}, {j}, {v}, character-clustered 95% CI)')
+_dp = {}
+for _l in open(ROOT / 'data' / 'definition_pairs.jsonl', encoding='utf-8'):
+    _p = json.loads(_l)
+    if _p['rank'] < 10:
+        _dp.setdefault(_p['char'], set()).add(_p['en'])
+_ns = [len(v) for v in _dp.values()]
+add('YDefSensesMedian', float(np.median(_ns)), f'{np.median(_ns):g}', 'data/definition_pairs.jsonl (distinct senses among the ten def10 pairs, median over characters)')
+add('YDefOneSense', sum(n == 1 for n in _ns) / len(_ns), pct(sum(n == 1 for n in _ns) / len(_ns)), 'data/definition_pairs.jsonl (share of characters whose ten pairs repeat one sense)')
 if (R / 'contamination_check.json').is_file():
     CC = json.loads((R / 'contamination_check.json').read_text())
     s = CC['similarity']
@@ -1776,6 +1784,12 @@ if (R / 'contamination_check.json').is_file():
     add('YContamChrfMax', s['chrf_percentiles']['100'], f"{s['chrf_percentiles']['100']:.0f}", 'contamination_check.json')
     add('YContamLcsMin', CC['thresholds']['lcs_min'], str(CC['thresholds']['lcs_min']), 'contamination_check.json (threshold)')
     add('YContamChrfMin', CC['thresholds']['chrf_min'], f"{CC['thresholds']['chrf_min']:.0f}", 'contamination_check.json (threshold)')
+    if CC.get('other_teachers'):
+        OT = CC['other_teachers']
+        nd = sum(v['near_duplicates'] for v in OT.values())
+        add('YContamOtherFiles', len(OT), str(len(OT)), 'contamination_check.json other_teachers (files checked)')
+        add('YContamOtherNearDup', nd, str(nd), 'contamination_check.json other_teachers (near-duplicate sentences, summed over files)')
+        add('YContamOtherSents', max(v['sentences'] for v in OT.values()), comma(max(v['sentences'] for v in OT.values())), 'contamination_check.json other_teachers')
     sh = max(abs(CC['pooled'][f'{j}|all'][v] - CC['pooled'][f'{j}|clean'][v]) for j in J2 for v in ('synth10_prior', 'synth20_prior', 'gm_full_ctx_py'))
     add('YContamMaxShift', sh, f'{100 * sh:.1f}', 'contamination_check.json (max change in pooled share when near-duplicates are dropped, points)')
     for j, J in J2.items():

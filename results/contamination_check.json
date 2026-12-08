@@ -350,5 +350,31 @@
    "100": 23.451585088404997
   },
   "near_duplicate_share": 0.0006317119393556538
+ },
+ "other_teachers": {
+  "llm_teacher_gemma_pairs.jsonl": {
+   "sentences": 1583,
+   "near_duplicates": 0,
+   "lcs_max": 7,
+   "chrf_max": 24.264659610344797
+  },
+  "llm_teacher_nodict_pairs.jsonl": {
+   "sentences": 1583,
+   "near_duplicates": 2,
+   "lcs_max": 10,
+   "chrf_max": 23.289347239667155
+  },
+  "llm_teacher_defsent_pairs.jsonl": {
+   "sentences": 1583,
+   "near_duplicates": 0,
+   "lcs_max": 7,
+   "chrf_max": 18.841378375927842
+  },
+  "llm_teacher_defsentnp_pairs.jsonl": {
+   "sentences": 1583,
+   "near_duplicates": 0,
+   "lcs_max": 7,
+   "chrf_max": 22.633703979402522
+  }
  }
 }

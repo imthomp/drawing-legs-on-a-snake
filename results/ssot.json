@@ -46743,6 +46743,16 @@
   "display": "41\\%--61\\%",
   "source": "recovered_ci.json (all8, gemma, gm_full_ctx_py, character-clustered 95% CI)"
  },
+ "YDefSensesMedian": {
+  "raw": 2.0,
+  "display": "2",
+  "source": "data/definition_pairs.jsonl (distinct senses among the ten def10 pairs, median over characters)"
+ },
+ "YDefOneSense": {
+  "raw": 0.32323232323232326,
+  "display": "32\\%",
+  "source": "data/definition_pairs.jsonl (share of characters whose ten pairs repeat one sense)"
+ },
  "YContamSents": {
   "raw": 1583,
   "display": "1,583",
@@ -46777,6 +46787,21 @@
   "raw": 50.0,
   "display": "50",
   "source": "contamination_check.json (threshold)"
+ },
+ "YContamOtherFiles": {
+  "raw": 4,
+  "display": "4",
+  "source": "contamination_check.json other_teachers (files checked)"
+ },
+ "YContamOtherNearDup": {
+  "raw": 2,
+  "display": "2",
+  "source": "contamination_check.json other_teachers (near-duplicate sentences, summed over files)"
+ },
+ "YContamOtherSents": {
+  "raw": 1583,
+  "display": "1,583",
+  "source": "contamination_check.json other_teachers"
  },
  "YContamMaxShift": {
   "raw": 0.0025353600024188294,

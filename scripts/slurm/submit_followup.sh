@@ -4,6 +4,7 @@
 #   a: defsent10_mean (definitional sentences, Qwen teacher)   b: gsynth10_mean (Gemma-4-31B teacher)
 #   c: synthlate10_prior (teacher examples 11-20, prior start)  -> packaged, judged with both judges per cell
 #   d: src/llm_newtok.py (Qwen2.5-1.5B / 7B, NLLB-600M splits 2-3) -> judged with both judges
+#   g: src/llm_newtok_calib.py (notes/prereg_llm_calibration.md) -> judged with both judges; g_smoke: 16 sentences
 set -e
 cd "$(dirname "$0")/../.."
 WHAT=${1:-all}
@@ -52,6 +53,24 @@ if [ "$WHAT" = d ] || [ "$WHAT" = all ]; then
         gpu 100G 1:00:00 --dependency=afterok:$N -J DL_judgenewtok${sp}_$llm -o logs/DL_judgenewtok${sp}_${llm}_%j.out --wrap="$E0; JUDGE_MODEL=$jm \$P src/llm_word_judge.py --only_zs --model nllb-600M --suffix $sp --preds_dir results/llm_newtok/$llm/${sp#_} --tag _newtok${sp}_$llm --zs_variants native mean gloss def10 synth10 gloss_synth10 real50" >/dev/null
       done
       echo "$llm$sp newtok=$N"
+    done
+  done
+fi
+
+if [ "$WHAT" = g_smoke ]; then
+  gpu 64G 0:30:00 -J DL_calib_smoke -o logs/DL_calib_smoke_%j.out --wrap="$E0; \$P src/llm_newtok_calib.py --llm qwen2.5-1.5b --split _s1 --arms synth10 --limit 16"
+fi
+
+if [ "$WHAT" = g ]; then
+  for llm in ${D_LLMS:-qwen2.5-1.5b qwen2.5-7b llama3.1-8b}; do
+    # measured d rerun (7 arms): 1.5B 0:45, 7B 1:51, Llama 2:14; g trains 3 of them and generates 6 times
+    case $llm in qwen2.5-1.5b) T=1:10:00;; *) T=2:45:00;; esac
+    for sp in _s1 _s2; do
+      N=$(gpu 128G $T -J DL_calib${sp}_$llm -o logs/DL_calib${sp}_${llm}_%j.out --wrap="$E0; \$P src/llm_newtok_calib.py --llm $llm --split $sp")
+      for jm in $JUDGES; do
+        gpu 100G 0:45:00 --dependency=afterok:$N -J DL_judgecalib${sp}_$llm -o logs/DL_judgecalib${sp}_${llm}_%j.out --wrap="$E0; JUDGE_MODEL=$jm \$P src/llm_word_judge.py --only_zs --model nllb-600M --suffix $sp --preds_dir results/llm_newtok/$llm/${sp#_} --tag _newtokcal${sp}_$llm --zs_variants mean def10_raw def10_cal synth10_raw synth10_cal real50_raw real50_cal" >/dev/null
+      done
+      echo "$llm$sp calib=$N"
     done
   done
 fi

@@ -216,3 +216,37 @@ def test_chuvash_bootstrap_scores_match_corpus_chrf_and_readings_need_both_model
     res = {'a': {'diff': {'parts-mean': d(1, .1), 'usage10_mean-mean': d(2, .5)}, 'chrf': {'usage10_parts': 5, 'parts': 4, 'usage10_mean': 3}},
            'b': {'diff': {'parts-mean': d(1, -.1), 'usage10_mean-mean': d(2, .5)}, 'chrf': {'usage10_parts': 5, 'parts': 4, 'usage10_mean': 3}}}
     assert readings(res) == {'parts_help': False, 'usage_helps': True, 'combine': True}
+
+
+def test_calibration_bias_maximizes_f1_and_prefers_zero_on_ties():
+    from llm_newtok_calib import GRID, fit_bias
+    assert GRID[0] == 0.0 and GRID[-1] == -20.0 and len(GRID) == 81
+    # two correct new-token positions (margins +5, +1) and two wrong emissions (margins +3, +2)
+    m, o, correct = [5, 1, 3, 2], [0, 0, 0, 0], [True, True, False, False]
+    b, curve = fit_bias(m, o, correct, n_ref=2)
+    assert curve[0.0][:3] == (2, 2, 0)
+    assert b == max(k for k, v in curve.items() if v[3] == max(x[3] for x in curve.values()))
+    assert curve[b][3] >= curve[0.0][3]
+    # nothing emitted at any bias -> F1 0 everywhere -> bias 0
+    b0, _ = fit_bias([0.0], [1.0], [False], n_ref=1)
+    assert b0 == 0.0
+
+
+def test_calibration_bias_drops_overproduced_tokens():
+    from llm_newtok_calib import fit_bias
+    # one true occurrence with margin +8, many false emissions with margins up to +4: the best bias removes them all
+    m = [8] + [4, 3, 2, 1]; o = [0] * 5; correct = [True] + [False] * 4
+    b, curve = fit_bias(m, o, correct, n_ref=1)
+    assert curve[b][:3] == (1, 0, 0) and b == -4.0
+
+
+def test_calibration_readings_thresholds():
+    from llm_newtok_calib_analyze import f1, readings
+    assert f1({'precision': None, 'recall': 0.0}) == 0.0 and abs(f1({'precision': 0.5, 'recall': 0.5}) - 0.5) < 1e-12
+    cell = lambda brk, fs, fd: {'synth10_cal': {'breaks': brk, 'f1': fs}, 'def10_cal': {'f1': fd}}
+    W = {f'c{k}': cell(k == 0, 0.3, 0.1) for k in range(6)}
+    R = {'qwen': {'synth10_cal-synth10_raw': {'ci': [-0.029, 0.01]}}, 'gemma': {'synth10_cal-synth10_raw': {'ci': [-0.01, 0.02]}}}
+    assert readings(W, R) == {'fixes_writing': True, 'usage_written_best': True, 'keeps_reading': True}
+    W['c1']['synth10_cal']['breaks'] = True; W['c2']['synth10_cal']['f1'] = 0.0; W['c3']['synth10_cal']['f1'] = 0.0
+    R['gemma']['synth10_cal-synth10_raw']['ci'][0] = -0.031
+    assert readings(W, R) == {'fixes_writing': False, 'usage_written_best': False, 'keeps_reading': False}

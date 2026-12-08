@@ -105,76 +105,77 @@ def examples(tok, pairs, H):
     return out, dropped
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--llm', choices=list(LLMS), default='qwen2.5-1.5b'); ap.add_argument('--split', default='_s1')
-    ap.add_argument('--arms', nargs='+', default=ARMS); ap.add_argument('--limit', type=int, default=None)
-    ap.add_argument('--seed', type=int, default=0)
-    a = ap.parse_args()
-    import numpy as np
-    import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+class NewTok:
+    """One LLM with fresh rows for a split's held-out characters: tokenizer, frozen model, starts, row training and
+    generation (optionally with a logit bias on the new tokens). Used by main() and by src/llm_newtok_calib.py."""
 
-    import content_words as CW
-    from heldout_chars import test_pool
-    torch.manual_seed(a.seed); random.seed(a.seed)
-    out_dir = ROOT / 'results' / 'llm_newtok' / a.llm / a.split.lstrip('_'); out_dir.mkdir(parents=True, exist_ok=True)
-    H = sorted(json.load(open(ROOT / 'data' / f'zs_heldout_chars_{NODE_MODEL}{a.split}.json'))['heldout_chars'])
-    Hs = set(H)
-    pool = test_pool('simp')
-    test = pool[[bool(Hs & set(z)) for z in pool.zh]].reset_index(drop=True)
-    if a.limit:
-        test = test.iloc[:a.limit]
-    tok = AutoTokenizer.from_pretrained(LLMS[a.llm], padding_side='left')
-    if tok.pad_token is None:
-        tok.pad_token = '<|finetune_right_pad_id|>' if '<|finetune_right_pad_id|>' in tok.get_vocab() else tok.eos_token
-    n_old = len(tok)
-    tok.add_tokens([placeholder(c) for c in H])
-    new_ids = torch.tensor(tok.convert_tokens_to_ids([placeholder(c) for c in H]))
-    model = AutoModelForCausalLM.from_pretrained(LLMS[a.llm], torch_dtype=torch.float32, device_map='cuda').eval()
-    if len(tok) > model.get_input_embeddings().weight.shape[0]:  # no spare rows (Llama): add rows; their values are set per arm
-        model.resize_token_embeddings(len(tok), mean_resizing=False)
-    E_in, E_out = model.get_input_embeddings().weight, model.get_output_embeddings().weight
-    tied = E_in.data_ptr() == E_out.data_ptr()
-    assert new_ids.min().item() == n_old and new_ids.max().item() < E_in.shape[0], 'new tokens must follow the original vocabulary'
-    for p in model.parameters():
-        p.requires_grad_(False)
-    cjk_ids = [i for i in range(n_old) if (s := tok.decode([i])) and len(s) == 1 and is_cjk(s)]
-    ced = CW.load_cedict()
-    mats = [E_in] if tied else [E_in, E_out]
-    starts = {'mean': [M[cjk_ids].mean(0).expand(len(H), -1).clone() for M in mats]}
-    gl = []
-    for c in H:
-        ids = tok('; '.join(ced.get(c, [])), add_special_tokens=False)['input_ids'] if ced.get(c) else cjk_ids
-        gl.append(ids)
-    starts['gloss'] = [torch.stack([M[ids].mean(0) for ids in gl]) for M in mats]
-    meta = {'llm': LLMS[a.llm], 'split': a.split, 'heldout': len(H), 'tied': tied, 'test_sentences': len(test),
-            'gloss_missing': sum(not ced.get(c) for c in H), 'cjk_rows': len(cjk_ids), 'arms': {}}
-    if set(a.arms) != set(ARMS) and (out_dir / 'meta.json').exists():  # a partial rerun keeps the other arms' records
-        meta['arms'] = json.load(open(out_dir / 'meta.json'))['arms']
+    def __init__(self, llm, split, seed=0, limit=None):
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    def set_rows(rows):
+        import content_words as CW
+        from heldout_chars import test_pool
+        self.seed = seed
+        torch.manual_seed(seed); random.seed(seed)
+        self.out_dir = ROOT / 'results' / 'llm_newtok' / llm / split.lstrip('_'); self.out_dir.mkdir(parents=True, exist_ok=True)
+        H = sorted(json.load(open(ROOT / 'data' / f'zs_heldout_chars_{NODE_MODEL}{split}.json'))['heldout_chars'])
+        self.H, self.Hs = H, set(H)
+        pool = test_pool('simp')
+        test = pool[[bool(self.Hs & set(z)) for z in pool.zh]].reset_index(drop=True)
+        self.test = test.iloc[:limit] if limit else test
+        tok = AutoTokenizer.from_pretrained(LLMS[llm], padding_side='left')
+        if tok.pad_token is None:
+            tok.pad_token = '<|finetune_right_pad_id|>' if '<|finetune_right_pad_id|>' in tok.get_vocab() else tok.eos_token
+        n_old = len(tok)
+        tok.add_tokens([placeholder(c) for c in H])
+        self.new_ids = torch.tensor(tok.convert_tokens_to_ids([placeholder(c) for c in H]))
+        model = AutoModelForCausalLM.from_pretrained(LLMS[llm], torch_dtype=torch.float32, device_map='cuda').eval()
+        if len(tok) > model.get_input_embeddings().weight.shape[0]:  # no spare rows (Llama): add rows; their values are set per arm
+            model.resize_token_embeddings(len(tok), mean_resizing=False)
+        E_in, E_out = model.get_input_embeddings().weight, model.get_output_embeddings().weight
+        self.tied = E_in.data_ptr() == E_out.data_ptr()
+        assert self.new_ids.min().item() == n_old and self.new_ids.max().item() < E_in.shape[0], 'new tokens must follow the original vocabulary'
+        for p in model.parameters():
+            p.requires_grad_(False)
+        self.tok, self.model, self.E_in = tok, model, E_in
+        cjk_ids = [i for i in range(n_old) if (s := tok.decode([i])) and len(s) == 1 and is_cjk(s)]
+        ced = CW.load_cedict()
+        self.mats = [E_in] if self.tied else [E_in, E_out]
+        self.starts = {'mean': [M[cjk_ids].mean(0).expand(len(H), -1).clone() for M in self.mats]}
+        gl = []
+        for c in H:
+            ids = tok('; '.join(ced.get(c, [])), add_special_tokens=False)['input_ids'] if ced.get(c) else cjk_ids
+            gl.append(ids)
+        self.starts['gloss'] = [torch.stack([M[ids].mean(0) for ids in gl]) for M in self.mats]
+        self.meta = {'llm': LLMS[llm], 'split': split, 'heldout': len(H), 'tied': self.tied, 'test_sentences': len(self.test),
+                     'gloss_missing': sum(not ced.get(c) for c in H), 'cjk_rows': len(cjk_ids), 'arms': {}}
+
+    def set_rows(self, rows):
+        import torch
         with torch.no_grad():
-            for M, R in zip(mats, rows):
-                M[new_ids] = R.to(M.dtype)
+            for M, R in zip(self.mats, rows):
+                M[self.new_ids] = R.to(M.dtype)
 
-    def train(pairs):
-        ex, dropped = examples(tok, pairs, Hs)
-        mask = torch.zeros(E_in.shape[0], 1, device='cuda'); mask[new_ids] = 1
+    def get_rows(self):
+        return [M[self.new_ids].detach().clone().cpu() for M in self.mats]
+
+    def train(self, pairs):
+        import numpy as np
+        import torch
+        tok, model, mats = self.tok, self.model, self.mats
+        ex, dropped = examples(tok, pairs, self.Hs)
+        mask = torch.zeros(self.E_in.shape[0], 1, device='cuda'); mask[self.new_ids] = 1
         hooks = enable_row_training(mats, mask)
         opt = torch.optim.Adam(mats, lr=LR)
         losses, t0 = [], time.time()
         for ep in range(EPOCHS):
-            random.Random(a.seed + ep).shuffle(ex)
+            random.Random(self.seed + ep).shuffle(ex)
             for i in range(0, len(ex), BS):
                 b = ex[i:i + BS]
                 n_lab = sum(len(q) for _, q in b)
                 opt.zero_grad(set_to_none=True); total = 0.0
                 for mb in micro_batches(b, MAX_TRAIN_TOKENS):  # one optimizer step per batch of BS, as before
-                    L = max(len(p) + len(q) for p, q in mb)
-                    ids = torch.full((len(mb), L), tok.pad_token_id); lab = torch.full((len(mb), L), -100); att = torch.zeros((len(mb), L), dtype=torch.long)
-                    for k, (p, q) in enumerate(mb):
-                        s = p + q; ids[k, :len(s)] = torch.tensor(s); lab[k, len(p):len(s)] = torch.tensor(q); att[k, :len(s)] = 1
+                    ids, att, lab = pad_batch(mb, tok.pad_token_id)
                     with torch.autocast('cuda', dtype=torch.bfloat16):
                         loss = model(input_ids=ids.cuda(), attention_mask=att.cuda(), labels=lab.cuda()).loss
                     w = sum(len(q) for _, q in mb) / n_lab  # token-weighted, so the summed loss is the batch's mean
@@ -188,35 +189,70 @@ def main():
             M.requires_grad_(False)
         return {'examples': len(ex), 'pairs_dropped_too_long': dropped, 'steps': len(losses), 'final_loss': float(np.mean(losses[-100:])), 'seconds': time.time() - t0}
 
-    def generate(users):
+    def generate(self, users, bias=0.0):
+        """Greedy outputs; bias (<= 0) is added to the new tokens' logits at every step."""
+        import torch
+        from transformers import LogitsProcessorList
+        tok, new_ids = self.tok, self.new_ids.cuda()
+
+        def add_bias(_, scores):
+            scores[:, new_ids] += bias
+            return scores
+        procs = LogitsProcessorList([add_bias] if bias else [])
         outs = []
         for i in range(0, len(users), GEN_BS):
             enc = tok([chat(tok, u) for u in users[i:i + GEN_BS]], return_tensors='pt', padding=True, add_special_tokens=False).to('cuda')
             with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16):
-                g = model.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False, pad_token_id=tok.pad_token_id)
+                g = self.model.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False, pad_token_id=tok.pad_token_id, logits_processor=procs)
             outs += tok.batch_decode(g[:, enc['input_ids'].shape[1]:], skip_special_tokens=True)
         return [o.strip() for o in outs]
 
+    def evaluate(self, name, native=False, bias=0.0):
+        """Reading and writing outputs for the current rows -> zs_preds_<name>.json and write_<name>.json."""
+        H, Hs, test = self.H, self.Hs, self.test
+        rz = list(test.zh) if native else [replace(z, Hs) for z in test.zh]
+        read = self.generate([READ.format(x=z) for z in rz], bias)
+        write_raw = self.generate([WRITE.format(x=e) for e in test.en], bias)
+        json.dump({'arm': name, 'predictions': read}, open(self.out_dir / f'zs_preds_{name}.json', 'w'), ensure_ascii=False)
+        json.dump({'arm': name, 'src_en': list(test.en), 'ref_zh': list(test.zh), 'raw': write_raw,
+                   'predictions': [unreplace(w, Hs) for w in write_raw],
+                   'new_token_emissions': [[c for c in H if placeholder(c) in w for _ in range(w.count(placeholder(c)))] for w in write_raw]},
+                  open(self.out_dir / f'write_{name}.json', 'w'), ensure_ascii=False)
+
+
+def pad_batch(mb, pad_id):
+    """Right-padded input ids, attention mask and labels (-100 outside the answers) for (prompt, answer) id lists."""
+    import torch
+    L = max(len(p) + len(q) for p, q in mb)
+    ids = torch.full((len(mb), L), pad_id); lab = torch.full((len(mb), L), -100); att = torch.zeros((len(mb), L), dtype=torch.long)
+    for k, (p, q) in enumerate(mb):
+        s = p + q; ids[k, :len(s)] = torch.tensor(s); lab[k, len(p):len(s)] = torch.tensor(q); att[k, :len(s)] = 1
+    return ids, att, lab
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--llm', choices=list(LLMS), default='qwen2.5-1.5b'); ap.add_argument('--split', default='_s1')
+    ap.add_argument('--arms', nargs='+', default=ARMS); ap.add_argument('--limit', type=int, default=None)
+    ap.add_argument('--seed', type=int, default=0)
+    a = ap.parse_args()
+    X = NewTok(a.llm, a.split, a.seed, a.limit)
+    meta = X.meta
+    if set(a.arms) != set(ARMS) and (X.out_dir / 'meta.json').exists():  # a partial rerun keeps the other arms' records
+        meta['arms'] = json.load(open(X.out_dir / 'meta.json'))['arms']
     for arm in a.arms:
         print(arm, flush=True)
         info = {}
         if arm != 'native':
             start, source = TRAIN.get(arm, (arm, None))
-            set_rows(starts[start])
+            X.set_rows(X.starts[start])
             if source:
-                pairs = arm_pairs(source, a.split, Hs)
-                info = train(pairs) | {'pairs': len(pairs), 'chars_covered': len({c for z, _ in pairs for c in z if c in Hs})}
-        rz = list(test.zh) if arm == 'native' else [replace(z, Hs) for z in test.zh]
-        read = generate([READ.format(x=z) for z in rz])
-        write_raw = generate([WRITE.format(x=e) for e in test.en])
-        json.dump({'arm': arm, 'predictions': read}, open(out_dir / f'zs_preds_{arm}.json', 'w'), ensure_ascii=False)
-        json.dump({'arm': arm, 'src_en': list(test.en), 'ref_zh': list(test.zh), 'raw': write_raw,
-                   'predictions': [unreplace(w, Hs) for w in write_raw],
-                   'new_token_emissions': [[c for c in H if placeholder(c) in w for _ in range(w.count(placeholder(c)))] for w in write_raw]},
-                  open(out_dir / f'write_{arm}.json', 'w'), ensure_ascii=False)
+                pairs = arm_pairs(source, a.split, X.Hs)
+                info = X.train(pairs) | {'pairs': len(pairs), 'chars_covered': len({c for z, _ in pairs for c in z if c in X.Hs})}
+        X.evaluate(arm, native=arm == 'native')
         meta['arms'][arm] = info
         print(arm, 'done', info, flush=True)
-        json.dump(meta, open(out_dir / 'meta.json', 'w'), indent=1)
+        json.dump(meta, open(X.out_dir / 'meta.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':

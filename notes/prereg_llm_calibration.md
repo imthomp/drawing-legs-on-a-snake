@@ -45,3 +45,8 @@ Reproduction check (descriptive, not a gate): raw arms vs the stored d outputs o
 outputs, training final loss); bf16 kernels are not bit-deterministic, so exact equality is not expected.
 
 If reading 1 fails, the paper keeps "a new LLM row needs its output side calibrated" and reports this attempt.
+
+## Amendment before any result (2026-12-08, while writing src/llm_newtok_calib_analyze.py)
+- Bootstrap: B = 4,000 resamples (recovered_ci.B, as every pooled CI in the paper), not 1,000.
+- Recovered shares (descriptive) use this run's re-judged mean and real50_raw as the reference, from the same judge
+  files, instead of the stored d files. The breaks rule still uses the stored write_mean.json chrF (untrained arm).

@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = {'defsent': 'llm_teacher_defsent_pairs.jsonl', 'usage_qwen': 'llm_teacher_pairs.jsonl', 'usage_gemma': 'llm_teacher_gemma_pairs.jsonl'}
+FILES = {'defsent': 'llm_teacher_defsent_pairs.jsonl', 'defsentnp': 'llm_teacher_defsentnp_pairs.jsonl', 'usage_qwen': 'llm_teacher_pairs.jsonl', 'usage_gemma': 'llm_teacher_gemma_pairs.jsonl'}
 
 
 def names_by_pinyin(en, py):

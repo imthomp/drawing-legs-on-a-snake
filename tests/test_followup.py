@@ -158,3 +158,12 @@ def test_multi_character_count_uses_distinct_characters():
     _, comp, sizes = split_components({'c1': (ok, ['a', 'a', 'c'], [['a', 'a'], ['a', 'b'], ['c']]), 'c2': (ok, ['b', 'c', 'c'], [['b'], ['c'], ['c']])})
     assert sizes['c1']['multi'] == 1  # regression: a repeated character was counted as two (24% vs 16%)
     assert comp[0][1][0] == comp[1][1][0]  # 'a' and 'b' joined across cells
+
+
+def test_newtok_micro_batches_split_only_oversized_batches_and_keep_every_example():
+    from llm_newtok import micro_batches
+    short = [([1] * 10, [2] * 10)] * 16
+    assert micro_batches(short, 3072) == [short]  # 16 x 20 tokens fits: one pass, as in the 1.5B runs
+    long = [([1] * 300, [2] * 300)] * 16  # regression: 7B / 8B ran out of memory on long real50 batches
+    mbs = micro_batches(long, 3072)
+    assert sum(mbs, []) == long and all(len(m) * 600 <= 3072 for m in mbs)

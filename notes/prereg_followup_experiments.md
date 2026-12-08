@@ -96,3 +96,15 @@ generation" as pre-registered for A (precision < 10% or chrF more than 1 point b
 Pre-stated reading: "usage, not definitions, can be written" holds for trained rows if def10_mean and defsent10_mean
 each break generation in >= 3 of 4 cells while synth10_mean and gsynth10_mean break in none. If the definition arms
 do not break, the writing claim narrows to untrained starts (the paper then says so). Everything else descriptive.
+
+## Outcomes recorded 2026-12-08 (after the runs; analysis code was committed before them)
+- a2 (src/followup_a2.py): usage beats defsentnp10_mean under both judges (pre-stated rule met; contrast CIs exclude 0).
+  defsentnp10 recovers about the same as defsent10 (within 2 points) while covering fewer characters (filter drops pairs
+  that still give pinyin). Pinyin does not explain the usage-definition gap. Audit v10 D: OK.
+- e (src/writing_trained.py): pre-stated reading FAILS. No trained arm breaks generation in any cell (0 of 24); all
+  write at >= 82% precision. Definitions are rarely written (recall 1-2%), definitional sentences 4-8%, usage 11-18%.
+  Per the rule above, the writing claim narrows to untrained starts; the paper says so. Audit v10 E: OK.
+- d bug-fix rerun: Qwen2.5-7B and Llama-3.1-8B ran out of GPU memory on real50 (untruncated prompts are longer). Fix:
+  oversized batches are split into micro-batches with token-weighted gradient accumulation (same update, one optimizer
+  step per batch of 16; MAX_TRAIN_TOKENS=3072; regression test). 1.5B runs completed without needing it, unchanged.
+  7B / Llama resubmitted 2026-12-08.

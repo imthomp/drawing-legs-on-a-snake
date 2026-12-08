@@ -4,6 +4,11 @@
   "pinyin_named": 1671,
   "share": 0.38743334106190586
  },
+ "defsentnp": {
+  "pairs": 3226,
+  "pinyin_named": 20,
+  "share": 0.006199628022318661
+ },
  "usage_qwen": {
   "pairs": 6231,
   "pinyin_named": 357,

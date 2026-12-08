@@ -1,4 +1,4 @@
-"""audit_v10.py — Independent audit of follow-up experiments a-d (notes/prereg_followup_experiments.md), fresh code over
+"""audit_v10.py — Independent audit of follow-up experiments a-e (notes/prereg_followup_experiments.md), fresh code over
 raw data, prediction and judge-item files. Imports none of the modules it checks (followup_analysis, llm_newtok_analyze,
 llm_newtok, teacher_train_data, llm_teacher_data, cluster_sensitivity, coverage_matched, recovered_ci).
   A. training data of defsent10 / gsynth10 / synthlate10: zero-data prefix identical and free of held-out characters;
@@ -8,6 +8,9 @@ llm_newtok, teacher_train_data, llm_teacher_data, cluster_sensitivity, coverage_
      writing recall / precision / emissions recomputed from the raw outputs (placeholder strings) vs the same file;
      no placeholder of a non-held-out character; reading inputs never contained the held-out character (checked on the
      training pairs: every held-out occurrence is replaced)
+  D. a2 (pinyin-free definitional sentences): judge items == prediction files; pooled shares vs results/followup_a2.json
+  E. e (writing with trained rows): each run trained on its arm's file (pair count); recall / precision / emissions /
+     chrF drop recomputed from the raw outputs vs results/writing_trained.json; break counts
 Writes audit/audit_v10_report.md."""
 import json
 import re
@@ -41,7 +44,7 @@ def heldout(m, sp):
 
 
 say('# Audit v10 (follow-up experiments a-d)\n'); say('## A. Training data\n')
-ARMS = {'defsent': ('llm_teacher_defsent_pairs.jsonl', 0), 'gsynth': ('llm_teacher_gemma_pairs.jsonl', 0), 'synthlate': ('llm_teacher_pairs.jsonl', 10)}
+ARMS = {'defsent': ('llm_teacher_defsent_pairs.jsonl', 0), 'defsentnp': ('llm_teacher_defsentnp_pairs.jsonl', 0), 'gsynth': ('llm_teacher_gemma_pairs.jsonl', 0), 'synthlate': ('llm_teacher_pairs.jsonl', 10)}
 for m in MODELS:
     for sp in SPLITS:
         H = heldout(m, sp)
@@ -123,5 +126,51 @@ for llm in LLMS:
                 f'{"n/a" if not em else f"{mt / em:.4f}"} emissions {em} foreign placeholders {foreign}')
             if not ok:
                 FAIL.append(f'llm writing {llm}{sp} {a}')
+say('\n## D. a2: pinyin-free definitional sentences\n')
+A2 = json.load(open(R / 'followup_a2.json'))['judges']
+SYS2 = ['mean', 'full50', 'defsentnp10_mean']
+for j, jt in JUDGES.items():
+    gain, full = 0.0, 0.0
+    for m in MODELS:
+        for sp in SPLITS:
+            by = defaultdict(dict)
+            for it in jl(R / f'llm_word_judge_items_zsfollow2{sp}_{m}{jt}.jsonl'):
+                by[it['system']][it['idx']] = it
+            preds = json.load(open(R / f'unk_v3_zs{sp}' / m / 'zs_preds_defsentnp10_mean.json'))['predictions']
+            if [by['defsentnp10_mean'][i]['hyp'] for i in sorted(by['defsentnp10_mean'])] != preds:
+                FAIL.append(f'a2 items != preds {m}{sp}{jt}')
+            rate = {s_: sum(v['p_yes'] > .5 for v in by[s_].values()) / len(by[s_]) for s_ in SYS2}
+            full += rate['full50'] - rate['mean']; gain += rate['defsentnp10_mean'] - rate['mean']
+    check(f'{j} pooled defsentnp10_mean', gain / full, A2[j]['point']['defsentnp10_mean'])
+
+say('\n## E. e: writing with trained rows\n')
+WT = json.load(open(R / 'writing_trained.json'))['cells']
+from sacrebleu.metrics import CHRF  # noqa: E402
+nbreak = 0
+for m in MODELS:
+    for sp in SPLITS:
+        H = heldout(m, sp)
+        zs = json.load(open(R / 'into_zh' / m / f'zs{sp}.json', encoding='utf-8'))
+        base = CHRF().corpus_score(zs['predictions']['zs'], [zs['zh_ref']]).score
+        for a in ['def10', 'defsent10', 'defsentnp10', 'synth10', 'nodict10', 'gsynth10']:
+            d = json.load(open(R / 'into_zh' / m / f'{a}_mean{sp}.json', encoding='utf-8'))
+            n_train = sum(1 for _ in open(D / f'unk_train_pairs_k50_zs_{m}{sp}_{a}.jsonl', encoding='utf-8'))
+            mt = rn = em = 0
+            for h, r in zip(d['predictions']['synth'], d['zh_ref']):
+                hc = Counter(c for c in h if c in H)
+                for c in set(r) & H:
+                    mt += min(r.count(c), hc[c])
+                rn += sum(1 for c in r if c in H); em += sum(hc.values())
+            drop = base - CHRF().corpus_score(d['predictions']['synth'], [d['zh_ref']]).score
+            x = WT[f'{m}{sp}'][a]
+            brk = (em > 0 and mt / em < 0.10) or drop > 1
+            nbreak += brk
+            ok = d['n_pairs'] == n_train and d['zh_ref'] == zs['zh_ref'] and abs(mt / rn - x['recall']) < 1e-12 and em == x['emissions'] \
+                and abs(drop - x['chrf_drop']) < 1e-9 and brk == x['breaks'] and (em == 0 or abs(mt / em - x['precision']) < 1e-12)
+            say(f'  [{"OK" if ok else "DIFF"}] {m}{sp} {a:12s} trained on {d["n_pairs"]} (file {n_train}) recall {mt / rn:.3f} '
+                f'precision {"n/a" if not em else f"{mt / em:.3f}"} emissions {em} chrF drop {drop:.2f} breaks {brk}')
+            if not ok:
+                FAIL.append(f'e writing {m}{sp} {a}')
+say(f'  arm-cells breaking generation: {nbreak}')
 say('\n## Summary\n'); say(f'{len(FAIL)} flagged item(s):'); [say(f'- {x}') for x in FAIL]
 (ROOT / 'audit' / 'audit_v10_report.md').write_text('\n'.join(OUT) + '\n')

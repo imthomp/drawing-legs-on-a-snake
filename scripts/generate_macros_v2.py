@@ -1648,11 +1648,39 @@ if (R / 'followup_abc.json').is_file():
     add('YFollowAudit', FU['audit']['all_verdicts_equal'], str(len(FU['audit']['rows'])), 'followup_abc.json (re-judged arm-cells, all verdicts equal)')
     assert FU['audit']['all_verdicts_equal']
 
+if (R / 'followup_a2.json').is_file():
+    A2 = json.loads((R / 'followup_a2.json').read_text())
+    JA = A2['judges']
+    vals = {j: JA[j]['point']['defsentnp10_mean'] for j in JA}
+    add('YDefsentNpMean', vals, jrange(vals.values()), 'followup_a2.json (pooled defsentnp10_mean, 4 pilot cells)')
+    for macro, k in [('YUsageMinusDefsentNp', 'synth10_mean-defsentnp10_mean'), ('YDefsentNpMinusDef', 'defsentnp10_mean-def10_mean'),
+                     ]:
+        vals = {j: JA[j]['point'][k] for j in JA}
+        add(macro, vals, jrange(vals.values(), lambda v: f'{100 * v:.0f}'), f'followup_a2.json ({k}, points)')
+        lo, hi = min(JA[j]['ci'][k][0] for j in JA), max(JA[j]['ci'][k][1] for j in JA)
+        add(macro + 'CILo', lo, sgn(100 * lo, lambda v: f'{v:.0f}'), f'followup_a2.json (lowest lower CI bound of {k} over judges, points)')
+        add(macro + 'CIHi', hi, sgn(100 * hi, lambda v: f'{v:.0f}'), f'followup_a2.json (highest upper CI bound of {k} over judges, points)')
+    k = 'defsentnp10_mean-defsent10_mean'
+    mx = max(abs(JA[j]['point'][k]) for j in JA)
+    add('YDefsentNpVsDefsentMax', mx, f'{100 * mx:.0f}', f'followup_a2.json (largest |{k}| over judges, points)')
+    lo, hi = min(JA[j]['ci'][k][0] for j in JA), max(JA[j]['ci'][k][1] for j in JA)
+    add('YDefsentNpVsDefsentCILo', lo, sgn(100 * lo, lambda v: f'{v:.0f}'), f'followup_a2.json (lowest lower CI bound of {k})')
+    add('YDefsentNpVsDefsentCIHi', hi, sgn(100 * hi, lambda v: f'{v:.0f}'), f'followup_a2.json (highest upper CI bound of {k})')
+    assert A2['usage_beats_defsentnp_both'] and A2['audit_all_verdicts_equal']
+    def _cov(f, sp):
+        H = set(json.load(open(ROOT / 'data' / f'zs_heldout_chars_nllb-600M{sp}.json'))['heldout_chars'])
+        return len({json.loads(l)['char'] for l in open(ROOT / 'data' / f, encoding='utf-8')} & H)
+    for macro, f in [('YCovDefsentNp', 'llm_teacher_defsentnp_pairs.jsonl'), ('YCovDefsent', 'llm_teacher_defsent_pairs.jsonl')]:
+        cv = [_cov(f, sp) for sp in ['_s1', '_s2']]
+        add(macro, cv, f'{min(cv)}' if min(cv) == max(cv) else f'{min(cv)}--{max(cv)}', f'data/{f} (held-out characters with >= 1 pair, per pilot split)')
+
 if (R / 'pinyin_naming.json').is_file():
     PN = json.loads((R / 'pinyin_naming.json').read_text())
     add('YDefsentPinyin', PN['defsent']['share'], pct(PN['defsent']['share']), 'pinyin_naming.json (definitional pairs naming the character by pinyin)')
     u = [PN['usage_qwen']['share'], PN['usage_gemma']['share']]
     add('YUsagePinyin', u, jrange(u), 'pinyin_naming.json (usage pairs, both teachers)')
+    if 'defsentnp' in PN:
+        add('YDefsentNpPinyin', PN['defsentnp']['share'], pct(PN['defsentnp']['share'], 1), 'pinyin_naming.json (pinyin-free definitional pairs)')
 
 if (R / 'llm_newtok.json').is_file():
     LN = json.loads((R / 'llm_newtok.json').read_text())
@@ -1732,6 +1760,20 @@ if (R / 'reviewer_writing.json').is_file():
     sh = [(WR[c]['synth']['recall'] - WR[c]['mean']['recall']) / (WR[c]['few50']['recall'] - WR[c]['mean']['recall']) for c in WR]
     add('YWriteRecovered', sh, jrange(sh), 'reviewer_writing.json (synth recall / few50 recall, range over cells)')
 
+
+if (R / 'writing_trained.json').is_file():
+    WT = json.loads((R / 'writing_trained.json').read_text())
+    C_ = WT['cells']
+    add('YTrBreaks', sum(WT['breaks_in_cells'].values()), str(sum(WT['breaks_in_cells'].values())), 'writing_trained.json (arm-cells breaking generation)')
+    add('YTrArmCells', len(C_) * len(WT['breaks_in_cells']), str(len(C_) * len(WT['breaks_in_cells'])), 'writing_trained.json (arm-cells)')
+    for macro, arms in [('YTrDefRecall', ['def10']), ('YTrDefsentRecall', ['defsent10', 'defsentnp10']), ('YTrUsageRecall', ['synth10', 'nodict10', 'gsynth10'])]:
+        v = [C_[c][a]['recall'] for c in C_ for a in arms]
+        add(macro, v, jrange(v), f'writing_trained.json ({"/".join(arms)} recall, range over cells)')
+    v = [C_[c][a]['precision'] for c in C_ for a in WT['breaks_in_cells'] if C_[c][a]['precision'] is not None]
+    add('YTrMinPrecision', min(v), pct(min(v)), 'writing_trained.json (lowest precision of any trained arm-cell)')
+    v = [C_[c]['def10']['emissions'] for c in C_]
+    add('YTrDefEmissions', v, f'{min(v)}--{max(v)}', 'writing_trained.json (def10 emissions per cell)')
+    add('YTrReadingHolds', WT['reading_holds'], 'holds' if WT['reading_holds'] else 'fails', 'writing_trained.json (pre-registered reading)')
 
 # ── Framing Y: teacher data, pilot/confirmation, CIs, contamination, full writing fix, Cantonese, breadth ──
 J2 = {'qwen': 'Q', 'gemma': 'G'}
@@ -1876,10 +1918,14 @@ if (R / 'coverage_matched.json').is_file():
         for v, name in [('defsent10_mean', r'Definitional sentences: 10 LLM pairs$^{\dagger}$'), ('gsynth10_mean', r'Usage, Gemma-4 teacher: 10 pairs$^{\dagger}$')]:
             cells = [f"{pct(FU_[j]['point'][v])} {{\\scriptsize({pct(FU_[j]['ci'][v][0])}--{pct(FU_[j]['ci'][v][1])})}}" for j in J2]
             rows.append(f'{name} & ' + ' & '.join(cells) + r' & -- & -- \\')
+            if v == 'defsent10_mean' and (R / 'followup_a2.json').is_file():
+                A2_ = json.loads((R / 'followup_a2.json').read_text())['judges']
+                cells = [f"{pct(A2_[j]['point']['defsentnp10_mean'])} {{\\scriptsize({pct(A2_[j]['ci']['defsentnp10_mean'][0])}--{pct(A2_[j]['ci']['defsentnp10_mean'][1])})}}" for j in J2]
+                rows.append(r'\quad the same, pinyin forbidden$^{\dagger}$ & ' + ' & '.join(cells) + r' & -- & -- \\')
     T = [r'\begin{table*}[t]', r'\centering\small\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{lcccc}', r'\toprule',
          r' & \multicolumn{2}{c}{All sentences} & \multicolumn{2}{c}{Coverage-matched} \\', r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
          r'Information, training path & Qwen & Gemma & Qwen & Gemma \\', r'\midrule', *rows, r'\bottomrule', r'\end{tabular}',
-         r'\caption{Matching information and mechanism (pre-registered; pilot splits, both models). Recovered share of the full-data gain, with character-clustered 95\% CIs. The three trained arms start from the mean embedding and train on ten pairs per held-out character. Coverage-matched: sentences whose held-out characters have pairs in all three arms (descriptive, added after the results). $^{\\dagger}$Follow-up arms, pre-registered separately and judged in a separate run of the same judges; their coverage-matched values are in the text.}',
+         r'\caption{Matching information and mechanism (pre-registered; pilot splits, both models). Recovered share of the full-data gain, with character-clustered 95\% CIs. The three trained arms start from the mean embedding and train on ten pairs per held-out character. Coverage-matched: sentences whose held-out characters have pairs in all three arms (descriptive, added after the results). $^{\dagger}$Follow-up arms, pre-registered separately and judged in a separate run of the same judges; their coverage-matched values are in the text.}',
          r'\label{tab:info}', r'\end{table*}']
     (ROOT / 'latex' / 'table_info.tex').write_text('% AUTO-GENERATED by scripts/generate_macros_v2.py\n' + '\n'.join(T) + '\n')
 
@@ -1899,9 +1945,22 @@ if (R / 'reviewer_writing.json').is_file():
             dch = cell_range([WR_[c][s]['chrf'] - WR_[c]['mean']['chrf'] for c in cs], lambda x: sgn(x, f1))
             rows.append(f"{g if k == 0 else ''} & {name} & {rec} & {pre} & {em} & {dch} \\\\")
         rows.append(r'\addlinespace[2pt]')
+    if (R / 'writing_trained.json').is_file():
+        WT_ = json.loads((R / 'writing_trained.json').read_text())['cells']
+        rows[-1] = r'\midrule'
+        rows.append(r'\multicolumn{6}{l}{\emph{Trained into Chinese from the mean row on ten pairs per character (follow-up, pre-registered)}} \\')
+        for g, s_, name in [('Definition', 'def10', 'dictionary senses'), ('', 'defsent10', 'definitional sentences'),
+                            ('', 'defsentnp10', 'the same, pinyin forbidden'), ('Usage', 'synth10', 'LLM examples'),
+                            ('', 'nodict10', 'the same, no dictionary'), ('', 'gsynth10', 'Gemma-4 examples')]:
+            rec = cell_range([WT_[c][s_]['recall'] for c in WT_], pct)
+            pre = cell_range([WT_[c][s_]['precision'] for c in WT_], pct)
+            em = cell_range([WT_[c][s_]['emissions'] for c in WT_], comma)
+            dch = cell_range([-WT_[c][s_]['chrf_drop'] for c in WT_], lambda x: sgn(x, f1))
+            rows.append(f"{g} & {name} & {rec} & {pre} & {em} & {dch} \\\\")
+        rows.append(r'\addlinespace[2pt]')
     T = [r'\begin{table*}[t]', r'\centering\small', r'\begin{tabular}{llcccc}', r'\toprule',
          r'Family & Row & Recall & Precision & Emissions & $\Delta$chrF vs.\ mean \\', r'\midrule', *rows[:-1], r'\bottomrule', r'\end{tabular}',
-         r'\caption{Writing characters with no parallel data (English$\to$Chinese, pre-registered). Recall and precision of the held-out characters in the output, number of held-out characters emitted, and chrF change against the mean row; ranges over NLLB-600M and NLLB-3.3B on two held-out splits. Every row except usage and real data is swapped into the same trained model.}',
+         r'\caption{Writing characters with no parallel data (English$\to$Chinese, pre-registered). Recall and precision of the held-out characters in the output, number of held-out characters emitted, and chrF change against the mean row; ranges over NLLB-600M and NLLB-3.3B on two held-out splits. In the upper block every row except usage and real data is swapped into the same trained model; in the lower block every row is trained, and $\Delta$chrF is against the mean row of the same model and split.}',
          r'\label{tab:writing}', r'\end{table*}']
     (ROOT / 'latex' / 'table_writing.tex').write_text('% AUTO-GENERATED by scripts/generate_macros_v2.py\n' + '\n'.join(T) + '\n')
 

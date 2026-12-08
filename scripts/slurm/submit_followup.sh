@@ -43,7 +43,7 @@ if [ "$WHAT" = abc ] || [ "$WHAT" = all ]; then
 fi
 
 if [ "$WHAT" = d ] || [ "$WHAT" = all ]; then
-  for llm in qwen2.5-1.5b qwen2.5-7b llama3.1-8b; do
+  for llm in ${D_LLMS:-qwen2.5-1.5b qwen2.5-7b llama3.1-8b}; do  # D_LLMS: subset to (re)run
     # measured (first run): 1.5B 0:29-0:44, 7B 1:44; Llama-8B assumed like 7B; real50 prompts are now longer, so +40%
     case $llm in qwen2.5-1.5b) T=1:10:00;; *) T=2:30:00;; esac
     for sp in _s1 _s2; do

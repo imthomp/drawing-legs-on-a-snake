@@ -28,6 +28,19 @@ LLMS = {'qwen2.5-1.5b': 'Qwen/Qwen2.5-1.5B-Instruct', 'qwen2.5-7b': 'Qwen/Qwen2.
 ARMS = ['native', 'mean', 'gloss', 'def10', 'synth10', 'gloss_synth10', 'real50']
 TRAIN = {'def10': ('mean', 'def'), 'synth10': ('mean', 'synth'), 'gloss_synth10': ('gloss', 'synth'), 'real50': ('mean', 'real')}
 LR, BS, EPOCHS, MAX_SIDE, GEN_BS, MAX_NEW = 1e-3, 16, 3, 160, 48, 384  # MAX_SIDE: longest zh or en side kept, in tokens
+MAX_TRAIN_TOKENS = 3072  # padded tokens per forward pass; larger batches are split (gradient accumulation, same update)
+
+
+def micro_batches(batch, max_tokens):
+    """Split a batch of (prompt, answer) id lists into consecutive chunks whose padded size (rows x longest) stays
+    within max_tokens; a batch that fits is returned whole."""
+    out, cur, longest = [], [], 0
+    for p, q in batch:
+        n = len(p) + len(q)
+        if cur and max(longest, n) * (len(cur) + 1) > max_tokens:
+            out.append(cur); cur, longest = [], 0
+        cur.append((p, q)); longest = max(longest, n)
+    return out + [cur] if cur else out
 READ = 'Translate the following Chinese text into English. Output only the translation.\n\n{x}'
 WRITE = 'Translate the following English text into Simplified Chinese. Output only the translation.\n\n{x}'
 NODE_MODEL = 'nllb-600M'  # the held-out character sets and judged sentences come from this model's splits
@@ -153,14 +166,19 @@ def main():
             random.Random(a.seed + ep).shuffle(ex)
             for i in range(0, len(ex), BS):
                 b = ex[i:i + BS]
-                L = max(len(p) + len(q) for p, q in b)
-                ids = torch.full((len(b), L), tok.pad_token_id); lab = torch.full((len(b), L), -100); att = torch.zeros((len(b), L), dtype=torch.long)
-                for k, (p, q) in enumerate(b):
-                    s = p + q; ids[k, :len(s)] = torch.tensor(s); lab[k, len(p):len(s)] = torch.tensor(q); att[k, :len(s)] = 1
-                with torch.autocast('cuda', dtype=torch.bfloat16):
-                    loss = model(input_ids=ids.cuda(), attention_mask=att.cuda(), labels=lab.cuda()).loss
-                opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
-                losses.append(loss.item())
+                n_lab = sum(len(q) for _, q in b)
+                opt.zero_grad(set_to_none=True); total = 0.0
+                for mb in micro_batches(b, MAX_TRAIN_TOKENS):  # one optimizer step per batch of BS, as before
+                    L = max(len(p) + len(q) for p, q in mb)
+                    ids = torch.full((len(mb), L), tok.pad_token_id); lab = torch.full((len(mb), L), -100); att = torch.zeros((len(mb), L), dtype=torch.long)
+                    for k, (p, q) in enumerate(mb):
+                        s = p + q; ids[k, :len(s)] = torch.tensor(s); lab[k, len(p):len(s)] = torch.tensor(q); att[k, :len(s)] = 1
+                    with torch.autocast('cuda', dtype=torch.bfloat16):
+                        loss = model(input_ids=ids.cuda(), attention_mask=att.cuda(), labels=lab.cuda()).loss
+                    w = sum(len(q) for _, q in mb) / n_lab  # token-weighted, so the summed loss is the batch's mean
+                    (loss * w).backward(); total += loss.item() * w
+                opt.step()
+                losses.append(total)
             print(f'  epoch {ep} loss {np.mean(losses[-200:]):.4f} ({time.time() - t0:.0f}s)', flush=True)
         for h in hooks:
             h.remove()

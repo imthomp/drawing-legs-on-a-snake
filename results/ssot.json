@@ -46229,6 +46229,81 @@
   "display": "56",
   "source": "followup_abc.json (re-judged arm-cells, all verdicts equal)"
  },
+ "YDefsentNpMean": {
+  "raw": {
+   "qwen": 0.6131009711854883,
+   "gemma": 0.5809104578689409
+  },
+  "display": "58\\%--61\\%",
+  "source": "followup_a2.json (pooled defsentnp10_mean, 4 pilot cells)"
+ },
+ "YUsageMinusDefsentNp": {
+  "raw": {
+   "qwen": 0.2402881451159805,
+   "gemma": 0.2024942321598696
+  },
+  "display": "20--24",
+  "source": "followup_a2.json (synth10_mean-defsentnp10_mean, points)"
+ },
+ "YUsageMinusDefsentNpCILo": {
+  "raw": 0.04756858672231251,
+  "display": "$+$5",
+  "source": "followup_a2.json (lowest lower CI bound of synth10_mean-defsentnp10_mean over judges, points)"
+ },
+ "YUsageMinusDefsentNpCIHi": {
+  "raw": 0.47079528802354076,
+  "display": "$+$47",
+  "source": "followup_a2.json (highest upper CI bound of synth10_mean-defsentnp10_mean over judges, points)"
+ },
+ "YDefsentNpMinusDef": {
+  "raw": {
+   "qwen": 0.15707520667790348,
+   "gemma": 0.18599993113026714
+  },
+  "display": "16--19",
+  "source": "followup_a2.json (defsentnp10_mean-def10_mean, points)"
+ },
+ "YDefsentNpMinusDefCILo": {
+  "raw": 0.001175976607593669,
+  "display": "0",
+  "source": "followup_a2.json (lowest lower CI bound of defsentnp10_mean-def10_mean over judges, points)"
+ },
+ "YDefsentNpMinusDefCIHi": {
+  "raw": 0.32441145323947007,
+  "display": "$+$32",
+  "source": "followup_a2.json (highest upper CI bound of defsentnp10_mean-def10_mean over judges, points)"
+ },
+ "YDefsentNpVsDefsentMax": {
+  "raw": 0.018821735291756903,
+  "display": "2",
+  "source": "followup_a2.json (largest |defsentnp10_mean-defsent10_mean| over judges, points)"
+ },
+ "YDefsentNpVsDefsentCILo": {
+  "raw": -0.20704555463266294,
+  "display": "$-$21",
+  "source": "followup_a2.json (lowest lower CI bound of defsentnp10_mean-defsent10_mean)"
+ },
+ "YDefsentNpVsDefsentCIHi": {
+  "raw": 0.17567141097665345,
+  "display": "$+$18",
+  "source": "followup_a2.json (highest upper CI bound of defsentnp10_mean-defsent10_mean)"
+ },
+ "YCovDefsentNp": {
+  "raw": [
+   202,
+   190
+  ],
+  "display": "190--202",
+  "source": "data/llm_teacher_defsentnp_pairs.jsonl (held-out characters with >= 1 pair, per pilot split)"
+ },
+ "YCovDefsent": {
+  "raw": [
+   255,
+   252
+  ],
+  "display": "252--255",
+  "source": "data/llm_teacher_defsent_pairs.jsonl (held-out characters with >= 1 pair, per pilot split)"
+ },
  "YDefsentPinyin": {
   "raw": 0.38743334106190586,
   "display": "39\\%",
@@ -46241,6 +46316,11 @@
   ],
   "display": "6\\%--8\\%",
   "source": "pinyin_naming.json (usage pairs, both teachers)"
+ },
+ "YDefsentNpPinyin": {
+  "raw": 0.006199628022318661,
+  "display": "0.6\\%",
+  "source": "pinyin_naming.json (pinyin-free definitional pairs)"
  },
  "YLlmGloss": {
   "raw": {
@@ -46527,6 +46607,78 @@
   ],
   "display": "49\\%--68\\%",
   "source": "reviewer_writing.json (synth recall / few50 recall, range over cells)"
+ },
+ "YTrBreaks": {
+  "raw": 0,
+  "display": "0",
+  "source": "writing_trained.json (arm-cells breaking generation)"
+ },
+ "YTrArmCells": {
+  "raw": 24,
+  "display": "24",
+  "source": "writing_trained.json (arm-cells)"
+ },
+ "YTrDefRecall": {
+  "raw": [
+   0.008687258687258687,
+   0.021560574948665298,
+   0.008687258687258687,
+   0.012320328542094456
+  ],
+  "display": "1\\%--2\\%",
+  "source": "writing_trained.json (def10 recall, range over cells)"
+ },
+ "YTrDefsentRecall": {
+  "raw": [
+   0.06756756756756757,
+   0.04247104247104247,
+   0.07597535934291581,
+   0.06981519507186858,
+   0.06467181467181467,
+   0.04343629343629344,
+   0.059548254620123205,
+   0.07186858316221766
+  ],
+  "display": "4\\%--8\\%",
+  "source": "writing_trained.json (defsent10/defsentnp10 recall, range over cells)"
+ },
+ "YTrUsageRecall": {
+  "raw": [
+   0.12644787644787644,
+   0.12355212355212356,
+   0.1640926640926641,
+   0.13449691991786447,
+   0.1540041067761807,
+   0.1591375770020534,
+   0.11003861003861004,
+   0.11776061776061776,
+   0.15444015444015444,
+   0.14168377823408623,
+   0.17248459958932238,
+   0.17864476386036962
+  ],
+  "display": "11\\%--18\\%",
+  "source": "writing_trained.json (synth10/nodict10/gsynth10 recall, range over cells)"
+ },
+ "YTrMinPrecision": {
+  "raw": 0.8181818181818182,
+  "display": "82\\%",
+  "source": "writing_trained.json (lowest precision of any trained arm-cell)"
+ },
+ "YTrDefEmissions": {
+  "raw": [
+   11,
+   23,
+   11,
+   12
+  ],
+  "display": "11--23",
+  "source": "writing_trained.json (def10 emissions per cell)"
+ },
+ "YTrReadingHolds": {
+  "raw": false,
+  "display": "fails",
+  "source": "writing_trained.json (pre-registered reading)"
  },
  "YTeachChars": {
   "raw": 656,

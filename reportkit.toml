@@ -13,7 +13,7 @@ pdf = "latex/build/main.pdf"
 pages = 8
 [hyphen]
 # kept names: each is defined once and then used as a name throughout
-allow = ["closed-vocabulary", "zero-data", "real-data", "full-data", "opus-mt", "byte-fallback", "content-word", "mean-initialized", "phono-semantic", "English-to-Chinese"]
+allow = ["closed-vocabulary", "zero-data", "real-data", "full-data", "opus-mt", "byte-fallback", "content-word", "mean-initialized", "phono-semantic", "English-to-Chinese", "bert-base-chinese"]
 
 [[keep]]
 check = "not-contrast"

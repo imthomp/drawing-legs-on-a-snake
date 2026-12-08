@@ -46304,6 +46304,60 @@
   "display": "252--255",
   "source": "data/llm_teacher_defsent_pairs.jsonl (held-out characters with >= 1 pair, per pilot split)"
  },
+ "YFocusMean": {
+  "raw": {
+   "qwen": 0.4689080183000241,
+   "gemma": 0.3637469726013246
+  },
+  "display": "36\\%--47\\%",
+  "source": "followup_focus.json (pooled focus_bert, 4 pilot cells)"
+ },
+ "YUsageMinusFocus": {
+  "raw": {
+   "qwen": 0.38448109800144475,
+   "gemma": 0.4196577174274859
+  },
+  "display": "38--42",
+  "source": "followup_focus.json (synth10_mean-focus_bert, points)"
+ },
+ "YUsageMinusFocusCILo": {
+  "raw": 0.14772696596339382,
+  "display": "$+$15",
+  "source": "followup_focus.json (lowest lower CI bound of synth10_mean-focus_bert)"
+ },
+ "YUsageMinusFocusCIHi": {
+  "raw": 0.6342418659446494,
+  "display": "$+$63",
+  "source": "followup_focus.json (highest upper CI bound of synth10_mean-focus_bert)"
+ },
+ "YPriorMinusFocus": {
+  "raw": {
+   "qwen": 0.07495585520507259,
+   "gemma": 0.12385073633222754
+  },
+  "display": "7--12",
+  "source": "followup_focus.json (gm_full_ctx_py-focus_bert, points)"
+ },
+ "YPriorMinusFocusCILo": {
+  "raw": -0.11183372721138128,
+  "display": "$-$11",
+  "source": "followup_focus.json (lowest lower CI bound of gm_full_ctx_py-focus_bert)"
+ },
+ "YPriorMinusFocusCIHi": {
+  "raw": 0.262817472752841,
+  "display": "$+$26",
+  "source": "followup_focus.json (highest upper CI bound of gm_full_ctx_py-focus_bert)"
+ },
+ "YFocusCILo": {
+  "raw": 0.22723420548318887,
+  "display": "23\\%",
+  "source": "followup_focus.json (lowest lower CI bound of focus_bert)"
+ },
+ "YFocusCoverage": {
+  "raw": 0.9806201550387597,
+  "display": "98\\%",
+  "source": "followup_focus.json (held-out characters with a bert-base-chinese token)"
+ },
  "YDefsentPinyin": {
   "raw": 0.38743334106190586,
   "display": "39\\%",

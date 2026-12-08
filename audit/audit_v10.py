@@ -11,6 +11,7 @@ llm_newtok, teacher_train_data, llm_teacher_data, cluster_sensitivity, coverage_
   D. a2 (pinyin-free definitional sentences): judge items == prediction files; pooled shares vs results/followup_a2.json
   E. e (writing with trained rows): each run trained on its arm's file (pair count); recall / precision / emissions /
      chrF drop recomputed from the raw outputs vs results/writing_trained.json; break counts
+  F. f (FOCUS-style prior): judge items == prediction files; pooled shares vs results/followup_focus.json
 Writes audit/audit_v10_report.md."""
 import json
 import re
@@ -172,5 +173,23 @@ for m in MODELS:
             if not ok:
                 FAIL.append(f'e writing {m}{sp} {a}')
 say(f'  arm-cells breaking generation: {nbreak}')
+say('\n## F. f: FOCUS-style monolingual prior\n')
+FF = json.load(open(R / 'followup_focus.json'))['judges']
+SYSF = ['mean', 'full50', 'focus_bert', 'synth10_mean']
+for j, jt in JUDGES.items():
+    gain, full, gs = 0.0, 0.0, 0.0
+    for m in MODELS:
+        for sp in SPLITS:
+            by = defaultdict(dict)
+            for it in jl(R / f'llm_word_judge_items_zsfocus{sp}_{m}{jt}.jsonl'):
+                by[it['system']][it['idx']] = it
+            preds = json.load(open(R / f'unk_v3_zs{sp}' / m / 'zs_preds_focus_bert.json'))['predictions']
+            if [by['focus_bert'][i]['hyp'] for i in sorted(by['focus_bert'])] != preds:
+                FAIL.append(f'f items != preds {m}{sp}{jt}')
+            rate = {s_: sum(v['p_yes'] > .5 for v in by[s_].values()) / len(by[s_]) for s_ in SYSF}
+            full += rate['full50'] - rate['mean']; gain += rate['focus_bert'] - rate['mean']; gs += rate['synth10_mean'] - rate['mean']
+    check(f'{j} pooled focus_bert', gain / full, FF[j]['point']['focus_bert'])
+    check(f'{j} pooled synth10_mean - focus_bert', (gs - gain) / full, FF[j]['point']['synth10_mean-focus_bert'])
+
 say('\n## Summary\n'); say(f'{len(FAIL)} flagged item(s):'); [say(f'- {x}') for x in FAIL]
 (ROOT / 'audit' / 'audit_v10_report.md').write_text('\n'.join(OUT) + '\n')

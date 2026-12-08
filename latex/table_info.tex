@@ -15,6 +15,7 @@ Usage: 10 LLM examples, no dictionary & 90\% {\scriptsize(72\%--112\%)} & 85\% {
 Definitional sentences: 10 LLM pairs$^{\dagger}$ & 63\% {\scriptsize(47\%--79\%)} & 58\% {\scriptsize(45\%--72\%)} & -- & -- \\
 \quad the same, pinyin forbidden$^{\dagger}$ & 61\% {\scriptsize(48\%--75\%)} & 58\% {\scriptsize(46\%--70\%)} & -- & -- \\
 Usage, Gemma-4 teacher: 10 pairs$^{\dagger}$ & 101\% {\scriptsize(83\%--122\%)} & 95\% {\scriptsize(84\%--107\%)} & -- & -- \\
+FOCUS-style monolingual prior$^{\dagger}$ & 47\% {\scriptsize(31\%--64\%)} & 36\% {\scriptsize(23\%--51\%)} & -- & -- \\
 \bottomrule
 \end{tabular}
 \caption{Matching information and mechanism (pre-registered; pilot splits, both models). Recovered share of the full-data gain, with character-clustered 95\% CIs. The three trained arms start from the mean embedding and train on ten pairs per held-out character. Coverage-matched: sentences whose held-out characters have pairs in all three arms (descriptive, added after the results). $^{\dagger}$Follow-up arms, pre-registered separately and judged in a separate run of the same judges; their coverage-matched values are in the text.}

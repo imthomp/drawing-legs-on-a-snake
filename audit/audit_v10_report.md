@@ -112,6 +112,13 @@
   [OK] nllb-3.3B_s2 gsynth10     trained on 137581 (file 137581) recall 0.179 precision 0.888 emissions 196 chrF drop -0.55 breaks False
   arm-cells breaking generation: 0
 
+## F. f: FOCUS-style monolingual prior
+
+  [OK] qwen pooled focus_bert: 0.468908 vs 0.4689080183000241
+  [OK] qwen pooled synth10_mean - focus_bert: 0.384481 vs 0.38448109800144475
+  [OK] gemma pooled focus_bert: 0.363747 vs 0.3637469726013246
+  [OK] gemma pooled synth10_mean - focus_bert: 0.419658 vs 0.4196577174274859
+
 ## Summary
 
 17 flagged item(s):

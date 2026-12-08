@@ -124,3 +124,6 @@ Pre-stated readings (pooled recovered share, character-clustered joint bootstrap
   (1) "a monolingual prior helps reading" if focus_bert > 0 with CI excluding 0 under both judges;
   (2) "LLM usage beats monolingual usage" if synth10_mean - focus_bert > 0 with CI excluding 0 under both judges.
   Comparison with the dictionary prior (gm_full_ctx_py) and writing behaviour are descriptive.
+- f (src/focus_analysis.py), recorded 2026-12-08: both readings hold. focus_bert recovers 47% (Qwen) / 36% (Gemma),
+  CIs exclude 0; synth10_mean beats it by 38-42 points, CIs exclude 0. Dictionary prior - focus: 7-12 points, CIs span 0
+  (descriptive). Coverage 253/258 per split. Re-judged arms reproduce stored verdicts. Audit v10 F: OK.

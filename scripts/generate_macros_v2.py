@@ -1674,6 +1674,23 @@ if (R / 'followup_a2.json').is_file():
         cv = [_cov(f, sp) for sp in ['_s1', '_s2']]
         add(macro, cv, f'{min(cv)}' if min(cv) == max(cv) else f'{min(cv)}--{max(cv)}', f'data/{f} (held-out characters with >= 1 pair, per pilot split)')
 
+if (R / 'followup_focus.json').is_file():
+    FF = json.loads((R / 'followup_focus.json').read_text())
+    JF = FF['judges']
+    vals = {j: JF[j]['point']['focus_bert'] for j in JF}
+    add('YFocusMean', vals, jrange(vals.values()), 'followup_focus.json (pooled focus_bert, 4 pilot cells)')
+    for macro, k in [('YUsageMinusFocus', 'synth10_mean-focus_bert'), ('YPriorMinusFocus', 'gm_full_ctx_py-focus_bert')]:
+        vals = {j: JF[j]['point'][k] for j in JF}
+        add(macro, vals, jrange(vals.values(), lambda v: f'{100 * v:.0f}'), f'followup_focus.json ({k}, points)')
+        lo, hi = min(JF[j]['ci'][k][0] for j in JF), max(JF[j]['ci'][k][1] for j in JF)
+        add(macro + 'CILo', lo, sgn(100 * lo, lambda v: f'{v:.0f}'), f'followup_focus.json (lowest lower CI bound of {k})')
+        add(macro + 'CIHi', hi, sgn(100 * hi, lambda v: f'{v:.0f}'), f'followup_focus.json (highest upper CI bound of {k})')
+    lo = min(JF[j]['ci']['focus_bert'][0] for j in JF)
+    add('YFocusCILo', lo, pct(lo), 'followup_focus.json (lowest lower CI bound of focus_bert)')
+    cv = min(FF['coverage'].values())
+    add('YFocusCoverage', cv, pct(cv), 'followup_focus.json (held-out characters with a bert-base-chinese token)')
+    assert FF['focus_helps'] and FF['usage_beats_focus'] and FF['audit_all_verdicts_equal']
+
 if (R / 'pinyin_naming.json').is_file():
     PN = json.loads((R / 'pinyin_naming.json').read_text())
     add('YDefsentPinyin', PN['defsent']['share'], pct(PN['defsent']['share']), 'pinyin_naming.json (definitional pairs naming the character by pinyin)')
@@ -1923,6 +1940,10 @@ if (R / 'coverage_matched.json').is_file():
         for v, name in [('defsent10_mean', r'Definitional sentences: 10 LLM pairs$^{\dagger}$'), ('gsynth10_mean', r'Usage, Gemma-4 teacher: 10 pairs$^{\dagger}$')]:
             cells = [f"{pct(FU_[j]['point'][v])} {{\\scriptsize({pct(FU_[j]['ci'][v][0])}--{pct(FU_[j]['ci'][v][1])})}}" for j in J2]
             rows.append(f'{name} & ' + ' & '.join(cells) + r' & -- & -- \\')
+            if v == 'gsynth10_mean' and (R / 'followup_focus.json').is_file():
+                F_ = json.loads((R / 'followup_focus.json').read_text())['judges']
+                cells = [f"{pct(F_[j]['point']['focus_bert'])} {{\\scriptsize({pct(F_[j]['ci']['focus_bert'][0])}--{pct(F_[j]['ci']['focus_bert'][1])})}}" for j in J2]
+                rows.append(r'FOCUS-style monolingual prior$^{\dagger}$ & ' + ' & '.join(cells) + r' & -- & -- \\')
             if v == 'defsent10_mean' and (R / 'followup_a2.json').is_file():
                 A2_ = json.loads((R / 'followup_a2.json').read_text())['judges']
                 cells = [f"{pct(A2_[j]['point']['defsentnp10_mean'])} {{\\scriptsize({pct(A2_[j]['ci']['defsentnp10_mean'][0])}--{pct(A2_[j]['ci']['defsentnp10_mean'][1])})}}" for j in J2]

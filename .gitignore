@@ -77,3 +77,7 @@ data/cccanto_dl/
 
 # usage human eval: the sampling seed and weights file would let anyone rebuild the hidden key
 human_eval/usage_eval/sample.json
+
+# archived to /nobackup/archive/usr/it238/drawing-legs-on-a-snake/ (symlinks; a trailing-slash pattern does not match a symlink)
+/models_supercomputer
+/models_zhja_v2

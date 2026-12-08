@@ -150,6 +150,8 @@ def main():
     starts['gloss'] = [torch.stack([M[ids].mean(0) for ids in gl]) for M in mats]
     meta = {'llm': LLMS[a.llm], 'split': a.split, 'heldout': len(H), 'tied': tied, 'test_sentences': len(test),
             'gloss_missing': sum(not ced.get(c) for c in H), 'cjk_rows': len(cjk_ids), 'arms': {}}
+    if set(a.arms) != set(ARMS) and (out_dir / 'meta.json').exists():  # a partial rerun keeps the other arms' records
+        meta['arms'] = json.load(open(out_dir / 'meta.json'))['arms']
 
     def set_rows(rows):
         with torch.no_grad():

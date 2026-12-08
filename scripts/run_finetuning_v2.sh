@@ -30,7 +30,7 @@
 # Aggregate (after all tasks finish):
 #           python src/aggregate_results.py
 # Significance tests:
-#           python src/significance_test.py --all_csv finetuned_results_ALL.csv
+#           python src/significance_test.py --all_csv results/legacy/finetuned_results_ALL.csv
 # ============================================================================
 
 PROJECT_DIR="/home/it238/projects/drawing-legs-on-a-snake"

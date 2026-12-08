@@ -225,15 +225,15 @@ def run(args):
                         chrf=scores['chrf'], comet=scores['comet'],
                     ))
                     pd.DataFrame(all_results).to_csv(
-                        f'v5_results_intermediate{args.suffix}.csv', index=False)
+                        f'results/legacy/v5_results_intermediate{args.suffix}.csv', index=False)
                     del model, tok
                     torch.cuda.empty_cache()
                     if os.path.exists(out_dir):
                         shutil.rmtree(out_dir)
 
     df_out = pd.DataFrame(all_results)
-    df_out.to_csv(f'v5_results_FINAL{args.suffix}.csv', index=False)
-    print(f"\n✓ Saved v5_results_FINAL{args.suffix}.csv")
+    df_out.to_csv(f'results/legacy/v5_results_FINAL{args.suffix}.csv', index=False)
+    print(f"\n✓ Saved results/legacy/v5_results_FINAL{args.suffix}.csv")
 
 
 if __name__ == '__main__':

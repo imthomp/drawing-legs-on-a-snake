@@ -88,7 +88,7 @@ probe_rows = read_csv(ROOT / "results/probing/probe_results.csv")
 gloss_rows = read_csv(ROOT / "results/gloss_injection_results.csv")
 aya_rows   = read_csv(ROOT / "results/llm_eval/judgments.csv")
 qwen_rows  = read_csv(ROOT / "results/llm_eval/judgments_qwen32b.csv")
-zhja_rows  = read_csv(ROOT / "zhja_results_ALL.csv")
+zhja_rows  = read_csv(ROOT / "results/legacy/zhja_results_ALL.csv")
 
 
 def get_boot(model, rep, size, test_set="regular"):
@@ -229,7 +229,7 @@ for si in [50, 250, 500]:
     rad_comet  = mean(v[1] for v in zhja_agg[("nllb-600M", "radicals",  si)])
     nllb_zhja_deltas.append(rad_comet - base_comet)
 zhja_avg_d = mean(nllb_zhja_deltas)
-add("ZhJaNllbRadAvgDComet", zhja_avg_d, latex_signed(zhja_avg_d, fmt3), "zhja_results_ALL.csv")
+add("ZhJaNllbRadAvgDComet", zhja_avg_d, latex_signed(zhja_avg_d, fmt3), "results/legacy/zhja_results_ALL.csv")
 
 # Average ΔCOMET for Zh→En NLLB radicals (for comparison claim; paper: -0.458)
 zhen_deltas = [float(get_boot("nllb-600M", "radicals", si)["comet_delta"]) for si in [50, 250, 1000]]
@@ -293,7 +293,7 @@ nllb_base_zhja_250 = mean(float(r["comet"]) for r in zhja_rows
                           and r["representation"] == "baseline"
                           and int(r["train_size"]) == 250)
 add("ZhJaNllbBaseTwoFiftyComet", nllb_base_zhja_250,
-    f"{nllb_base_zhja_250:.2f}", "zhja_results_ALL.csv")
+    f"{nllb_base_zhja_250:.2f}", "results/legacy/zhja_results_ALL.csv")
 
 
 # ── Table 1 caption: min bootstrap p-value for morphemes/SP ──────────────────

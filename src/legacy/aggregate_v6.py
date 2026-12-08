@@ -24,16 +24,16 @@ REP_LABELS = {
 
 
 def main():
-    files = sorted(glob.glob(str(PROJECT_DIR / 'v6_results_FINAL_s*.csv')))
+    files = sorted(glob.glob(str(PROJECT_DIR / 'results/legacy/v6_results_FINAL_s*.csv')))
     if not files:
-        print("No v6_results_FINAL_s*.csv found — job may not be done yet.")
+        print("No results/legacy/v6_results_FINAL_s*.csv found — job may not be done yet.")
         sys.exit(1)
 
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     df['comet'] = pd.to_numeric(df['comet'], errors='coerce')
     n_seeds = df['seed'].nunique()
     print(f"Loaded {len(files)} seed files ({n_seeds} seeds) → {len(df)} rows\n")
-    df.to_csv(PROJECT_DIR / 'v6_results_ALL.csv', index=False)
+    df.to_csv(PROJECT_DIR / 'results/legacy/v6_results_ALL.csv', index=False)
 
     summ = (
         df.groupby(['model', 'representation', 'train_size'])
@@ -45,7 +45,7 @@ def main():
         )
         .round(4)
     )
-    summ.to_csv(PROJECT_DIR / 'v6_results_summary.csv')
+    summ.to_csv(PROJECT_DIR / 'results/legacy/v6_results_summary.csv')
     print(summ.to_string())
 
     # Mean over all train sizes (headline comparison)
@@ -90,7 +90,7 @@ def main():
             except KeyError:
                 pass
 
-    print("\n✓ Saved v6_results_ALL.csv and v6_results_summary.csv")
+    print("\n✓ Saved results/legacy/v6_results_ALL.csv and results/legacy/v6_results_summary.csv")
 
 
 if __name__ == '__main__':

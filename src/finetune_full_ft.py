@@ -5,7 +5,7 @@ Mirrors the primary experiment (finetune_experiment.py) but with all parameters
 unfrozen. Uses a lower learning rate (2e-5) appropriate for full fine-tuning of
 pre-trained seq2seq models on small data.
 
-Output: fullft_results_FINAL_s{seed}.csv (one per seed, aggregated by aggregate_fullft.py)
+Output: results/legacy/fullft_results_FINAL_s{seed}.csv (one per seed, aggregated by aggregate_fullft.py)
 """
 import os
 import shutil
@@ -216,7 +216,7 @@ def run(seeds, suffix):
     print(f"✓ {len(test_df)} test | {len(val_df)} val | {len(remaining)} pool\n")
 
     # Resume from checkpoint if intermediate file exists
-    intermediate_path = f'fullft_results_intermediate{suffix}.csv'
+    intermediate_path = f'results/legacy/fullft_results_intermediate{suffix}.csv'
     if os.path.exists(intermediate_path):
         all_results = pd.read_csv(intermediate_path).to_dict('records')
         done = {(r['model'], r['representation'], r['train_size'], r['seed'])
@@ -263,14 +263,14 @@ def run(seeds, suffix):
                         comet=scores['comet'], comet_std=scores['comet_std'],
                     ))
                     pd.DataFrame(all_results).to_csv(
-                        f'fullft_results_intermediate{suffix}.csv', index=False)
+                        f'results/legacy/fullft_results_intermediate{suffix}.csv', index=False)
 
                     del model, tok
                     torch.cuda.empty_cache()
                     if os.path.exists(out_dir):
                         shutil.rmtree(out_dir)
 
-    out_path = f'fullft_results_FINAL{suffix}.csv'
+    out_path = f'results/legacy/fullft_results_FINAL{suffix}.csv'
     pd.DataFrame(all_results).to_csv(out_path, index=False)
     print(f"\n✓ Saved {out_path}")
 

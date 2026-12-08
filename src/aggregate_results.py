@@ -5,18 +5,18 @@ Usage (after all array tasks finish):
     python aggregate_results.py
 
 Outputs:
-    finetuned_results_ALL.csv       — all rows from all seeds combined
-    finetuned_results_summary.csv   — mean ± sd across seeds per condition
+    results/legacy/finetuned_results_ALL.csv       — all rows from all seeds combined
+    results/legacy/finetuned_results_summary.csv   — mean ± sd across seeds per condition
 """
 
 import glob
 import pandas as pd
 
 # ── Load all per-seed files ───────────────────────────────────────────────────
-seed_files = sorted(glob.glob('finetuned_results_FINAL_s*.csv'))
+seed_files = sorted(glob.glob('results/legacy/finetuned_results_FINAL_s*.csv'))
 if not seed_files:
     raise FileNotFoundError(
-        "No per-seed result files found (finetuned_results_FINAL_s*.csv). "
+        "No per-seed result files found (results/legacy/finetuned_results_FINAL_s*.csv). "
         "Have all array tasks finished?"
     )
 
@@ -31,8 +31,8 @@ combined = pd.concat([
     combined[~zs_mask],
 ], ignore_index=True)
 
-combined.to_csv('finetuned_results_ALL.csv', index=False)
-print(f"✓ Combined: {len(combined)} rows → finetuned_results_ALL.csv")
+combined.to_csv('results/legacy/finetuned_results_ALL.csv', index=False)
+print(f"✓ Combined: {len(combined)} rows → results/legacy/finetuned_results_ALL.csv")
 
 # ── Summary table ─────────────────────────────────────────────────────────────
 ft = combined[combined['condition'] == 'finetuned'].copy()
@@ -51,8 +51,8 @@ for col in ['bleu_mean', 'bleu_sd', 'chrf_mean', 'chrf_sd']:
 for col in ['comet_mean', 'comet_sd']:
     summary[col] = summary[col].round(4)
 
-summary.to_csv('finetuned_results_summary.csv', index=False)
-print(f"✓ Summary:  {len(summary)} conditions → finetuned_results_summary.csv\n")
+summary.to_csv('results/legacy/finetuned_results_summary.csv', index=False)
+print(f"✓ Summary:  {len(summary)} conditions → results/legacy/finetuned_results_summary.csv\n")
 
 # ── Print tables ──────────────────────────────────────────────────────────────
 print("=" * 80)

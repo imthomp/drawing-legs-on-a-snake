@@ -2,7 +2,7 @@
 significance_test.py — Bootstrap and cross-seed significance testing for subchar-mt.
 
 Two modes:
-  1. Cross-seed test (uses finetuned_results_ALL.csv — available now)
+  1. Cross-seed test (uses results/legacy/finetuned_results_ALL.csv — available now)
      Wilcoxon signed-rank on per-seed scores; tests each representation vs. baseline.
 
   2. Bootstrap test (uses per-prediction CSVs produced by finetune_experiment.py v2)
@@ -28,7 +28,7 @@ from scipy import stats
 # ── Cross-seed significance test ──────────────────────────────────────────────
 
 def cross_seed_test(
-    all_csv: str = "finetuned_results_ALL.csv",
+    all_csv: str = "results/legacy/finetuned_results_ALL.csv",
     alpha: float = 0.05,
 ) -> pd.DataFrame:
     """
@@ -133,7 +133,7 @@ def print_cross_seed_summary(results: pd.DataFrame) -> None:
                 print(f"    n={int(r['train_size']):4d}: {bleu_str}   {chrf_str}   {comet_str}")
 
 
-def zero_variance_report(all_csv: str = "finetuned_results_ALL.csv") -> None:
+def zero_variance_report(all_csv: str = "results/legacy/finetuned_results_ALL.csv") -> None:
     """
     Report conditions where all seeds produced identical scores.
     This is suspicious and likely indicates a seeding or data-sampling bug.
@@ -357,7 +357,7 @@ def run_bootstrap_from_dir(preds_dir: str, alpha: float = 0.05,
 
 # ── Metric-divergence analysis ────────────────────────────────────────────────
 
-def metric_divergence_report(all_csv: str = "finetuned_results_ALL.csv") -> None:
+def metric_divergence_report(all_csv: str = "results/legacy/finetuned_results_ALL.csv") -> None:
     """
     Identify conditions where BLEU and COMET disagree on ranking vs. baseline.
     This is the core analytical finding: morphemes win BLEU but lose COMET.
@@ -422,7 +422,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["cross_seed", "bootstrap", "divergence", "all"],
                         default="all")
-    parser.add_argument("--all_csv", default="finetuned_results_ALL.csv")
+    parser.add_argument("--all_csv", default="results/legacy/finetuned_results_ALL.csv")
     parser.add_argument("--preds_dir", default="results/predictions/")
     parser.add_argument("--alpha", type=float, default=0.05)
     parser.add_argument("--out", default=None, help="Save results CSV to this path")

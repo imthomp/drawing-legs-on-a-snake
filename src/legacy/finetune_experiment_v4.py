@@ -313,15 +313,15 @@ def run(args):
                         ))
 
                     pd.DataFrame(all_results).to_csv(
-                        f'v4_results_intermediate{args.suffix}.csv', index=False)
+                        f'results/legacy/v4_results_intermediate{args.suffix}.csv', index=False)
                     del model, tokenizer
                     torch.cuda.empty_cache()
                     if os.path.exists(out_dir):
                         shutil.rmtree(out_dir)
 
     df_out = pd.DataFrame(all_results)
-    df_out.to_csv(f'v4_results_FINAL{args.suffix}.csv', index=False)
-    print(f"\n✓ Saved v4_results_FINAL{args.suffix}.csv")
+    df_out.to_csv(f'results/legacy/v4_results_FINAL{args.suffix}.csv', index=False)
+    print(f"\n✓ Saved results/legacy/v4_results_FINAL{args.suffix}.csv")
 
 
 if __name__ == '__main__':

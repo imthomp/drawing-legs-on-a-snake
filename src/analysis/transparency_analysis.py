@@ -23,7 +23,7 @@ Usage:
     # Frequency-based (no external data needed):
     python src/analysis/transparency_analysis.py \\
         --preds_dir results/predictions/ \\
-        --train_csv finetuned_results_ALL.csv
+        --train_csv results/legacy/finetuned_results_ALL.csv
 
     # With HKCCPN norms:
     python src/analysis/transparency_analysis.py \\

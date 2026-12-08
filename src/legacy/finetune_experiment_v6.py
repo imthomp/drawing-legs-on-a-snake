@@ -13,7 +13,7 @@ Three candidate solutions tested against the raw-character baseline:
                    (Saunders et al. 2020 approach)
   baseline       — Raw characters (control / comparison point)
 
-Output: v6_results_FINAL_s{seed}.csv (one per seed, aggregated by aggregate_v6.py)
+Output: results/legacy/v6_results_FINAL_s{seed}.csv (one per seed, aggregated by aggregate_v6.py)
 """
 import os
 import shutil
@@ -413,14 +413,14 @@ def run(seeds, suffix):
                         comet=scores['comet'], comet_std=scores['comet_std'],
                     ))
                     pd.DataFrame(all_results).to_csv(
-                        f'v6_results_intermediate{suffix}.csv', index=False)
+                        f'results/legacy/v6_results_intermediate{suffix}.csv', index=False)
 
                     del model, tok
                     torch.cuda.empty_cache()
                     if os.path.exists(out_dir):
                         shutil.rmtree(out_dir)
 
-    out_path = f'v6_results_FINAL{suffix}.csv'
+    out_path = f'results/legacy/v6_results_FINAL{suffix}.csv'
     pd.DataFrame(all_results).to_csv(out_path, index=False)
     print(f"\n✓ Saved {out_path}")
 

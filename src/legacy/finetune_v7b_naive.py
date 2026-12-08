@@ -14,7 +14,7 @@ Conditions:
   baseline  — raw Chinese characters
   gloss_all — CC-CEDICT English definition prepended for every CJK character
 
-Output: v7b_results_FINAL_s{seed}.csv
+Output: results/legacy/v7b_results_FINAL_s{seed}.csv
 """
 import os
 import shutil
@@ -252,14 +252,14 @@ def run(seeds, suffix):
                     comet=scores['comet'], comet_std=scores['comet_std'],
                 ))
                 pd.DataFrame(all_results).to_csv(
-                    f'v7b_results_intermediate{suffix}.csv', index=False)
+                    f'results/legacy/v7b_results_intermediate{suffix}.csv', index=False)
 
                 del model, tok
                 torch.cuda.empty_cache()
                 if os.path.exists(out_dir):
                     shutil.rmtree(out_dir)
 
-    out_path = f'v7b_results_FINAL{suffix}.csv'
+    out_path = f'results/legacy/v7b_results_FINAL{suffix}.csv'
     pd.DataFrame(all_results).to_csv(out_path, index=False)
     print(f"\n✓ Saved {out_path}")
 

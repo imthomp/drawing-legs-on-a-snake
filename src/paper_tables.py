@@ -42,7 +42,7 @@ MODEL_LABELS = {
 
 
 def load_v3():
-    files = sorted(glob.glob(str(PROJECT_DIR / 'v3_results_FINAL_s*.csv')))
+    files = sorted(glob.glob(str(PROJECT_DIR / 'results/legacy/v3_results_FINAL_s*.csv')))
     if not files:
         return None
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
@@ -51,7 +51,7 @@ def load_v3():
 
 
 def load_v4():
-    files = sorted(glob.glob(str(PROJECT_DIR / 'v4_results_FINAL_s*.csv')))
+    files = sorted(glob.glob(str(PROJECT_DIR / 'results/legacy/v4_results_FINAL_s*.csv')))
     if not files:
         return None
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
@@ -60,7 +60,7 @@ def load_v4():
 
 
 def load_zhja():
-    files = sorted(glob.glob(str(PROJECT_DIR / 'zhja_results_FINAL_s*.csv')))
+    files = sorted(glob.glob(str(PROJECT_DIR / 'results/legacy/zhja_results_FINAL_s*.csv')))
     if not files:
         return None
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)

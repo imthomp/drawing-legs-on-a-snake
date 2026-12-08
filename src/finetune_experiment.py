@@ -455,7 +455,7 @@ def run_experiment(model_keys, representations, train_sizes, seeds,
     if run_zero_shot:
         all_results.extend(evaluate_zero_shot(test_data, model_keys, representations))
         pd.DataFrame(all_results).to_csv(
-            f'finetuned_results_intermediate{result_suffix}.csv', index=False
+            f'results/legacy/finetuned_results_intermediate{result_suffix}.csv', index=False
         )
 
     # ── Fine-tuning ───────────────────────────────────────────────────────────
@@ -518,7 +518,7 @@ def run_experiment(model_keys, representations, train_sizes, seeds,
 
                     # Save after every condition so we don't lose progress
                     pd.DataFrame(all_results).to_csv(
-                        f'finetuned_results_intermediate{result_suffix}.csv', index=False
+                        f'results/legacy/finetuned_results_intermediate{result_suffix}.csv', index=False
                     )
 
                     # Free GPU memory + disk (checkpoints are ~300MB–2.5GB each)
@@ -529,7 +529,7 @@ def run_experiment(model_keys, representations, train_sizes, seeds,
 
     # ── Save & summarise ─────────────────────────────────────────────────────
     results_df = pd.DataFrame(all_results)
-    results_df.to_csv(f'finetuned_results_FINAL{result_suffix}.csv', index=False)
+    results_df.to_csv(f'results/legacy/finetuned_results_FINAL{result_suffix}.csv', index=False)
 
     print(f"\n{'#' * 80}")
     print("# RESULTS SUMMARY")
@@ -615,5 +615,5 @@ if __name__ == '__main__':
         predictions_dir=cli_args.predictions_dir,
     )
 
-    print(f'\n✓ Results saved to: finetuned_results_FINAL{suffix}.csv')
+    print(f'\n✓ Results saved to: results/legacy/finetuned_results_FINAL{suffix}.csv')
     print('\nDone!')

@@ -384,7 +384,7 @@ def run(args):
 
                     # ── Save intermediate results + cleanup ──────────────
                     pd.DataFrame(all_results).to_csv(
-                        f'v3_results_intermediate{args.suffix}.csv', index=False
+                        f'results/legacy/v3_results_intermediate{args.suffix}.csv', index=False
                     )
                     del model, tokenizer
                     torch.cuda.empty_cache()
@@ -392,7 +392,7 @@ def run(args):
                         shutil.rmtree(out_dir)
 
     results_df = pd.DataFrame(all_results)
-    results_df.to_csv(f'v3_results_FINAL{args.suffix}.csv', index=False)
+    results_df.to_csv(f'results/legacy/v3_results_FINAL{args.suffix}.csv', index=False)
 
     # ── Summary ─────────────────────────────────────────────────────────
     print(f"\n{'#' * 80}")
@@ -418,7 +418,7 @@ def run(args):
         ).round(3)
         print(summ_u.to_string())
 
-    print(f"\n✓ Results saved to v3_results_FINAL{args.suffix}.csv")
+    print(f"\n✓ Results saved to results/legacy/v3_results_FINAL{args.suffix}.csv")
     return results_df
 
 

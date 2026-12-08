@@ -17,15 +17,15 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 
 
 def main():
-    files = sorted(glob.glob(str(PROJECT_DIR / 'zhja_results_FINAL_s*.csv')))
+    files = sorted(glob.glob(str(PROJECT_DIR / 'results/legacy/zhja_results_FINAL_s*.csv')))
     if not files:
-        print("No zhja_results_FINAL_s*.csv files found.")
+        print("No results/legacy/zhja_results_FINAL_s*.csv files found.")
         sys.exit(1)
 
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     df['comet'] = pd.to_numeric(df['comet'], errors='coerce')
     print(f"Loaded {len(files)} seed files → {len(df)} rows\n")
-    df.to_csv(PROJECT_DIR / 'zhja_results_ALL.csv', index=False)
+    df.to_csv(PROJECT_DIR / 'results/legacy/zhja_results_ALL.csv', index=False)
 
     summ = df.groupby(['model', 'representation', 'train_size']).agg(
         bleu_mean=('bleu', 'mean'), bleu_sd=('bleu', 'std'),
@@ -55,7 +55,7 @@ def main():
             pass
 
     # Cross-language comparison: load v3 regular for reference
-    v3_files = sorted(glob.glob(str(PROJECT_DIR / 'v3_results_FINAL_s*.csv')))
+    v3_files = sorted(glob.glob(str(PROJECT_DIR / 'results/legacy/v3_results_FINAL_s*.csv')))
     if v3_files:
         v3 = pd.concat([pd.read_csv(f) for f in v3_files], ignore_index=True)
         v3 = v3[v3['test_set'] == 'regular']
@@ -87,7 +87,7 @@ def main():
             print(f"{model:15s} {d_en_bleu:>12} {d_en_comet:>13} "
                   f"{d_ja_bleu:>12} {d_ja_comet:>13}")
 
-    print("\n✓ Saved zhja_results_ALL.csv")
+    print("\n✓ Saved results/legacy/zhja_results_ALL.csv")
 
 
 if __name__ == '__main__':

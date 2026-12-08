@@ -18,16 +18,16 @@ PROJECT_DIR = Path(__file__).resolve().parents[2]
 
 
 def main():
-    files = sorted(glob.glob(str(PROJECT_DIR / 'v4_results_FINAL_s*.csv')))
+    files = sorted(glob.glob(str(PROJECT_DIR / 'results/legacy/v4_results_FINAL_s*.csv')))
     if not files:
-        print("No v4_results_FINAL_s*.csv files found. Jobs may not be done yet.")
+        print("No results/legacy/v4_results_FINAL_s*.csv files found. Jobs may not be done yet.")
         sys.exit(1)
 
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     df['comet'] = pd.to_numeric(df['comet'], errors='coerce')
     print(f"Loaded {len(files)} seed files → {len(df)} rows")
 
-    out = PROJECT_DIR / 'v4_results_ALL.csv'
+    out = PROJECT_DIR / 'results/legacy/v4_results_ALL.csv'
     df.to_csv(out, index=False)
 
     for test_set in ['regular', 'unseen']:

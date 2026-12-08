@@ -22,15 +22,15 @@ DEPTH_LABELS = {
 }
 
 def main():
-    files = sorted(glob.glob(str(PROJECT_DIR / 'v5_results_FINAL_s*.csv')))
+    files = sorted(glob.glob(str(PROJECT_DIR / 'results/legacy/v5_results_FINAL_s*.csv')))
     if not files:
-        print("No v5_results_FINAL_s*.csv found — job may not be done yet.")
+        print("No results/legacy/v5_results_FINAL_s*.csv found — job may not be done yet.")
         sys.exit(1)
 
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     df['comet'] = pd.to_numeric(df['comet'], errors='coerce')
     print(f"Loaded {len(files)} seed files → {len(df)} rows\n")
-    df.to_csv(PROJECT_DIR / 'v5_results_ALL.csv', index=False)
+    df.to_csv(PROJECT_DIR / 'results/legacy/v5_results_ALL.csv', index=False)
 
     summ = df.groupby(['model', 'representation', 'train_size']).agg(
         bleu_mean=('bleu', 'mean'), bleu_sd=('bleu', 'std'),
@@ -84,7 +84,7 @@ def main():
             except KeyError:
                 pass
 
-    print("\n✓ Saved v5_results_ALL.csv")
+    print("\n✓ Saved results/legacy/v5_results_ALL.csv")
 
 if __name__ == '__main__':
     main()

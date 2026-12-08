@@ -10,9 +10,9 @@ import pandas as pd
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-csvs = sorted(glob.glob(os.path.join(PROJECT_DIR, 'fullft_results_FINAL_s*.csv')))
+csvs = sorted(glob.glob(os.path.join(PROJECT_DIR, 'results/legacy/fullft_results_FINAL_s*.csv')))
 if not csvs:
-    print("No fullft_results_FINAL_s*.csv files found.")
+    print("No results/legacy/fullft_results_FINAL_s*.csv files found.")
     raise SystemExit(1)
 
 print(f"Merging {len(csvs)} seed files:")
@@ -33,8 +33,8 @@ summary = (
     .reset_index()
 )
 
-out_all  = os.path.join(PROJECT_DIR, 'fullft_results_ALL.csv')
-out_summ = os.path.join(PROJECT_DIR, 'fullft_results_summary.csv')
+out_all  = os.path.join(PROJECT_DIR, 'results/legacy/fullft_results_ALL.csv')
+out_summ = os.path.join(PROJECT_DIR, 'results/legacy/fullft_results_summary.csv')
 df.to_csv(out_all, index=False)
 summary.to_csv(out_summ, index=False)
 print(f"\nAll results:  {out_all}")

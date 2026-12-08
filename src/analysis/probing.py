@@ -20,7 +20,7 @@ Usage:
     python src/analysis/probing.py extract \\
         --model_dir models_supercomputer/opus-mt_morphemes_100_s42 \\
         --representation morphemes \\
-        --data_csv finetuned_results_ALL.csv \\
+        --data_csv results/legacy/finetuned_results_ALL.csv \\
         --out results/probing/hidden_states_morphemes.pt
 
     # Train and evaluate probes:

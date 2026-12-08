@@ -2656,3 +2656,10 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - f (FOCUS-style monolingual prior): helps (36-47%), close to the dictionary prior, 38-42 points below LLM usage.
 - Chuvash letters experiment pre-registered and launched (scope test for "parts do not help"). Gemma-4 teacher
   writes poor Chuvash: usable pairs for 4 of 7 letter forms only.
+
+## 2026-12-08 (night): LLM rerun, Chuvash written in
+- d rerun finished for Qwen2.5-7B and Llama-3.1-8B (token-weighted accumulation; the afternotok fallback was not
+  needed). Pooled over all six cells: usage 85-94% vs definitions 11-19%. Every trained row is over-produced in writing,
+  so the over-production is not a truncation artifact. LLM section and table rewritten; audit v10 covers Llama; 0 flags.
+- Chuvash appendix + Limitations sentence; audit_chuvash 0 flags. Paper trimmed to 7.93 of 8 body pages.
+- Next: pre-register an output calibration for new LLM rows (generation as a method), then reframe abstract/intro.

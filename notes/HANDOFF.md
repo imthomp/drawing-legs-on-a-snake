@@ -2,24 +2,25 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
-## RESUME HERE (2026-12-08, night): f done; Chuvash + LLM rerun running
-**f (FOCUS-style prior, bert-base-chinese):** both pre-registered readings hold: 36-47% recovered (CIs exclude 0),
-usage leads by 38-42 points. In the paper (sec:information, Table info row), audit v10 F OK.
-**Chuvash (notes/prereg_chuvash.md, src/chuvash_fix.py, submit scripts/slurm/submit_chuvash.sh):** Isaac approved
-2026-12-08. 8 arms x 2 NLLB sizes, FLORES+ chv->eng, chrF++/COMET. Running: full arms (both sizes) and 3.3B usage arms.
-Teacher (Gemma-4-31B) failed for 3 of 7 letter forms (ӳ Ҫ Ӳ: repetition loops, truncated JSON) and the kept pairs
-are poor (Latin breve letters, duplicates); kept as pre-registered, report descriptively. When all 16 result files
-exist: `PYTHONPATH=src .venv/bin/python src/chuvash_analysis.py` (written before results), then add macros + a
-paragraph (scope of the parts claim) and an audit section. Early: 600M unk 16.5 chrF++, parts 14.5.
-**Chuvash DONE (2026-12-08):** none of the 3 pre-registered readings holds; parts help 3.3B only (+3.3 chrF++), LLM
-usage fails (teacher usable for 4/7 forms), mean row is worse than <unk>; appendix app:chuvash + Limitations sentence;
-audit/audit_chuvash.py 0 flags.
-**MetricX cross-check (other session, audit/mtscore_metricx_report.md, 034e6e6):** corpus delta reproduces
-(0.305 vs 0.306); segment level only to about +-0.1 (bf16 batch nondeterminism). Never make per-segment MetricX claims.
-**Cleanup (2026-12-08, Isaac approved):** legacy root CSVs -> results/legacy/; models_supercomputer/ and
-models_zhja_v2/ are symlinks into /nobackup/archive/usr/it238/drawing-legs-on-a-snake/; core dumps deleted.
-**LLM rerun (7B/Llama):** still running (real50 arm), then judges.
-**Page budget:** body 7.92 of 8 pages; LLM + Chuvash text will need trimming elsewhere.
+## RESUME HERE (2026-12-08, night): every pre-registered follow-up is done and in the paper
+No DL_ jobs queued or running. Everything committed and pushed (4c96849). Gates: prose 0, pdf 0, check_hardcoded 0,
+pytest, ruff, audit_v10 0 flags, audit_chuvash 0 flags. Body 7.93 of 8 pages (no room: any addition needs a trim).
+**Results now in the paper:**
+- f (FOCUS-style prior, bert-base-chinese): 36-47% recovered (CIs exclude 0); usage leads by 38-42 points.
+- Chuvash (notes/prereg_chuvash.md): none of the 3 readings holds; parts help 3.3B only (+3.3 chrF++); LLM usage fails
+  (Gemma-4 teacher usable for 4/7 forms); mean row is worse than <unk>. Appendix app:chuvash + Limitations.
+- LLM rerun (Qwen2.5-1.5B/7B + Llama-3.1-8B, bug-fixed, no truncation): reading transfers (usage 85-94% vs definitions
+  11-19%); every trained row is still over-produced in writing (not a truncation artifact). The untrained rows are never
+  emitted. results/llm_newtok/ per-arm predictions (37 MB) are tracked like results/unk_v3/ (the audit reads them).
+- MetricX cross-check (other session, audit/mtscore_metricx_report.md): corpus delta reproduces; never make
+  per-segment MetricX claims. Cleanup done (legacy CSVs -> results/legacy/, model dirs symlinked to archive).
+**Next (Isaac's approved main-track list):**
+1. Generation method for LLM rows: pre-register an output calibration fit without parallel data (e.g. a per-row output
+   bias set so the row's emission rate on monolingual text matches the character's expected frequency), then run it.
+2. Reframe abstract/intro around the method headline (10 LLM-written examples ~3/4 of the gain, ~5-10 real pairs,
+   frozen model, trained NLLB rows safe to generate).
+3. Third mock panel; state the +-3-point equivalence margin relative to the reference gain; seeds only if asked.
+Isaac: read the paper, human-eval packet, renew cluster account (expires ~Jan 5).
 
 ## Earlier (2026-12-08, late) (2026-12-08, late): a2 and e done and written in; d rerun for 7B/Llama running
 **Running:** DL_newtok_{s1,s2}_{qwen2.5-7b,llama3.1-8b} (4 GPU jobs, 2:30 limit, started ~now) + 8 judge jobs

@@ -108,3 +108,19 @@ do not break, the writing claim narrows to untrained starts (the paper then says
   oversized batches are split into micro-batches with token-weighted gradient accumulation (same update, one optimizer
   step per batch of 16; MAX_TRAIN_TOKENS=3072; regression test). 1.5B runs completed without needing it, unchanged.
   7B / Llama resubmitted 2026-12-08.
+
+## f. Monolingual-embedding prior, FOCUS-style (2026-12-08, before any code ran; mock panel 2 triage, Isaac approved)
+Why: reviewers asked for a zero-data baseline from monolingual embeddings (FOCUS, Dobler & de Melo 2023; WECHSEL).
+It is also usage without an LLM: distributional evidence from monolingual Chinese text.
+Auxiliary space: the static input (word-piece) embeddings of bert-base-chinese (trained on Chinese Wikipedia only).
+Anchors: every CJK character with a pretrained NLLB row that is also a single token in the BERT vocabulary. For each
+held-out character that is a BERT token: cosine similarity to every anchor in BERT space, sparsemax over the
+similarities (as in FOCUS), row = weighted sum of the anchors' NLLB input embeddings, rescaled to the mean known-CJK
+norm (as every other prior). Held-out characters not in the BERT vocabulary keep the mean row (coverage reported).
+Evaluation: swapped into the zero-data model exactly as the other priors (src/zs_rich_priors.py path, mean-init
+reproduction check), pilot cells (NLLB-600M / 3.3B x files _s1/_s2), both judges; the judge run re-judges mean, full50,
+gm_full_ctx_py, synth10_mean, def10_mean and must reproduce their stored verdicts. Name: focus_bert.
+Pre-stated readings (pooled recovered share, character-clustered joint bootstrap, per judge):
+  (1) "a monolingual prior helps reading" if focus_bert > 0 with CI excluding 0 under both judges;
+  (2) "LLM usage beats monolingual usage" if synth10_mean - focus_bert > 0 with CI excluding 0 under both judges.
+  Comparison with the dictionary prior (gm_full_ctx_py) and writing behaviour are descriptive.

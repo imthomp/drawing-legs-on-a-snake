@@ -189,7 +189,7 @@ class NewTok:
             M.requires_grad_(False)
         return {'examples': len(ex), 'pairs_dropped_too_long': dropped, 'steps': len(losses), 'final_loss': float(np.mean(losses[-100:])), 'seconds': time.time() - t0}
 
-    def generate(self, users, bias=0.0):
+    def generate(self, users, bias=0.0, max_new=MAX_NEW):
         """Greedy outputs; bias (<= 0) is added to the new tokens' logits at every step."""
         import torch
         from transformers import LogitsProcessorList
@@ -203,7 +203,7 @@ class NewTok:
         for i in range(0, len(users), GEN_BS):
             enc = tok([chat(tok, u) for u in users[i:i + GEN_BS]], return_tensors='pt', padding=True, add_special_tokens=False).to('cuda')
             with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16):
-                g = self.model.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False, pad_token_id=tok.pad_token_id, logits_processor=procs)
+                g = self.model.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=tok.pad_token_id, logits_processor=procs)
             outs += tok.batch_decode(g[:, enc['input_ids'].shape[1]:], skip_special_tokens=True)
         return [o.strip() for o in outs]
 
@@ -216,8 +216,13 @@ class NewTok:
         json.dump({'arm': name, 'predictions': read}, open(self.out_dir / f'zs_preds_{name}.json', 'w'), ensure_ascii=False)
         json.dump({'arm': name, 'src_en': list(test.en), 'ref_zh': list(test.zh), 'raw': write_raw,
                    'predictions': [unreplace(w, Hs) for w in write_raw],
-                   'new_token_emissions': [[c for c in H if placeholder(c) in w for _ in range(w.count(placeholder(c)))] for w in write_raw]},
+                   'new_token_emissions': [emissions(w, H) for w in write_raw]},
                   open(self.out_dir / f'write_{name}.json', 'w'), ensure_ascii=False)
+
+
+def emissions(raw, H):
+    """Held-out characters written through their new tokens in a raw output, one entry per occurrence."""
+    return [c for c in H if placeholder(c) in raw for _ in range(raw.count(placeholder(c)))]
 
 
 def pad_batch(mb, pad_id):

@@ -250,3 +250,31 @@ def test_calibration_readings_thresholds():
     W['c1']['synth10_cal']['breaks'] = True; W['c2']['synth10_cal']['f1'] = 0.0; W['c3']['synth10_cal']['f1'] = 0.0
     R['gemma']['synth10_cal-synth10_raw']['ci'][0] = -0.031
     assert readings(W, R) == {'fixes_writing': False, 'usage_written_best': False, 'keeps_reading': False}
+
+
+def test_mono_calib_split_filter_and_select():
+    from mono_calib_data import keep, select, sentences
+    assert sentences('他来了。你好吗？\n标题\n好！') == ['他来了。', '你好吗？', '标题', '好！']
+    ident = lambda s: s
+    test_grams = {'一二三四五六七八'}
+    assert keep('这是一个足够长的普通简体中文句子。', ident, test_grams)
+    assert not keep('太短了。', ident, test_grams)                                    # under 15 characters
+    assert not keep('这是一个足够长的普通简体中文句子。', lambda s: s + 'x', test_grams)  # not already Simplified
+    assert not keep('他说一二三四五六七八然后离开了这里。', ident, test_grams)          # shares an 8-character substring
+    assert not keep('abc def ghi jkl mno pqr 中文', ident, test_grams)                 # under half CJK
+    rows = select(['甲乙', '甲丙', '乙丙', '甲甲', '乙'], {'甲', '乙'}, per_char=2)
+    # a sentence goes to its first still-needed character in code-point order (乙 U+4E59 < 甲 U+7532), once
+    assert rows == [{'char': '乙', 'zh': '甲乙'}, {'char': '乙', 'zh': '乙丙'}, {'char': '甲', 'zh': '甲丙'}, {'char': '甲', 'zh': '甲甲'}]
+
+
+def test_monocal_f1_counts_and_choice():
+    from llm_newtok import placeholder
+    from llm_newtok_monocal import GRID, choose, f1_counts
+    H = {'甲'}
+    p = placeholder('甲')
+    # reference has 甲 twice; output emits it three times -> tp 2 (clipped), fp 1, fn 0
+    assert f1_counts(['甲乙甲'], [p + p + p], H)[:3] == (2, 1, 0)
+    assert f1_counts(['乙'], ['乙'], H) == (0, 0, 0, 0.0)
+    assert GRID[0] == 0.0 and all(b <= 0 for b in GRID)
+    assert choose({0.0: (1, 3, 0, 0.4), -2.0: (1, 0, 0, 1.0), -4.0: (1, 0, 0, 1.0)}) == -2.0
+    assert choose({0.0: (0, 0, 1, 0.0), -1.0: (0, 0, 1, 0.0)}) == 0.0

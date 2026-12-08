@@ -131,3 +131,11 @@ def test_newtok_examples_never_cut_the_prompt_and_drop_overlong_pairs():
     assert dropped == 1 and len(ex) == 2  # regression: 35% of real50 prompts lost their template and instruction
     for p, _ in ex:
         assert ''.join(map(chr, p)).startswith('<sys>Translate')
+
+
+def test_writing_trained_scores_and_break_rule():
+    from writing_trained import breaks, scores
+    rec, pre, em = scores(['赣赣赣', '江'], ['赣南', '江'], {'赣'})
+    assert rec == 1.0 and pre == pytest.approx(1 / 3) and em == 3
+    assert scores(['南'], ['赣南'], {'赣'})[1] is None
+    assert breaks(0.05, 0) and breaks(None, 1.5) and not breaks(None, 0.5) and not breaks(0.8, 0.2)

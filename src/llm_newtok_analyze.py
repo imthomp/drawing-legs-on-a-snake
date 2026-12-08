@@ -60,7 +60,7 @@ def run():
                 ok['full50'] = ok.pop('real50')
                 cells.append((ok, cl))
                 r = cell_resamples(ok, cl, ['mean', 'full50'], B, rng)
-                diff = diff + (r['full50'] - r['mean']) / (len(LLMS) * len(SPLITS))  # noqa: F821; diff_pt.append(ok['full50'].mean() - ok['mean'].mean())
+                diff = diff + (r['full50'] - r['mean']) / (len(LLMS) * len(SPLITS)); diff_pt.append(ok['full50'].mean() - ok['mean'].mean())
         g, f = {}, sum(ok['full50'].mean() - ok['mean'].mean() for ok, _ in cells)
         for v in VARIANTS:
             g[v] = sum(ok[v].mean() - ok['mean'].mean() for ok, _ in cells) / f

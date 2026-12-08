@@ -1,0 +1,56 @@
+#!/bin/bash
+# Follow-up experiments (notes/prereg_followup_experiments.md). Placement: byurc --prefer safe, A100 tier (no standby:
+# preempted jobs are cancelled here and kill their dependents). Usage: scripts/slurm/submit_followup.sh [abc|d|all]
+#   a: defsent10_mean (definitional sentences, Qwen teacher)   b: gsynth10_mean (Gemma-4-31B teacher)
+#   c: synthlate10_prior (teacher examples 11-20, prior start)  -> packaged, judged with both judges per cell
+#   d: src/llm_newtok.py (Qwen2.5-1.5B / 7B, NLLB-600M splits 2-3) -> judged with both judges
+set -e
+cd "$(dirname "$0")/../.."
+WHAT=${1:-all}
+git -C ~/tools/byurc pull -q 2>/dev/null || true
+E0='module purge; module load python/3.12 cuda/12.8.1-jesavxf cudnn/8.9.7.29-12-3s4v3zq; export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 OMP_NUM_THREADS=8 PYTHONPATH=src:. PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; cd '"$PWD"'; P=.venv/bin/python'
+VLLM=/nobackup/autodelete/usr/it238/envs/amanamt-vllm/bin/python  # transformers 5.22 + vLLM 0.34 (Gemma-4 support)
+gpu() {  # mem walltime [sbatch args...]
+  local mem=$1 walltime=$2 place; shift 2
+  place=$("$HOME/tools/byurc/bin/byurc" pick-partition --tier a100 --eta --walltime "$walltime" --mem "$mem" --cpus 8 --queue-anyway --prefer safe --format sbatch 2>/dev/null | tail -1)
+  case "$place" in --partition*) ;; *) echo "byurc gave no placement: $place" >&2; exit 1;; esac
+  case "$place" in *standby*) echo "refusing standby placement: $place" >&2; exit 1;; esac
+  sbatch --parsable --nodes=1 -c 8 $place --mem="$mem" --time="$walltime" "$@"
+}
+cpu() { local mem=$1 t=$2; shift 2; sbatch --parsable --nodes=1 -c 2 --mem=$mem --time=$t "$@"; }
+JUDGES="Qwen/Qwen2.5-32B-Instruct google/gemma-2-27b-it"
+
+if [ "$WHAT" = abc ] || [ "$WHAT" = all ]; then
+  T_ARGS="--n 20 --splits _s1 _s2"
+  DEFSENT=$(gpu 100G 1:10:00 -J DL_teacher_defsent -o logs/DL_teacher_defsent_%j.out --wrap="$E0; \$P src/llm_teacher_data.py $T_ARGS --mode defsent --prefix llm_teacher_defsent")
+  GGEN=$(gpu 100G 1:30:00 -J DL_teacher_gemma -o logs/DL_teacher_gemma_%j.out --wrap="$E0; \$P src/llm_teacher_data.py $T_ARGS --teacher google/gemma-4-31B-it --prefix llm_teacher_gemma --stage prompts && $VLLM src/llm_generate.py google/gemma-4-31B-it data/llm_teacher_gemma_prompts.jsonl data/llm_teacher_gemma_raw.jsonl && \$P src/llm_teacher_data.py $T_ARGS --teacher google/gemma-4-31B-it --prefix llm_teacher_gemma --stage pairs")
+  echo "teachers: defsent $DEFSENT, gemma $GGEN"
+  for m in nllb-600M nllb-3.3B; do
+    if [ $m = nllb-3.3B ]; then bf=--bf16; T=2:45:00; else bf=""; T=2:10:00; fi
+    TRN="\$P src/train_unk_embeddings.py --model $m --init mean_cjk $bf --epochs 3 --eval_at 100000"
+    for sp in _s1 _s2; do
+      PRIOR="--init_override results/unk_v3_zs${sp}/$m/zs_rich_inits.pt gm_full_ctx_py"
+      A=$(gpu 128G $T --dependency=afterok:$DEFSENT -J DL_defsent10_mean${sp}_$m -o logs/DL_defsent10_mean${sp}_${m}_%j.out --wrap="$E0; \$P src/teacher_train_data.py $m $sp 10 llm_teacher_defsent_pairs.jsonl defsent && $TRN --data unk_train_pairs_k50_zs_${m}${sp}_defsent10.jsonl --out unk_v3_info${sp}/$m --tag_suffix _defsent10_mean")
+      B=$(gpu 128G $T --dependency=afterok:$GGEN -J DL_gsynth10_mean${sp}_$m -o logs/DL_gsynth10_mean${sp}_${m}_%j.out --wrap="$E0; \$P src/teacher_train_data.py $m $sp 10 llm_teacher_gemma_pairs.jsonl gsynth && $TRN --data unk_train_pairs_k50_zs_${m}${sp}_gsynth10.jsonl --out unk_v3_info${sp}/$m --tag_suffix _gsynth10_mean")
+      C=$(gpu 128G $T -J DL_synthlate10_prior${sp}_$m -o logs/DL_synthlate10_prior${sp}_${m}_%j.out --wrap="$E0; \$P src/teacher_train_data.py $m $sp 10 llm_teacher_pairs.jsonl synthlate 10 && $TRN --data unk_train_pairs_k50_zs_${m}${sp}_synthlate10.jsonl --out unk_v3_synth${sp}/$m --tag_suffix _synthlate10_prior $PRIOR")
+      PK=$(cpu 8G 0:15:00 --dependency=afterok:$A:$B:$C -J DL_packfollow${sp}_$m -o logs/DL_packfollow${sp}_${m}_%j.out --wrap="$E0; \$P src/prep_ref_judge.py $m $sp unk_v3_info${sp} mean_cjk_defsent10_mean defsent10_mean && \$P src/prep_ref_judge.py $m $sp unk_v3_info${sp} mean_cjk_gsynth10_mean gsynth10_mean && \$P src/prep_ref_judge.py $m $sp unk_v3_synth${sp} mean_cjk_synthlate10_prior synthlate10_prior")
+      for jm in $JUDGES; do
+        gpu 100G 0:30:00 --dependency=afterok:$PK -J DL_judgefollow${sp}_$m -o logs/DL_judgefollow${sp}_${m}_%j.out --wrap="$E0; JUDGE_MODEL=$jm \$P src/llm_word_judge.py --only_zs --model $m --suffix $sp --tag _zsfollow${sp}_$m --zs_variants mean gm_full_ctx_py full50 synth10_mean def10_mean defsent10_mean gsynth10_mean synth10_prior synth20_prior synthlate10_prior" >/dev/null
+      done
+      echo "$m$sp defsent=$A gsynth=$B synthlate=$C pack=$PK"
+    done
+  done
+fi
+
+if [ "$WHAT" = d ] || [ "$WHAT" = all ]; then
+  for llm in qwen2.5-1.5b qwen2.5-7b; do
+    if [ $llm = qwen2.5-7b ]; then T=6:00:00; else T=3:00:00; fi
+    for sp in _s1 _s2; do
+      N=$(gpu 128G $T -J DL_newtok${sp}_$llm -o logs/DL_newtok${sp}_${llm}_%j.out --wrap="$E0; \$P src/llm_newtok.py --llm $llm --split $sp")
+      for jm in $JUDGES; do
+        gpu 100G 1:00:00 --dependency=afterok:$N -J DL_judgenewtok${sp}_$llm -o logs/DL_judgenewtok${sp}_${llm}_%j.out --wrap="$E0; JUDGE_MODEL=$jm \$P src/llm_word_judge.py --only_zs --model nllb-600M --suffix $sp --preds_dir results/llm_newtok/$llm/${sp#_} --tag _newtok${sp}_$llm --zs_variants native mean gloss def10 synth10 gloss_synth10 real50" >/dev/null
+      done
+      echo "$llm$sp newtok=$N"
+    done
+  done
+fi

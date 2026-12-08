@@ -1,0 +1,58 @@
+# Pre-registration: follow-up experiments after the mock review panel (2026-12-07, before any run)
+
+Context: notes/panel_2026-12/triage.md. The panel accepted the reading result (usage pairs beat definition pairs) but
+raised four objections: definition and usage arms differ in format (isolated sense vs sentence) as well as content; one
+teacher (Qwen2.5-32B) wrote every usage example; 20 examples did worse than 10 in all 8 cells with no explanation; the
+paper says nothing about models other than NLLB. One experiment per objection. Splits use the pre-registration's
+numbering (files: _s1 = split 2, _s2 = split 3; the pilot splits). Pooled recovered shares, judges (Qwen2.5-32B,
+Gemma-2-27B, p_yes > 0.5) and character-clustered CIs exactly as in notes/prereg_review_experiments.md.
+
+## a. Definitions as sentences (format vs content)
+defsent10_mean: the same teacher (Qwen2.5-32B-Instruct, greedy) and the same dictionary input as the usage arm, but the
+prompt asks for definitional sentences ("X 是/指/的意思是 ..."), not example sentences of use
+(src/llm_teacher_data.py --mode defsent); same filters (contains the character, 12-gram leak guard, duplicates); first 10
+kept pairs per held-out character; mean start; same training recipe as synth10_mean / def10_mean.
+Pre-stated reading: if synth10_mean > defsent10_mean under both judges, the usage gain is content (usage), not format
+(sentences); if defsent10_mean >= synth10_mean under both judges, sentence format is enough and the paper's claim
+narrows to "sentences, not isolated senses"; mixed otherwise. defsent10_mean vs def10_mean is reported as the format
+effect holding content (roughly) fixed.
+
+## b. A second teacher from another family
+gsynth10_mean: Gemma-4-31B-it (greedy, vLLM; a newer environment because the project venv's transformers cannot load
+it: src/llm_generate.py), the identical usage prompt with the dictionary entry, same filters, first 10 kept pairs, mean
+start, same recipe. Gemma-4 is a different family from the Qwen teacher and of similar size. Note: one judge is a Gemma
+(Gemma-2-27B); a self-preference effect would show up as a judge disagreement, which we report.
+Pre-stated reading: the usage result replicates with another teacher if gsynth10_mean > def10_mean under both judges.
+gsynth10_mean vs synth10_mean (teacher dependence) is descriptive.
+
+## c. Why do 20 examples do worse than 10?
+synthlate10_prior: the dictionary-prior start (as synth10_prior / synth20_prior) trained on teacher examples 11-20
+alone (ranks 10-19 of the same pairs file; characters with fewer than 11 kept pairs get fewer or none).
+Let g = synth10_prior - synth20_prior (pooled share). Pre-stated reading, per judge: "later examples are worse" if
+synth10_prior - synthlate10_prior >= g/2; "more examples per character hurt (quantity)" if it is < g/2. If the two
+judges disagree, mixed. Because ranks 10-19 cover fewer characters, the coverage-matched recomputation
+(src/coverage_matched.py logic: sentences whose marked characters all have pairs in every compared arm) is reported
+alongside, descriptively.
+
+a-c: both NLLB sizes x splits 2-3 (4 cells), one judge run per cell over mean, gm_full_ctx_py, full50, synth10_mean,
+def10_mean, defsent10_mean, gsynth10_mean, synth10_prior, synth20_prior, synthlate10_prior. Re-judged existing arms must
+reproduce their stored verdicts exactly (judging is deterministic); a mismatch is an audit failure.
+
+## d. Does it transfer to adding tokens to a decoder-only LLM?
+src/llm_newtok.py. Qwen2.5-1.5B-Instruct (tied embeddings, as NLLB) and Qwen2.5-7B-Instruct (untied); the held-out
+characters of NLLB-600M splits 2 and 3 (4 cells). Each held-out character is replaced in every input and target by a
+fresh token on one of the model's unused rows; all weights frozen except the new rows. Arms: native (original text;
+context only), mean, gloss (mean of the CC-CEDICT entry's subword rows: the definition start), def10, synth10,
+gloss_synth10, real50 (every mined real pair; the recovered-share reference). Training: zh->en and en->zh chat examples
+from every pair, loss on the answer, Adam lr 1e-3, batch 16, 3 epochs. Greedy decoding.
+Reading (zh->en, judged sentences of the split, both judges): pooled recovered share (arm - mean) / (real50 - mean).
+Writing (en->zh, same sentences): recall / precision of the new tokens against the held-out characters of the reference,
+emissions, chrF (new tokens mapped back to their characters).
+Validity gate: if real50 - mean (pooled reading accuracy) is not positive with a clustered CI excluding 0 under both
+judges, the LLM setup failed and the experiment is reported as uninformative.
+Pre-stated readings: (1) reading transfers if synth10 > def10 under both judges; (2) "judge a start on generation"
+transfers if gloss breaks generation (new-token precision < 10% or chrF drop > 1 vs mean) in at least 3 of 4 cells while
+synth10 does not. Anything else in d is descriptive.
+
+## Not changed
+The human evaluation (human_eval/usage_eval/ANALYSIS_PLAN.md) covers the original arms only and is not altered.

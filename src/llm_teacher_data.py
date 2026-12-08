@@ -7,7 +7,12 @@ Kept pairs: the Chinese contains the character; no 12-character substring shared
 test pool (leak guard); exact duplicates removed. Output, appended per batch so a rerun resumes:
 data/llm_teacher_raw.jsonl ({char, raw}) and data/llm_teacher_pairs.jsonl ({char, rank, zh, en}), plus
 results/llm_teacher_stats.json.
-Usage: PYTHONPATH=src python src/llm_teacher_data.py [--n 20] [--batch 8] [--limit K]"""
+Usage: PYTHONPATH=src python src/llm_teacher_data.py [--n 20] [--batch 8] [--limit K]
+
+Follow-up experiments (notes/prereg_followup_experiments.md): --mode defsent asks for definitional sentences instead of
+usage sentences (same dictionary input); --teacher picks another teacher model. A teacher this venv cannot load runs in
+three stages: --stage prompts (writes data/<prefix>_prompts.jsonl), src/llm_generate.py in a newer environment (writes
+data/<prefix>_raw.jsonl), --stage pairs (filters the raw answers exactly as the one-stage path does)."""
 import argparse
 import json
 import re
@@ -27,12 +32,24 @@ PROMPT_NODICT = ('You are helping build Chinese-English training data.\n'
                  'preferably inside a common word, covering its main senses and varied topics. Give a faithful English '
                  'translation of each. Answer with only a JSON list of {n} objects with keys "zh" and "en".')
 
+PROMPT_DEFSENT = ('You are helping build Chinese-English training data.\n'
+                  'Character: {ch}\nPinyin: {py}\nDictionary entry (CC-CEDICT): {gloss}\n\n'
+                  'Write {n} different Chinese sentences (simplified characters) that each define the character {ch}, or a '
+                  'common word containing it, the way a dictionary or encyclopedia would: say what it means (for example '
+                  '"……是……", "……指……", "……的意思是……"), covering its main senses. Do not write example sentences of '
+                  'everyday use; every sentence must be a definition. Give a faithful English translation of each, with '
+                  'the Chinese word translated into English (no Chinese characters in the English). Answer with only a JSON '
+                  'list of {n} objects with keys "zh" and "en".')
 
-def make_prompt(c, n, no_dict, ced, py):
-    """The teacher prompt for one character: with pinyin and the CC-CEDICT entry, or (no_dict) the character alone."""
-    if no_dict:
+
+def make_prompt(c, n, no_dict, ced, py, mode=None):
+    """The teacher prompt for one character: with pinyin and the CC-CEDICT entry, or (no_dict) the character alone;
+    mode 'defsent' asks for definitional sentences from the same dictionary input."""
+    mode = mode or ('nodict' if no_dict else 'usage')
+    if mode == 'nodict':
         return PROMPT_NODICT.format(ch=c, n=n)
-    return PROMPT.format(ch=c, py=py, gloss='; '.join(ced.get(c, [])) or '(no entry)', n=n)
+    tpl = PROMPT_DEFSENT if mode == 'defsent' else PROMPT
+    return tpl.format(ch=c, py=py, gloss='; '.join(ced.get(c, [])) or '(no entry)', n=n)
 
 
 def heldout_chars(splits=('_s1', '_s2')):
@@ -79,10 +96,11 @@ def main():
     ap.add_argument('--limit', type=int, default=None)
     ap.add_argument('--splits', nargs='+', default=['_s1', '_s2'], help='held-out splits whose characters need examples (done ones are skipped)')
     ap.add_argument('--no_dict', action='store_true', help='prompt with the character only (no pinyin, no dictionary entry)')
-    ap.add_argument('--prefix', default='llm_teacher', help='output files data/<prefix>_raw.jsonl, _pairs.jsonl, results/<prefix>_stats.json'); a = ap.parse_args()
-    import torch
+    ap.add_argument('--prefix', default='llm_teacher', help='output files data/<prefix>_raw.jsonl, _pairs.jsonl, results/<prefix>_stats.json')
+    ap.add_argument('--mode', choices=['usage', 'nodict', 'defsent'], default=None, help='default: usage (nodict if --no_dict)')
+    ap.add_argument('--teacher', default=TEACHER)
+    ap.add_argument('--stage', choices=['all', 'prompts', 'pairs'], default='all'); a = ap.parse_args()
     from pypinyin import Style, pinyin
-    from transformers import AutoModelForCausalLM, AutoTokenizer
 
     import content_words as CW
     import unk_embedding_init as U
@@ -93,13 +111,34 @@ def main():
     done = {json.loads(l)['char'] for l in open(raw_f, encoding='utf-8')} if raw_f.exists() else set()
     todo = [c for c in chars if c not in done]
     print(len(chars), 'chars,', len(todo), 'to generate', flush=True)
-    tok = AutoTokenizer.from_pretrained(TEACHER, padding_side='left')
-    model = AutoModelForCausalLM.from_pretrained(TEACHER, torch_dtype=torch.bfloat16, device_map='cuda').eval()
+
+    def prompt_of(c):
+        return make_prompt(c, a.n, a.no_dict, ced, ' / '.join(sorted(set(pinyin(c, style=Style.TONE, heteronym=True)[0]))), a.mode)
+    if a.stage == 'prompts':
+        with open(ROOT / 'data' / f'{a.prefix}_prompts.jsonl', 'w', encoding='utf-8') as f:
+            for c in chars:
+                f.write(json.dumps({'char': c, 'prompt': prompt_of(c)}, ensure_ascii=False) + '\n')
+        print('wrote prompts for', len(chars), 'chars'); return
+    if a.stage == 'pairs':
+        assert not todo, f'{len(todo)} characters have no raw answer yet'
+        with open(pairs_f, 'w', encoding='utf-8') as fp:
+            for line in open(raw_f, encoding='utf-8'):
+                d = json.loads(line)
+                if d['char'] not in chars:
+                    continue
+                kept, _ = filter_pairs(d['char'], parse_pairs(d['raw']), leak)
+                for r, (zh, en) in enumerate(kept):
+                    fp.write(json.dumps({'char': d['char'], 'rank': r, 'zh': zh, 'en': en}, ensure_ascii=False) + '\n')
+        todo = []
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    if todo:
+        tok = AutoTokenizer.from_pretrained(a.teacher, padding_side='left')
+        model = AutoModelForCausalLM.from_pretrained(a.teacher, torch_dtype=torch.bfloat16, device_map='cuda').eval()
     for i in range(0, len(todo), a.batch):
         batch = todo[i:i + a.batch]
-        prompts = [tok.apply_chat_template([{'role': 'user', 'content': make_prompt(
-            c, a.n, a.no_dict, ced, ' / '.join(sorted(set(pinyin(c, style=Style.TONE, heteronym=True)[0]))))}],
-            tokenize=False, add_generation_prompt=True) for c in batch]
+        prompts = [tok.apply_chat_template([{'role': 'user', 'content': prompt_of(c)}],
+                                           tokenize=False, add_generation_prompt=True) for c in batch]
         enc = tok(prompts, return_tensors='pt', padding=True).to('cuda')
         with torch.no_grad():
             g = model.generate(**enc, max_new_tokens=2400, do_sample=False, pad_token_id=tok.eos_token_id)
@@ -118,7 +157,7 @@ def main():
         st['chars'] += 1; st['parsed_pairs'] += len(p); st['kept_pairs'] += len(kept); st['chars_unparsed'] += not p
         st['chars_with_n_kept'] += len(kept) >= a.n
         for k, v in drops.items(): st['drops'][k] += v
-    json.dump(st | {'teacher': TEACHER, 'n_requested': a.n, 'leak_ngram': LEAK_N}, open(ROOT / 'results' / f'{a.prefix}_stats.json', 'w'), indent=1)
+    json.dump(st | {'teacher': a.teacher, 'mode': a.mode or ('nodict' if a.no_dict else 'usage'), 'n_requested': a.n, 'leak_ngram': LEAK_N}, open(ROOT / 'results' / f'{a.prefix}_stats.json', 'w'), indent=1)
     print(st, flush=True)
 
 

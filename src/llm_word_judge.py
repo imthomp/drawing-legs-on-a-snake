@@ -54,6 +54,7 @@ def name_only(z, e, chars):
 def main():
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument('--zs_variants', nargs='*'); ap.add_argument('--only_zs', action='store_true'); ap.add_argument('--tag', default=''); ap.add_argument('--model', default='nllb-3.3B'); ap.add_argument('--suffix', default=''); ap.add_argument('--zs_ref', default='mean')
+    ap.add_argument('--preds_dir', default=None, help='read zs_preds_<variant>.json from here (default results/unk_v3_zs<suffix>/<model>)')
     a = ap.parse_args()
     tok = AutoTokenizer.from_pretrained(JUDGE, padding_side='left')
     model = AutoModelForCausalLM.from_pretrained(JUDGE, torch_dtype=torch.bfloat16, device_map='cuda').eval()
@@ -81,7 +82,7 @@ def main():
     from heldout_chars import test_pool
     hz = test_pool('hant' if 'hant' in a.suffix else 'simp')
     dz = hz[[bool(H & set(z)) for z in hz.zh]].reset_index(drop=True)
-    sets['zs'] = (dz, H, a.zs_ref, {v: json.load(open(ROOT / 'results' / f'unk_v3_zs{a.suffix}' / a.model / f'zs_preds_{v}.json'))['predictions']
+    sets['zs'] = (dz, H, a.zs_ref, {v: json.load(open(Path(a.preds_dir or ROOT / 'results' / f'unk_v3_zs{a.suffix}' / a.model) / f'zs_preds_{v}.json'))['predictions']
                                   for v in (a.zs_variants or ['mean', 'gloss_pinyin', 'pinyin', 'gloss', 'radical', 'shuffled_gloss'])})
     dm = held[[bool(unknown & set(z)) for z in held.zh]].reset_index(drop=True)
     if not a.only_zs:
@@ -90,6 +91,7 @@ def main():
         no_flag = np.array([name_only(z, e, chars) for z, e in zip(df.zh, df.en)])
         S = {}
         for sysname, preds in P.items():
+            assert len(preds) == len(df), (sysname, len(preds), len(df))
             items = [dict(src=mark(z, chars), ref=e, hyp=h) for z, e, h in zip(df.zh, df.en, preds)]
             S[sysname] = judge(items)
             for k, it in enumerate(items):

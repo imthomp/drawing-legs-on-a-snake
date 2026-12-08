@@ -1,0 +1,187 @@
+"""llm_newtok.py — Follow-up experiment d (notes/prereg_followup_experiments.md): does the NLLB result transfer to adding
+vocabulary to a decoder-only LLM? Each held-out character of an NLLB-600M split is replaced, wherever it occurs, by a
+fresh token (one of the model's unused embedding rows), so the model cannot read it. Everything is frozen except the
+new rows (input and, for untied models, output), as in the NLLB experiments. Arms:
+  native         the original text (the model reads the character through its own tokens; context only, not trained)
+  mean           new rows = mean of the model's single-CJK-character rows; no training
+  gloss          new rows = mean of the subword rows of the character's CC-CEDICT entry; no training (definition start)
+  def10          from mean, trained on (character -> sense) pairs (data/definition_pairs.jsonl)
+  synth10        from mean, trained on the first 10 LLM-written usage pairs (data/llm_teacher_pairs.jsonl)
+  gloss_synth10  from gloss, trained on the same usage pairs
+  real50         from mean, trained on every mined real pair of the held-out characters (the split's few50 data);
+                 the reference for the recovered share
+Training: every pair gives a zh->en and an en->zh chat example; loss on the answer only; Adam lr 1e-3, batch 16,
+3 epochs, rows masked so only the new rows move. Evaluation, greedy: reading = zh->en of the split's judged sentences
+(judged later by src/llm_word_judge.py --preds_dir); writing = en->zh of the same sentences, scored by
+src/llm_newtok_analyze.py (recall / precision of the new tokens, chrF).
+Output: results/llm_newtok/<model>/<split>/{read,write}_<arm>.json and zs_preds_<arm>.json (judge format).
+Usage: PYTHONPATH=src python src/llm_newtok.py --llm qwen2.5-1.5b --split _s1 [--arms ...] [--limit N]"""
+import argparse
+import json
+import random
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LLMS = {'qwen2.5-1.5b': 'Qwen/Qwen2.5-1.5B-Instruct', 'qwen2.5-7b': 'Qwen/Qwen2.5-7B-Instruct'}
+ARMS = ['native', 'mean', 'gloss', 'def10', 'synth10', 'gloss_synth10', 'real50']
+TRAIN = {'def10': ('mean', 'def'), 'synth10': ('mean', 'synth'), 'gloss_synth10': ('gloss', 'synth'), 'real50': ('mean', 'real')}
+LR, BS, EPOCHS, MAX_LEN, GEN_BS, MAX_NEW = 1e-3, 16, 3, 160, 48, 200
+READ = 'Translate the following Chinese text into English. Output only the translation.\n\n{x}'
+WRITE = 'Translate the following English text into Simplified Chinese. Output only the translation.\n\n{x}'
+NODE_MODEL = 'nllb-600M'  # the held-out character sets and judged sentences come from this model's splits
+
+
+def is_cjk(c):
+    return '一' <= c <= '鿿' or '㐀' <= c <= '䶿'
+
+
+def placeholder(c):
+    return f'<|newzh_{ord(c):x}|>'
+
+
+def replace(text, H):
+    """text with every held-out character replaced by its placeholder token."""
+    return ''.join(placeholder(c) if c in H else c for c in text)
+
+
+def unreplace(text, H):
+    for c in H:
+        text = text.replace(placeholder(c), c)
+    return text
+
+
+def arm_pairs(source, split, H):
+    """Training pairs (zh, en) of an arm's source for the split's held-out characters."""
+    jl = lambda p: [json.loads(l) for l in open(p, encoding='utf-8')]
+    if source == 'real':
+        base = sum(1 for _ in open(ROOT / 'data' / f'unk_train_pairs_k50_zs_{NODE_MODEL}{split}.jsonl', encoding='utf-8'))
+        rows = jl(ROOT / 'data' / f'unk_train_pairs_k50_zs_{NODE_MODEL}{split}_few50.jsonl')[base:]
+        return [(r['zh'], r['en']) for r in rows if H & set(r['zh'])]
+    f = {'def': 'definition_pairs.jsonl', 'synth': 'llm_teacher_pairs.jsonl'}[source]
+    return [(r['zh'], r['en']) for r in jl(ROOT / 'data' / f) if r['char'] in H and r['rank'] < 10]
+
+
+def chat(tok, user):
+    return tok.apply_chat_template([{'role': 'user', 'content': user}], tokenize=False, add_generation_prompt=True)
+
+
+def examples(tok, pairs, H):
+    """(prompt ids, answer ids) for both directions of every pair, held-out characters replaced."""
+    out = []
+    for zh, en in pairs:
+        z = replace(zh, H)
+        for user, ans in [(READ.format(x=z), en), (WRITE.format(x=en), z)]:
+            p = tok(chat(tok, user), add_special_tokens=False)['input_ids']
+            a = tok(ans + tok.eos_token, add_special_tokens=False)['input_ids']
+            out.append((p[-(MAX_LEN // 2):], a[:MAX_LEN // 2]))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--llm', choices=list(LLMS), default='qwen2.5-1.5b'); ap.add_argument('--split', default='_s1')
+    ap.add_argument('--arms', nargs='+', default=ARMS); ap.add_argument('--limit', type=int, default=None)
+    ap.add_argument('--seed', type=int, default=0)
+    a = ap.parse_args()
+    import numpy as np
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    import content_words as CW
+    from heldout_chars import test_pool
+    torch.manual_seed(a.seed); random.seed(a.seed)
+    out_dir = ROOT / 'results' / 'llm_newtok' / a.llm / a.split.lstrip('_'); out_dir.mkdir(parents=True, exist_ok=True)
+    H = sorted(json.load(open(ROOT / 'data' / f'zs_heldout_chars_{NODE_MODEL}{a.split}.json'))['heldout_chars'])
+    Hs = set(H)
+    pool = test_pool('simp')
+    test = pool[[bool(Hs & set(z)) for z in pool.zh]].reset_index(drop=True)
+    if a.limit:
+        test = test.iloc[:a.limit]
+    tok = AutoTokenizer.from_pretrained(LLMS[a.llm], padding_side='left')
+    n_old = len(tok)
+    tok.add_tokens([placeholder(c) for c in H])
+    new_ids = torch.tensor(tok.convert_tokens_to_ids([placeholder(c) for c in H]))
+    model = AutoModelForCausalLM.from_pretrained(LLMS[a.llm], torch_dtype=torch.float32, device_map='cuda').eval()
+    E_in, E_out = model.get_input_embeddings().weight, model.get_output_embeddings().weight
+    tied = E_in.data_ptr() == E_out.data_ptr()
+    assert new_ids.min().item() == n_old and new_ids.max().item() < E_in.shape[0], 'new tokens must use spare rows'
+    for p in model.parameters():
+        p.requires_grad_(False)
+    cjk_ids = [i for i in range(n_old) if (s := tok.decode([i])) and len(s) == 1 and is_cjk(s)]
+    ced = CW.load_cedict()
+    mats = [E_in] if tied else [E_in, E_out]
+    starts = {'mean': [M[cjk_ids].mean(0).expand(len(H), -1).clone() for M in mats]}
+    gl = []
+    for c in H:
+        ids = tok('; '.join(ced.get(c, [])), add_special_tokens=False)['input_ids'] if ced.get(c) else cjk_ids
+        gl.append(ids)
+    starts['gloss'] = [torch.stack([M[ids].mean(0) for ids in gl]) for M in mats]
+    meta = {'llm': LLMS[a.llm], 'split': a.split, 'heldout': len(H), 'tied': tied, 'test_sentences': len(test),
+            'gloss_missing': sum(not ced.get(c) for c in H), 'cjk_rows': len(cjk_ids), 'arms': {}}
+
+    def set_rows(rows):
+        with torch.no_grad():
+            for M, R in zip(mats, rows):
+                M[new_ids] = R.to(M.dtype)
+
+    def train(pairs):
+        ex = examples(tok, pairs, Hs)
+        mask = torch.zeros(E_in.shape[0], 1, device='cuda'); mask[new_ids] = 1
+        hooks = [M.register_hook(lambda g: g * mask) for M in mats]
+        for M in mats:
+            M.requires_grad_(True)
+        opt = torch.optim.Adam(mats, lr=LR)
+        losses, t0 = [], time.time()
+        for ep in range(EPOCHS):
+            random.Random(a.seed + ep).shuffle(ex)
+            for i in range(0, len(ex), BS):
+                b = ex[i:i + BS]
+                L = max(len(p) + len(q) for p, q in b)
+                ids = torch.full((len(b), L), tok.pad_token_id); lab = torch.full((len(b), L), -100); att = torch.zeros((len(b), L), dtype=torch.long)
+                for k, (p, q) in enumerate(b):
+                    s = p + q; ids[k, :len(s)] = torch.tensor(s); lab[k, len(p):len(s)] = torch.tensor(q); att[k, :len(s)] = 1
+                with torch.autocast('cuda', dtype=torch.bfloat16):
+                    loss = model(input_ids=ids.cuda(), attention_mask=att.cuda(), labels=lab.cuda()).loss
+                opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
+                losses.append(loss.item())
+            print(f'  epoch {ep} loss {np.mean(losses[-200:]):.4f} ({time.time() - t0:.0f}s)', flush=True)
+        for h in hooks:
+            h.remove()
+        for M in mats:
+            M.requires_grad_(False)
+        return {'examples': len(ex), 'steps': len(losses), 'final_loss': float(np.mean(losses[-100:])), 'seconds': time.time() - t0}
+
+    def generate(users):
+        outs = []
+        for i in range(0, len(users), GEN_BS):
+            enc = tok([chat(tok, u) for u in users[i:i + GEN_BS]], return_tensors='pt', padding=True, add_special_tokens=False).to('cuda')
+            with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16):
+                g = model.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False, pad_token_id=tok.pad_token_id)
+            outs += tok.batch_decode(g[:, enc['input_ids'].shape[1]:], skip_special_tokens=True)
+        return [o.strip() for o in outs]
+
+    for arm in a.arms:
+        print(arm, flush=True)
+        info = {}
+        if arm != 'native':
+            start, source = TRAIN.get(arm, (arm, None))
+            set_rows(starts[start])
+            if source:
+                pairs = arm_pairs(source, a.split, Hs)
+                info = train(pairs) | {'pairs': len(pairs), 'chars_covered': len({c for z, _ in pairs for c in z if c in Hs})}
+        rz = list(test.zh) if arm == 'native' else [replace(z, Hs) for z in test.zh]
+        read = generate([READ.format(x=z) for z in rz])
+        write_raw = generate([WRITE.format(x=e) for e in test.en])
+        json.dump({'arm': arm, 'predictions': read}, open(out_dir / f'zs_preds_{arm}.json', 'w'), ensure_ascii=False)
+        json.dump({'arm': arm, 'src_en': list(test.en), 'ref_zh': list(test.zh), 'raw': write_raw,
+                   'predictions': [unreplace(w, Hs) for w in write_raw],
+                   'new_token_emissions': [[c for c in H if placeholder(c) in w for _ in range(w.count(placeholder(c)))] for w in write_raw]},
+                  open(out_dir / f'write_{arm}.json', 'w'), ensure_ascii=False)
+        meta['arms'][arm] = info
+        print(arm, 'done', info, flush=True)
+        json.dump(meta, open(out_dir / 'meta.json', 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()

@@ -2611,3 +2611,4 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   information-matching experiment, 5 systems, yes/no on the marked word, >= 2 native annotators). The plan was committed
   before annotation. Dry run with judge labels: the primary contrast (usage - definitions) is detectable under both judges.
   The LLM teacher prompts were added as an appendix.
+- 2026-12-07 — Completed the three-reviewer mock ARR panel; reviews and triage: notes/panel_2026-12/.

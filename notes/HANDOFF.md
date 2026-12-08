@@ -34,6 +34,7 @@ No DL_ jobs queued or running. Everything committed and pushed. Nothing is waiti
   in scripts/generate_macros_v2.py. New citations checked against arXiv/Crossref. The body is 5.3 of 8 pages.
   Gates: check_hardcoded 0, reportkit prose 0 / pdf 0 (reportkit.toml added), repokit OK, pytest + ruff clean.
 - Isaac has not yet reviewed the abstract or paper.
+- Mock three-reviewer ARR panel completed; reviews and triage are in `notes/panel_2026-12/`.
 
 **Next:**
 1. Isaac reviews the abstract and paper.

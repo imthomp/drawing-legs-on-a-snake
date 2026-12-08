@@ -46831,6 +46831,46 @@
   "display": "70\\%",
   "source": "pilot_decision.py GO bar (Gemma judge)"
  },
+ "YAbsConfMeanQ": {
+  "raw": 0.08640494410406567,
+  "display": "9\\%",
+  "source": "recovered_ci.json (confirmation, qwen, judged-correct rate of mean, mean over 4 cells)"
+ },
+ "YAbsConfFullQ": {
+  "raw": 0.21677616200388772,
+  "display": "22\\%",
+  "source": "recovered_ci.json (confirmation, qwen, judged-correct rate of full50, mean over 4 cells)"
+ },
+ "YAbsConfTenQ": {
+  "raw": 0.18714731838947532,
+  "display": "19\\%",
+  "source": "recovered_ci.json (confirmation, qwen, judged-correct rate of synth10_prior, mean over 4 cells)"
+ },
+ "YAbsConfPriorQ": {
+  "raw": 0.1571145313025434,
+  "display": "16\\%",
+  "source": "recovered_ci.json (confirmation, qwen, judged-correct rate of gm_full_ctx_py, mean over 4 cells)"
+ },
+ "YAbsConfMeanG": {
+  "raw": 0.20395403246311195,
+  "display": "20\\%",
+  "source": "recovered_ci.json (confirmation, gemma, judged-correct rate of mean, mean over 4 cells)"
+ },
+ "YAbsConfFullG": {
+  "raw": 0.37404191579931595,
+  "display": "37\\%",
+  "source": "recovered_ci.json (confirmation, gemma, judged-correct rate of full50, mean over 4 cells)"
+ },
+ "YAbsConfTenG": {
+  "raw": 0.3342980815760767,
+  "display": "33\\%",
+  "source": "recovered_ci.json (confirmation, gemma, judged-correct rate of synth10_prior, mean over 4 cells)"
+ },
+ "YAbsConfPriorG": {
+  "raw": 0.2937612263477769,
+  "display": "29\\%",
+  "source": "recovered_ci.json (confirmation, gemma, judged-correct rate of gm_full_ctx_py, mean over 4 cells)"
+ },
  "YConfCISynthTenQ": {
   "raw": [
    0.6276215460585461,

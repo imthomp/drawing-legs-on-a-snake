@@ -91,7 +91,9 @@ def main():
                     gains[v] = gains[v] + (r[v] - r['mean'])
                 fulls = fulls + (r['full50'] - r['mean'])
             pooled = {v: ci(gains[v] / fulls) for v in common}
-            out[f'{run}|{j}'] = {'cells': res, 'pooled_ci': pooled}
+            rates = {name: {s_: float(ok[s_].mean()) for s_ in ok} for name, (ok, _) in cells.items()}
+            mean_rates = {s_: float(np.mean([r[s_] for r in rates.values()])) for s_ in ['mean', 'full50', *common]}
+            out[f'{run}|{j}'] = {'cells': res, 'pooled_ci': pooled, 'rates': rates, 'mean_rates': mean_rates}
             print(run, j, {v: [round(x, 3) for x in c] for v, c in pooled.items()}, flush=True)
     json.dump(out, open(ROOT / 'results' / 'recovered_ci.json', 'w'), indent=1)
 

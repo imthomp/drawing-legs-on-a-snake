@@ -1802,6 +1802,11 @@ for run, fname in [('Pilot', 'pilot_decision.json'), ('Conf', 'confirmation_deci
 add('YBarQ', 0.80, pct(0.80), 'pilot_decision.py GO bar (Qwen judge)'); add('YBarG', 0.70, pct(0.70), 'pilot_decision.py GO bar (Gemma judge)')
 if (R / 'recovered_ci.json').is_file():
     RC = json.loads((R / 'recovered_ci.json').read_text())
+    for j, J_ in [('qwen', 'Q'), ('gemma', 'G')]:
+        mr = RC[f'confirmation|{j}'].get('mean_rates', {})
+        for s_, S_ in [('mean', 'Mean'), ('full50', 'Full'), ('synth10_prior', 'Ten'), ('gm_full_ctx_py', 'Prior')]:
+            if s_ in mr:
+                add(f'YAbsConf{S_}{J_}', mr[s_], pct(mr[s_]), f'recovered_ci.json (confirmation, {j}, judged-correct rate of {s_}, mean over 4 cells)')
     for run, RR in [('confirmation', 'Conf'), ('all8', 'All')]:
         for j, J in J2.items():
             for v, V in [('synth10_prior', 'SynthTen'), ('gm_full_ctx_py', 'Prior')]:

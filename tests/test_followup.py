@@ -203,3 +203,16 @@ def test_chuvash_submit_script_never_uses_standby_and_names_jobs_dl():
     for line in s.splitlines():
         if ' -J ' in line:
             assert ' -J DL_' in line
+
+
+def test_chuvash_bootstrap_scores_match_corpus_chrf_and_readings_need_both_models():
+    np = pytest.importorskip('numpy')
+    from sacrebleu.metrics import CHRF
+    from chuvash_analysis import boot_scores, readings
+    c = CHRF(word_order=2); h, r = ['the cat sat', 'a dog', 'hi'], ['the cat sat down', 'the dog', 'hello']
+    st = np.array(c._extract_corpus_statistics(h, [r]))
+    assert abs(boot_scores(st, np.array([[0, 1, 2]]), c)[0] - c.corpus_score(h, [r]).score) < 1e-9
+    d = lambda p, lo: {'point': p, 'ci': [lo, p + 1]}
+    res = {'a': {'diff': {'parts-mean': d(1, .1), 'usage10_mean-mean': d(2, .5)}, 'chrf': {'usage10_parts': 5, 'parts': 4, 'usage10_mean': 3}},
+           'b': {'diff': {'parts-mean': d(1, -.1), 'usage10_mean-mean': d(2, .5)}, 'chrf': {'usage10_parts': 5, 'parts': 4, 'usage10_mean': 3}}}
+    assert readings(res) == {'parts_help': False, 'usage_helps': True, 'combine': True}

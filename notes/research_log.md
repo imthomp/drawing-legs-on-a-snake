@@ -2653,3 +2653,6 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - e (trained writing): prediction failed. No trained arm breaks generation (0/24); recall def 1-2%, defsent 4-8%,
   usage 11-18%, real 28-34%. The breakage seen before belongs to untrained swaps. Writing claim narrowed accordingly.
 - d rerun: 7B/Llama OOM on real50 after the truncation fix; added token-weighted gradient accumulation; resubmitted.
+- f (FOCUS-style monolingual prior): helps (36-47%), close to the dictionary prior, 38-42 points below LLM usage.
+- Chuvash letters experiment pre-registered and launched (scope test for "parts do not help"). Gemma-4 teacher
+  writes poor Chuvash: usable pairs for 4 of 7 letter forms only.

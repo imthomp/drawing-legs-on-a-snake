@@ -2,7 +2,19 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
-## RESUME HERE (2026-12-08, late): a2 and e done and written in; d rerun for 7B/Llama running
+## RESUME HERE (2026-12-08, night): f done; Chuvash + LLM rerun running
+**f (FOCUS-style prior, bert-base-chinese):** both pre-registered readings hold: 36-47% recovered (CIs exclude 0),
+usage leads by 38-42 points. In the paper (sec:information, Table info row), audit v10 F OK.
+**Chuvash (notes/prereg_chuvash.md, src/chuvash_fix.py, submit scripts/slurm/submit_chuvash.sh):** Isaac approved
+2026-12-08. 8 arms x 2 NLLB sizes, FLORES+ chv->eng, chrF++/COMET. Running: full arms (both sizes) and 3.3B usage arms.
+Teacher (Gemma-4-31B) failed for 3 of 7 letter forms (ӳ Ҫ Ӳ: repetition loops, truncated JSON) and the kept pairs
+are poor (Latin breve letters, duplicates); kept as pre-registered, report descriptively. When all 16 result files
+exist: `PYTHONPATH=src .venv/bin/python src/chuvash_analysis.py` (written before results), then add macros + a
+paragraph (scope of the parts claim) and an audit section. Early: 600M unk 16.5 chrF++, parts 14.5.
+**LLM rerun (7B/Llama):** see below; still training at ~55 min.
+**Page budget:** body 7.92 of 8 pages; LLM + Chuvash text will need trimming elsewhere.
+
+## Earlier (2026-12-08, late) (2026-12-08, late): a2 and e done and written in; d rerun for 7B/Llama running
 **Running:** DL_newtok_{s1,s2}_{qwen2.5-7b,llama3.1-8b} (4 GPU jobs, 2:30 limit, started ~now) + 8 judge jobs
 (afterok). First attempt ran out of GPU memory on real50; fixed with token-weighted gradient accumulation
 (src/llm_newtok.py micro_batches, MAX_TRAIN_TOKENS=3072; same update). Qwen2.5-1.5B rerun + judges are done.

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Follow-up experiments (notes/prereg_followup_experiments.md). Placement: byurc --prefer safe, A100 tier (no standby:
-# preempted jobs are cancelled here and kill their dependents). Usage: scripts/slurm/submit_followup.sh [abc|d|all]
+# preempted jobs are cancelled here and kill their dependents). Usage: scripts/slurm/submit_followup.sh [abc|d|e|all]
 #   a: defsent10_mean (definitional sentences, Qwen teacher)   b: gsynth10_mean (Gemma-4-31B teacher)
 #   c: synthlate10_prior (teacher examples 11-20, prior start)  -> packaged, judged with both judges per cell
 #   d: src/llm_newtok.py (Qwen2.5-1.5B / 7B, NLLB-600M splits 2-3) -> judged with both judges
@@ -52,6 +52,24 @@ if [ "$WHAT" = d ] || [ "$WHAT" = all ]; then
         gpu 100G 1:00:00 --dependency=afterok:$N -J DL_judgenewtok${sp}_$llm -o logs/DL_judgenewtok${sp}_${llm}_%j.out --wrap="$E0; JUDGE_MODEL=$jm \$P src/llm_word_judge.py --only_zs --model nllb-600M --suffix $sp --preds_dir results/llm_newtok/$llm/${sp#_} --tag _newtok${sp}_$llm --zs_variants native mean gloss def10 synth10 gloss_synth10 real50" >/dev/null
       done
       echo "$llm$sp newtok=$N"
+    done
+  done
+fi
+
+if [ "$WHAT" = e ]; then
+  # e: writing with trained rows; defsentnp waits for the a2 teacher job if A2_TEACHER is set
+  for m in nllb-600M nllb-3.3B; do
+    if [ $m = nllb-3.3B ]; then bf=--bf16; T=2:45:00; else bf=""; T=2:10:00; fi  # measured 1:43-2:06 (synth mode)
+    for sp in _s1 _s2; do
+      for arm in def10 defsent10 defsentnp10 synth10 nodict10 gsynth10; do
+        dep=""; pre=""
+        if [ $arm = defsentnp10 ]; then
+          pre="\$P src/teacher_train_data.py $m $sp 10 llm_teacher_defsentnp_pairs.jsonl defsentnp && "
+          [ -n "$A2_TEACHER" ] && dep="--dependency=afterok:$A2_TEACHER"
+        fi
+        gpu 128G $T $dep -J DL_intozh_${arm}_mean${sp}_$m -o logs/DL_intozh_${arm}_mean${sp}_${m}_%j.out --wrap="$E0; ${pre}\$P src/train_into_zh.py --model $m $bf --mode synth --heldout_split $sp --data unk_train_pairs_k50_zs_${m}${sp}_${arm}.jsonl --tag ${arm}_mean${sp}" >/dev/null
+      done
+      echo "$m$sp e submitted"
     done
   done
 fi

@@ -83,3 +83,16 @@ loses 3-12 of ~12,100 pairs; others none). All d cells are rerun with otherwise 
 readings above are re-applied to the rerun; the first run's numbers are superseded (kept in git history, 8b595f0).
 Added, descriptive only: Llama-3.1-8B-Instruct (another family, untied; new rows appended by resizing the embeddings),
 same two splits, analysed the same way and pooled with the Qwen cells as a secondary summary ("all6").
+
+## e. Writing with trained rows (2026-12-08, before any run; mock panel 2, notes/panel_2026-12-08/triage.md)
+Why: in the writing test (notes/prereg_review_experiments.md A) every parts/sound/definition row was an untrained swap,
+while usage and real-data rows were trained, so "only usage can be written" carried the training-path confound that B
+removed for reading. Here every arm is trained the same way: src/train_into_zh.py --mode synth (zero-data data plus
+the arm's pairs, reversed to English->Chinese), mean start (no --init_override), same recipe and writable set as the
+existing synth/few50 writing runs; NLLB-600M and NLLB-3.3B x splits 2-3 (files _s1/_s2), 4 cells. Arms (training files
+already built for reading): def10_mean, defsent10_mean, defsentnp10_mean (a2), synth10_mean, nodict10_mean, gsynth10_mean.
+Measures (src/into_zh_analyze.py definitions): recall / precision of the held-out characters, emissions, chrF; "breaks
+generation" as pre-registered for A (precision < 10% or chrF more than 1 point below the mean row of the same split).
+Pre-stated reading: "usage, not definitions, can be written" holds for trained rows if def10_mean and defsent10_mean
+each break generation in >= 3 of 4 cells while synth10_mean and gsynth10_mean break in none. If the definition arms
+do not break, the writing claim narrows to untrained starts (the paper then says so). Everything else descriptive.

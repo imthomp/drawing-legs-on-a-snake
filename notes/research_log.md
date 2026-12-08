@@ -2625,3 +2625,8 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   384 sentences; no CI endpoint moves by more than 8 points; no conclusion changes.
 - Paper: split numbering aligned with the pre-registration, claims narrowed, related work sharpened, bib completed.
   Audit v8 extended to the chrF half of the contamination rule (matches the pipeline). All gates at 0.
+
+## 2026-12-08 (early) — Judge OOM on LLM outputs fixed
+- The four Qwen2.5-1.5B judge jobs ran out of GPU memory: some LLM outputs are long runs of new tokens. The judge now
+  splits only batches over 16,384 padded tokens; every existing NLLB batch is at most 13,552 (checked for both judges),
+  so earlier verdicts reproduce exactly (followup_analysis.py audits this). Regression test added; jobs resubmitted.

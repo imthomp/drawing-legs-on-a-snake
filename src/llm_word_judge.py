@@ -28,6 +28,16 @@ JUDGE = __import__('os').environ.get('JUDGE_MODEL', 'Qwen/Qwen2.5-32B-Instruct')
 JTAG = '' if JUDGE.startswith('Qwen/Qwen2.5-32B') else '_' + JUDGE.split('/')[-1]  # output-file suffix for non-default judges
 
 
+MAX_BATCH_TOKENS = 16384
+
+
+
+def sub_batch(rows, seq_len, limit=None):
+    """Rows per forward pass: the whole batch unless its padded size exceeds the token limit."""
+    limit = limit or MAX_BATCH_TOKENS
+    return rows if rows * seq_len <= limit else max(1, limit // seq_len)
+
+
 def messages(it):
     """Chat messages for one item; models without a system role (Gemma) get the system text prepended to the user turn."""
     if 'gemma' in JUDGE.lower():
@@ -66,11 +76,16 @@ def main():
         prompts = [tok.apply_chat_template(messages(it),
                                            tokenize=False, add_generation_prompt=True) for it in items]
         for i in range(0, len(prompts), 16):
-            enc = tok(prompts[i:i + 16], return_tensors='pt', padding=True).to('cuda')
-            with torch.no_grad():
-                lp = model(**enc).logits[:, -1].float().log_softmax(-1)
-            py = lp[:, yes].exp().sum(1); pn = lp[:, no].exp().sum(1)
-            out += (py / (py + pn)).cpu().tolist()
+            enc = tok(prompts[i:i + 16], return_tensors='pt', padding=True)
+            # batches of 16 as always; only a batch over MAX_BATCH_TOKENS (long degenerate outputs) is split, so
+            # every earlier judgment (all far below the limit) is reproduced exactly
+            k = sub_batch(*enc['input_ids'].shape)
+            for a in range(0, enc['input_ids'].shape[0], k):
+                sub = {n: t[a:a + k].to('cuda') for n, t in enc.items()}
+                with torch.no_grad():
+                    lp = model(**sub).logits[:, -1].float().log_softmax(-1)
+                py = lp[:, yes].exp().sum(1); pn = lp[:, no].exp().sum(1)
+                out += (py / (py + pn)).cpu().tolist()
         return np.array(out)
 
     cfg = U.MODELS['nllb-3.3B']; ntok = AutoTokenizer.from_pretrained(cfg['id'], **cfg['tok_kw'])

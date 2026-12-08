@@ -86,3 +86,11 @@ def test_followup_submit_script_never_uses_standby_and_names_jobs_dl():
     for line in s.splitlines():
         if ' -J ' in line:
             assert ' -J DL_' in line
+
+
+def test_judge_splits_only_oversized_batches():
+    pytest.importorskip('torch')
+    from llm_word_judge import MAX_BATCH_TOKENS, sub_batch
+    assert sub_batch(16, 845) == 16  # largest NLLB batch seen (13,520 tokens): unchanged, so old verdicts reproduce
+    assert sub_batch(16, 3000) == MAX_BATCH_TOKENS // 3000  # regression: long LLM outputs ran out of GPU memory
+    assert sub_batch(16, 40000) == 1

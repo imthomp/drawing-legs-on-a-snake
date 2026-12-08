@@ -278,3 +278,13 @@ def test_monocal_f1_counts_and_choice():
     assert GRID[0] == 0.0 and all(b <= 0 for b in GRID)
     assert choose({0.0: (1, 3, 0, 0.4), -2.0: (1, 0, 0, 1.0), -4.0: (1, 0, 0, 1.0)}) == -2.0
     assert choose({0.0: (0, 0, 1, 0.0), -1.0: (0, 0, 1, 0.0)}) == 0.0
+
+
+def test_monocal_readings_thresholds():
+    from llm_newtok_monocal_analyze import readings
+    cell = lambda brk, fs, fd: {'synth10_mono': {'breaks': brk, 'f1': fs}, 'def10_mono': {'f1': fd}}
+    W = {f'c{k}': cell(k == 0, 0.3, 0.1) for k in range(6)}
+    R = {j: {'synth10_mono-synth10_raw': {'ci': [-0.02, 0.01]}} for j in ['qwen', 'gemma']}
+    assert readings(W, R) == {'fixes_writing': True, 'usage_written_best': True, 'keeps_reading': True}
+    W['c1']['synth10_mono']['breaks'] = True; R['qwen']['synth10_mono-synth10_raw']['ci'][0] = -0.05
+    assert readings(W, R) == {'fixes_writing': False, 'usage_written_best': True, 'keeps_reading': False}

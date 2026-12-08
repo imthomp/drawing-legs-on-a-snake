@@ -18,7 +18,11 @@ pytest, ruff, audit_v10 0 flags, audit_chuvash 0 flags. Body 7.93 of 8 pages (no
 held-out examples 11-20 does NOT fix LLM writing (usage still breaks in 5/6 cells; bias small because the rows already
 look calibrated on teacher-style text, F1 0.71-0.78). Usage still written best (holds); reading unchanged (holds). The
 bias does catch definition rows in 7B/8B (+14-20 chrF). In the paper: sec:llm "Calibration" paragraph, intro bullet,
-Limitations. Possible next (not pre-registered, ask Isaac): fit the bias on ordinary monolingual Chinese text instead.
+Limitations. **g2 RUNNING (Isaac: "do #1", notes/prereg_llm_monocal.md):** bias fit on Chinese Wikipedia (data/mono_calib_s{1,2}.jsonl,
+not committed: regenerate with src/mono_calib_data.py; 765/774 sentences, 256/258 chars) with free generation, using the
+rows saved in g (/nobackup/.../llm_newtok_rows). Jobs: DL_monocal_smoke -> DL_monocal_{s1,s2}_<llm> (afterok) ->
+DL_judgemono (afterok). Then: `PYTHONPATH=src .venv/bin/python src/llm_newtok_monocal_analyze.py`, outcome in the prereg,
+audit_v10 section H, macros, sec:llm Calibration paragraph (8-page body is full: replace, don't add).
 Body: conclusion ends on p8, Limitations starts p9 (reportkit 8.04 incl. heading; 0 gates). No room for more text.
 **Next (Isaac's approved main-track list):**
 1. Reframe abstract/intro around the method headline (10 LLM-written examples ~3/4 of the gain, ~5-10 real pairs,

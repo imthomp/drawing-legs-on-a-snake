@@ -1,0 +1,18 @@
+{
+ "shard": "20231101.zh/train-00000-of-00006.parquet",
+ "pool_sentences": 326431,
+ "splits": {
+  "_s1": {
+   "sentences": 765,
+   "chars_covered": 256,
+   "chars_full": 254,
+   "heldout": 258
+  },
+  "_s2": {
+   "sentences": 774,
+   "chars_covered": 258,
+   "chars_full": 258,
+   "heldout": 258
+  }
+ }
+}

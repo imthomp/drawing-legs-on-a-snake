@@ -50,3 +50,15 @@ If reading 1 fails, the paper keeps "a new LLM row needs its output side calibra
 - Bootstrap: B = 4,000 resamples (recovered_ci.B, as every pooled CI in the paper), not 1,000.
 - Recovered shares (descriptive) use this run's re-judged mean and real50_raw as the reference, from the same judge
   files, instead of the stored d files. The breaks rule still uses the stored write_mean.json chrF (untrained arm).
+
+## Outcome (2026-12-08; src/llm_newtok_calib_analyze.py written before results; audit_v10 G 0 flags)
+1. fixes_writing FAILS: synth10_cal still breaks generation in 5 of 6 cells (only Llama s1 fixed). b* for usage is
+   0 to -5.5 because the uncalibrated usage rows already score teacher-forced F1 0.71-0.78 on the held-out teacher
+   examples; precision 3-25% -> 3-46%, chrF up 1-3 points where b* != 0. real50 b* is ~0 (5 of 6 still break).
+2. usage_written_best HOLDS (synth10_cal F1 > def10_cal F1 in at least 5 of 6 cells).
+3. keeps_reading HOLDS: synth10_cal - synth10_raw +0.1 (Qwen) / +0.2 (Gemma) points, CIs -0.1..+0.4.
+Descriptive: the bias catches definition rows in the 7B/8B models (b* -13.25 to -18.25; chrF +14 to +20), not in
+1.5B (b* 0). Reading of the failure: trained rows look calibrated on text like their training data and over-fire on
+ordinary sentences, so a calibration set needs ordinary text (not tried). Reproduction: def10/synth10 raw reproduce the
+stored d reading outputs exactly; real50 only 7-17% in 5 of 6 cells (training nondeterminism over the long run).
+Paper: sec:llm "Calibration" paragraph, intro bullet, conclusion, Limitations.

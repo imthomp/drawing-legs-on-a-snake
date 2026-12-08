@@ -46794,6 +46794,107 @@
   "display": "6",
   "source": "llm_newtok.json"
  },
+ "YCalCells": {
+  "raw": 6,
+  "display": "6",
+  "source": "llm_newtok_calib.json (cells)"
+ },
+ "YCalBrokenSynth": {
+  "raw": 5,
+  "display": "5",
+  "source": "llm_newtok_calib.json (cells where calibrated usage still breaks generation)"
+ },
+ "YCalSynthCalibFone": {
+  "raw": [
+   0.7618311763569635,
+   0.7766086604613517,
+   0.7388825541619156,
+   0.7472097121597807,
+   0.7137504683402023,
+   0.7255360623781676
+  ],
+  "display": "0.71--0.78",
+  "source": "calib.json (teacher-forced F1 of uncalibrated usage rows on held-out teacher examples)"
+ },
+ "YCalSynthBias": {
+  "raw": [
+   0.75,
+   0.0,
+   2.5,
+   5.5,
+   5.0,
+   2.5
+  ],
+  "display": "0--5.5",
+  "source": "llm_newtok_calib.json (|b*| of usage rows, logits)"
+ },
+ "YCalDefBias": {
+  "raw": [
+   18.25,
+   17.5,
+   13.75,
+   13.25
+  ],
+  "display": "13.25--18.25",
+  "source": "llm_newtok_calib.json (|b*| of definition rows, 7B and 8B models)"
+ },
+ "YCalDefChrfGain": {
+  "raw": [
+   14.257591885098819,
+   13.84237561417713,
+   19.287750792184465,
+   19.52705633167019
+  ],
+  "display": "14--20",
+  "source": "llm_newtok_calib.json (chrF gain of calibrated definition rows, 7B and 8B models)"
+ },
+ "YCalSynthPrecRaw": {
+  "raw": [
+   0.059322033898305086,
+   0.03346425765907306,
+   0.055235098758958226,
+   0.09581395348837209,
+   0.2453416149068323,
+   0.24736147757255936
+  ],
+  "display": "3\\%--25\\%",
+  "source": "llm_newtok_calib.json (writing precision, synth10_raw)"
+ },
+ "YCalSynthPrecCal": {
+  "raw": [
+   0.1146817895400126,
+   0.03346425765907306,
+   0.11937299035369775,
+   0.26591375770020537,
+   0.46164383561643835,
+   0.3268876611418048
+  ],
+  "display": "3\\%--46\\%",
+  "source": "llm_newtok_calib.json (writing precision, synth10_cal)"
+ },
+ "YCalReadDiffCI": {
+  "raw": [
+   -0.0011457971331974692,
+   0.004104977525633988
+  ],
+  "display": "$-$0.1 to $+$0.4",
+  "source": "llm_newtok_calib.json (synth10_cal - synth10_raw judged-correct rate, widest 95% CI over judges, points)"
+ },
+ "YCalReadingFixesWriting": {
+  "raw": false,
+  "display": "fails",
+  "source": "llm_newtok_calib.json (pre-registered reading)"
+ },
+ "YCalReadingUsageWrittenBest": {
+  "raw": true,
+  "display": "holds",
+  "source": "llm_newtok_calib.json (pre-registered reading)"
+ },
+ "YCalReadingKeepsReading": {
+  "raw": true,
+  "display": "holds",
+  "source": "llm_newtok_calib.json (pre-registered reading)"
+ },
  "YClusterMaxShift": {
   "raw": 0.15486877202927662,
   "display": "15",

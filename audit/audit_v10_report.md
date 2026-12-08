@@ -145,6 +145,85 @@
   [OK] gemma pooled focus_bert: 0.363747 vs 0.3637469726013246
   [OK] gemma pooled synth10_mean - focus_bert: 0.419658 vs 0.4196577174274859
 
+## G. g: output calibration for new LLM rows
+
+  [OK] qwen2.5-1.5b_s1 def10: b* 0.0 (calibration F1 0.142 -> 0.142)
+  [OK] qwen2.5-1.5b_s1 synth10: b* -0.75 (calibration F1 0.762 -> 0.765)
+  [OK] qwen2.5-1.5b_s1 real50: b* 0.0 (calibration F1 0.469 -> 0.469)
+  [OK] qwen2.5-1.5b_s1 def10_raw    recall 0.040 precision 0.001 chrF 10.4 breaks True
+  [OK] qwen2.5-1.5b_s1 def10_cal    recall 0.040 precision 0.001 chrF 10.4 breaks True
+  [OK] qwen2.5-1.5b_s1 synth10_raw  recall 0.196 precision 0.059 chrF 25.8 breaks True
+  [OK] qwen2.5-1.5b_s1 synth10_cal  recall 0.176 precision 0.115 chrF 27.3 breaks True
+  [OK] qwen2.5-1.5b_s1 real50_raw   recall 0.343 precision 0.148 chrF 29.5 breaks False
+  [OK] qwen2.5-1.5b_s1 real50_cal   recall 0.343 precision 0.148 chrF 29.5 breaks False
+  [NOTE] qwen2.5-1.5b_s1 def10_raw reproduces 100% of the stored d reading outputs
+  [NOTE] qwen2.5-1.5b_s1 synth10_raw reproduces 100% of the stored d reading outputs
+  [NOTE] qwen2.5-1.5b_s1 real50_raw reproduces 14% of the stored d reading outputs
+  [OK] qwen2.5-1.5b_s2 def10: b* 0.0 (calibration F1 0.178 -> 0.178)
+  [OK] qwen2.5-1.5b_s2 synth10: b* 0.0 (calibration F1 0.777 -> 0.777)
+  [OK] qwen2.5-1.5b_s2 real50: b* 0.0 (calibration F1 0.466 -> 0.466)
+  [OK] qwen2.5-1.5b_s2 def10_raw    recall 0.025 precision 0.001 chrF 17.5 breaks True
+  [OK] qwen2.5-1.5b_s2 def10_cal    recall 0.025 precision 0.001 chrF 17.5 breaks True
+  [OK] qwen2.5-1.5b_s2 synth10_raw  recall 0.219 precision 0.033 chrF 26.0 breaks True
+  [OK] qwen2.5-1.5b_s2 synth10_cal  recall 0.219 precision 0.033 chrF 26.0 breaks True
+  [OK] qwen2.5-1.5b_s2 real50_raw   recall 0.340 precision 0.157 chrF 28.7 breaks True
+  [OK] qwen2.5-1.5b_s2 real50_cal   recall 0.340 precision 0.157 chrF 28.7 breaks True
+  [NOTE] qwen2.5-1.5b_s2 def10_raw reproduces 100% of the stored d reading outputs
+  [NOTE] qwen2.5-1.5b_s2 synth10_raw reproduces 100% of the stored d reading outputs
+  [NOTE] qwen2.5-1.5b_s2 real50_raw reproduces 17% of the stored d reading outputs
+  [OK] qwen2.5-7b_s1 def10: b* -18.25 (calibration F1 0.152 -> 0.259)
+  [OK] qwen2.5-7b_s1 synth10: b* -2.5 (calibration F1 0.739 -> 0.747)
+  [OK] qwen2.5-7b_s1 real50: b* -0.5 (calibration F1 0.492 -> 0.493)
+  [OK] qwen2.5-7b_s1 def10_raw    recall 0.215 precision 0.019 chrF 17.8 breaks True
+  [OK] qwen2.5-7b_s1 def10_cal    recall 0.110 precision 0.134 chrF 32.0 breaks True
+  [OK] qwen2.5-7b_s1 synth10_raw  recall 0.305 precision 0.055 chrF 30.0 breaks True
+  [OK] qwen2.5-7b_s1 synth10_cal  recall 0.287 precision 0.119 chrF 31.8 breaks True
+  [OK] qwen2.5-7b_s1 real50_raw   recall 0.403 precision 0.433 chrF 33.4 breaks True
+  [OK] qwen2.5-7b_s1 real50_cal   recall 0.402 precision 0.463 chrF 33.6 breaks True
+  [NOTE] qwen2.5-7b_s1 def10_raw reproduces 100% of the stored d reading outputs
+  [NOTE] qwen2.5-7b_s1 synth10_raw reproduces 100% of the stored d reading outputs
+  [NOTE] qwen2.5-7b_s1 real50_raw reproduces 12% of the stored d reading outputs
+  [OK] qwen2.5-7b_s2 def10: b* -17.5 (calibration F1 0.164 -> 0.277)
+  [OK] qwen2.5-7b_s2 synth10: b* -5.5 (calibration F1 0.747 -> 0.762)
+  [OK] qwen2.5-7b_s2 real50: b* 0.0 (calibration F1 0.441 -> 0.441)
+  [OK] qwen2.5-7b_s2 def10_raw    recall 0.187 precision 0.018 chrF 18.1 breaks True
+  [OK] qwen2.5-7b_s2 def10_cal    recall 0.104 precision 0.117 chrF 31.9 breaks True
+  [OK] qwen2.5-7b_s2 synth10_raw  recall 0.317 precision 0.096 chrF 28.3 breaks True
+  [OK] qwen2.5-7b_s2 synth10_cal  recall 0.266 precision 0.266 chrF 31.4 breaks True
+  [OK] qwen2.5-7b_s2 real50_raw   recall 0.371 precision 0.284 chrF 32.4 breaks True
+  [OK] qwen2.5-7b_s2 real50_cal   recall 0.371 precision 0.284 chrF 32.4 breaks True
+  [NOTE] qwen2.5-7b_s2 def10_raw reproduces 100% of the stored d reading outputs
+  [NOTE] qwen2.5-7b_s2 synth10_raw reproduces 100% of the stored d reading outputs
+  [NOTE] qwen2.5-7b_s2 real50_raw reproduces 100% of the stored d reading outputs
+  [OK] llama3.1-8b_s1 def10: b* -13.75 (calibration F1 0.117 -> 0.237)
+  [OK] llama3.1-8b_s1 synth10: b* -5.0 (calibration F1 0.714 -> 0.730)
+  [OK] llama3.1-8b_s1 real50: b* 0.0 (calibration F1 0.474 -> 0.474)
+  [OK] llama3.1-8b_s1 def10_raw    recall 0.108 precision 0.046 chrF 6.1 breaks True
+  [OK] llama3.1-8b_s1 def10_cal    recall 0.111 precision 0.111 chrF 25.4 breaks True
+  [OK] llama3.1-8b_s1 synth10_raw  recall 0.381 precision 0.245 chrF 28.9 breaks True
+  [OK] llama3.1-8b_s1 synth10_cal  recall 0.325 precision 0.462 chrF 30.0 breaks False
+  [OK] llama3.1-8b_s1 real50_raw   recall 0.455 precision 0.232 chrF 28.1 breaks True
+  [OK] llama3.1-8b_s1 real50_cal   recall 0.455 precision 0.232 chrF 28.1 breaks True
+  [NOTE] llama3.1-8b_s1 def10_raw reproduces 100% of the stored d reading outputs
+  [NOTE] llama3.1-8b_s1 synth10_raw reproduces 100% of the stored d reading outputs
+  [NOTE] llama3.1-8b_s1 real50_raw reproduces 7% of the stored d reading outputs
+  [OK] llama3.1-8b_s2 def10: b* -13.25 (calibration F1 0.133 -> 0.268)
+  [OK] llama3.1-8b_s2 synth10: b* -2.5 (calibration F1 0.726 -> 0.735)
+  [OK] llama3.1-8b_s2 real50: b* 0.0 (calibration F1 0.445 -> 0.445)
+  [OK] llama3.1-8b_s2 def10_raw    recall 0.069 precision 0.016 chrF 5.2 breaks True
+  [OK] llama3.1-8b_s2 def10_cal    recall 0.095 precision 0.063 chrF 24.7 breaks True
+  [OK] llama3.1-8b_s2 synth10_raw  recall 0.385 precision 0.247 chrF 27.7 breaks True
+  [OK] llama3.1-8b_s2 synth10_cal  recall 0.364 precision 0.327 chrF 28.7 breaks True
+  [OK] llama3.1-8b_s2 real50_raw   recall 0.410 precision 0.315 chrF 29.2 breaks True
+  [OK] llama3.1-8b_s2 real50_cal   recall 0.410 precision 0.315 chrF 29.2 breaks True
+  [NOTE] llama3.1-8b_s2 def10_raw reproduces 100% of the stored d reading outputs
+  [NOTE] llama3.1-8b_s2 synth10_raw reproduces 100% of the stored d reading outputs
+  [NOTE] llama3.1-8b_s2 real50_raw reproduces 8% of the stored d reading outputs
+  break counts {'def10_raw': 6, 'def10_cal': 6, 'synth10_raw': 6, 'synth10_cal': 5, 'real50_raw': 5, 'real50_cal': 5} vs stored {'def10_raw': 6, 'def10_cal': 6, 'synth10_raw': 6, 'synth10_cal': 5, 'real50_raw': 5, 'real50_cal': 5}
+  [OK] qwen pooled synth10_cal - synth10_raw: 0.000677 vs 0.0006766411602621425
+  [OK] gemma pooled synth10_cal - synth10_raw: 0.001998 vs 0.001997924113792062
+  [OK] readings {'fixes_writing': False, 'usage_written_best': True, 'keeps_reading': True}
+
 ## Summary
 
 0 flagged item(s):

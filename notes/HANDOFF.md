@@ -14,13 +14,13 @@ pytest, ruff, audit_v10 0 flags, audit_chuvash 0 flags. Body 7.93 of 8 pages (no
   emitted. results/llm_newtok/ per-arm predictions (37 MB) are tracked like results/unk_v3/ (the audit reads them).
 - MetricX cross-check (other session, audit/mtscore_metricx_report.md): corpus delta reproduces; never make
   per-segment MetricX claims. Cleanup done (legacy CSVs -> results/legacy/, model dirs symlinked to archive).
-**Running (2026-12-08): g, output calibration for new LLM rows (notes/prereg_llm_calibration.md, pre-registered;
-src/llm_newtok_calib.py; analysis src/llm_newtok_calib_analyze.py written before results).** Jobs DL_calib_{s1,s2}_<llm>
-(6 GPU jobs; 1.5B ~0:45, 7B/Llama ~2-2.5h) + 12 DL_judgecalib judge jobs (afterok). Smoke test OK; caution from the
-calibration curve only: raw rows already score F1 0.76 on the teacher examples, so b* is small (-0.75 on 1.5B s1) and
-reading 1 may fail. When all judges finish: `PYTHONPATH=src .venv/bin/python src/llm_newtok_calib_analyze.py`, record
-the outcome in the prereg, add an audit_v10 section, macros, and update sec:llm (whatever the outcome).
-**Next after g (Isaac's approved main-track list):**
+**g DONE (2026-12-08, notes/prereg_llm_calibration.md; audit_v10 G 0 flags):** a logit bias fit on the teacher's
+held-out examples 11-20 does NOT fix LLM writing (usage still breaks in 5/6 cells; bias small because the rows already
+look calibrated on teacher-style text, F1 0.71-0.78). Usage still written best (holds); reading unchanged (holds). The
+bias does catch definition rows in 7B/8B (+14-20 chrF). In the paper: sec:llm "Calibration" paragraph, intro bullet,
+Limitations. Possible next (not pre-registered, ask Isaac): fit the bias on ordinary monolingual Chinese text instead.
+Body: conclusion ends on p8, Limitations starts p9 (reportkit 8.04 incl. heading; 0 gates). No room for more text.
+**Next (Isaac's approved main-track list):**
 1. Reframe abstract/intro around the method headline (10 LLM-written examples ~3/4 of the gain, ~5-10 real pairs,
    frozen model, trained NLLB rows safe to generate).
 2. Third mock panel; state the +-3-point equivalence margin relative to the reference gain; seeds only if asked.

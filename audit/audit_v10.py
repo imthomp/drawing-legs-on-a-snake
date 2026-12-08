@@ -12,6 +12,10 @@ llm_newtok, teacher_train_data, llm_teacher_data, cluster_sensitivity, coverage_
   E. e (writing with trained rows): each run trained on its arm's file (pair count); recall / precision / emissions /
      chrF drop recomputed from the raw outputs vs results/writing_trained.json; break counts
   F. f (FOCUS-style prior): judge items == prediction files; pooled shares vs results/followup_focus.json
+  G. g (output calibration, notes/prereg_llm_calibration.md): b* re-chosen from the stored F1 curve and re-derived from
+     its (tp, fp, fn); writing recall / precision / chrF / breaks recomputed from the raw outputs vs
+     results/llm_newtok_calib.json; judge items == prediction files; pooled synth10_cal - synth10_raw; readings;
+     reproduction of the d outputs by the raw arms (descriptive)
 Writes audit/audit_v10_report.md."""
 import json
 import re
@@ -191,6 +195,75 @@ for j, jt in JUDGES.items():
             full += rate['full50'] - rate['mean']; gain += rate['focus_bert'] - rate['mean']; gs += rate['synth10_mean'] - rate['mean']
     check(f'{j} pooled focus_bert', gain / full, FF[j]['point']['focus_bert'])
     check(f'{j} pooled synth10_mean - focus_bert', (gs - gain) / full, FF[j]['point']['synth10_mean-focus_bert'])
+
+say('\n## G. g: output calibration for new LLM rows\n')
+GC = json.load(open(R / 'llm_newtok_calib.json'))
+GCELLS = [(llm, sp) for llm in ['qwen2.5-1.5b', 'qwen2.5-7b', 'llama3.1-8b'] for sp in SPLITS]
+GARMS = [f'{a}_{v}' for a in ['def10', 'synth10', 'real50'] for v in ['raw', 'cal']]
+PH = re.compile(r'<\|newzh_([0-9a-f]+)\|>')
+gbreak, gf1 = Counter(), {}
+for llm, sp in GCELLS:
+    d = R / 'llm_newtok' / llm / sp.lstrip('_'); H = heldout('nllb-600M', sp); c = f'{llm}{sp}'
+    cal = json.load(open(d / 'calib.json'))
+    for arm, info in cal['arms'].items():
+        cur = {float(k): v for k, v in info['curve'].items()}
+        f1s = {b: 2 * tp / (2 * tp + fp + fn) if tp + fp + fn else 0.0 for b, (tp, fp, fn, _) in cur.items()}
+        best = max(f1s.values()); b = max(k for k, v in f1s.items() if v == best)
+        ok = b == info['bias'] == GC['writing'][c]['bias'][arm] and all(abs(f1s[k] - cur[k][3]) < 1e-12 for k in cur) \
+            and all(v[0] + v[2] == info['calib_ref_new'] for v in cur.values()) and b <= 0
+        say(f'  [{"OK" if ok else "DIFF"}] {c} {arm}: b* {b} (calibration F1 {f1s[0.0]:.3f} -> {f1s[b]:.3f})')
+        if not ok:
+            FAIL.append(f'g bias {c} {arm}')
+    base = CHRF().corpus_score(json.load(open(d / 'write_mean.json', encoding='utf-8'))['predictions'],
+                               [json.load(open(d / 'write_mean.json', encoding='utf-8'))['ref_zh']]).score
+    for a in GARMS:
+        w = json.load(open(d / f'write_{a}.json', encoding='utf-8'))
+        mt = rn = em = 0
+        for raw, ref in zip(w['raw'], w['ref_zh']):
+            e = Counter(chr(int(x, 16)) for x in PH.findall(raw))
+            if set(e) - H:
+                FAIL.append(f'g placeholder of a non-held-out character {c} {a}')
+            rc = Counter(ch for ch in ref if ch in H)
+            mt += sum(min(v, e[k]) for k, v in rc.items()); rn += sum(rc.values()); em += sum(e.values())
+        chrf = CHRF().corpus_score(w['predictions'], [w['ref_zh']]).score
+        prec = mt / em if em else None
+        brk = (prec is not None and prec < 0.10) or base - chrf > 1
+        x = GC['writing'][c][a]
+        ok = abs(mt / rn - x['recall']) < 1e-12 and em == x['emissions'] and abs(chrf - x['chrf']) < 1e-9 and brk == x['breaks'] \
+            and (prec is None or abs(prec - x['precision']) < 1e-12)
+        gbreak[a] += brk
+        p_, r_ = prec or 0.0, mt / rn
+        gf1[c, a] = 2 * p_ * r_ / (p_ + r_) if p_ + r_ else 0.0
+        say(f'  [{"OK" if ok else "DIFF"}] {c} {a:12s} recall {mt / rn:.3f} precision {"n/a" if prec is None else f"{prec:.3f}"} chrF {chrf:.1f} breaks {brk}')
+        if not ok:
+            FAIL.append(f'g writing {c} {a}')
+    for a in ['def10', 'synth10', 'real50']:
+        old = json.load(open(d / f'zs_preds_{a}.json', encoding='utf-8'))['predictions']
+        new = json.load(open(d / f'zs_preds_{a}_raw.json', encoding='utf-8'))['predictions']
+        say(f'  [NOTE] {c} {a}_raw reproduces {sum(x == y for x, y in zip(old, new)) / len(old):.0%} of the stored d reading outputs')
+say(f'  break counts {dict(gbreak)} vs stored {GC["breaks_in_cells"]}')
+if any(gbreak[k] != v for k, v in GC['breaks_in_cells'].items()):
+    FAIL.append('g break counts')
+for j, jt in JUDGES.items():
+    dsum, n = 0.0, 0
+    for llm, sp in GCELLS:
+        by = defaultdict(dict)
+        for it in jl(R / f'llm_word_judge_items_newtokcal{sp}_{llm}{jt}.jsonl'):
+            by[it['system']][it['idx']] = it
+        for a in ['mean', *GARMS]:
+            preds = json.load(open(R / 'llm_newtok' / llm / sp.lstrip('_') / f'zs_preds_{a}.json', encoding='utf-8'))['predictions']
+            if [by[a][i]['hyp'] for i in sorted(by[a])] != preds:
+                FAIL.append(f'g items != preds {llm}{sp}{jt} {a}')
+        rate = {a: sum(v['p_yes'] > .5 for v in by[a].values()) / len(by[a]) for a in ['synth10_raw', 'synth10_cal']}
+        dsum += rate['synth10_cal'] - rate['synth10_raw']; n += 1
+    check(f'{j} pooled synth10_cal - synth10_raw', dsum / n, GC['reading'][j]['synth10_cal-synth10_raw']['point'])
+mine = {'fixes_writing': gbreak['synth10_cal'] <= 1,
+        'usage_written_best': sum(gf1[f'{llm}{sp}', 'synth10_cal'] > gf1[f'{llm}{sp}', 'def10_cal'] for llm, sp in GCELLS) >= 5,
+        'keeps_reading': all(GC['reading'][j]['synth10_cal-synth10_raw']['ci'][0] > -0.03 for j in JUDGES)}
+ok = all(mine[k] == GC[k] for k in mine)
+say(f'  [{"OK" if ok else "DIFF"}] readings {mine}')
+if not ok:
+    FAIL.append('g readings')
 
 say('\n## Summary\n'); say(f'{len(FAIL)} flagged item(s):'); [say(f'- {x}') for x in FAIL]
 (ROOT / 'audit' / 'audit_v10_report.md').write_text('\n'.join(OUT) + '\n')

@@ -1,0 +1,52 @@
+{
+  "macro": "WNllbBigLoraEmb",
+  "stage": "slice",
+  "pairs": 64,
+  "segment_max_abs_error": 0.125,
+  "segment_p99_abs_error": 0.08531250000000012,
+  "segment_mean_abs_error": 0.019195556640625,
+  "segments_over_tolerance": 15,
+  "saved_paired_delta": 0.0236053466796875,
+  "mtscore_paired_delta": 0.0355377197265625,
+  "abs_delta_error": 0.011932373046875,
+  "tolerances": {
+    "segment": 0.05,
+    "segment_p99": 0.02,
+    "delta": 0.005
+  },
+  "passed": false,
+  "mtscore_meta": {
+    "metric": {
+      "name": "MetricX-24-L",
+      "family": "MetricX-24",
+      "backend": "metricx24",
+      "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
+      "needs_ref": true,
+      "higher_better": false,
+      "ranked": true,
+      "params": {}
+    },
+    "model_revision": "febb720e29a059df2e8af3ffd71dcdc9e0a24910",
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.6",
+      "unbabel-comet": "2.2.6",
+      "sacrebleu": "2.6.0",
+      "bert_score": "0.3.12",
+      "bleurt-pytorch": "0.0.1"
+    },
+    "items": "/nobackup/archive/usr/it238/drawing-legs-on-a-snake/audit_mtscore_metricx/slice.parquet",
+    "items_sha256": "043b9fe52101d59519df4b78f1ddf8af20e30a98a8a74e95bfe41479799393f7",
+    "n_items": 128,
+    "chunk": 20000,
+    "batch_size": 16,
+    "host": "cs-2-1",
+    "slurm_job": "16187057",
+    "shard": 0,
+    "nshards": 1,
+    "n_done": 128,
+    "n_null": 0,
+    "n_shard_items": 128,
+    "complete": true
+  }
+}

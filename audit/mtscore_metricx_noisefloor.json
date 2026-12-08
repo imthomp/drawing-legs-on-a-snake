@@ -1,0 +1,29 @@
+{
+  "saved_paired_delta": 0.0236053466796875,
+  "runs": {
+    "same_order_bs16": {
+      "identical": 53,
+      "n": 128,
+      "max_abs_err": 0.125,
+      "max_abs_ulps": 8.0,
+      "p99_abs_err": 0.09375,
+      "paired_delta": 0.0265350341796875
+    },
+    "reversed_bs8": {
+      "identical": 57,
+      "n": 128,
+      "max_abs_err": 0.125,
+      "max_abs_ulps": 8.0,
+      "p99_abs_err": 0.08953125000000006,
+      "paired_delta": 0.0299224853515625
+    },
+    "bs1": {
+      "identical": 54,
+      "n": 128,
+      "max_abs_err": 0.125,
+      "max_abs_ulps": 4.0,
+      "p99_abs_err": 0.0625,
+      "paired_delta": 0.026153564453125
+    }
+  }
+}

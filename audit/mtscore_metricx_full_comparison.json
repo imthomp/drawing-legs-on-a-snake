@@ -1,0 +1,60 @@
+{
+  "macro": "WNllbBigLoraEmb",
+  "max_abs_ulps": 28.5,
+  "identical_share": 0.4378265412748171,
+  "stage": "full",
+  "pairs": 1914,
+  "segment_max_abs_error": 0.1875,
+  "segment_p99_abs_error": 0.09375,
+  "segment_mean_abs_error": 0.016989872373383622,
+  "segments_over_tolerance": 465,
+  "saved_paired_delta": 0.30540021459884403,
+  "mtscore_paired_delta": 0.3060328245412095,
+  "abs_delta_error": 0.0006326099423654696,
+  "tolerances": {
+    "segment": 0.05,
+    "segment_p99": 0.02,
+    "delta": 0.005
+  },
+  "passed": false,
+  "mtscore_meta": {
+    "metric": {
+      "name": "MetricX-24-L",
+      "family": "MetricX-24",
+      "backend": "metricx24",
+      "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
+      "needs_ref": true,
+      "higher_better": false,
+      "ranked": true,
+      "params": {}
+    },
+    "model_revision": "febb720e29a059df2e8af3ffd71dcdc9e0a24910",
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.6",
+      "unbabel-comet": "2.2.6",
+      "sacrebleu": "2.6.0",
+      "bert_score": "0.3.12",
+      "bleurt-pytorch": "0.0.1"
+    },
+    "items": "/nobackup/archive/usr/it238/drawing-legs-on-a-snake/audit_mtscore_metricx/full.parquet",
+    "items_sha256": "1383d62f968c8981442fe6ac035a6b90a1f033eb8ad9d93413473038bdea1bf8",
+    "n_items": 3828,
+    "chunk": 20000,
+    "batch_size": 16,
+    "host": "cs-2-1",
+    "slurm_job": "16187194",
+    "shard": 0,
+    "nshards": 1,
+    "n_done": 3828,
+    "n_null": 0,
+    "n_shard_items": 3828,
+    "complete": true
+  },
+  "passed_original_tolerances": false,
+  "amended_criteria": {
+    "max_ulps": 8,
+    "min_identical_share": 0.35,
+    "delta_atol": 0.01
+  }
+}

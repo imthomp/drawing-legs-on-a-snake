@@ -73,3 +73,17 @@ if [ "$WHAT" = e ]; then
     done
   done
 fi
+
+if [ "$WHAT" = f ]; then
+  # f: FOCUS-style monolingual prior (bert-base-chinese), swapped into the zero-data model; prior jobs measured 0:06
+  for m in nllb-600M nllb-3.3B; do
+    if [ $m = nllb-3.3B ]; then bf=--bf16; else bf=""; fi
+    for sp in _s1 _s2; do
+      F=$(gpu 64G 0:30:00 -J DL_focus${sp}_$m -o logs/DL_focus${sp}_${m}_%j.out --wrap="$E0; \$P src/focus_prior.py --model $m --suffix $sp $bf")
+      for jm in $JUDGES; do
+        gpu 100G 0:40:00 --dependency=afterok:$F -J DL_judgefocus${sp}_$m -o logs/DL_judgefocus${sp}_${m}_%j.out --wrap="$E0; JUDGE_MODEL=$jm \$P src/llm_word_judge.py --only_zs --model $m --suffix $sp --tag _zsfocus${sp}_$m --zs_variants mean gm_full_ctx_py full50 synth10_mean def10_mean focus_bert" >/dev/null
+      done
+      echo "$m$sp focus=$F"
+    done
+  done
+fi

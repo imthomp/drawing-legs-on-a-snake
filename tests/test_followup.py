@@ -167,3 +167,22 @@ def test_newtok_micro_batches_split_only_oversized_batches_and_keep_every_exampl
     long = [([1] * 300, [2] * 300)] * 16  # regression: 7B / 8B ran out of memory on long real50 batches
     mbs = micro_batches(long, 3072)
     assert sum(mbs, []) == long and all(len(m) * 600 <= 3072 for m in mbs)
+
+
+def test_sparsemax_projects_onto_the_simplex_and_focus_weights_pick_nearest_anchors():
+    np = pytest.importorskip('numpy')
+    from focus_prior import focus_weights, sparsemax
+    p = sparsemax(np.array([0.9, 0.85, 0.1, -0.3]))
+    assert abs(p.sum() - 1) < 1e-9 and (p >= 0).all() and p[2] == p[3] == 0 and p[0] > p[1]
+    assert np.allclose(sparsemax(np.array([5.0, 0.0])), [1, 0])
+    aux = {'a': np.array([1., 0.]), 'b': np.array([0., 1.]), 'x': np.array([1., 0.05]), 'y': None}
+    aux.pop('y')
+    W = focus_weights(aux, ['a', 'b'], ['x', 'y'])
+    assert 'y' not in W and W['x'][1][list(W['x'][0]).index(0)] > 0.9  # x sits on anchor a; y has no vector (mean row)
+
+
+def test_focus_readings_need_both_judges_and_ci_above_zero():
+    from focus_analysis import readings
+    J = {'qwen': {'point': {'focus_bert': .3, 'synth10_mean-focus_bert': .4}, 'ci': {'focus_bert': [.1, .5], 'synth10_mean-focus_bert': [.2, .6]}},
+         'gemma': {'point': {'focus_bert': .2, 'synth10_mean-focus_bert': .3}, 'ci': {'focus_bert': [-.01, .4], 'synth10_mean-focus_bert': [.1, .5]}}}
+    assert readings(J) == {'focus_helps': False, 'usage_beats_focus': True}

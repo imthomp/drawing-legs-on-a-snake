@@ -94,7 +94,7 @@ def main():
     out['c_reading'] = 'later examples worse' if all(cr) else ('quantity' if not any(cr) else 'mixed')
     out['coverage_chars'] = {k: len(v) for k, v in cov.items()}
     out['audit'] = {'rows': audit, 'all_verdicts_equal': all(r['verdicts_equal'] for r in audit)}
-    json.dump(out, open(ROOT / 'results' / 'followup_abc.json', 'w'), indent=1)
+    json.dump(out, open(ROOT / 'results' / 'followup_abc.json', 'w'), indent=1, default=lambda o: o.item())
     for j in J:
         print(j, {k: round(v, 3) for k, v in J[j]['point'].items()})
     print({k: v for k, v in out.items() if k not in ('judges', 'audit')}, 'audit ok:', out['audit']['all_verdicts_equal'])

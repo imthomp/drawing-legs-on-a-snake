@@ -1,0 +1,16 @@
+{
+ "chars": 440,
+ "parsed_pairs": 8800,
+ "kept_pairs": 8779,
+ "drops": {
+  "no_char": 20,
+  "leak": 1,
+  "dup": 0
+ },
+ "chars_with_n_kept": 428,
+ "chars_unparsed": 0,
+ "teacher": "google/gemma-4-31B-it",
+ "mode": "usage",
+ "n_requested": 20,
+ "leak_ngram": 12
+}

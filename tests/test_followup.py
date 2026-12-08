@@ -94,3 +94,8 @@ def test_judge_splits_only_oversized_batches():
     assert sub_batch(16, 845) == 16  # largest NLLB batch seen (13,520 tokens): unchanged, so old verdicts reproduce
     assert sub_batch(16, 3000) == MAX_BATCH_TOKENS // 3000  # regression: long LLM outputs ran out of GPU memory
     assert sub_batch(16, 40000) == 1
+
+
+def test_pinyin_naming_matches_whole_words_only():
+    from pinyin_naming import names_by_pinyin
+    assert names_by_pinyin('Ying is a container.', 'ying') and not names_by_pinyin('Flying is fun.', 'ying')

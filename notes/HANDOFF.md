@@ -2,22 +2,27 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
-## RESUME HERE (2026-12-07, late night): follow-up experiments a-d queued; panel fixes done
-**Follow-up experiments (notes/prereg_followup_experiments.md, pre-registered and pushed before any run, 9d0c34f):**
-- a defsent10_mean: definitional sentences from the same teacher and dictionary input (format vs content).
-- b gsynth10_mean: second teacher Gemma-4-31B-it (vLLM in /nobackup/autodelete/usr/it238/envs/amanamt-vllm, because
-  the project venv's transformers 4.57 cannot load gemma4; src/llm_generate.py; prompts and pairs stages in the project venv).
-- c synthlate10_prior: teacher examples 11-20 alone, prior start (why 20 < 10); g/2 rule.
-- d src/llm_newtok.py: new tokens in Qwen2.5-1.5B / 7B-Instruct for NLLB-600M splits 2-3 held-out characters; arms
-  native, mean, gloss, def10, synth10, gloss_synth10, real50; reading judged, writing by new-token precision and recall.
-- Queued: `bash scripts/slurm/submit_followup.sh abc` and `... d` (all DL_*; A100 via byurc --prefer safe; cs was the
-  earliest; starts estimated 2026-12-08 03:00-09:00). The jobs read src/ when they start.
-- When the judges finish: `PYTHONPATH=src .venv/bin/python src/followup_analysis.py` (a-c; also audits that the re-judged
-  existing arms reproduce their stored verdicts) and `src/llm_newtok_analyze.py` (d). Both were written before results.
-  Then add macros and paper text (limitations: "one teacher" changes after b; scope after d).
-- Smoke test (V100, 32 sentences) passed; its outputs were deleted. Gemma-4 under vLLM was not smoke-tested (the
-  cluster was full); if DL_teacher_gemma fails, check logs/DL_teacher_gemma_*.out (thinking mode or memory: try --tp 2
-  or a smaller --max_model_len) and resubmit the b jobs.
+## RESUME HERE (2026-12-08): follow-ups a-d finished, audited (v10, 0 flags) and written into the paper
+No DL_ jobs queued or running. Everything committed and pushed.
+
+**Results (notes/prereg_followup_experiments.md; results/followup_abc.json, results/llm_newtok.json):**
+- a, definitional sentences: 58-63% recovered vs usage 78-85%; usage - defsent 20-22 points, CIs exclude 0 (supported:
+  content, not format). Defsent beats bare definitions by 18-19 points on all sentences but only 4-6 on coverage-matched
+  ones. Caveat found after the results (src/pinyin_naming.py, descriptive): 39% of defsent pairs give the character's
+  pinyin in the English (usage 6-8%); disclosed in the text and Limitations.
+- b, Gemma-4-31B teacher: 95-101% recovered, 55 points above definitions, 15-16 above the Qwen teacher (both judges,
+  CIs exclude 0). Usage replicates; the teacher matters.
+- c, examples 11-20: pre-stated g/2 rule split between the judges; every CI spans 0, including the 10-vs-20 gap itself.
+  Reported as unexplained noise.
+- d, new tokens in Qwen2.5-1.5B/7B: validity gate passed (real50 - mean +13 / +20 points). Reading transfers: usage 81-86%
+  vs definitions 15-18% (gloss start 44-45%). The pre-registered writing prediction FAILED: the untrained gloss start is
+  essentially never emitted (the model writes the character through its own tokens), while every trained row is
+  over-emitted (usage precision 3-10%, definitions 0.1-2%, even real50 9-37%). Reported as such in a new section.
+- Audit: re-judged existing arms reproduce all stored verdicts; audit/audit_v10.py recomputes everything with fresh code.
+
+**Next:** Isaac reads the revised paper (abstract and intro updated; body 6.8 of 8 pages). Optionally re-run the mock
+panel on the revision. Human-eval packet still to send. Decide main track vs Findings. Possible follow-up: a defsent
+arm with a prompt that forbids pinyin in the English (would close the caveat on a).
 
 **Panel fixes done (no decision needed):** split numbering now follows the pre-registration ($s_1$ selection, pilot
 $s_2,s_3$ = files _s1/_s2, confirmation $s_4,s_5$ = files _s3/_s4); clustering sensitivity (src/cluster_sensitivity.py:

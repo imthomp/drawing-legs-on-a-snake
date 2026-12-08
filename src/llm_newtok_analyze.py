@@ -76,7 +76,7 @@ def main():
             out['writing'][f'{llm}{sp}'] = cell
     out['breaks_in_cells'] = dict(broken)
     out['generation_check_transfers'] = broken['gloss'] >= 3 and broken['synth10'] == 0
-    json.dump(out, open(ROOT / 'results' / 'llm_newtok.json', 'w'), indent=1)
+    json.dump(out, open(ROOT / 'results' / 'llm_newtok.json', 'w'), indent=1, default=lambda o: o.item())
     for j in R:
         print(j, {k: round(v, 3) for k, v in R[j]['point'].items()}, 'gate', R[j]['real50_minus_mean'])
     for c, v in out['writing'].items():

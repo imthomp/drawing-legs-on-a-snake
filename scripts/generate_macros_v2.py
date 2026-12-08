@@ -1612,6 +1612,80 @@ if (R / 'coverage_matched.json').is_file():
     sent = sum(v['sentences'] for v in CM[judges[0]]['counts'].values()); kept = sum(v['matched'] for v in CM[judges[0]]['counts'].values())
     add('YMatchedSentShare', kept / sent, pct(kept / sent), 'coverage_matched.json (matched / all judged sentences, 4 cells)')
 
+if (R / 'followup_abc.json').is_file():
+    FU = json.loads((R / 'followup_abc.json').read_text())
+    JJ = FU['judges']
+    def _pts(v): return f'{100 * v:.0f}'
+    for macro, k in [('YDefsentMean', 'defsent10_mean'), ('YGsynthMean', 'gsynth10_mean'), ('YLateTen', 'synthlate10_prior'),
+                     ('YTenPrior', 'synth10_prior'), ('YTwentyPrior', 'synth20_prior')]:
+        vals = {j: JJ[j]['point'][k] for j in JJ}
+        add(macro, vals, jrange(vals.values()), f'followup_abc.json (pooled {k}, 4 pilot cells)')
+    for macro, k, sub in [('YUsageMinusDefsent', 'synth10_mean-defsent10_mean', None), ('YDefsentMinusDef', 'defsent10_mean-def10_mean', None),
+                          ('YDefsentMinusDefMatched', 'defsent10_mean-def10_mean', 'a'), ('YUsageMinusDefsentMatched', 'synth10_mean-defsent10_mean', 'a'),
+                          ('YGsynthMinusDef', 'gsynth10_mean-def10_mean', None), ('YGsynthMinusSynth', 'gsynth10_mean-synth10_mean', None),
+                          ('YLateDrop', 'synth10_prior-synthlate10_prior', None), ('YTenTwentyGap', 'synth10_prior-synth20_prior', None)]:
+        vals = {j: (JJ[j]['matched'][sub]['point'] if sub else JJ[j]['point'])[k] for j in JJ}
+        add(macro, vals, jrange(vals.values(), _pts), f'followup_abc.json ({k}{", matched " + sub if sub else ""}, points)')
+    for macro, k in [('YUsageMinusDefsentCILo', 'synth10_mean-defsent10_mean'), ('YGsynthMinusSynthCILo', 'gsynth10_mean-synth10_mean'),
+                     ('YDefsentMinusDefCILo', 'defsent10_mean-def10_mean')]:
+        lo = min(JJ[j]['ci'][k][0] for j in JJ)
+        add(macro, lo, f'{100 * lo:.1f}', f'followup_abc.json (lowest lower CI bound of {k} over judges, points)')
+    hi = max(max(JJ[j]['ci'][k][1] for j in JJ) for k in ['synth10_prior-synthlate10_prior', 'synth10_prior-synth20_prior'])
+    lo = min(min(JJ[j]['ci'][k][0] for j in JJ) for k in ['synth10_prior-synthlate10_prior', 'synth10_prior-synth20_prior'])
+    add('YLateCILo', lo, sgn(100 * lo, lambda v: f'{v:.0f}'), 'followup_abc.json (lowest lower CI bound, 10-vs-late and 10-vs-20 contrasts)')
+    add('YLateCIHi', hi, sgn(100 * hi, lambda v: f'{v:.0f}'), 'followup_abc.json (highest upper CI bound, same contrasts)')
+    add('YLateReading', FU['c_reading'], {'mixed': 'split between the judges', 'quantity': 'quantity', 'later examples worse': 'later examples worse'}[FU['c_reading']], 'followup_abc.json (pre-stated g/2 rule)')
+    add('YFollowAudit', FU['audit']['all_verdicts_equal'], str(len(FU['audit']['rows'])), 'followup_abc.json (re-judged arm-cells, all verdicts equal)')
+    assert FU['audit']['all_verdicts_equal']
+
+if (R / 'pinyin_naming.json').is_file():
+    PN = json.loads((R / 'pinyin_naming.json').read_text())
+    add('YDefsentPinyin', PN['defsent']['share'], pct(PN['defsent']['share']), 'pinyin_naming.json (definitional pairs naming the character by pinyin)')
+    u = [PN['usage_qwen']['share'], PN['usage_gemma']['share']]
+    add('YUsagePinyin', u, jrange(u), 'pinyin_naming.json (usage pairs, both teachers)')
+
+if (R / 'llm_newtok.json').is_file():
+    LN = json.loads((R / 'llm_newtok.json').read_text())
+    RD, WR_ = LN['reading'], LN['writing']
+    for macro, k in [('YLlmGloss', 'gloss'), ('YLlmDef', 'def10'), ('YLlmSynth', 'synth10'), ('YLlmGlossSynth', 'gloss_synth10')]:
+        vals = {j: RD[j]['point'][k] for j in RD}
+        add(macro, vals, jrange(vals.values()), f'llm_newtok.json (pooled reading share {k}, 4 cells)')
+    vals = {j: RD[j]['point']['synth10-def10'] for j in RD}
+    add('YLlmSynthMinusDef', vals, jrange(vals.values(), lambda v: f'{100 * v:.0f}'), 'llm_newtok.json (synth10 - def10, points)')
+    vals = {j: RD[j]['real50_minus_mean']['point'] for j in RD}
+    add('YLlmGate', vals, jrange(vals.values(), lambda v: f'{100 * v:.0f}'), 'llm_newtok.json (real50 - mean judged-correct rate, points)')
+    vals = {j: RD[j]['point']['native'] for j in RD}
+    add('YLlmNativeRatio', vals, jrange(vals.values(), f1), 'llm_newtok.json (native share: own-token reading gain / real50 gain)')
+    def wr(arm, key): return [c[arm][key] for c in WR_.values()]
+    for macro, arm, key, f in [('YLlmDefPrec', 'def10', 'precision', lambda v: pct(v, 1)), ('YLlmSynthPrec', 'synth10', 'precision', lambda v: pct(v, 1)),
+                               ('YLlmRealPrec', 'real50', 'precision', pct), ('YLlmSynthRecall', 'synth10', 'recall', pct),
+                               ('YLlmRealRecall', 'real50', 'recall', pct), ('YLlmDefRecall', 'def10', 'recall', pct)]:
+        add(macro, wr(arm, key), jrange(wr(arm, key), f), f'llm_newtok.json (writing {key}, {arm}, 4 cells)')
+    for macro, arm in [('YLlmDefChrfDrop', 'def10'), ('YLlmSynthChrfDrop', 'synth10'), ('YLlmRealChrfDrop', 'real50')]:
+        vals = [c['mean']['chrf'] - c[arm]['chrf'] for c in WR_.values()]
+        add(macro, vals, jrange(vals, f1), f'llm_newtok.json (chrF of mean minus {arm}, points)')
+    em = wr('gloss', 'emissions')
+    add('YLlmGlossEmissions', em, str(max(em)), 'llm_newtok.json (most new-token emissions of the gloss start in any cell)')
+    for arm, macro in [('gloss', 'YLlmBrokenGloss'), ('synth10', 'YLlmBrokenSynth'), ('real50', 'YLlmBrokenReal'), ('def10', 'YLlmBrokenDef')]:
+        add(macro, LN['breaks_in_cells'][arm], str(LN['breaks_in_cells'][arm]), f'llm_newtok.json (cells where {arm} breaks generation)')
+    add('YLlmCells', len(WR_), str(len(WR_)), 'llm_newtok.json')
+    assert LN['validity_gate']
+    rows = []
+    for arm, name in [('gloss', r'Definition start (gloss), no training'), ('def10', r'Definitions: 10 pairs'), ('synth10', r'Usage: 10 LLM pairs'),
+                      ('gloss_synth10', r'Definition start + usage'), ('real50', r'Every real pair (reference)')]:
+        rd = ' & '.join('--' if arm == 'real50' else f"{pct(RD[j]['point'][arm])} {{\\scriptsize({pct(RD[j]['ci'][arm][0])}--{pct(RD[j]['ci'][arm][1])})}}" for j in ['qwen', 'gemma'])
+        rec = jrange(wr(arm, 'recall'), pct)
+        pr = [x for x in wr(arm, 'precision') if x is not None]
+        prec = jrange(pr, lambda v: pct(v, 1)) if pr else 'n/a'
+        dc = jrange([c[arm]['chrf'] - c['mean']['chrf'] for c in WR_.values()], lambda v: sgn(v, f1))
+        rows.append(f'{name} & {rd} & {rec} & {prec} & {dc} \\\\')
+    T = [r'\begin{table*}[t]', r'\centering\small\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{lccccc}', r'\toprule',
+         r' & \multicolumn{2}{c}{Reading: recovered share} & \multicolumn{3}{c}{Writing (range over cells)} \\', r'\cmidrule(lr){2-3}\cmidrule(lr){4-6}',
+         r'New-token row & Qwen & Gemma & recall & precision & chrF vs.\ mean \\', r'\midrule', *rows, r'\bottomrule', r'\end{tabular}',
+         r'\caption{New tokens in a decoder-only LLM (pre-registered; Qwen2.5-1.5B and Qwen2.5-7B-Instruct, NLLB held-out characters of two splits, all weights frozen except the new rows). Reading: pooled share of the reference gain, with character-clustered 95\% CIs. Writing: recall and precision of the new tokens in English$\to$Chinese output and chrF change against the untrained mean row; n/a = never emitted.}',
+         r'\label{tab:llm}', r'\end{table*}']
+    (ROOT / 'latex' / 'table_llm.tex').write_text('% AUTO-GENERATED by scripts/generate_macros_v2.py\n' + '\n'.join(T) + '\n')
+
 if (R / 'cluster_sensitivity.json').is_file():
     CS = json.loads((R / 'cluster_sensitivity.json').read_text())
     shifts, flips = [], 0
@@ -1772,10 +1846,16 @@ if (R / 'coverage_matched.json').is_file():
                 x = CM_[j][sub]['shares'][v]
                 cells.append(f"{pct(x['point'])} {{\\scriptsize({pct(x['ci'][0])}--{pct(x['ci'][1])})}}")
         rows.append(f'{name} & ' + ' & '.join(cells) + r' \\')
-    T = [r'\begin{table*}[t]', r'\centering\small', r'\begin{tabular}{lcccc}', r'\toprule',
+    if (R / 'followup_abc.json').is_file():
+        FU_ = json.loads((R / 'followup_abc.json').read_text())['judges']
+        rows.append(r'\midrule')
+        for v, name in [('defsent10_mean', r'Definitional sentences: 10 LLM pairs$^{\dagger}$'), ('gsynth10_mean', r'Usage, Gemma-4 teacher: 10 pairs$^{\dagger}$')]:
+            cells = [f"{pct(FU_[j]['point'][v])} {{\\scriptsize({pct(FU_[j]['ci'][v][0])}--{pct(FU_[j]['ci'][v][1])})}}" for j in J2]
+            rows.append(f'{name} & ' + ' & '.join(cells) + r' & -- & -- \\')
+    T = [r'\begin{table*}[t]', r'\centering\small\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{lcccc}', r'\toprule',
          r' & \multicolumn{2}{c}{All sentences} & \multicolumn{2}{c}{Coverage-matched} \\', r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
          r'Information, training path & Qwen & Gemma & Qwen & Gemma \\', r'\midrule', *rows, r'\bottomrule', r'\end{tabular}',
-         r'\caption{Matching information and mechanism (pre-registered; pilot splits, both models). Recovered share of the full-data gain, with character-clustered 95\% CIs. The three trained arms start from the mean embedding and train on ten pairs per held-out character. Coverage-matched: sentences whose held-out characters have pairs in all three arms (descriptive, added after the results).}',
+         r'\caption{Matching information and mechanism (pre-registered; pilot splits, both models). Recovered share of the full-data gain, with character-clustered 95\% CIs. The three trained arms start from the mean embedding and train on ten pairs per held-out character. Coverage-matched: sentences whose held-out characters have pairs in all three arms (descriptive, added after the results). $^{\\dagger}$Follow-up arms, pre-registered separately and judged in a separate run of the same judges; their coverage-matched values are in the text.}',
          r'\label{tab:info}', r'\end{table*}']
     (ROOT / 'latex' / 'table_info.tex').write_text('% AUTO-GENERATED by scripts/generate_macros_v2.py\n' + '\n'.join(T) + '\n')
 

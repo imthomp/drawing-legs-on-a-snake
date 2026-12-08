@@ -1,0 +1,46 @@
+{
+ "llm": "Qwen/Qwen2.5-7B-Instruct",
+ "split": "_s1",
+ "heldout": 258,
+ "tied": false,
+ "test_sentences": 768,
+ "gloss_missing": 30,
+ "cjk_rows": 8609,
+ "arms": {
+  "native": {},
+  "mean": {},
+  "gloss": {},
+  "def10": {
+   "examples": 4560,
+   "steps": 855,
+   "final_loss": 4.85914475440979,
+   "seconds": 207.42938208580017,
+   "pairs": 2280,
+   "chars_covered": 228
+  },
+  "synth10": {
+   "examples": 4936,
+   "steps": 927,
+   "final_loss": 1.2610741013288498,
+   "seconds": 292.48067450523376,
+   "pairs": 2468,
+   "chars_covered": 250
+  },
+  "gloss_synth10": {
+   "examples": 4936,
+   "steps": 927,
+   "final_loss": 1.40016248524189,
+   "seconds": 292.0747208595276,
+   "pairs": 2468,
+   "chars_covered": 250
+  },
+  "real50": {
+   "examples": 24206,
+   "steps": 4539,
+   "final_loss": 4.037449219226837,
+   "seconds": 2278.4121532440186,
+   "pairs": 12103,
+   "chars_covered": 258
+  }
+ }
+}

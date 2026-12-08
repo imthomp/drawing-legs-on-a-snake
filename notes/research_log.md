@@ -2630,3 +2630,14 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - The four Qwen2.5-1.5B judge jobs ran out of GPU memory: some LLM outputs are long runs of new tokens. The judge now
   splits only batches over 16,384 padded tokens; every existing NLLB batch is at most 13,552 (checked for both judges),
   so earlier verdicts reproduce exactly (followup_analysis.py audits this). Regression test added; jobs resubmitted.
+
+## 2026-12-08 — Follow-ups a-d: results, audit v10, paper updated
+- All jobs finished. Pre-registered readings: a supported (usage beats definitional sentences by 20-22 points); b
+  supported (Gemma-4 teacher 95-101%, beats definitions by 55 points and the Qwen teacher by 15-16); c split between the
+  judges, all CIs span 0 (10-vs-20 left unexplained); d reading transfers (usage 81-86% vs definitions 15-18%), validity
+  gate passed, but the writing prediction failed: untrained starts are not emitted in an LLM, every trained row is
+  over-emitted (even real data at 9-37% precision).
+- Found after the results: 39% of definitional-sentence pairs give the character's pinyin in the English; disclosed.
+- Audit v10 (fresh code): training data, items == preds, pooled shares, LLM writing metrics all match; 0 flags.
+- Paper: abstract, intro bullets, information section (a, b), usage section (c), new section "Beyond NLLB" with a
+  generated table (d), conclusion and limitations updated. Gates all 0.

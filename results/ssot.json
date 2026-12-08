@@ -46059,6 +46059,339 @@
   "display": "83\\%",
   "source": "coverage_matched.json (matched / all judged sentences, 4 cells)"
  },
+ "YDefsentMean": {
+  "raw": {
+   "qwen": 0.6319227064772452,
+   "gemma": 0.5829880281447641
+  },
+  "display": "58\\%--63\\%",
+  "source": "followup_abc.json (pooled defsent10_mean, 4 pilot cells)"
+ },
+ "YGsynthMean": {
+  "raw": {
+   "qwen": 1.0050666185087085,
+   "gemma": 0.9478024816060422
+  },
+  "display": "95\\%--101\\%",
+  "source": "followup_abc.json (pooled gsynth10_mean, 4 pilot cells)"
+ },
+ "YLateTen": {
+  "raw": {
+   "qwen": 0.8189361104422505,
+   "gemma": 0.7847878238312231
+  },
+  "display": "78\\%--82\\%",
+  "source": "followup_abc.json (pooled synthlate10_prior, 4 pilot cells)"
+ },
+ "YTenPrior": {
+  "raw": {
+   "qwen": 0.8642848543221767,
+   "gemma": 0.8192284294257411
+  },
+  "display": "82\\%--86\\%",
+  "source": "followup_abc.json (pooled synth10_prior, 4 pilot cells)"
+ },
+ "YTwentyPrior": {
+  "raw": {
+   "qwen": 0.7998936511758566,
+   "gemma": 0.7478908644299309
+  },
+  "display": "75\\%--80\\%",
+  "source": "followup_abc.json (pooled synth20_prior, 4 pilot cells)"
+ },
+ "YUsageMinusDefsent": {
+  "raw": {
+   "qwen": 0.2214664098242236,
+   "gemma": 0.2004166618840464
+  },
+  "display": "20--22",
+  "source": "followup_abc.json (synth10_mean-defsent10_mean, points)"
+ },
+ "YDefsentMinusDef": {
+  "raw": {
+   "qwen": 0.17589694196966038,
+   "gemma": 0.18807750140609036
+  },
+  "display": "18--19",
+  "source": "followup_abc.json (defsent10_mean-def10_mean, points)"
+ },
+ "YDefsentMinusDefMatched": {
+  "raw": {
+   "qwen": 0.04277101581162557,
+   "gemma": 0.05521725407680167
+  },
+  "display": "4--6",
+  "source": "followup_abc.json (defsent10_mean-def10_mean, matched a, points)"
+ },
+ "YUsageMinusDefsentMatched": {
+  "raw": {
+   "qwen": 0.255981496227202,
+   "gemma": 0.1983082588111521
+  },
+  "display": "20--26",
+  "source": "followup_abc.json (synth10_mean-defsent10_mean, matched a, points)"
+ },
+ "YGsynthMinusDef": {
+  "raw": {
+   "qwen": 0.5490408540011236,
+   "gemma": 0.5528919548673684
+  },
+  "display": "55",
+  "source": "followup_abc.json (gsynth10_mean-def10_mean, points)"
+ },
+ "YGsynthMinusSynth": {
+  "raw": {
+   "qwen": 0.15167750220723963,
+   "gemma": 0.16439779157723167
+  },
+  "display": "15--16",
+  "source": "followup_abc.json (gsynth10_mean-synth10_mean, points)"
+ },
+ "YLateDrop": {
+  "raw": {
+   "qwen": 0.04534874387992627,
+   "gemma": 0.034440605594518
+  },
+  "display": "3--5",
+  "source": "followup_abc.json (synth10_prior-synthlate10_prior, points)"
+ },
+ "YTenTwentyGap": {
+  "raw": {
+   "qwen": 0.06439120314632008,
+   "gemma": 0.07133756499581023
+  },
+  "display": "6--7",
+  "source": "followup_abc.json (synth10_prior-synth20_prior, points)"
+ },
+ "YUsageMinusDefsentCILo": {
+  "raw": 0.053172376049926445,
+  "display": "5.3",
+  "source": "followup_abc.json (lowest lower CI bound of synth10_mean-defsent10_mean over judges, points)"
+ },
+ "YGsynthMinusSynthCILo": {
+  "raw": 0.013223390499869526,
+  "display": "1.3",
+  "source": "followup_abc.json (lowest lower CI bound of gsynth10_mean-synth10_mean over judges, points)"
+ },
+ "YDefsentMinusDefCILo": {
+  "raw": 0.001446252139091159,
+  "display": "0.1",
+  "source": "followup_abc.json (lowest lower CI bound of defsent10_mean-def10_mean over judges, points)"
+ },
+ "YLateCILo": {
+  "raw": -0.0996160191774984,
+  "display": "$-$10",
+  "source": "followup_abc.json (lowest lower CI bound, 10-vs-late and 10-vs-20 contrasts)"
+ },
+ "YLateCIHi": {
+  "raw": 0.20325450231635683,
+  "display": "$+$20",
+  "source": "followup_abc.json (highest upper CI bound, same contrasts)"
+ },
+ "YLateReading": {
+  "raw": "mixed",
+  "display": "split between the judges",
+  "source": "followup_abc.json (pre-stated g/2 rule)"
+ },
+ "YFollowAudit": {
+  "raw": true,
+  "display": "56",
+  "source": "followup_abc.json (re-judged arm-cells, all verdicts equal)"
+ },
+ "YDefsentPinyin": {
+  "raw": 0.38743334106190586,
+  "display": "39\\%",
+  "source": "pinyin_naming.json (definitional pairs naming the character by pinyin)"
+ },
+ "YUsagePinyin": {
+  "raw": [
+   0.05729417428984112,
+   0.07863636363636364
+  ],
+  "display": "6\\%--8\\%",
+  "source": "pinyin_naming.json (usage pairs, both teachers)"
+ },
+ "YLlmGloss": {
+  "raw": {
+   "qwen": 0.4450624753474753,
+   "gemma": 0.43853397261457394
+  },
+  "display": "44\\%--45\\%",
+  "source": "llm_newtok.json (pooled reading share gloss, 4 cells)"
+ },
+ "YLlmDef": {
+  "raw": {
+   "qwen": 0.1838025391264817,
+   "gemma": 0.15235195023973047
+  },
+  "display": "15\\%--18\\%",
+  "source": "llm_newtok.json (pooled reading share def10, 4 cells)"
+ },
+ "YLlmSynth": {
+  "raw": {
+   "qwen": 0.8562365037872964,
+   "gemma": 0.8088289922681525
+  },
+  "display": "81\\%--86\\%",
+  "source": "llm_newtok.json (pooled reading share synth10, 4 cells)"
+ },
+ "YLlmGlossSynth": {
+  "raw": {
+   "qwen": 0.8101070337413676,
+   "gemma": 0.8643211956286986
+  },
+  "display": "81\\%--86\\%",
+  "source": "llm_newtok.json (pooled reading share gloss_synth10, 4 cells)"
+ },
+ "YLlmSynthMinusDef": {
+  "raw": {
+   "qwen": 0.6724339646608147,
+   "gemma": 0.656477042028422
+  },
+  "display": "66--67",
+  "source": "llm_newtok.json (synth10 - def10, points)"
+ },
+ "YLlmGate": {
+  "raw": {
+   "qwen": 0.13053909042672027,
+   "gemma": 0.20204109416890081
+  },
+  "display": "13--20",
+  "source": "llm_newtok.json (real50 - mean judged-correct rate, points)"
+ },
+ "YLlmNativeRatio": {
+  "raw": {
+   "qwen": 2.0272832416315127,
+   "gemma": 1.7060472549781867
+  },
+  "display": "1.7--2.0",
+  "source": "llm_newtok.json (native share: own-token reading gain / real50 gain)"
+ },
+ "YLlmDefPrec": {
+  "raw": [
+   0.0005151010456551227,
+   0.0007879444499162809,
+   0.019040300546448088,
+   0.018252933507170794
+  ],
+  "display": "0.1\\%--1.9\\%",
+  "source": "llm_newtok.json (writing precision, def10, 4 cells)"
+ },
+ "YLlmSynthPrec": {
+  "raw": [
+   0.036799065420560745,
+   0.03346425765907306,
+   0.055235098758958226,
+   0.09581395348837209
+  ],
+  "display": "3.3\\%--9.6\\%",
+  "source": "llm_newtok.json (writing precision, synth10, 4 cells)"
+ },
+ "YLlmRealPrec": {
+  "raw": [
+   0.14459121742234915,
+   0.36671001300390116,
+   0.09139523578026251,
+   0.19403931515535827
+  ],
+  "display": "9\\%--37\\%",
+  "source": "llm_newtok.json (writing precision, real50, 4 cells)"
+ },
+ "YLlmSynthRecall": {
+  "raw": [
+   0.18243243243243243,
+   0.21868583162217659,
+   0.305019305019305,
+   0.31724845995893225
+  ],
+  "display": "18\\%--32\\%",
+  "source": "llm_newtok.json (writing recall, synth10, 4 cells)"
+ },
+ "YLlmRealRecall": {
+  "raw": [
+   0.3909266409266409,
+   0.28952772073921973,
+   0.36293436293436293,
+   0.3141683778234086
+  ],
+  "display": "29\\%--39\\%",
+  "source": "llm_newtok.json (writing recall, real50, 4 cells)"
+ },
+ "YLlmDefRecall": {
+  "raw": [
+   0.02895752895752896,
+   0.024640657084188913,
+   0.21525096525096524,
+   0.1868583162217659
+  ],
+  "display": "2\\%--22\\%",
+  "source": "llm_newtok.json (writing recall, def10, 4 cells)"
+ },
+ "YLlmDefChrfDrop": {
+  "raw": [
+   15.693192644672619,
+   12.582283010240694,
+   17.086647876083113,
+   16.39971924281201
+  ],
+  "display": "12.6--17.1",
+  "source": "llm_newtok.json (chrF of mean minus def10, points)"
+ },
+ "YLlmSynthChrfDrop": {
+  "raw": [
+   4.008379235840824,
+   4.040175273067192,
+   4.866408215023824,
+   6.116908068724001
+  ],
+  "display": "4.0--6.1",
+  "source": "llm_newtok.json (chrF of mean minus synth10, points)"
+ },
+ "YLlmRealChrfDrop": {
+  "raw": [
+   1.447341841380453,
+   0.6857616323478908,
+   2.974776187108116,
+   1.4382561945878507
+  ],
+  "display": "0.7--3.0",
+  "source": "llm_newtok.json (chrF of mean minus real50, points)"
+ },
+ "YLlmGlossEmissions": {
+  "raw": [
+   0,
+   1,
+   0,
+   0
+  ],
+  "display": "1",
+  "source": "llm_newtok.json (most new-token emissions of the gloss start in any cell)"
+ },
+ "YLlmBrokenGloss": {
+  "raw": 1,
+  "display": "1",
+  "source": "llm_newtok.json (cells where gloss breaks generation)"
+ },
+ "YLlmBrokenSynth": {
+  "raw": 4,
+  "display": "4",
+  "source": "llm_newtok.json (cells where synth10 breaks generation)"
+ },
+ "YLlmBrokenReal": {
+  "raw": 3,
+  "display": "3",
+  "source": "llm_newtok.json (cells where real50 breaks generation)"
+ },
+ "YLlmBrokenDef": {
+  "raw": 4,
+  "display": "4",
+  "source": "llm_newtok.json (cells where def10 breaks generation)"
+ },
+ "YLlmCells": {
+  "raw": 4,
+  "display": "4",
+  "source": "llm_newtok.json"
+ },
  "YClusterMaxShift": {
   "raw": 0.07613729893401677,
   "display": "8",

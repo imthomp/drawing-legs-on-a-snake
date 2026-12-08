@@ -1,0 +1,17 @@
+{
+ "defsent": {
+  "pairs": 4313,
+  "pinyin_named": 1671,
+  "share": 0.38743334106190586
+ },
+ "usage_qwen": {
+  "pairs": 6231,
+  "pinyin_named": 357,
+  "share": 0.05729417428984112
+ },
+ "usage_gemma": {
+  "pairs": 4400,
+  "pinyin_named": 346,
+  "share": 0.07863636363636364
+ }
+}

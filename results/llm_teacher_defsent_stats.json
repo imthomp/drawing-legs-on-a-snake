@@ -1,0 +1,16 @@
+{
+ "chars": 440,
+ "parsed_pairs": 8780,
+ "kept_pairs": 8553,
+ "drops": {
+  "no_char": 184,
+  "leak": 0,
+  "dup": 43
+ },
+ "chars_with_n_kept": 405,
+ "chars_unparsed": 1,
+ "teacher": "Qwen/Qwen2.5-32B-Instruct",
+ "mode": "defsent",
+ "n_requested": 20,
+ "leak_ngram": 12
+}

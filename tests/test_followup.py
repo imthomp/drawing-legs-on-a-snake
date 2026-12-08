@@ -99,3 +99,14 @@ def test_judge_splits_only_oversized_batches():
 def test_pinyin_naming_matches_whole_words_only():
     from pinyin_naming import names_by_pinyin
     assert names_by_pinyin('Ying is a container.', 'ying') and not names_by_pinyin('Flying is fun.', 'ying')
+
+
+def test_defsent_np_prompt_forbids_pinyin_and_filter_drops_romanized_english():
+    from llm_teacher_data import ENGLISH_READINGS, filter_pairs
+    p = make_prompt('鹏', 20, False, CED, 'péng', 'defsent_np')
+    assert 'Never write the pinyin' in p and p.startswith(make_prompt('鹏', 20, False, CED, 'péng', 'defsent').split('Give a faithful')[0])
+    kept, drops = filter_pairs('鹏', [('鹏是一种大鸟。', 'Peng is a large bird.'), ('鹏是传说中的大鸟。', 'The roc is a legendary bird.')], set(), {'peng'})
+    assert kept == [('鹏是传说中的大鸟。', 'The roc is a legendary bird.')] and drops['pinyin'] == 1
+    assert {'he', 'she', 'an'} <= ENGLISH_READINGS
+    _, d = filter_pairs('鹏', [('鹏', 'x')], set())
+    assert 'pinyin' not in d  # other modes unchanged

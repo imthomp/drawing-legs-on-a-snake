@@ -60,3 +60,17 @@ The human evaluation (human_eval/usage_eval/ANALYSIS_PLAN.md) covers the origina
 ## Clarification (2026-12-07, before any result of a-d exists)
 d (2): "while synth10 does not" means synth10 breaks generation in none of the 4 cells. Analysis code:
 src/followup_analysis.py (a-c), src/llm_newtok_analyze.py (d), written before the runs finished.
+
+## a2. Definitional sentences without pinyin (2026-12-08, after the a-d results, before this run)
+Why: after the results, src/pinyin_naming.py found that 39% of the defsent pairs give the character's pinyin in the
+English where a translation belongs (usage pairs 6-8%), so defsent partly teaches the character as a name.
+defsentnp10_mean: identical to defsent10_mean (same teacher Qwen2.5-32B-Instruct, greedy; same dictionary input; same
+definitional instruction) except (1) the prompt adds "Never write the pinyin or any other romanization of the character
+in the English; translate what it means instead" (src/llm_teacher_data.py --mode defsent_np) and (2) a filter drops pairs
+whose English contains one of the character's toneless pinyin readings as a word, except readings that are common
+English words (he, she, an, long, you, single letters; frozen in ENGLISH_READINGS, chosen from usage-pair counts before
+this run). First 10 kept pairs, mean start, same recipe, 4 pilot cells, one judge run per cell (tag zsfollow2) over mean,
+gm_full_ctx_py, full50, synth10_mean, def10_mean, defsent10_mean, defsentnp10_mean (re-judged arms must reproduce).
+Pre-stated reading (as a): usage content, not format, explains the gain if synth10_mean > defsentnp10_mean under both
+judges; if defsentnp10_mean >= synth10_mean under both, the earlier format result was a pinyin artifact. Reported with
+the share of defsentnp pairs still naming the character by pinyin (src/pinyin_naming.py) and character coverage.

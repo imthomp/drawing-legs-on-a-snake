@@ -41,6 +41,15 @@ PROMPT_DEFSENT = ('You are helping build Chinese-English training data.\n'
                   'the Chinese word translated into English (no Chinese characters in the English). Answer with only a JSON '
                   'list of {n} objects with keys "zh" and "en".')
 
+PROMPT_DEFSENT_NP = PROMPT_DEFSENT.replace(
+    'the Chinese word translated into English (no Chinese characters in the English).',
+    'the Chinese word translated into English by its meaning (no Chinese characters in the English). Never write the '
+    'pinyin or any other romanization of {ch} in the English; translate what it means instead.')
+
+# readings that are common English words: each occurs as a word in the English of >= 100 usage pairs of OTHER characters
+# (llm_teacher_pairs.jsonl; next most frequent: 21), plus single letters. Not used by the pinyin filter.
+ENGLISH_READINGS = {'he', 'she', 'an', 'long', 'you', 'a', 'e', 'o'}
+
 
 def make_prompt(c, n, no_dict, ced, py, mode=None):
     """The teacher prompt for one character: with pinyin and the CC-CEDICT entry, or (no_dict) the character alone;
@@ -48,7 +57,7 @@ def make_prompt(c, n, no_dict, ced, py, mode=None):
     mode = mode or ('nodict' if no_dict else 'usage')
     if mode == 'nodict':
         return PROMPT_NODICT.format(ch=c, n=n)
-    tpl = PROMPT_DEFSENT if mode == 'defsent' else PROMPT
+    tpl = {'defsent': PROMPT_DEFSENT, 'defsent_np': PROMPT_DEFSENT_NP}.get(mode, PROMPT)
     return tpl.format(ch=c, py=py, gloss='; '.join(ced.get(c, [])) or '(no entry)', n=n)
 
 
@@ -77,10 +86,15 @@ def ngrams(s, n=LEAK_N):
     return {s[i:i + n] for i in range(len(s) - n + 1)}
 
 
-def filter_pairs(ch, pairs, leak_grams):
-    """Keep pairs whose Chinese contains ch and shares no LEAK_N-gram with the test pool; drop exact duplicates."""
+def filter_pairs(ch, pairs, leak_grams, romanized=None):
+    """Keep pairs whose Chinese contains ch and shares no LEAK_N-gram with the test pool; drop exact duplicates.
+    romanized (mode defsent_np only): toneless pinyin readings of ch; pairs whose English contains one as a word are dropped."""
     kept, seen, drops = [], set(), {'no_char': 0, 'leak': 0, 'dup': 0}
+    if romanized is not None:
+        drops['pinyin'] = 0
     for zh, en in pairs:
+        if romanized and romanized & {w.lower() for w in re.findall(r"[A-Za-z\u00fc]+", en)}:
+            drops['pinyin'] += 1; continue
         if ch not in zh:
             drops['no_char'] += 1; continue
         if ngrams(zh) & leak_grams:
@@ -97,7 +111,7 @@ def main():
     ap.add_argument('--splits', nargs='+', default=['_s1', '_s2'], help='held-out splits whose characters need examples (done ones are skipped)')
     ap.add_argument('--no_dict', action='store_true', help='prompt with the character only (no pinyin, no dictionary entry)')
     ap.add_argument('--prefix', default='llm_teacher', help='output files data/<prefix>_raw.jsonl, _pairs.jsonl, results/<prefix>_stats.json')
-    ap.add_argument('--mode', choices=['usage', 'nodict', 'defsent'], default=None, help='default: usage (nodict if --no_dict)')
+    ap.add_argument('--mode', choices=['usage', 'nodict', 'defsent', 'defsent_np'], default=None, help='default: usage (nodict if --no_dict)')
     ap.add_argument('--teacher', default=TEACHER)
     ap.add_argument('--stage', choices=['all', 'prompts', 'pairs'], default='all'); a = ap.parse_args()
     from pypinyin import Style, pinyin
@@ -111,6 +125,11 @@ def main():
     done = {json.loads(l)['char'] for l in open(raw_f, encoding='utf-8')} if raw_f.exists() else set()
     todo = [c for c in chars if c not in done]
     print(len(chars), 'chars,', len(todo), 'to generate', flush=True)
+
+    def roman(c):
+        if a.mode != 'defsent_np':
+            return None
+        return {r.lower() for r in pinyin(c, style=Style.NORMAL, heteronym=True)[0]} - ENGLISH_READINGS
 
     def prompt_of(c):
         return make_prompt(c, a.n, a.no_dict, ced, ' / '.join(sorted(set(pinyin(c, style=Style.TONE, heteronym=True)[0]))), a.mode)
@@ -126,7 +145,7 @@ def main():
                 d = json.loads(line)
                 if d['char'] not in chars:
                     continue
-                kept, _ = filter_pairs(d['char'], parse_pairs(d['raw']), leak)
+                kept, _ = filter_pairs(d['char'], parse_pairs(d['raw']), leak, roman(d['char']))
                 for r, (zh, en) in enumerate(kept):
                     fp.write(json.dumps({'char': d['char'], 'rank': r, 'zh': zh, 'en': en}, ensure_ascii=False) + '\n')
         todo = []
@@ -145,15 +164,15 @@ def main():
         outs = tok.batch_decode(g[:, enc['input_ids'].shape[1]:], skip_special_tokens=True)
         with open(raw_f, 'a', encoding='utf-8') as fr, open(pairs_f, 'a', encoding='utf-8') as fp:
             for c, o in zip(batch, outs):
-                kept, _ = filter_pairs(c, parse_pairs(o), leak)
+                kept, _ = filter_pairs(c, parse_pairs(o), leak, roman(c))
                 fr.write(json.dumps({'char': c, 'raw': o}, ensure_ascii=False) + '\n')
                 for r, (zh, en) in enumerate(kept):
                     fp.write(json.dumps({'char': c, 'rank': r, 'zh': zh, 'en': en}, ensure_ascii=False) + '\n')
         print(f'{i + len(batch)}/{len(todo)}', flush=True)
     # statistics over everything generated so far (re-filtered from the raw answers)
-    st = {'chars': 0, 'parsed_pairs': 0, 'kept_pairs': 0, 'drops': {'no_char': 0, 'leak': 0, 'dup': 0}, 'chars_with_n_kept': 0, 'chars_unparsed': 0}
+    st = {'chars': 0, 'parsed_pairs': 0, 'kept_pairs': 0, 'drops': {'no_char': 0, 'leak': 0, 'dup': 0, 'pinyin': 0}, 'chars_with_n_kept': 0, 'chars_unparsed': 0}
     for line in open(raw_f, encoding='utf-8'):
-        d = json.loads(line); p = parse_pairs(d['raw']); kept, drops = filter_pairs(d['char'], p, leak)
+        d = json.loads(line); p = parse_pairs(d['raw']); kept, drops = filter_pairs(d['char'], p, leak, roman(d['char']))
         st['chars'] += 1; st['parsed_pairs'] += len(p); st['kept_pairs'] += len(kept); st['chars_unparsed'] += not p
         st['chars_with_n_kept'] += len(kept) >= a.n
         for k, v in drops.items(): st['drops'][k] += v

@@ -45,3 +45,9 @@ letters a character-clustered bootstrap is not possible). Writing (English->Chin
 3. "Parts and usage combine" if usage10_parts > max(parts, usage10_mean) for both models (points only).
 Everything else (strip, real10 vs usage10, COMET, 600M vs 3.3B) is descriptive. If full - mean is not positive with
 CI excluding 0 for a model, that model's recovered shares are not reported (the fix itself does not work there).
+
+## Amendment before any run (2026-12-08, while writing src/chuvash_fix.py)
+- Segmentation: instead of added tokens, the paper's own <unk>-span expansion (unk_embedding_init.encode) maps each
+  form inside an <unk> span to its new row, exactly as for the Chinese characters. Same effect, same code path.
+- FLORES+ chv dev is not available locally; only devtest matches are removed (0 found).
+- prep result: 203,178 training pairs, 1,000 dev; every form has 10 real pairs (Ӳ occurs in only 195 training pairs).

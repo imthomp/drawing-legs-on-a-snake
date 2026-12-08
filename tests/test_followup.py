@@ -186,3 +186,20 @@ def test_focus_readings_need_both_judges_and_ci_above_zero():
     J = {'qwen': {'point': {'focus_bert': .3, 'synth10_mean-focus_bert': .4}, 'ci': {'focus_bert': [.1, .5], 'synth10_mean-focus_bert': [.2, .6]}},
          'gemma': {'point': {'focus_bert': .2, 'synth10_mean-focus_bert': .3}, 'ci': {'focus_bert': [-.01, .4], 'synth10_mean-focus_bert': [.1, .5]}}}
     assert readings(J) == {'focus_helps': False, 'usage_beats_focus': True}
+
+
+def test_chuvash_strip_parse_and_first_k():
+    from chuvash_fix import BASE, FORMS, first_k, parse_pairs, strip
+    assert strip('Ӑнлантарӑр ҫӗршыв') == 'Анлантарар ҫершыв' and set(BASE) == set(FORMS)
+    assert parse_pairs('```json\n[{"chv": "Вӑл", "en": "He"}, {"chv": ""}]\n```') == [('Вӑл', 'He')]
+    assert parse_pairs('no json here') == [] and parse_pairs('[{"chv": "x",]') == []
+    pairs = [{'chv': s} for s in ['а', 'ӑ1', 'ӗ', 'ӑ2', 'ӑ3']]
+    assert [p['chv'] for p in first_k(pairs, 'ӑ', 2)] == ['ӑ1', 'ӑ2']
+
+
+def test_chuvash_submit_script_never_uses_standby_and_names_jobs_dl():
+    s = (ROOT / 'scripts' / 'slurm' / 'submit_chuvash.sh').read_text()
+    assert 'refusing standby' in s and '--prefer safe' in s
+    for line in s.splitlines():
+        if ' -J ' in line:
+            assert ' -J DL_' in line

@@ -7,9 +7,9 @@
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
 Start + training & Qwen & Gemma & Qwen & Gemma & Qwen & Gemma & Qwen & Gemma \\
 \midrule
-Dictionary prior (no examples) & 54\% & 49\% & 54\% & 53\% & 54\% & 51\% & 47\%--61\% & 44\%--57\% \\
-Usage: 10 LLM examples & 86\% & 82\% & 77\% & 77\% & 81\% & 79\% & 72\%--90\% & 72\%--86\% \\
-Usage: 20 LLM examples & 80\% & 75\% & 62\% & 72\% & 69\% & 73\% & 60\%--79\% & 66\%--82\% \\
+Dictionary prior (no examples) & 54\% & 49\% & 54\% & 53\% & 54\% & 51\% & 44\%--64\% & 41\%--61\% \\
+Usage: 10 LLM examples & 86\% & 82\% & 77\% & 77\% & 81\% & 79\% & 69\%--93\% & 69\%--89\% \\
+Usage: 20 LLM examples & 80\% & 75\% & 62\% & 72\% & 69\% & 73\% & 55\%--82\% & 63\%--84\% \\
 \bottomrule
 \end{tabular}
 \caption{Characters with no parallel data: share of the gain from training on every real pair (full50) that each condition recovers, pooled over NLLB-600M and NLLB-3.3B and two held-out splits per run, under each judge. Usage rows start from the dictionary prior and train on LLM-written example pairs. CIs resample characters. The all-8 pooling was not pre-registered and is descriptive.}

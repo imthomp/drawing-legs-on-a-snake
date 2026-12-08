@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 import coverage_matched as CM
-from recovered_ci import B, JUDGES, cell_resamples, ci
+from recovered_ci import B, JUDGES, ci, joint_resamples
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ['nllb-600M', 'nllb-3.3B']
@@ -40,8 +40,7 @@ def pooled_ci(cells, variants, contrasts, rng):
     """Pooled share CIs per variant and contrast CIs over cells [(ok, cluster labels)]."""
     g, f = defaultdict(lambda: np.zeros(B)), np.zeros(B)
     systems = ['mean', 'full50', *variants]
-    for ok, cl in cells:
-        r = cell_resamples(ok, cl, systems, B, rng)
+    for r in joint_resamples(cells, systems, B, rng):
         f = f + r['full50'] - r['mean']
         for v in variants:
             g[v] = g[v] + r[v] - r['mean']
@@ -55,27 +54,31 @@ def summary(labels):
     return {'clusters': len(c), 'largest': max(c.values())}
 
 
+def split_components(loaded):
+    """Components over ALL cells of a run (so one shared resample sees one consistent clustering), split back per cell.
+    loaded: {cell: (ok, first-character labels, marked lists)}. 'multi' counts sentences with > 1 DISTINCT character."""
+    names = list(loaded)
+    allc = components([mk for n in names for mk in loaded[n][2]])
+    first, comp, sizes, k = [], [], {}, 0
+    for n in names:
+        ok, cl, mk = loaded[n]
+        cc = allc[k:k + len(mk)]; k += len(mk)
+        first.append((ok, cl)); comp.append((ok, cc))
+        sizes[n] = {'first': summary(cl), 'component': summary(cc), 'sentences': len(mk), 'multi': sum(len(set(x)) > 1 for x in mk)}
+    return first, comp, sizes
+
+
 def main():
     out = {}
     for j, jt in JUDGES.items():
         for run, splits in RUNS.items():
-            first, comp, sizes = [], [], {}
-            for m in MODELS:
-                for sp in splits:
-                    ok, cl, mk = CM.load_items(ROOT / 'results' / f'llm_word_judge_items_zsteach{sp}_{m}{jt}.jsonl')
-                    cc = components(mk)
-                    first.append((ok, cl)); comp.append((ok, cc))
-                    sizes[f'{m}{sp}'] = {'first': summary(cl), 'component': summary(cc), 'sentences': len(mk), 'multi': sum(len(x) > 1 for x in mk)}
+            loaded = {f'{m}{sp}': CM.load_items(ROOT / 'results' / f'llm_word_judge_items_zsteach{sp}_{m}{jt}.jsonl') for m in MODELS for sp in splits}
+            first, comp, sizes = split_components(loaded)
             variants = sorted(set.intersection(*[set(ok) for ok, _ in first]) - {'mean', 'full50'})
             out[f'teacher|{run}|{j}'] = {'first': pooled_ci(first, variants, [], np.random.default_rng(0)),
                                          'component': pooled_ci(comp, variants, [], np.random.default_rng(0)), 'sizes': sizes}
-        first, comp, sizes = [], [], {}
-        for m in MODELS:
-            for sp in ['_s1', '_s2']:
-                ok, cl, mk = CM.load_items(ROOT / 'results' / f'llm_word_judge_items_zsinfo{sp}_{m}{jt}.jsonl')
-                cc = components(mk)
-                first.append((ok, cl)); comp.append((ok, cc))
-                sizes[f'{m}{sp}'] = {'first': summary(cl), 'component': summary(cc), 'sentences': len(mk), 'multi': sum(len(x) > 1 for x in mk)}
+        loaded = {f'{m}{sp}': CM.load_items(ROOT / 'results' / f'llm_word_judge_items_zsinfo{sp}_{m}{jt}.jsonl') for m in MODELS for sp in ['_s1', '_s2']}
+        first, comp, sizes = split_components(loaded)
         out[f'info|pilot|{j}'] = {'first': pooled_ci(first, CM.VARIANTS, CM.CONTRASTS, np.random.default_rng(0)),
                                   'component': pooled_ci(comp, CM.VARIANTS, CM.CONTRASTS, np.random.default_rng(0)), 'sizes': sizes}
     for k, v in out.items():

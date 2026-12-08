@@ -139,3 +139,22 @@ def test_writing_trained_scores_and_break_rule():
     assert rec == 1.0 and pre == pytest.approx(1 / 3) and em == 3
     assert scores(['南'], ['赣南'], {'赣'})[1] is None
     assert breaks(0.05, 0) and breaks(None, 1.5) and not breaks(None, 0.5) and not breaks(0.8, 0.2)
+
+
+def test_joint_resamples_share_one_character_draw_across_cells():
+    np = pytest.importorskip('numpy')
+    from recovered_ci import joint_resamples
+    ok = {'s': np.array([1., 0., 1., 0.])}
+    cl = ['a', 'a', 'b', 'b']
+    r1, r2 = joint_resamples([(ok, cl), (ok, cl)], ['s'], 200, np.random.default_rng(0))
+    assert np.allclose(r1['s'], r2['s'])  # identical cells get identical resamples under one shared draw
+    assert abs(np.nanmean(r1['s']) - 0.5) < 0.05
+
+
+def test_multi_character_count_uses_distinct_characters():
+    np = pytest.importorskip('numpy')
+    from cluster_sensitivity import split_components
+    ok = {'mean': np.zeros(3)}
+    _, comp, sizes = split_components({'c1': (ok, ['a', 'a', 'c'], [['a', 'a'], ['a', 'b'], ['c']]), 'c2': (ok, ['b', 'c', 'c'], [['b'], ['c'], ['c']])})
+    assert sizes['c1']['multi'] == 1  # regression: a repeated character was counted as two (24% vs 16%)
+    assert comp[0][1][0] == comp[1][1][0]  # 'a' and 'b' joined across cells

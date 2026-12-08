@@ -46045,13 +46045,13 @@
   "source": "coverage_matched.json (matched pooled def10_mean)"
  },
  "YDefSynthGapCILo": {
-  "raw": 0.21408914403004223,
-  "display": "21",
+  "raw": 0.1962376175038489,
+  "display": "20",
   "source": "coverage_matched.json (all; lowest lower CI bound of usage-minus-definition gap over judges)"
  },
  "YDefSynthGapCIHi": {
-  "raw": 0.5957786192816147,
-  "display": "60",
+  "raw": 0.6444933265252462,
+  "display": "64",
   "source": "coverage_matched.json (all; highest upper CI bound over judges)"
  },
  "YMatchedSentShare": {
@@ -46164,28 +46164,28 @@
   "source": "followup_abc.json (synth10_prior-synth20_prior, points)"
  },
  "YUsageMinusDefsentCILo": {
-  "raw": 0.053172376049926445,
-  "display": "5.3",
+  "raw": 0.021664157850045364,
+  "display": "2.2",
   "source": "followup_abc.json (lowest lower CI bound of synth10_mean-defsent10_mean over judges, points)"
  },
  "YGsynthMinusSynthCILo": {
-  "raw": 0.013223390499869526,
-  "display": "1.3",
+  "raw": 0.003316148346658049,
+  "display": "0.3",
   "source": "followup_abc.json (lowest lower CI bound of gsynth10_mean-synth10_mean over judges, points)"
  },
  "YDefsentMinusDefCILo": {
-  "raw": 0.001446252139091159,
-  "display": "0.1",
+  "raw": -0.03178803125139221,
+  "display": "-3.2",
   "source": "followup_abc.json (lowest lower CI bound of defsent10_mean-def10_mean over judges, points)"
  },
  "YLateCILo": {
-  "raw": -0.0996160191774984,
+  "raw": -0.09940633822510656,
   "display": "$-$10",
   "source": "followup_abc.json (lowest lower CI bound, 10-vs-late and 10-vs-20 contrasts)"
  },
  "YLateCIHi": {
-  "raw": 0.20325450231635683,
-  "display": "$+$20",
+  "raw": 0.21015038638093206,
+  "display": "$+$21",
   "source": "followup_abc.json (highest upper CI bound, same contrasts)"
  },
  "YLateReading": {
@@ -46393,8 +46393,8 @@
   "source": "llm_newtok.json"
  },
  "YClusterMaxShift": {
-  "raw": 0.07613729893401677,
-  "display": "8",
+  "raw": 0.15486877202927662,
+  "display": "15",
   "source": "cluster_sensitivity.json (largest CI endpoint shift, points, component vs first-character clustering)"
  },
  "YClusterFlips": {
@@ -46403,13 +46403,13 @@
   "source": "cluster_sensitivity.json (CIs whose exclusion of zero changes)"
  },
  "YMultiCharShare": {
-  "raw": 0.23976221928665786,
-  "display": "24\\%",
+  "raw": 0.15984147952443858,
+  "display": "16\\%",
   "source": "cluster_sensitivity.json (judged pilot sentences with more than one held-out character)"
  },
  "YClusterLargest": {
-  "raw": 384,
-  "display": "384",
+  "raw": 480,
+  "display": "480",
   "source": "cluster_sensitivity.json (largest connected component, sentences, any cell)"
  },
  "YFamiliesTested": {
@@ -46650,66 +46650,66 @@
  },
  "YConfCISynthTenQ": {
   "raw": [
-   0.6620232951829494,
-   0.8796426843775397
+   0.6276215460585461,
+   0.9063121249889818
   ],
-  "display": "66\\%--88\\%",
+  "display": "63\\%--91\\%",
   "source": "recovered_ci.json (confirmation, qwen, synth10_prior, character-clustered 95% CI)"
  },
  "YConfCIPriorQ": {
   "raw": [
-   0.45161045065552646,
-   0.6307189986786608
+   0.41845002103233003,
+   0.6442692382710715
   ],
-  "display": "45\\%--63\\%",
+  "display": "42\\%--64\\%",
   "source": "recovered_ci.json (confirmation, qwen, gm_full_ctx_py, character-clustered 95% CI)"
  },
  "YConfCISynthTenG": {
   "raw": [
-   0.6700084791781689,
-   0.8655350585293866
+   0.6455017227833609,
+   0.8831438426691454
   ],
-  "display": "67\\%--87\\%",
+  "display": "65\\%--88\\%",
   "source": "recovered_ci.json (confirmation, gemma, synth10_prior, character-clustered 95% CI)"
  },
  "YConfCIPriorG": {
   "raw": [
-   0.4346495466844473,
-   0.6184326434074852
+   0.40153316153483815,
+   0.6381021044320424
   ],
-  "display": "43\\%--62\\%",
+  "display": "40\\%--64\\%",
   "source": "recovered_ci.json (confirmation, gemma, gm_full_ctx_py, character-clustered 95% CI)"
  },
  "YAllCISynthTenQ": {
   "raw": [
-   0.7226195965321245,
-   0.9025049555309406
+   0.6905016673137299,
+   0.9287219573396189
   ],
-  "display": "72\\%--90\\%",
+  "display": "69\\%--93\\%",
   "source": "recovered_ci.json (all8, qwen, synth10_prior, character-clustered 95% CI)"
  },
  "YAllCIPriorQ": {
   "raw": [
-   0.47080819498296456,
-   0.6096735084920927
+   0.443324852208384,
+   0.6370112439599326
   ],
-  "display": "47\\%--61\\%",
+  "display": "44\\%--64\\%",
   "source": "recovered_ci.json (all8, qwen, gm_full_ctx_py, character-clustered 95% CI)"
  },
  "YAllCISynthTenG": {
   "raw": [
-   0.7184566594956325,
-   0.8646601170672698
+   0.6945728661266828,
+   0.8887249106376237
   ],
-  "display": "72\\%--86\\%",
+  "display": "69\\%--89\\%",
   "source": "recovered_ci.json (all8, gemma, synth10_prior, character-clustered 95% CI)"
  },
  "YAllCIPriorG": {
   "raw": [
-   0.4407698328233509,
-   0.5723154440950078
+   0.41118401205365707,
+   0.6106536703723464
   ],
-  "display": "44\\%--57\\%",
+  "display": "41\\%--61\\%",
   "source": "recovered_ci.json (all8, gemma, gm_full_ctx_py, character-clustered 95% CI)"
  },
  "YContamSents": {

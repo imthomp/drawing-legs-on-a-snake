@@ -7,13 +7,13 @@
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Information, training path & Qwen & Gemma & Qwen & Gemma \\
 \midrule
-Dictionary prior (initialized, no training) & 54\% {\scriptsize(44\%--66\%)} & 49\% {\scriptsize(39\%--59\%)} & 58\% {\scriptsize(45\%--71\%)} & 54\% {\scriptsize(43\%--67\%)} \\
-Definitions: 10 pairs (character $\to$ sense) & 46\% {\scriptsize(33\%--59\%)} & 39\% {\scriptsize(29\%--51\%)} & 54\% {\scriptsize(39\%--69\%)} & 46\% {\scriptsize(33\%--61\%)} \\
-Usage: 10 LLM examples, dictionary in prompt & 85\% {\scriptsize(69\%--104\%)} & 78\% {\scriptsize(67\%--89\%)} & 85\% {\scriptsize(66\%--106\%)} & 73\% {\scriptsize(61\%--85\%)} \\
-Usage: 10 LLM examples, no dictionary & 90\% {\scriptsize(75\%--108\%)} & 85\% {\scriptsize(74\%--98\%)} & 94\% {\scriptsize(77\%--116\%)} & 87\% {\scriptsize(76\%--100\%)} \\
+Dictionary prior (initialized, no training) & 54\% {\scriptsize(41\%--68\%)} & 49\% {\scriptsize(36\%--62\%)} & 58\% {\scriptsize(43\%--74\%)} & 54\% {\scriptsize(39\%--70\%)} \\
+Definitions: 10 pairs (character $\to$ sense) & 46\% {\scriptsize(31\%--60\%)} & 39\% {\scriptsize(25\%--54\%)} & 54\% {\scriptsize(36\%--72\%)} & 46\% {\scriptsize(29\%--64\%)} \\
+Usage: 10 LLM examples, dictionary in prompt & 85\% {\scriptsize(67\%--108\%)} & 78\% {\scriptsize(66\%--91\%)} & 85\% {\scriptsize(63\%--113\%)} & 73\% {\scriptsize(58\%--87\%)} \\
+Usage: 10 LLM examples, no dictionary & 90\% {\scriptsize(72\%--112\%)} & 85\% {\scriptsize(71\%--100\%)} & 94\% {\scriptsize(74\%--120\%)} & 87\% {\scriptsize(73\%--102\%)} \\
 \midrule
-Definitional sentences: 10 LLM pairs$^{\dagger}$ & 63\% {\scriptsize(49\%--78\%)} & 58\% {\scriptsize(47\%--70\%)} & -- & -- \\
-Usage, Gemma-4 teacher: 10 pairs$^{\dagger}$ & 101\% {\scriptsize(86\%--118\%)} & 95\% {\scriptsize(85\%--105\%)} & -- & -- \\
+Definitional sentences: 10 LLM pairs$^{\dagger}$ & 63\% {\scriptsize(47\%--79\%)} & 58\% {\scriptsize(45\%--72\%)} & -- & -- \\
+Usage, Gemma-4 teacher: 10 pairs$^{\dagger}$ & 101\% {\scriptsize(83\%--122\%)} & 95\% {\scriptsize(84\%--107\%)} & -- & -- \\
 \bottomrule
 \end{tabular}
 \caption{Matching information and mechanism (pre-registered; pilot splits, both models). Recovered share of the full-data gain, with character-clustered 95\% CIs. The three trained arms start from the mean embedding and train on ten pairs per held-out character. Coverage-matched: sentences whose held-out characters have pairs in all three arms (descriptive, added after the results). $^{\\dagger}$Follow-up arms, pre-registered separately and judged in a separate run of the same judges; their coverage-matched values are in the text.}

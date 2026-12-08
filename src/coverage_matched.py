@@ -2,7 +2,7 @@
 addendum; descriptive, not pre-registered). The three arms (synth10_mean, nodict10_mean, def10_mean) cover different
 held-out characters. Pooled recovered shares and the pre-stated contrasts are recomputed (1) on all judged sentences and
 (2) on the sentences whose marked held-out characters all have >= 1 training pair (rank < 10) in every arm, with
-character-clustered 95% CIs (src/recovered_ci.cell_resamples; one shared draw per cell, 4,000 resamples, seed 0).
+character-clustered 95% CIs (src/recovered_ci.joint_resamples; one character draw shared by all cells, 4,000 resamples, seed 0).
 Writes results/coverage_matched.json. Usage: PYTHONPATH=src python src/coverage_matched.py"""
 import json
 import re
@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from recovered_ci import B, JUDGES, cell_resamples, ci
+from recovered_ci import B, JUDGES, ci, joint_resamples
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS, SPLITS = ['nllb-600M', 'nllb-3.3B'], ['_s1', '_s2']
@@ -49,8 +49,7 @@ def pooled(cells, rng):
     g_pt, f_pt = defaultdict(float), 0.0
     g_bs, f_bs = defaultdict(lambda: np.zeros(B)), np.zeros(B)
     systems = ['mean', 'full50', *VARIANTS]
-    for ok, cl in cells:
-        r = cell_resamples(ok, cl, systems, B, rng)
+    for (ok, cl), r in zip(cells, joint_resamples(cells, systems, B, rng)):
         f_pt += ok['full50'].mean() - ok['mean'].mean(); f_bs = f_bs + r['full50'] - r['mean']
         for v in VARIANTS:
             g_pt[v] += ok[v].mean() - ok['mean'].mean(); g_bs[v] = g_bs[v] + r[v] - r['mean']

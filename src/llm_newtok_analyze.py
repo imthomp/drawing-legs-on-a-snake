@@ -15,7 +15,7 @@ import numpy as np
 
 import coverage_matched as CM
 from cluster_sensitivity import pooled_ci
-from recovered_ci import B, JUDGES, cell_resamples, ci
+from recovered_ci import B, JUDGES, ci, joint_resamples
 
 ROOT = Path(__file__).resolve().parent.parent
 LLMS, SPLITS = ['qwen2.5-1.5b', 'qwen2.5-7b'], ['_s1', '_s2']
@@ -52,15 +52,13 @@ def run():
     out = {'reading': {}, 'writing': {}}
     for j, jt in JUDGES.items():
         cells = []
-        diff = np.zeros(B); diff_pt = []
-        rng = np.random.default_rng(0)
         for llm in LLMS:
             for sp in SPLITS:
                 ok, cl, _ = CM.load_items(ROOT / 'results' / f'llm_word_judge_items_newtok{sp}_{llm}{jt}.jsonl')
                 ok['full50'] = ok.pop('real50')
                 cells.append((ok, cl))
-                r = cell_resamples(ok, cl, ['mean', 'full50'], B, rng)
-                diff = diff + (r['full50'] - r['mean']) / (len(LLMS) * len(SPLITS)); diff_pt.append(ok['full50'].mean() - ok['mean'].mean())
+        diff_pt = [ok['full50'].mean() - ok['mean'].mean() for ok, _ in cells]
+        diff = sum(r['full50'] - r['mean'] for r in joint_resamples(cells, ['mean', 'full50'], B, np.random.default_rng(0))) / len(cells)
         g, f = {}, sum(ok['full50'].mean() - ok['mean'].mean() for ok, _ in cells)
         for v in VARIANTS:
             g[v] = sum(ok[v].mean() - ok['mean'].mean() for ok, _ in cells) / f

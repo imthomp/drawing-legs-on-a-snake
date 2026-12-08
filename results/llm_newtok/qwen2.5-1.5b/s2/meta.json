@@ -12,33 +12,37 @@
   "gloss": {},
   "def10": {
    "examples": 4740,
+   "pairs_dropped_too_long": 0,
    "steps": 891,
    "final_loss": 2.2233482813835144,
-   "seconds": 89.24697160720825,
+   "seconds": 84.64461398124695,
    "pairs": 2370,
    "chars_covered": 237
   },
   "synth10": {
    "examples": 4944,
+   "pairs_dropped_too_long": 0,
    "steps": 927,
    "final_loss": 0.7282380545139313,
-   "seconds": 99.25556707382202,
+   "seconds": 97.0826804637909,
    "pairs": 2472,
    "chars_covered": 252
   },
   "gloss_synth10": {
    "examples": 4944,
+   "pairs_dropped_too_long": 0,
    "steps": 927,
    "final_loss": 0.7358105939626693,
-   "seconds": 99.42177844047546,
+   "seconds": 97.64208650588989,
    "pairs": 2472,
    "chars_covered": 252
   },
   "real50": {
-   "examples": 24484,
+   "examples": 24482,
+   "pairs_dropped_too_long": 1,
    "steps": 4593,
-   "final_loss": 2.5452983474731443,
-   "seconds": 751.8773219585419,
+   "final_loss": 2.6145824182033537,
+   "seconds": 866.5024802684784,
    "pairs": 12242,
    "chars_covered": 258
   }

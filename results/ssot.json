@@ -46564,156 +46564,205 @@
   "display": "0.6\\%",
   "source": "pinyin_naming.json (pinyin-free definitional pairs)"
  },
+ "YLlmAllSynth": {
+  "raw": {
+   "qwen": 0.9406023926591713,
+   "gemma": 0.9231482564692254
+  },
+  "display": "92\\%--94\\%",
+  "source": "llm_newtok.json all6 (pooled reading share synth10, 6 cells incl. Llama-3.1-8B, descriptive)"
+ },
+ "YLlmAllDef": {
+  "raw": {
+   "qwen": 0.18858241207603896,
+   "gemma": 0.11422473442578043
+  },
+  "display": "11\\%--19\\%",
+  "source": "llm_newtok.json all6 (pooled reading share def10, 6 cells incl. Llama-3.1-8B, descriptive)"
+ },
+ "YLlmAllSynthMinusDef": {
+  "raw": {
+   "qwen": 0.7520199805831324,
+   "gemma": 0.808923522043445
+  },
+  "display": "75--81",
+  "source": "llm_newtok.json all6 (synth10 - def10, points)"
+ },
+ "YLlmAllSynthMinusDefCILo": {
+  "raw": 0.6298765722083182,
+  "display": "63",
+  "source": "llm_newtok.json all6 (lowest lower CI bound of synth10 - def10, points)"
+ },
  "YLlmGloss": {
   "raw": {
-   "qwen": 0.4450624753474753,
-   "gemma": 0.43853397261457394
+   "qwen": 0.4104945090649164,
+   "gemma": 0.41931299271725264
   },
-  "display": "44\\%--45\\%",
+  "display": "41\\%--42\\%",
   "source": "llm_newtok.json (pooled reading share gloss, 4 cells)"
  },
  "YLlmDef": {
   "raw": {
-   "qwen": 0.1838025391264817,
-   "gemma": 0.15235195023973047
+   "qwen": 0.17116771720059784,
+   "gemma": 0.15043465769346287
   },
-  "display": "15\\%--18\\%",
+  "display": "15\\%--17\\%",
   "source": "llm_newtok.json (pooled reading share def10, 4 cells)"
  },
  "YLlmSynth": {
   "raw": {
-   "qwen": 0.8562365037872964,
-   "gemma": 0.8088289922681525
+   "qwen": 0.846507245435051,
+   "gemma": 0.8474584387147888
   },
-  "display": "81\\%--86\\%",
+  "display": "85\\%",
   "source": "llm_newtok.json (pooled reading share synth10, 4 cells)"
  },
  "YLlmGlossSynth": {
   "raw": {
-   "qwen": 0.8101070337413676,
-   "gemma": 0.8643211956286986
+   "qwen": 0.8041653128858276,
+   "gemma": 0.8958388654062973
   },
-  "display": "81\\%--86\\%",
+  "display": "80\\%--90\\%",
   "source": "llm_newtok.json (pooled reading share gloss_synth10, 4 cells)"
  },
  "YLlmSynthMinusDef": {
   "raw": {
-   "qwen": 0.6724339646608147,
-   "gemma": 0.656477042028422
+   "qwen": 0.6753395282344531,
+   "gemma": 0.6970237810213259
   },
-  "display": "66--67",
+  "display": "68--70",
   "source": "llm_newtok.json (synth10 - def10, points)"
  },
  "YLlmGate": {
   "raw": {
-   "qwen": 0.13053909042672027,
-   "gemma": 0.20204109416890081
+   "qwen": 0.13430134327524576,
+   "gemma": 0.2004798159629133
   },
   "display": "13--20",
   "source": "llm_newtok.json (real50 - mean judged-correct rate, points)"
  },
  "YLlmNativeRatio": {
   "raw": {
-   "qwen": 2.0272832416315127,
-   "gemma": 1.7060472549781867
+   "qwen": 1.9826824355058803,
+   "gemma": 1.7097827364498672
   },
   "display": "1.7--2.0",
   "source": "llm_newtok.json (native share: own-token reading gain / real50 gain)"
  },
  "YLlmDefPrec": {
   "raw": [
-   0.0005151010456551227,
+   0.001139331962429834,
    0.0007879444499162809,
    0.019040300546448088,
-   0.018252933507170794
+   0.018252933507170794,
+   0.04610951008645533,
+   0.01599808978032474
   ],
-  "display": "0.1\\%--1.9\\%",
+  "display": "0.1\\%--4.6\\%",
   "source": "llm_newtok.json (writing precision, def10, 4 cells)"
  },
  "YLlmSynthPrec": {
   "raw": [
-   0.036799065420560745,
+   0.059322033898305086,
    0.03346425765907306,
    0.055235098758958226,
-   0.09581395348837209
+   0.09581395348837209,
+   0.2453416149068323,
+   0.24736147757255936
   ],
-  "display": "3.3\\%--9.6\\%",
+  "display": "3.3\\%--24.7\\%",
   "source": "llm_newtok.json (writing precision, synth10, 4 cells)"
  },
  "YLlmRealPrec": {
   "raw": [
-   0.14459121742234915,
-   0.36671001300390116,
-   0.09139523578026251,
-   0.19403931515535827
+   0.12848570420049418,
+   0.08346666666666666,
+   0.2962702322308234,
+   0.2838050314465409,
+   0.19507502885725278,
+   0.2633674630261661
   ],
-  "display": "9\\%--37\\%",
+  "display": "8\\%--30\\%",
   "source": "llm_newtok.json (writing precision, real50, 4 cells)"
  },
  "YLlmSynthRecall": {
   "raw": [
-   0.18243243243243243,
+   0.19594594594594594,
    0.21868583162217659,
    0.305019305019305,
-   0.31724845995893225
+   0.31724845995893225,
+   0.3812741312741313,
+   0.38501026694045176
   ],
-  "display": "18\\%--32\\%",
+  "display": "20\\%--39\\%",
   "source": "llm_newtok.json (writing recall, synth10, 4 cells)"
  },
  "YLlmRealRecall": {
   "raw": [
-   0.3909266409266409,
-   0.28952772073921973,
-   0.36293436293436293,
-   0.3141683778234086
+   0.35135135135135137,
+   0.3213552361396304,
+   0.4063706563706564,
+   0.37063655030800824,
+   0.4893822393822394,
+   0.4753593429158111
   ],
-  "display": "29\\%--39\\%",
+  "display": "32\\%--49\\%",
   "source": "llm_newtok.json (writing recall, real50, 4 cells)"
  },
  "YLlmDefRecall": {
   "raw": [
-   0.02895752895752896,
+   0.03957528957528957,
    0.024640657084188913,
    0.21525096525096524,
-   0.1868583162217659
+   0.1868583162217659,
+   0.10810810810810811,
+   0.06878850102669405
   ],
   "display": "2\\%--22\\%",
   "source": "llm_newtok.json (writing recall, def10, 4 cells)"
  },
  "YLlmDefChrfDrop": {
   "raw": [
-   15.693192644672619,
+   20.029840017076474,
    12.582283010240694,
    17.086647876083113,
-   16.39971924281201
+   16.39971924281201,
+   24.489519167775338,
+   25.154755762683855
   ],
-  "display": "12.6--17.1",
+  "display": "12.6--25.2",
   "source": "llm_newtok.json (chrF of mean minus def10, points)"
  },
  "YLlmSynthChrfDrop": {
   "raw": [
-   4.008379235840824,
+   4.632191036357984,
    4.040175273067192,
    4.866408215023824,
-   6.116908068724001
+   6.116908068724001,
+   1.6796745158838924,
+   2.6018123077128728
   ],
-  "display": "4.0--6.1",
+  "display": "1.7--6.1",
   "source": "llm_newtok.json (chrF of mean minus synth10, points)"
  },
  "YLlmRealChrfDrop": {
   "raw": [
-   1.447341841380453,
-   0.6857616323478908,
-   2.974776187108116,
-   1.4382561945878507
+   1.0343648448048235,
+   1.435765501779251,
+   2.7562361558785398,
+   2.0766661445827737,
+   1.5355454651104914,
+   1.0906679108994055
   ],
-  "display": "0.7--3.0",
+  "display": "1.0--2.8",
   "source": "llm_newtok.json (chrF of mean minus real50, points)"
  },
  "YLlmGlossEmissions": {
   "raw": [
    0,
    1,
+   0,
+   0,
    0,
    0
   ],
@@ -46723,26 +46772,26 @@
  "YLlmBrokenGloss": {
   "raw": 1,
   "display": "1",
-  "source": "llm_newtok.json (cells where gloss breaks generation)"
+  "source": "llm_newtok.json all6 (cells where gloss breaks generation)"
  },
  "YLlmBrokenSynth": {
-  "raw": 4,
-  "display": "4",
-  "source": "llm_newtok.json (cells where synth10 breaks generation)"
+  "raw": 6,
+  "display": "6",
+  "source": "llm_newtok.json all6 (cells where synth10 breaks generation)"
  },
  "YLlmBrokenReal": {
-  "raw": 3,
-  "display": "3",
-  "source": "llm_newtok.json (cells where real50 breaks generation)"
+  "raw": 6,
+  "display": "6",
+  "source": "llm_newtok.json all6 (cells where real50 breaks generation)"
  },
  "YLlmBrokenDef": {
-  "raw": 4,
-  "display": "4",
-  "source": "llm_newtok.json (cells where def10 breaks generation)"
+  "raw": 6,
+  "display": "6",
+  "source": "llm_newtok.json all6 (cells where def10 breaks generation)"
  },
  "YLlmCells": {
-  "raw": 4,
-  "display": "4",
+  "raw": 6,
+  "display": "6",
   "source": "llm_newtok.json"
  },
  "YClusterMaxShift": {

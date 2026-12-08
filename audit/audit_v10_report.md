@@ -38,46 +38,72 @@
 
 ## C. LLM new tokens
 
-  [DIFF] qwen LLM reading share native: 2.034602 vs 2.0272832416315127
-  [DIFF] qwen LLM reading share gloss: 0.421244 vs 0.4450624753474753
-  [DIFF] qwen LLM reading share def10: 0.175650 vs 0.1838025391264817
-  [DIFF] qwen LLM reading share synth10: 0.868674 vs 0.8562365037872964
-  [DIFF] qwen LLM reading share gloss_synth10: 0.825224 vs 0.8101070337413676
-  [DIFF] qwen LLM gate (mean real50 - mean): 0.130874 vs 0.13053909042672027
-  [DIFF] gemma LLM reading share native: 1.727933 vs 1.7060472549781867
-  [DIFF] gemma LLM reading share gloss: 0.423764 vs 0.43853397261457394
-  [DIFF] gemma LLM reading share def10: 0.152032 vs 0.15235195023973047
-  [DIFF] gemma LLM reading share synth10: 0.856455 vs 0.8088289922681525
-  [DIFF] gemma LLM reading share gloss_synth10: 0.905349 vs 0.8643211956286986
-  [DIFF] gemma LLM gate (mean real50 - mean): 0.198374 vs 0.20204109416890081
+  [OK] qwen qwen LLM reading share native: 1.982682 vs 1.9826824355058803
+  [OK] qwen qwen LLM reading share gloss: 0.410495 vs 0.4104945090649164
+  [OK] qwen qwen LLM reading share def10: 0.171168 vs 0.17116771720059784
+  [OK] qwen qwen LLM reading share synth10: 0.846507 vs 0.846507245435051
+  [OK] qwen qwen LLM reading share gloss_synth10: 0.804165 vs 0.8041653128858276
+  [OK] qwen qwen LLM gate (mean real50 - mean): 0.134301 vs 0.13430134327524576
+  [OK] qwen gemma LLM reading share native: 1.709783 vs 1.7097827364498672
+  [OK] qwen gemma LLM reading share gloss: 0.419313 vs 0.41931299271725264
+  [OK] qwen gemma LLM reading share def10: 0.150435 vs 0.15043465769346287
+  [OK] qwen gemma LLM reading share synth10: 0.847458 vs 0.8474584387147888
+  [OK] qwen gemma LLM reading share gloss_synth10: 0.895839 vs 0.8958388654062973
+  [OK] qwen gemma LLM gate (mean real50 - mean): 0.200480 vs 0.2004798159629133
+  [OK] all6 qwen LLM reading share native: 1.890533 vs 1.8905334940966458
+  [OK] all6 qwen LLM reading share gloss: 0.390827 vs 0.3908270959255895
+  [OK] all6 qwen LLM reading share def10: 0.188582 vs 0.18858241207603896
+  [OK] all6 qwen LLM reading share synth10: 0.940602 vs 0.9406023926591713
+  [OK] all6 qwen LLM reading share gloss_synth10: 0.876570 vs 0.8765697911120856
+  [OK] all6 qwen LLM gate (mean real50 - mean): 0.148621 vs 0.1486213509085493
+  [OK] all6 gemma LLM reading share native: 1.721591 vs 1.7215914765156204
+  [OK] all6 gemma LLM reading share gloss: 0.418062 vs 0.41806218559807345
+  [OK] all6 gemma LLM reading share def10: 0.114225 vs 0.11422473442578043
+  [OK] all6 gemma LLM reading share synth10: 0.923148 vs 0.9231482564692254
+  [OK] all6 gemma LLM reading share gloss_synth10: 0.937706 vs 0.9377059751702729
+  [OK] all6 gemma LLM gate (mean real50 - mean): 0.203904 vs 0.20390403913464403
   [OK] qwen2.5-1.5b_s1 native        recall 0.000 precision n/a emissions 0 foreign placeholders 0
   [OK] qwen2.5-1.5b_s1 mean          recall 0.000 precision n/a emissions 0 foreign placeholders 0
   [OK] qwen2.5-1.5b_s1 gloss         recall 0.000 precision n/a emissions 0 foreign placeholders 0
-  [DIFF] qwen2.5-1.5b_s1 def10         recall 0.040 precision 0.0011 emissions 35986 foreign placeholders 0
-  [DIFF] qwen2.5-1.5b_s1 synth10       recall 0.196 precision 0.0593 emissions 3422 foreign placeholders 0
-  [DIFF] qwen2.5-1.5b_s1 gloss_synth10 recall 0.285 precision 0.0414 emissions 7125 foreign placeholders 0
-  [DIFF] qwen2.5-1.5b_s1 real50        recall 0.351 precision 0.1285 emissions 2833 foreign placeholders 0
+  [OK] qwen2.5-1.5b_s1 def10         recall 0.040 precision 0.0011 emissions 35986 foreign placeholders 0
+  [OK] qwen2.5-1.5b_s1 synth10       recall 0.196 precision 0.0593 emissions 3422 foreign placeholders 0
+  [OK] qwen2.5-1.5b_s1 gloss_synth10 recall 0.285 precision 0.0414 emissions 7125 foreign placeholders 0
+  [OK] qwen2.5-1.5b_s1 real50        recall 0.351 precision 0.1285 emissions 2833 foreign placeholders 0
   [OK] qwen2.5-1.5b_s2 native        recall 0.000 precision n/a emissions 0 foreign placeholders 0
   [OK] qwen2.5-1.5b_s2 mean          recall 0.000 precision n/a emissions 0 foreign placeholders 0
   [OK] qwen2.5-1.5b_s2 gloss         recall 0.000 precision 0.0000 emissions 1 foreign placeholders 0
   [OK] qwen2.5-1.5b_s2 def10         recall 0.025 precision 0.0008 emissions 30459 foreign placeholders 0
   [OK] qwen2.5-1.5b_s2 synth10       recall 0.219 precision 0.0335 emissions 6365 foreign placeholders 0
   [OK] qwen2.5-1.5b_s2 gloss_synth10 recall 0.202 precision 0.0297 emissions 6622 foreign placeholders 0
-  [DIFF] qwen2.5-1.5b_s2 real50        recall 0.321 precision 0.0835 emissions 3750 foreign placeholders 0
+  [OK] qwen2.5-1.5b_s2 real50        recall 0.321 precision 0.0835 emissions 3750 foreign placeholders 0
   [OK] qwen2.5-7b_s1 native        recall 0.000 precision n/a emissions 0 foreign placeholders 0
   [OK] qwen2.5-7b_s1 mean          recall 0.000 precision n/a emissions 0 foreign placeholders 0
   [OK] qwen2.5-7b_s1 gloss         recall 0.000 precision n/a emissions 0 foreign placeholders 0
   [OK] qwen2.5-7b_s1 def10         recall 0.215 precision 0.0190 emissions 11712 foreign placeholders 0
   [OK] qwen2.5-7b_s1 synth10       recall 0.305 precision 0.0552 emissions 5721 foreign placeholders 0
   [OK] qwen2.5-7b_s1 gloss_synth10 recall 0.310 precision 0.0705 emissions 4552 foreign placeholders 0
-  [OK] qwen2.5-7b_s1 real50        recall 0.363 precision 0.0914 emissions 4114 foreign placeholders 0
+  [OK] qwen2.5-7b_s1 real50        recall 0.406 precision 0.2963 emissions 1421 foreign placeholders 0
   [OK] qwen2.5-7b_s2 native        recall 0.000 precision n/a emissions 0 foreign placeholders 0
   [OK] qwen2.5-7b_s2 mean          recall 0.000 precision n/a emissions 0 foreign placeholders 0
   [OK] qwen2.5-7b_s2 gloss         recall 0.000 precision n/a emissions 0 foreign placeholders 0
   [OK] qwen2.5-7b_s2 def10         recall 0.187 precision 0.0183 emissions 9971 foreign placeholders 0
   [OK] qwen2.5-7b_s2 synth10       recall 0.317 precision 0.0958 emissions 3225 foreign placeholders 0
   [OK] qwen2.5-7b_s2 gloss_synth10 recall 0.303 precision 0.1053 emissions 2801 foreign placeholders 0
-  [OK] qwen2.5-7b_s2 real50        recall 0.314 precision 0.1940 emissions 1577 foreign placeholders 0
+  [OK] qwen2.5-7b_s2 real50        recall 0.371 precision 0.2838 emissions 1272 foreign placeholders 0
+  [OK] llama3.1-8b_s1 native        recall 0.000 precision n/a emissions 0 foreign placeholders 0
+  [OK] llama3.1-8b_s1 mean          recall 0.000 precision n/a emissions 0 foreign placeholders 0
+  [OK] llama3.1-8b_s1 gloss         recall 0.000 precision n/a emissions 0 foreign placeholders 0
+  [OK] llama3.1-8b_s1 def10         recall 0.108 precision 0.0461 emissions 2429 foreign placeholders 0
+  [OK] llama3.1-8b_s1 synth10       recall 0.381 precision 0.2453 emissions 1610 foreign placeholders 0
+  [OK] llama3.1-8b_s1 gloss_synth10 recall 0.376 precision 0.1799 emissions 2168 foreign placeholders 0
+  [OK] llama3.1-8b_s1 real50        recall 0.489 precision 0.1951 emissions 2599 foreign placeholders 0
+  [OK] llama3.1-8b_s2 native        recall 0.000 precision 0.0000 emissions 1 foreign placeholders 0
+  [OK] llama3.1-8b_s2 mean          recall 0.000 precision n/a emissions 0 foreign placeholders 0
+  [OK] llama3.1-8b_s2 gloss         recall 0.000 precision n/a emissions 0 foreign placeholders 0
+  [OK] llama3.1-8b_s2 def10         recall 0.069 precision 0.0160 emissions 4188 foreign placeholders 0
+  [OK] llama3.1-8b_s2 synth10       recall 0.385 precision 0.2474 emissions 1516 foreign placeholders 0
+  [OK] llama3.1-8b_s2 gloss_synth10 recall 0.363 precision 0.2441 emissions 1450 foreign placeholders 0
+  [OK] llama3.1-8b_s2 real50        recall 0.475 precision 0.2634 emissions 1758 foreign placeholders 0
 
 ## D. a2: pinyin-free definitional sentences
 
@@ -121,21 +147,4 @@
 
 ## Summary
 
-17 flagged item(s):
-- qwen LLM reading share native
-- qwen LLM reading share gloss
-- qwen LLM reading share def10
-- qwen LLM reading share synth10
-- qwen LLM reading share gloss_synth10
-- qwen LLM gate (mean real50 - mean)
-- gemma LLM reading share native
-- gemma LLM reading share gloss
-- gemma LLM reading share def10
-- gemma LLM reading share synth10
-- gemma LLM reading share gloss_synth10
-- gemma LLM gate (mean real50 - mean)
-- llm writing qwen2.5-1.5b_s1 def10
-- llm writing qwen2.5-1.5b_s1 synth10
-- llm writing qwen2.5-1.5b_s1 gloss_synth10
-- llm writing qwen2.5-1.5b_s1 real50
-- llm writing qwen2.5-1.5b_s2 real50
+0 flagged item(s):

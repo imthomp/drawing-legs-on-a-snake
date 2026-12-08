@@ -1,0 +1,50 @@
+{
+ "llm": "meta-llama/Llama-3.1-8B-Instruct",
+ "split": "_s1",
+ "heldout": 258,
+ "tied": false,
+ "test_sentences": 768,
+ "gloss_missing": 30,
+ "cjk_rows": 2314,
+ "arms": {
+  "native": {},
+  "mean": {},
+  "gloss": {},
+  "def10": {
+   "examples": 4560,
+   "pairs_dropped_too_long": 0,
+   "steps": 855,
+   "final_loss": 1.7483727407455445,
+   "seconds": 253.94603753089905,
+   "pairs": 2280,
+   "chars_covered": 228
+  },
+  "synth10": {
+   "examples": 4936,
+   "pairs_dropped_too_long": 0,
+   "steps": 927,
+   "final_loss": 0.5887353894114494,
+   "seconds": 353.83966755867004,
+   "pairs": 2468,
+   "chars_covered": 250
+  },
+  "gloss_synth10": {
+   "examples": 4936,
+   "pairs_dropped_too_long": 0,
+   "steps": 927,
+   "final_loss": 0.6431142553687096,
+   "seconds": 353.7245955467224,
+   "pairs": 2468,
+   "chars_covered": 250
+  },
+  "real50": {
+   "examples": 24202,
+   "pairs_dropped_too_long": 2,
+   "steps": 4539,
+   "final_loss": 2.148949751609616,
+   "seconds": 3269.637204170227,
+   "pairs": 12103,
+   "chars_covered": 258
+  }
+ }
+}

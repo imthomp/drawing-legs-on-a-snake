@@ -127,3 +127,8 @@ Pre-stated readings (pooled recovered share, character-clustered joint bootstrap
 - f (src/focus_analysis.py), recorded 2026-12-08: both readings hold. focus_bert recovers 47% (Qwen) / 36% (Gemma),
   CIs exclude 0; synth10_mean beats it by 38-42 points, CIs exclude 0. Dictionary prior - focus: 7-12 points, CIs span 0
   (descriptive). Coverage 253/258 per split. Re-judged arms reproduce stored verdicts. Audit v10 F: OK.
+- d bug-fix rerun, recorded 2026-12-08 (all 6 cells finished; audit v10 C 0 flags): validity gate passes (+13 / +20
+  points). Reading transfers (Qwen cells, pre-registered): synth10 85% vs def10 15-17%; with Llama (all6, descriptive)
+  92-94% vs 11-19%. Writing prediction FAILS again: untrained gloss start essentially never emitted; every trained row
+  (def10, synth10, gloss_synth10, real50) breaks generation in all 6 cells (precision 0.1-30%, chrF drops). The
+  over-production is not a truncation artifact. Next: pre-register an output calibration for new LLM rows.

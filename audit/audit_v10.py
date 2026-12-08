@@ -87,12 +87,13 @@ for j, jt in JUDGES.items():
 
 say('\n## C. LLM new tokens\n')
 LN = json.load(open(R / 'llm_newtok.json'))
-LLMS = ['qwen2.5-1.5b', 'qwen2.5-7b']
+LLMS = ['qwen2.5-1.5b', 'qwen2.5-7b', 'llama3.1-8b']
 ARMS_L = ['native', 'mean', 'gloss', 'def10', 'synth10', 'gloss_synth10', 'real50']
 PH = re.compile(r'<\|newzh_([0-9a-f]+)\|>')
-for j, jt in JUDGES.items():
+for pool, llms, ref_ in [('qwen', LLMS[:2], LN['reading']), ('all6', LLMS, LN['all6']['reading'])]:
+  for j, jt in JUDGES.items():
     gain, full, gate = defaultdict(float), 0.0, []
-    for llm in LLMS:
+    for llm in llms:
         for sp in SPLITS:
             d = R / 'llm_newtok' / llm / sp.lstrip('_')
             by = defaultdict(dict)
@@ -106,8 +107,8 @@ for j, jt in JUDGES.items():
             for a in ARMS_L:
                 gain[a] += rate[a] - rate['mean']
     for a in ['native', 'gloss', 'def10', 'synth10', 'gloss_synth10']:
-        check(f'{j} LLM reading share {a}', gain[a] / full, LN['reading'][j]['point'][a])
-    check(f'{j} LLM gate (mean real50 - mean)', sum(gate) / len(gate), LN['reading'][j]['real50_minus_mean']['point'])
+        check(f'{pool} {j} LLM reading share {a}', gain[a] / full, ref_[j]['point'][a])
+    check(f'{pool} {j} LLM gate (mean real50 - mean)', sum(gate) / len(gate), ref_[j]['real50_minus_mean']['point'])
 for llm in LLMS:
     for sp in SPLITS:
         d = R / 'llm_newtok' / llm / sp.lstrip('_')
@@ -120,7 +121,7 @@ for llm in LLMS:
                 foreign += sum(c not in H for c in chars)
                 rc, ec = Counter(c for c in ref_z if c in H), Counter(chars)
                 mt += sum(min(v, ec[k]) for k, v in rc.items()); rn += sum(rc.values()); em += len(chars)
-            x = LN['writing'][f'{llm}{sp}'][a]
+            x = LN['all6']['writing'][f'{llm}{sp}'][a]
             ok = abs(mt / rn - x['recall']) < 1e-12 and em == x['emissions'] and foreign == 0 and \
                 ((x['precision'] is None) == (em == 0)) and (em == 0 or abs(mt / em - x['precision']) < 1e-12)
             say(f'  [{"OK" if ok else "DIFF"}] {llm}{sp} {a:13s} recall {mt / rn:.3f} precision '

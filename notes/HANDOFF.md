@@ -11,7 +11,14 @@ Teacher (Gemma-4-31B) failed for 3 of 7 letter forms (ӳ Ҫ Ӳ: repetition loops
 are poor (Latin breve letters, duplicates); kept as pre-registered, report descriptively. When all 16 result files
 exist: `PYTHONPATH=src .venv/bin/python src/chuvash_analysis.py` (written before results), then add macros + a
 paragraph (scope of the parts claim) and an audit section. Early: 600M unk 16.5 chrF++, parts 14.5.
-**LLM rerun (7B/Llama):** see below; still training at ~55 min.
+**Chuvash DONE (2026-12-08):** none of the 3 pre-registered readings holds; parts help 3.3B only (+3.3 chrF++), LLM
+usage fails (teacher usable for 4/7 forms), mean row is worse than <unk>; appendix app:chuvash + Limitations sentence;
+audit/audit_chuvash.py 0 flags.
+**MetricX cross-check (other session, audit/mtscore_metricx_report.md, 034e6e6):** corpus delta reproduces
+(0.305 vs 0.306); segment level only to about +-0.1 (bf16 batch nondeterminism). Never make per-segment MetricX claims.
+**Cleanup (2026-12-08, Isaac approved):** legacy root CSVs -> results/legacy/; models_supercomputer/ and
+models_zhja_v2/ are symlinks into /nobackup/archive/usr/it238/drawing-legs-on-a-snake/; core dumps deleted.
+**LLM rerun (7B/Llama):** still running (real50 arm), then judges.
 **Page budget:** body 7.92 of 8 pages; LLM + Chuvash text will need trimming elsewhere.
 
 ## Earlier (2026-12-08, late) (2026-12-08, late): a2 and e done and written in; d rerun for 7B/Llama running

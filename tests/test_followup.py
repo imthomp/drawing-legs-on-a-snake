@@ -288,3 +288,19 @@ def test_monocal_readings_thresholds():
     assert readings(W, R) == {'fixes_writing': True, 'usage_written_best': True, 'keeps_reading': True}
     W['c1']['synth10_mono']['breaks'] = True; R['qwen']['synth10_mono-synth10_raw']['ci'][0] = -0.05
     assert readings(W, R) == {'fixes_writing': False, 'usage_written_best': True, 'keeps_reading': False}
+
+
+def test_set_rows_moves_saved_rows_to_the_matrix_device_and_dtype():
+    torch = pytest.importorskip('torch')
+    from llm_newtok import NewTok
+    seen = {}
+
+    class Rows:  # stands in for rows loaded from disk (CPU); records how set_rows converts them
+        def to(self, *args, **kw):
+            seen.update(kw, args=args)
+            return torch.ones(2, 3, dtype=torch.float64)
+    X = NewTok.__new__(NewTok)  # no model load: only the matrices and ids set_rows needs
+    X.mats, X.new_ids = [torch.zeros(5, 3, dtype=torch.float64)], torch.tensor([3, 4])
+    NewTok.set_rows(X, [Rows()])
+    assert seen.get('device') == X.mats[0].device and seen.get('dtype') == torch.float64
+    assert X.mats[0][3:].eq(1).all()

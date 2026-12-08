@@ -154,7 +154,7 @@ class NewTok:
         import torch
         with torch.no_grad():
             for M, R in zip(self.mats, rows):
-                M[self.new_ids] = R.to(M.dtype)
+                M[self.new_ids] = R.to(device=M.device, dtype=M.dtype)  # saved rows load on the CPU
 
     def get_rows(self):
         return [M[self.new_ids].detach().clone().cpu() for M in self.mats]

@@ -93,12 +93,14 @@ for run, splits, dec, prim in [('pilot', ['_s1', '_s2'], 'pilot_decision.json', 
                 gain += rate[prim] - rate['mean']; full += rate['full50'] - rate['mean']
         check(f'{run} {judge} pooled {prim}', gain / full, ref['pooled'][judge][prim], 1e-9)
 
-say('\n## D. Contamination (dynamic-programming LCS)\n')
+say('\n## D. Contamination (dynamic-programming LCS and sentence chrF, the full near-duplicate rule)\n')
+from sacrebleu.metrics import CHRF as _CHRF  # noqa: E402  (the metric library itself; not project code)
+_chrf = _CHRF()
 ex = defaultdict(list)
 for p in teacher:
     if p['rank'] < 20:
         ex[p['char']].append(p['zh'])
-seen, dup = set(), 0
+seen, dup, dup_lcs, dup_chrf = set(), 0, 0, 0
 for m in MODELS:
     for sp in ['_s1', '_s2', '_s3', '_s4']:
         H = set(json.load(open(D / f'zs_heldout_chars_{m}{sp}.json'))['heldout_chars'])
@@ -107,10 +109,15 @@ for m in MODELS:
             if it['system'] != 'mean' or z in seen:
                 continue
             seen.add(z)
-            dup += max([lcs_dp(z, e) for c in set(z) & H for e in ex[c]] or [0]) >= 8
+            exs = [e for c in set(z) & H for e in ex[c]]
+            lcs_hit = max([lcs_dp(z, e) for e in exs] or [0]) >= 8
+            chrf_hit = max([_chrf.sentence_score(e, [z]).score for e in exs] or [0]) >= 50.0
+            dup += lcs_hit or chrf_hit; dup_lcs += lcs_hit; dup_chrf += chrf_hit
 ref = json.load(open(R / 'contamination_check.json'))['similarity']
-say(f'  sentences {len(seen)} (pipeline {ref["sentences"]}); LCS >= 8: {dup} (pipeline near-duplicate share {ref["near_duplicate_share"]:.5f} = {round(ref["near_duplicate_share"] * ref["sentences"])})')
-if len(seen) != ref['sentences'] or dup > round(ref['near_duplicate_share'] * ref['sentences']):
+pipe = round(ref['near_duplicate_share'] * ref['sentences'])
+say(f'  sentences {len(seen)} (pipeline {ref["sentences"]}); LCS >= 8: {dup_lcs}; chrF >= 50: {dup_chrf}; '
+    f'near-duplicates (either) {dup} (pipeline {pipe})')
+if len(seen) != ref['sentences'] or dup != pipe:
     FAIL.append('contamination count')
 
 say('\n## E. Into-Chinese\n')

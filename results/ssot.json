@@ -46059,6 +46059,26 @@
   "display": "83\\%",
   "source": "coverage_matched.json (matched / all judged sentences, 4 cells)"
  },
+ "YClusterMaxShift": {
+  "raw": 0.07613729893401677,
+  "display": "8",
+  "source": "cluster_sensitivity.json (largest CI endpoint shift, points, component vs first-character clustering)"
+ },
+ "YClusterFlips": {
+  "raw": 0,
+  "display": "0",
+  "source": "cluster_sensitivity.json (CIs whose exclusion of zero changes)"
+ },
+ "YMultiCharShare": {
+  "raw": 0.23976221928665786,
+  "display": "24\\%",
+  "source": "cluster_sensitivity.json (judged pilot sentences with more than one held-out character)"
+ },
+ "YClusterLargest": {
+  "raw": 384,
+  "display": "384",
+  "source": "cluster_sensitivity.json (largest connected component, sentences, any cell)"
+ },
  "YFamiliesTested": {
   "raw": 7,
   "display": "7",

@@ -1612,6 +1612,22 @@ if (R / 'coverage_matched.json').is_file():
     sent = sum(v['sentences'] for v in CM[judges[0]]['counts'].values()); kept = sum(v['matched'] for v in CM[judges[0]]['counts'].values())
     add('YMatchedSentShare', kept / sent, pct(kept / sent), 'coverage_matched.json (matched / all judged sentences, 4 cells)')
 
+if (R / 'cluster_sensitivity.json').is_file():
+    CS = json.loads((R / 'cluster_sensitivity.json').read_text())
+    shifts, flips = [], 0
+    for v in CS.values():
+        for k in v['first']:
+            a, b = v['first'][k], v['component'][k]
+            shifts += [abs(a[0] - b[0]), abs(a[1] - b[1])]
+            flips += (a[0] > 0 or a[1] < 0) != (b[0] > 0 or b[1] < 0)
+    largest = max(c['component']['largest'] for v in CS.values() for c in v['sizes'].values())
+    add('YClusterMaxShift', max(shifts), f'{100 * max(shifts):.0f}', 'cluster_sensitivity.json (largest CI endpoint shift, points, component vs first-character clustering)')
+    add('YClusterFlips', flips, str(flips), 'cluster_sensitivity.json (CIs whose exclusion of zero changes)')
+    pil = CS['info|pilot|qwen']['sizes'].values()
+    multi = sum(c['multi'] for c in pil) / sum(c['sentences'] for c in pil)
+    add('YMultiCharShare', multi, pct(multi), 'cluster_sensitivity.json (judged pilot sentences with more than one held-out character)')
+    add('YClusterLargest', largest, comma(largest), 'cluster_sensitivity.json (largest connected component, sentences, any cell)')
+
 if (R / 'reviewer_writing.json').is_file():
     WR = json.loads((R / 'reviewer_writing.json').read_text())['cells']
     fams = ['radical', 'pred_struct', 'pred_glyph', 'pinyin', 'gloss', 'gloss_mapped', 'prior']
@@ -1738,7 +1754,7 @@ if all((R / f).is_file() for f in ['pilot_decision.json', 'confirmation_decision
         ci_ = [f"{pct(RC_[f'all8|{j}']['pooled_ci'][v][0])}--{pct(RC_[f'all8|{j}']['pooled_ci'][v][1])}" if v in RC_[f'all8|{j}']['pooled_ci'] else '--' for j in J2]
         rows.append(f'{name} & ' + ' & '.join(cells) + ' & ' + ' & '.join(ci_) + r' \\')
     T = [r'\begin{table*}[t]', r'\centering\small\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{lcccccccc}', r'\toprule',
-         r' & \multicolumn{2}{c}{Pilot ($s_1,s_2$)} & \multicolumn{2}{c}{Confirmation ($s_3,s_4$)} & \multicolumn{2}{c}{All 8 cells} & \multicolumn{2}{c}{95\% CI (all 8)} \\',
+         r' & \multicolumn{2}{c}{Pilot ($s_2,s_3$)} & \multicolumn{2}{c}{Confirmation ($s_4,s_5$)} & \multicolumn{2}{c}{All 8 cells} & \multicolumn{2}{c}{95\% CI (all 8)} \\',
          r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}', r'Start + training & Qwen & Gemma & Qwen & Gemma & Qwen & Gemma & Qwen & Gemma \\', r'\midrule',
          *rows, r'\bottomrule', r'\end{tabular}',
          r'\caption{Characters with no parallel data: share of the gain from training on every real pair (full50) that each condition recovers, pooled over NLLB-600M and NLLB-3.3B and two held-out splits per run, under each judge. Usage rows start from the dictionary prior and train on LLM-written example pairs. CIs resample characters. The all-8 pooling was not pre-registered and is descriptive.}',

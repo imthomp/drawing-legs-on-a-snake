@@ -34,9 +34,9 @@
   [OK] confirmation qwen pooled synth10_prior: 0.772735 vs 0.7727347792579543
   [OK] confirmation gemma pooled synth10_prior: 0.766334 vs 0.7663335362656042
 
-## D. Contamination (dynamic-programming LCS)
+## D. Contamination (dynamic-programming LCS and sentence chrF, the full near-duplicate rule)
 
-  sentences 1583 (pipeline 1583); LCS >= 8: 1 (pipeline near-duplicate share 0.00063 = 1)
+  sentences 1583 (pipeline 1583); LCS >= 8: 1; chrF >= 50: 0; near-duplicates (either) 1 (pipeline 1)
 
 ## E. Into-Chinese
 

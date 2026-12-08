@@ -51,15 +51,7 @@ label = "fig:erasure"
 reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
 
 [[pdf.placement.allow]]
-label = "tab:gemma"
-reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
-
-[[pdf.placement.allow]]
 label = "tab:init"
-reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
-
-[[pdf.placement.allow]]
-label = "tab:zsbounds"
 reason = "appendix float; the appendix collects its tables at the end, after the main-text mention"
 
 [[pdf.placement.allow]]

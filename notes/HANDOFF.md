@@ -2,9 +2,36 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
-## RESUME HERE (2026-12-07, evening): ALL experiments done and audited; next = rewrite around Framing Y
-No DL_ jobs queued or running. Everything committed and pushed. Nothing is waiting on the cluster.
+## RESUME HERE (2026-12-07, late night): follow-up experiments a-d queued; panel fixes done
+**Follow-up experiments (notes/prereg_followup_experiments.md, pre-registered and pushed before any run, 9d0c34f):**
+- a defsent10_mean: definitional sentences from the same teacher and dictionary input (format vs content).
+- b gsynth10_mean: second teacher Gemma-4-31B-it (vLLM in /nobackup/autodelete/usr/it238/envs/amanamt-vllm, because
+  the project venv's transformers 4.57 cannot load gemma4; src/llm_generate.py; prompts and pairs stages in the project venv).
+- c synthlate10_prior: teacher examples 11-20 alone, prior start (why 20 < 10); g/2 rule.
+- d src/llm_newtok.py: new tokens in Qwen2.5-1.5B / 7B-Instruct for NLLB-600M splits 2-3 held-out characters; arms
+  native, mean, gloss, def10, synth10, gloss_synth10, real50; reading judged, writing by new-token precision and recall.
+- Queued: `bash scripts/slurm/submit_followup.sh abc` and `... d` (all DL_*; A100 via byurc --prefer safe; cs was the
+  earliest; starts estimated 2026-12-08 03:00-09:00). The jobs read src/ when they start.
+- When the judges finish: `PYTHONPATH=src .venv/bin/python src/followup_analysis.py` (a-c; also audits that the re-judged
+  existing arms reproduce their stored verdicts) and `src/llm_newtok_analyze.py` (d). Both were written before results.
+  Then add macros and paper text (limitations: "one teacher" changes after b; scope after d).
+- Smoke test (V100, 32 sentences) passed; its outputs were deleted. Gemma-4 under vLLM was not smoke-tested (the
+  cluster was full); if DL_teacher_gemma fails, check logs/DL_teacher_gemma_*.out (thinking mode or memory: try --tp 2
+  or a smaller --max_model_len) and resubmit the b jobs.
 
+**Panel fixes done (no decision needed):** split numbering now follows the pre-registration ($s_1$ selection, pilot
+$s_2,s_3$ = files _s1/_s2, confirmation $s_4,s_5$ = files _s3/_s4); clustering sensitivity (src/cluster_sensitivity.py:
+connected components instead of the first character moves no CI endpoint by more than 8 points and no conclusion flips;
+24% of judged pilot sentences have more than one held-out character); claims narrowed (parts "in the models we test";
+writing: 6 of 7 break and pinyin is never emitted; writable-set scope and the precision/recall trade-off stated);
+coverage-matched result labelled descriptive; CoLLEGe and DefinitionEMB contrasted in related work; FOCUS, MT-Patcher
+and SynOPUS bib entries completed from Crossref; audit v8 now recomputes the chrF half of the contamination rule (1 of
+1,583 near-duplicates, matches; 0 flags). All gates at 0.
+
+**Still open:** Isaac reads the abstract and paper; human-eval packet to >= 2 native annotators; responsible-NLP
+checklist, AI-assistance disclosure, anonymous code link; possibly a main-text figure; main track vs Findings after a-d.
+
+## Earlier state (2026-12-07, evening)
 **Reviewer experiments (notes/prereg_review_experiments.md), both preregistered readings favour usage:**
 - B, information matching (results/reviewer_information.json; 4 cells, pooled within judge, Qwen / Gemma):
   nodict10_mean 0.902 / 0.851, synth10_mean 0.853 / 0.783, prior 0.544 / 0.488, def10_mean 0.456 / 0.395.

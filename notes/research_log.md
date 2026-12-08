@@ -2612,3 +2612,16 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   before annotation. Dry run with judge labels: the primary contrast (usage - definitions) is detectable under both judges.
   The LLM teacher prompts were added as an appendix.
 - 2026-12-07 — Completed the three-reviewer mock ARR panel; reviews and triage: notes/panel_2026-12/.
+
+## 2026-12-07 (late night) — Follow-up experiments a-d pre-registered and queued; panel fixes
+- Isaac approved the fixes and all four experiments. Pre-registration notes/prereg_followup_experiments.md committed
+  and pushed before any run (9d0c34f); a clarification of d's writing rule was added, also before any result.
+- a: definitional sentences (same teacher, same dictionary input) vs usage. b: second teacher Gemma-4-31B-it (needed the
+  vLLM 0.34 / transformers 5.22 env; generation split into a standalone script). c: teacher examples 11-20 alone.
+  d: new tokens in Qwen2.5-1.5B/7B for the NLLB held-out characters, all weights frozen but the new rows.
+- Smoke test of d on a V100: pipeline works; bug found and fixed (gradient hook registered before requires_grad;
+  regression test). Output cap raised to 384 tokens after long sentences were cut.
+- Clustering sensitivity (descriptive): connected components instead of the first character; the largest component holds
+  384 sentences; no CI endpoint moves by more than 8 points; no conclusion changes.
+- Paper: split numbering aligned with the pre-registration, claims narrowed, related work sharpened, bib completed.
+  Audit v8 extended to the chrF half of the contamination rule (matches the pipeline). All gates at 0.

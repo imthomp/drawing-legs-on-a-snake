@@ -56,3 +56,7 @@ synth10 does not. Anything else in d is descriptive.
 
 ## Not changed
 The human evaluation (human_eval/usage_eval/ANALYSIS_PLAN.md) covers the original arms only and is not altered.
+
+## Clarification (2026-12-07, before any result of a-d exists)
+d (2): "while synth10 does not" means synth10 breaks generation in none of the 4 cells. Analysis code:
+src/followup_analysis.py (a-c), src/llm_newtok_analyze.py (d), written before the runs finished.

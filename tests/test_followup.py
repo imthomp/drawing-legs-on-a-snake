@@ -1,0 +1,88 @@
+"""Follow-up experiments a-d (notes/prereg_followup_experiments.md): prompts, data builders, analysis helpers."""
+import json
+from pathlib import Path
+
+import pytest
+
+import teacher_train_data as T
+from cluster_sensitivity import components
+from llm_generate import todo_prompts
+from llm_newtok import placeholder, replace, unreplace
+from llm_newtok_analyze import writing_metrics
+from llm_teacher_data import PROMPT, make_prompt
+
+ROOT = Path(__file__).resolve().parent.parent
+CED = {'鹏': ['roc (mythical bird)']}
+
+
+def test_defsent_prompt_keeps_the_dictionary_input_and_asks_for_definitions():
+    usage, defsent = make_prompt('鹏', 20, False, CED, 'péng'), make_prompt('鹏', 20, False, CED, 'péng', 'defsent')
+    head = PROMPT.split('\n\n')[0].format(ch='鹏', py='péng', gloss='roc (mythical bird)')
+    assert usage.startswith(head) and defsent.startswith(head)  # same character, pinyin and entry
+    assert 'define' in defsent and 'Do not write example sentences' in defsent and 'define' not in usage
+
+
+def test_old_no_dict_flag_still_selects_the_nodict_prompt():
+    p = make_prompt('鹏', 20, True, CED, 'péng')
+    assert 'Dictionary entry' not in p and 'Pinyin' not in p and p == make_prompt('鹏', 20, False, CED, 'péng', 'nodict')
+
+
+def test_teacher_train_data_start_takes_ranks_eleven_to_twenty(tmp_path, monkeypatch):
+    data = tmp_path / 'data'; data.mkdir()
+    (data / 'zs_heldout_chars_m_s9.json').write_text(json.dumps({'heldout_chars': ['鹏']}))
+    (data / 'unk_train_pairs_k50_zs_m_s9.jsonl').write_text(json.dumps({'zh': '你好', 'en': 'hi'}) + '\n')
+    (data / 'p.jsonl').write_text(''.join(json.dumps({'char': '鹏', 'rank': r, 'zh': f'鹏{r}', 'en': str(r)}) + '\n' for r in range(25)))
+    monkeypatch.setattr(T, 'ROOT', tmp_path)
+    out = T.build('m', '_s9', 10, 'p.jsonl', 'late', 10)
+    rows = [json.loads(line) for line in open(out, encoding='utf-8')]
+    assert rows[0] == {'zh': '你好', 'en': 'hi'} and [r['en'] for r in rows[1:]] == [str(r) for r in range(10, 20)]
+    first = [json.loads(line) for line in open(T.build('m', '_s9', 10, 'p.jsonl', 'early'), encoding='utf-8')]
+    assert [r['en'] for r in first[1:]] == [str(r) for r in range(10)]
+
+
+def test_generate_resumes_by_skipping_answered_characters(tmp_path):
+    p, r = tmp_path / 'p.jsonl', tmp_path / 'r.jsonl'
+    p.write_text(''.join(json.dumps({'char': c, 'prompt': c}) + '\n' for c in '甲乙丙'))
+    assert [x['char'] for x in todo_prompts(p, r)] == list('甲乙丙')
+    r.write_text(json.dumps({'char': '乙', 'raw': '[]'}) + '\n')
+    assert [x['char'] for x in todo_prompts(p, r)] == ['甲', '丙']
+
+
+def test_placeholders_round_trip_and_touch_only_heldout_characters():
+    H = {'赣', '鹏'}
+    z = '赣南的鹏和人'
+    r = replace(z, H)
+    assert placeholder('赣') in r and '赣' not in r and '人' in r and unreplace(r, H) == z
+
+
+def test_components_merge_characters_that_share_a_sentence():
+    labels = components([['a'], ['a', 'b'], ['c'], ['b', 'd'], [], ['e']])
+    assert labels[0] == labels[1] == labels[3] and len({labels[0], labels[2], labels[5]}) == 3 and labels[4] == '?'
+
+
+def test_writing_metrics_clip_counts_and_separate_own_token_emissions():
+    H = {'赣'}
+    w = {'ref_zh': ['赣赣南', '江西'], 'predictions': ['赣南赣赣', '赣西'],
+         'new_token_emissions': [['赣', '赣', '赣'], []]}  # second sentence: written through the model's own tokens
+    m = writing_metrics(w, H)
+    assert m['recall'] == 1.0 and m['precision'] == pytest.approx(2 / 3) and m['emissions'] == 3 and m['own_token_emissions'] == 1
+
+
+def test_row_training_hook_is_registered_after_requires_grad():
+    torch = pytest.importorskip('torch')
+    from llm_newtok import enable_row_training
+    W = torch.zeros(4, 2)  # frozen, as after model.requires_grad_(False)
+    mask = torch.tensor([[0.], [0.], [1.], [1.]])
+    hooks = enable_row_training([W], mask)  # regression: registering first raised on the frozen tensor
+    (W * torch.arange(8.).view(4, 2)).sum().backward()
+    assert W.grad[:2].abs().sum() == 0 and W.grad[2:].abs().sum() > 0
+    for h in hooks:
+        h.remove()
+
+
+def test_followup_submit_script_never_uses_standby_and_names_jobs_dl():
+    s = (ROOT / 'scripts' / 'slurm' / 'submit_followup.sh').read_text()
+    assert 'refusing standby' in s and '--prefer safe' in s
+    for line in s.splitlines():
+        if ' -J ' in line:
+            assert ' -J DL_' in line

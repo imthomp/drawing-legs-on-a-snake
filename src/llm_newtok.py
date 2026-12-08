@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LLMS = {'qwen2.5-1.5b': 'Qwen/Qwen2.5-1.5B-Instruct', 'qwen2.5-7b': 'Qwen/Qwen2.5-7B-Instruct'}
 ARMS = ['native', 'mean', 'gloss', 'def10', 'synth10', 'gloss_synth10', 'real50']
 TRAIN = {'def10': ('mean', 'def'), 'synth10': ('mean', 'synth'), 'gloss_synth10': ('gloss', 'synth'), 'real50': ('mean', 'real')}
-LR, BS, EPOCHS, MAX_LEN, GEN_BS, MAX_NEW = 1e-3, 16, 3, 160, 48, 200
+LR, BS, EPOCHS, MAX_LEN, GEN_BS, MAX_NEW = 1e-3, 16, 3, 160, 48, 384
 READ = 'Translate the following Chinese text into English. Output only the translation.\n\n{x}'
 WRITE = 'Translate the following English text into Simplified Chinese. Output only the translation.\n\n{x}'
 NODE_MODEL = 'nllb-600M'  # the held-out character sets and judged sentences come from this model's splits
@@ -60,6 +60,14 @@ def arm_pairs(source, split, H):
         return [(r['zh'], r['en']) for r in rows if H & set(r['zh'])]
     f = {'def': 'definition_pairs.jsonl', 'synth': 'llm_teacher_pairs.jsonl'}[source]
     return [(r['zh'], r['en']) for r in jl(ROOT / 'data' / f) if r['char'] in H and r['rank'] < 10]
+
+
+def enable_row_training(mats, mask):
+    """Make the embedding matrices trainable with gradients masked to the new rows; returns the hook handles.
+    requires_grad must be set before register_hook (a hook on a frozen tensor raises)."""
+    for M in mats:
+        M.requires_grad_(True)
+    return [M.register_hook(lambda g: g * mask) for M in mats]
 
 
 def chat(tok, user):
@@ -128,9 +136,7 @@ def main():
     def train(pairs):
         ex = examples(tok, pairs, Hs)
         mask = torch.zeros(E_in.shape[0], 1, device='cuda'); mask[new_ids] = 1
-        hooks = [M.register_hook(lambda g: g * mask) for M in mats]
-        for M in mats:
-            M.requires_grad_(True)
+        hooks = enable_row_training(mats, mask)
         opt = torch.optim.Adam(mats, lr=LR)
         losses, t0 = [], time.time()
         for ep in range(EPOCHS):

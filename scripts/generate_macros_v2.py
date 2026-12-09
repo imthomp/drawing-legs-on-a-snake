@@ -1903,6 +1903,10 @@ if (R / 'recovered_ci.json').is_file():
         for s_, S_ in [('mean', 'Mean'), ('full50', 'Full'), ('synth10_prior', 'Ten'), ('gm_full_ctx_py', 'Prior')]:
             if s_ in mr:
                 add(f'YAbsConf{S_}{J_}', mr[s_], pct(mr[s_]), f'recovered_ci.json (confirmation, {j}, judged-correct rate of {s_}, mean over 4 cells)')
+        if 'mean' in mr and 'full50' in mr:  # the +-3-point equivalence margin as a share of the reference gain
+            g_ = 100 * (mr['full50'] - mr['mean'])
+            add(f'YAbsConfGain{J_}', g_, f'{g_:.0f}', f'recovered_ci.json (confirmation, {j}, full50 - mean judged-correct rate, points)')
+            add(f'YMarginRefShare{J_}', SSOT['SBMargin']['raw'] / g_, pct(SSOT['SBMargin']['raw'] / g_), f'SBMargin / YAbsConfGain{J_}')
     for run, RR in [('confirmation', 'Conf'), ('all8', 'All')]:
         for j, J in J2.items():
             for v, V in [('synth10_prior', 'SynthTen'), ('gm_full_ctx_py', 'Prior')]:

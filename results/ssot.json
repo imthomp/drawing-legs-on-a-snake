@@ -47340,6 +47340,16 @@
   "display": "16\\%",
   "source": "recovered_ci.json (confirmation, qwen, judged-correct rate of gm_full_ctx_py, mean over 4 cells)"
  },
+ "YAbsConfGainQ": {
+  "raw": 13.037121789982203,
+  "display": "13",
+  "source": "recovered_ci.json (confirmation, qwen, full50 - mean judged-correct rate, points)"
+ },
+ "YMarginRefShareQ": {
+  "raw": 0.23011214041930764,
+  "display": "23\\%",
+  "source": "SBMargin / YAbsConfGainQ"
+ },
  "YAbsConfMeanG": {
   "raw": 0.20395403246311195,
   "display": "20\\%",
@@ -47359,6 +47369,16 @@
   "raw": 0.2937612263477769,
   "display": "29\\%",
   "source": "recovered_ci.json (confirmation, gemma, judged-correct rate of gm_full_ctx_py, mean over 4 cells)"
+ },
+ "YAbsConfGainG": {
+  "raw": 17.0087883336204,
+  "display": "17",
+  "source": "recovered_ci.json (confirmation, gemma, full50 - mean judged-correct rate, points)"
+ },
+ "YMarginRefShareG": {
+  "raw": 0.1763794069957384,
+  "display": "18\\%",
+  "source": "SBMargin / YAbsConfGainG"
  },
  "YConfCISynthTenQ": {
   "raw": [

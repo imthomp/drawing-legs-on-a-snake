@@ -29,6 +29,9 @@ Body: Limitations starts p9 (reportkit 8.08 incl. heading; 0 gates). No room for
 (5e7caf1, DRAFT for Isaac's markup; previous version at edbeeaf). All three reviewers: method claims are the weakest
 part ('five to ten real pairs', 'safe to generate' untested for the recipe row, confirmation bar missed). Verified bugs
 fixed (page overflow, stale Limitations, Gemma seed count). Margin now stated as 18-23% of the reference gain.
+**Dr. Ringger does not know this paper exists yet (2026-12-08).** The intro (blessing, authorship, 15-minute meeting before
+Dec 20) is in a combined email drafted in the mt-rl-policy-effects session; do not send a separate one. Proposed batch
+(not queued, awaiting Isaac): extra seeds, recipe-row writing, LLM-rewrite baseline, ~80 jobs / ~110 A100-h.
 **Next: Isaac decides framing (recommend analysis-first + one hedged recipe sentence) and whether to run the recipe-row
 writing test / extra seeds; then apply the triage S fixes.**
 Isaac: read the paper, human-eval packet, renew cluster account (expires ~Jan 5).

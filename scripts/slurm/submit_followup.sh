@@ -5,6 +5,7 @@
 #   c: synthlate10_prior (teacher examples 11-20, prior start)  -> packaged, judged with both judges per cell
 #   d: src/llm_newtok.py (Qwen2.5-1.5B / 7B, NLLB-600M splits 2-3) -> judged with both judges
 #   g: src/llm_newtok_calib.py (notes/prereg_llm_calibration.md) -> judged with both judges; g_smoke: 16 sentences
+#   h: recipe row (synth10_prior) in writing; i: LLM-rewriting baseline (notes/prereg_recipe_baseline.md); i_smoke
 set -e
 cd "$(dirname "$0")/../.."
 WHAT=${1:-all}
@@ -103,6 +104,33 @@ if [ "$WHAT" = f ]; then
         gpu 100G 0:40:00 --dependency=afterok:$F -J DL_judgefocus${sp}_$m -o logs/DL_judgefocus${sp}_${m}_%j.out --wrap="$E0; JUDGE_MODEL=$jm \$P src/llm_word_judge.py --only_zs --model $m --suffix $sp --tag _zsfocus${sp}_$m --zs_variants mean gm_full_ctx_py full50 synth10_mean def10_mean focus_bert" >/dev/null
       done
       echo "$m$sp focus=$F"
+    done
+  done
+fi
+
+# h and i (notes/prereg_recipe_baseline.md). i_smoke: 4 sentences per cell rewritten, one cell translated, no judging.
+RW="\$P src/rewrite_baseline.py"
+GEN="$VLLM src/llm_generate.py Qwen/Qwen2.5-32B-Instruct data/rewrite_prompts.jsonl data/rewrite_raw.jsonl --max_tokens 256 --max_model_len 1024"
+if [ "$WHAT" = i_smoke ]; then
+  gpu 100G 0:30:00 -J DL_rewrite_smoke -o logs/DL_rewrite_smoke_%j.out --wrap="$E0; $RW prompts --limit 4 && $GEN && $RW translate --model nllb-600M --suffix _s3 --limit 4"
+fi
+if [ "$WHAT" = h ]; then
+  for m in nllb-600M nllb-3.3B; do
+    if [ $m = nllb-3.3B ]; then bf=--bf16; T=2:45:00; else bf=""; T=2:10:00; fi  # e measured 1:43-2:06 (synth mode)
+    for sp in _s1 _s2; do
+      gpu 128G $T -J DL_intozh_synth10_prior${sp}_$m -o logs/DL_intozh_synth10_prior${sp}_${m}_%j.out --wrap="$E0; \$P src/train_into_zh.py --model $m $bf --mode synth --heldout_split $sp --data unk_train_pairs_k50_zs_${m}${sp}_synth10.jsonl --init_override results/unk_v3_zs${sp}/$m/zs_rich_inits.pt gm_full_ctx_py --tag synth10_prior${sp}"
+    done
+  done
+fi
+if [ "$WHAT" = i ]; then
+  TR="$RW translate --model nllb-600M --suffix _s3 && $RW translate --model nllb-600M --suffix _s4 && $RW translate --model nllb-3.3B --suffix _s3 --bf16 && $RW translate --model nllb-3.3B --suffix _s4 --bf16"
+  RWJ=$(gpu 100G 1:00:00 -J DL_rewrite -o logs/DL_rewrite_%j.out --wrap="$E0; $RW prompts && $GEN && $TR")
+  echo "rewrite $RWJ"
+  for m in nllb-600M nllb-3.3B; do
+    for sp in _s3 _s4; do
+      for jm in $JUDGES; do
+        gpu 100G 0:40:00 --dependency=afterok:$RWJ -J DL_judgerewrite${sp}_$m -o logs/DL_judgerewrite${sp}_${m}_%j.out --wrap="$E0; JUDGE_MODEL=$jm \$P src/llm_word_judge.py --only_zs --model $m --suffix $sp --tag _zsrewrite${sp}_$m --zs_variants mean gm_full_ctx_py full50 synth10_prior rewrite" >/dev/null
+      done
     done
   done
 fi

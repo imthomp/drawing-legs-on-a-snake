@@ -304,3 +304,42 @@ def test_set_rows_moves_saved_rows_to_the_matrix_device_and_dtype():
     NewTok.set_rows(X, [Rows()])
     assert seen.get('device') == X.mats[0].device and seen.get('dtype') == torch.float64
     assert X.mats[0][3:].eq(1).all()
+
+
+# --- h / i (notes/prereg_recipe_baseline.md) ---
+def test_rewrite_prompt_names_only_present_heldout_chars_in_order():
+    import rewrite_baseline as RB
+    p = RB.prompt('甲乙丙', ['丁', '丙', '甲'])
+    assert 'cannot read these characters: 丙、甲.' in p and p.endswith('Sentence: 甲乙丙')
+
+
+def test_rewrite_clean_fallbacks():
+    import rewrite_baseline as RB
+    assert RB.clean('“新句子”\n解释', '原句', ['甲']) == ('新句子', False)
+    assert RB.clean('Sentence: 新句子', '原句', ['甲']) == ('新句子', False)
+    assert RB.clean('', '原甲句', ['甲']) == ('原甲句', True)
+    assert RB.clean(None, '原甲句', ['甲']) == ('原甲句', True)
+    assert RB.clean('还有甲', '原甲句', ['甲']) == ('原甲句', True)
+
+
+def test_recipe_pooled_share_and_contrast():
+    import numpy as np
+
+    import recipe_analyze as RA
+    ok = {'mean': np.array([0, 0, 0, 0.]), 'full50': np.array([1, 1, 0, 0.]), 'gm_full_ctx_py': np.array([1, 0, 0, 0.]),
+          'synth10_prior': np.array([1, 1, 0, 0.]), 'rewrite': np.array([1, 0, 0, 0.])}
+    r = RA.pooled([(ok, ['a', 'b', 'c', 'd'])], np.random.default_rng(0))
+    assert r['share_synth10_prior']['point'] == 1.0 and r['share_rewrite']['point'] == 0.5
+    assert abs(r['synth10_prior-rewrite']['point'] - 0.25) < 1e-12
+
+
+def test_recipe_readings():
+    import recipe_analyze as RA
+    W = {c: {'synth10_prior': {'breaks': False}} for c in 'abcd'}
+    R = {'qwen': {'synth10_prior-rewrite': {'ci': [0.01, 0.1]}}, 'gemma': {'synth10_prior-rewrite': {'ci': [-0.01, 0.1]}}}
+    r = RA.readings(W, R)
+    assert r['h1_recipe_safe_to_generate'] and not r['i1_recipe_beats_rewrite'] and not r['i2_rewrite_beats_recipe']
+    W['a']['synth10_prior']['breaks'] = True
+    R['gemma']['synth10_prior-rewrite']['ci'] = [0.02, 0.1]
+    r = RA.readings(W, R)
+    assert not r['h1_recipe_safe_to_generate'] and r['i1_recipe_beats_rewrite']

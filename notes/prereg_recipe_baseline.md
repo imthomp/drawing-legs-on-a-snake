@@ -54,6 +54,23 @@ re-judged mean / full50 / synth10_prior items reproduce the stored confirmation 
 If rewriting wins on reading, the paper says so and keeps the recipe's case to what rewriting cannot do (writing the
 character, no LLM at inference). No other baseline is added after seeing these results.
 
+## Amendment (2026-12-09, after the smoke run, before the full run)
+The smoke run (4 sentences per cell, 16 in all, nothing judged) showed the fixed prompt mostly fails: in 11 of 16
+sentences the LLM kept the character, because it sits in a name or term with no synonym (赣 in 赣州, the surname 魏,
+铀 "uranium"), so the sentence fell back to the original; in one it changed a name (张克俭 -> 张克江). That makes the
+baseline a straw man. The prompt is changed once, to let the rewriter write such parts in pinyin or describe a term in
+other characters. Everything else is unchanged. This can only help the baseline. The smoke outputs are discarded.
+Prompt used for the full run:
+
+    The Chinese sentence below will be translated into English by a machine translation system that cannot read
+    these characters: {chars}. Rewrite the sentence in Simplified Chinese so that it means exactly the same thing but
+    contains none of those characters. Use a synonym or a paraphrase; if a character is part of a name, or of a term
+    with no synonym, write that part in pinyin with tone marks (for example 赣州 -> Gànzhōu) or describe it with other
+    characters. Never change any other part of a name. Keep everything else unchanged. Answer with only the rewritten
+    sentence.
+
+    Sentence: {zh}
+
 ## Order
 1. This file (committed first). 2. Code: src/rewrite_baseline.py (prompts / translate stages), src/recipe_analyze.py
 (readings h1, i1/i2), tests. 3. Smoke: 16 sentences of one cell, rewrite + translate, no judging. 4. Full runs: 4 h jobs,

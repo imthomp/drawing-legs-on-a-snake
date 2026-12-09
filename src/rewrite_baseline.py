@@ -15,8 +15,10 @@ ROOT = Path(__file__).resolve().parent.parent
 CELLS = [(m, sp) for m in ['nllb-600M', 'nllb-3.3B'] for sp in ['_s3', '_s4']]
 PROMPT = ('The Chinese sentence below will be translated into English by a machine translation system that cannot read '
           'these characters: {chars}. Rewrite the sentence in Simplified Chinese so that it means exactly the same thing '
-          'but contains none of those characters, for example by using a synonym or a paraphrase. Keep everything else '
-          'unchanged. Answer with only the rewritten sentence.\n\nSentence: {zh}')
+          'but contains none of those characters. Use a synonym or a paraphrase; if a character is part of a name, or of a '
+          'term with no synonym, write that part in pinyin with tone marks (for example 赣州 -> Gànzhōu) or describe it '
+          'with other characters. Never change any other part of a name. Keep everything else unchanged. Answer with only '
+          'the rewritten sentence.\n\nSentence: {zh}')  # amended after the smoke run (notes/prereg_recipe_baseline.md)
 
 
 def heldout(m, sp):

@@ -25,10 +25,12 @@ improvement: |b*| 4-6, usage precision 3-25% -> 16-48%, F1 0.06-0.30 -> 0.16-0.3
 rows want b* -16 (grid edge) and still break everywhere. Paper: sec:llm Calibration paragraph rewritten (g + g2), intro
 bullet. Output calibration of new LLM rows remains open (Limitations unchanged).
 Body: Limitations starts p9 (reportkit 8.08 incl. heading; 0 gates). No room for more text.
-**Next (Isaac's approved main-track list):**
-1. Reframe abstract/intro around the method headline (10 LLM-written examples ~3/4 of the gain, ~5-10 real pairs,
-   frozen model, trained NLLB rows safe to generate).
-2. Third mock panel; state the +-3-point equivalence margin relative to the reference gain; seeds only if asked.
+**Panel 3 DONE (notes/panel_2026-12-08c/, triage.md):** 2.5 / 3 / 3, all Findings. Abstract/intro reframed method-first
+(5e7caf1, DRAFT for Isaac's markup; previous version at edbeeaf). All three reviewers: method claims are the weakest
+part ('five to ten real pairs', 'safe to generate' untested for the recipe row, confirmation bar missed). Verified bugs
+fixed (page overflow, stale Limitations, Gemma seed count). Margin now stated as 18-23% of the reference gain.
+**Next: Isaac decides framing (recommend analysis-first + one hedged recipe sentence) and whether to run the recipe-row
+writing test / extra seeds; then apply the triage S fixes.**
 Isaac: read the paper, human-eval packet, renew cluster account (expires ~Jan 5).
 
 ## Earlier (2026-12-08, late) (2026-12-08, late): a2 and e done and written in; d rerun for 7B/Llama running

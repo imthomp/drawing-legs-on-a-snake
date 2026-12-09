@@ -2680,3 +2680,10 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - Audit v10 section H (0 flags; also checks the calibration data has no 8-gram overlap with the test sentences).
   Macros YMono*; sec:llm Calibration paragraph rewritten to cover g + g2; intro bullet updated. Body 8.08 incl. heading,
   all gates 0.
+
+## 2026-12-08 (night, last): method-first reframe draft + mock panel 3
+- Abstract/intro reframed around the recipe (draft, 5e7caf1); +-3 margin stated as 18-23% of the reference gain.
+- Panel 3 (notes/panel_2026-12-08c/): 2.5 / 3 / 3, Findings. Methods reproduced Table 2/5 and every calibration number.
+  Consensus: the comparison is the contribution; "five to ten real pairs" and "safe to generate" (recipe row never
+  tested in writing) are unsupported in the abstract. Fixed: Conclusion overflow onto p9, stale Limitations sentence,
+  Gemma seed count. Framing decision and optional experiments are with Isaac (triage.md).

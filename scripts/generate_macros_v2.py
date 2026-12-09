@@ -2042,7 +2042,7 @@ if (R / 'reviewer_writing.json').is_file():
     WR_ = json.loads((R / 'reviewer_writing.json').read_text())['cells']
     cs = list(WR_)
     rows, groups = [], [('Mean', [('mean', 'mean (no information)')]),
-                         ('Parts', [('radical', 'radical prior'), ('pred_struct', 'components'), ('pred_glyph', 'glyph')]),
+                         ('Form', [('radical', 'radical prior'), ('pred_struct', 'components'), ('pred_glyph', 'glyph')]),
                          ('Sound', [('pinyin', 'pinyin')]),
                          ('Definition', [('gloss', 'gloss (raw)'), ('gloss_mapped', 'gloss (mapped)'), ('prior', 'dictionary prior')]),
                          ('Usage', [('synth', '20 LLM examples, prior start')]), ('Real data', [('few50', 'every real pair')])]

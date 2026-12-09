@@ -28,9 +28,14 @@ EVAL_AT = [0, 250, 1000, 3000]
 BS, MICRO, LR, MAX_LEN = 16, 8, 5e-4, 128
 
 
+def run_tag(init, lora, decomp, seed, suffix='', untagged_seed=False):
+    """Output file prefix. untagged_seed: leave the seed out (seed replicates write to their own --out directories)."""
+    return ('lora_' if lora else '') + ({'all': 'selrad', 'known': 'selradknown', 'pinyin': 'selpinyin', 'gloss': 'selgloss', 'variant': 'selvariant'}[decomp] if decomp and init == 'unk'
+                                       else 'compemb' if decomp else init) + (f'_s{seed}' if seed and not untagged_seed else '') + suffix
+
+
 def main(init, lora, decomp=None, seed=0):
-    tag = ('lora_' if lora else '') + ({'all': 'selrad', 'known': 'selradknown', 'pinyin': 'selpinyin', 'gloss': 'selgloss', 'variant': 'selvariant'}[decomp] if decomp and init == 'unk'
-                                      else 'compemb' if decomp else init) + (f'_s{seed}' if seed else '') + TAG_SUFFIX
+    tag = run_tag(init, lora, decomp, seed, TAG_SUFFIX, UNTAGGED_SEED)
     from comet import download_model, load_from_checkpoint
     comet = load_from_checkpoint(download_model('Unbabel/wmt22-comet-da'))
     torch.manual_seed(seed)
@@ -191,12 +196,14 @@ if __name__ == '__main__':
     ap.add_argument('--eval_hant', action='store_true')
     ap.add_argument('--init_override', nargs=2, metavar=('ZS_INITS_PT', 'VARIANT'), default=None)
     ap.add_argument('--tag_suffix', default='')
+    ap.add_argument('--untagged_seed', action='store_true', help='keep the seed out of the output names (notes/prereg_seeds.md)')
     a = ap.parse_args()
     CFG = U.MODELS[a.model]
     BF16, MICRO = a.bf16, a.micro
     EVAL_HANT = a.eval_hant
     INIT_OVERRIDE = a.init_override
     TAG_SUFFIX = a.tag_suffix
+    UNTAGGED_SEED = a.untagged_seed
     DATA, EPOCHS, EVAL_AT = a.data, a.epochs, a.eval_at
     OUT = ROOT / 'results' / a.out
     OUT.mkdir(parents=True, exist_ok=True)

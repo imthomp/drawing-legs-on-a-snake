@@ -343,3 +343,11 @@ def test_recipe_readings():
     R['gemma']['synth10_prior-rewrite']['ci'] = [0.02, 0.1]
     r = RA.readings(W, R)
     assert not r['h1_recipe_safe_to_generate'] and r['i1_recipe_beats_rewrite']
+
+
+def test_run_tag_seed_default_unchanged_and_untagged():
+    import train_unk_embeddings as T
+    assert T.run_tag('mean_cjk', False, None, 0, '_few50') == 'mean_cjk_few50'
+    assert T.run_tag('mean_cjk', False, None, 2, '_few50') == 'mean_cjk_s2_few50'  # old behaviour kept
+    assert T.run_tag('mean_cjk', False, None, 2, '_few50', untagged_seed=True) == 'mean_cjk_few50'
+    assert T.run_tag('unk', True, 'all', 1) == 'lora_selrad_s1'

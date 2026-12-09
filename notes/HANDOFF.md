@@ -2,8 +2,8 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
-## RESUME HERE (2026-12-08, night): every pre-registered follow-up is done and in the paper
-No DL_ jobs queued or running. Everything committed and pushed (4c96849). Gates: prose 0, pdf 0, check_hardcoded 0,
+## RESUME HERE (2026-12-08, night): every pre-registered follow-up (incl. g2) is done and in the paper
+No DL_ jobs queued or running. Everything committed and pushed. Gates: prose 0, pdf 0, check_hardcoded 0,
 pytest, ruff, audit_v10 0 flags, audit_chuvash 0 flags. Body 7.93 of 8 pages (no room: any addition needs a trim).
 **Results now in the paper:**
 - f (FOCUS-style prior, bert-base-chinese): 36-47% recovered (CIs exclude 0); usage leads by 38-42 points.
@@ -18,12 +18,13 @@ pytest, ruff, audit_v10 0 flags, audit_chuvash 0 flags. Body 7.93 of 8 pages (no
 held-out examples 11-20 does NOT fix LLM writing (usage still breaks in 5/6 cells; bias small because the rows already
 look calibrated on teacher-style text, F1 0.71-0.78). Usage still written best (holds); reading unchanged (holds). The
 bias does catch definition rows in 7B/8B (+14-20 chrF). In the paper: sec:llm "Calibration" paragraph, intro bullet,
-Limitations. **g2 RUNNING (Isaac: "do #1", notes/prereg_llm_monocal.md):** bias fit on Chinese Wikipedia (data/mono_calib_s{1,2}.jsonl,
-not committed: regenerate with src/mono_calib_data.py; 765/774 sentences, 256/258 chars) with free generation, using the
-rows saved in g (/nobackup/.../llm_newtok_rows). Jobs: DL_monocal_smoke -> DL_monocal_{s1,s2}_<llm> (afterok) ->
-DL_judgemono (afterok). Then: `PYTHONPATH=src .venv/bin/python src/llm_newtok_monocal_analyze.py`, outcome in the prereg,
-audit_v10 section H, macros, sec:llm Calibration paragraph (8-page body is full: replace, don't add).
-Body: conclusion ends on p8, Limitations starts p9 (reportkit 8.04 incl. heading; 0 gates). No room for more text.
+Limitations. **g2 DONE (2026-12-08, notes/prereg_llm_monocal.md; audit_v10 H 0 flags):** bias fit on Chinese Wikipedia with free
+generation (data/mono_calib_s{1,2}.jsonl not committed: regenerate with src/mono_calib_data.py). Reading 1 (fixes
+writing) FAILS: usage still breaks in 3/6 cells (Qwen-7B both, chrF 2.6-3.0 below mean; Llama s2 by 1.03). It is a real
+improvement: |b*| 4-6, usage precision 3-25% -> 16-48%, F1 0.06-0.30 -> 0.16-0.37. Readings 2 and 3 hold. Definition
+rows want b* -16 (grid edge) and still break everywhere. Paper: sec:llm Calibration paragraph rewritten (g + g2), intro
+bullet. Output calibration of new LLM rows remains open (Limitations unchanged).
+Body: Limitations starts p9 (reportkit 8.08 incl. heading; 0 gates). No room for more text.
 **Next (Isaac's approved main-track list):**
 1. Reframe abstract/intro around the method headline (10 LLM-written examples ~3/4 of the gain, ~5-10 real pairs,
    frozen model, trained NLLB rows safe to generate).

@@ -46895,6 +46895,103 @@
   "display": "holds",
   "source": "llm_newtok_calib.json (pre-registered reading)"
  },
+ "YMonoBrokenSynth": {
+  "raw": 3,
+  "display": "3",
+  "source": "llm_newtok_monocal.json (cells where Wikipedia-calibrated usage still breaks generation)"
+ },
+ "YMonoSynthBias": {
+  "raw": [
+   4.0,
+   4.0,
+   4.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "display": "4--6",
+  "source": "llm_newtok_monocal.json (|b*| of usage rows, logits)"
+ },
+ "YMonoSynthPrecRaw": {
+  "raw": [
+   0.059322033898305086,
+   0.03346425765907306,
+   0.055235098758958226,
+   0.09581395348837209,
+   0.2453416149068323,
+   0.24736147757255936
+  ],
+  "display": "3\\%--25\\%",
+  "source": "llm_newtok_monocal.json (writing precision, synth10_raw)"
+ },
+ "YMonoSynthPrecMono": {
+  "raw": [
+   0.44176706827309237,
+   0.36042402826855124,
+   0.15968732551647125,
+   0.2737186477644493,
+   0.48392036753445633,
+   0.4283727399165508
+  ],
+  "display": "16\\%--48\\%",
+  "source": "llm_newtok_monocal.json (writing precision, synth10_mono)"
+ },
+ "YMonoSynthFoneRaw": {
+  "raw": [
+   0.09107222969941678,
+   0.058046055320888405,
+   0.0935326328252183,
+   0.14717789949988094,
+   0.2985638699924414,
+   0.3012048192771084
+  ],
+  "display": "0.06--0.30",
+  "source": "llm_newtok_monocal.json (writing f1, synth10_raw)"
+ },
+ "YMonoSynthFoneMono": {
+  "raw": [
+   0.17120622568093385,
+   0.162291169451074,
+   0.20233463035019453,
+   0.2654680063458488,
+   0.374185908821788,
+   0.36385115180153577
+  ],
+  "display": "0.16--0.37",
+  "source": "llm_newtok_monocal.json (writing f1, synth10_mono)"
+ },
+ "YMonoBreakChrfDrop": {
+  "raw": [
+   2.5452659634613966,
+   2.964215086703579,
+   1.0476749707710162
+  ],
+  "display": "1.0--3.0",
+  "source": "llm_newtok_monocal.json (chrF below the mean arm, cells where calibrated usage breaks)"
+ },
+ "YMonoReadDiffCI": {
+  "raw": [
+   -0.00021767441403517716,
+   0.005546544342806557
+  ],
+  "display": "0.0 to $+$0.6",
+  "source": "llm_newtok_monocal.json (synth10_mono - synth10_raw judged-correct rate, widest 95% CI over judges, points)"
+ },
+ "YMonoReadingFixesWriting": {
+  "raw": false,
+  "display": "fails",
+  "source": "llm_newtok_monocal.json (pre-registered reading)"
+ },
+ "YMonoReadingUsageWrittenBest": {
+  "raw": true,
+  "display": "holds",
+  "source": "llm_newtok_monocal.json (pre-registered reading)"
+ },
+ "YMonoReadingKeepsReading": {
+  "raw": true,
+  "display": "holds",
+  "source": "llm_newtok_monocal.json (pre-registered reading)"
+ },
  "YClusterMaxShift": {
   "raw": 0.15486877202927662,
   "display": "15",

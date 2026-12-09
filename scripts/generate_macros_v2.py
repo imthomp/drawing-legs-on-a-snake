@@ -1802,6 +1802,24 @@ if (R / 'llm_newtok_calib.json').is_file():
     for k in ['fixes_writing', 'usage_written_best', 'keeps_reading']:
         add(f'YCalReading{k.replace("_", " ").title().replace(" ", "")}', GC[k], 'holds' if GC[k] else 'fails', 'llm_newtok_calib.json (pre-registered reading)')
 
+if (R / 'llm_newtok_monocal.json').is_file():
+    MC_ = json.loads((R / 'llm_newtok_monocal.json').read_text())
+    MW = MC_['writing']
+    add('YMonoBrokenSynth', MC_['breaks_in_cells']['synth10_mono'], str(MC_['breaks_in_cells']['synth10_mono']), 'llm_newtok_monocal.json (cells where Wikipedia-calibrated usage still breaks generation)')
+    v = [abs(MW[c]['bias']['synth10']) for c in MW]
+    add('YMonoSynthBias', v, jrange(v, lambda x: f'{x:g}'), 'llm_newtok_monocal.json (|b*| of usage rows, logits)')
+    for arm, M_ in [('synth10_raw', 'YMonoSynthPrecRaw'), ('synth10_mono', 'YMonoSynthPrecMono'), ('synth10_raw', 'YMonoSynthFoneRaw'), ('synth10_mono', 'YMonoSynthFoneMono')]:
+        key = 'precision' if 'Prec' in M_ else 'f1'
+        v = [MW[c][arm][key] for c in MW]
+        add(M_, v, jrange(v, lambda x: f'{x:.2f}') if key == 'f1' else jrange(v), f'llm_newtok_monocal.json (writing {key}, {arm})')
+    v = [MW[c]['mean']['chrf'] - MW[c]['synth10_mono']['chrf'] for c in MW if MW[c]['synth10_mono']['breaks']]
+    add('YMonoBreakChrfDrop', v, jrange(v, lambda x: f'{x:.1f}'), 'llm_newtok_monocal.json (chrF below the mean arm, cells where calibrated usage breaks)')
+    d = {j: MC_['reading'][j]['synth10_mono-synth10_raw'] for j in MC_['reading']}
+    lo = min(x['ci'][0] for x in d.values()); hi = max(x['ci'][1] for x in d.values())
+    add('YMonoReadDiffCI', [lo, hi], f"{sgn(100 * lo, f1)} to {sgn(100 * hi, f1)}", 'llm_newtok_monocal.json (synth10_mono - synth10_raw judged-correct rate, widest 95% CI over judges, points)')
+    for k in ['fixes_writing', 'usage_written_best', 'keeps_reading']:
+        add(f'YMonoReading{k.replace("_", " ").title().replace(" ", "")}', MC_[k], 'holds' if MC_[k] else 'fails', 'llm_newtok_monocal.json (pre-registered reading)')
+
 if (R / 'cluster_sensitivity.json').is_file():
     CS = json.loads((R / 'cluster_sensitivity.json').read_text())
     shifts, flips = [], 0

@@ -2671,3 +2671,12 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   The usage rows look calibrated on the teacher's held-out examples (F1 0.71-0.78), so b* is 0 to -5.5; definition
   rows get b* -13 to -18 in 7B/8B and gain 14-20 chrF. Lesson: calibration data must be ordinary text.
 - Audit v10 G 0 flags. Paper: Calibration paragraph in sec:llm, intro bullet, Limitations; trims to keep the body in 8.
+
+## 2026-12-08 (night, latest): g2, calibration on Wikipedia text
+- 6 DL_monocal + 12 DL_judgemono jobs completed (after a set_rows device fix + regression test).
+- Outcome: reading 1 (fixes writing) FAILS, 3/6 cells still break (Qwen-7B both by chrF 2.6-3.0; Llama s2 by 1.03);
+  readings 2 and 3 hold. Real gain: usage precision 3-25% -> 16-48%, F1 roughly doubles in Qwen; |b*| 4-6.
+  Ordinary text does expose the over-production that teacher examples hid; one scalar bias is not enough.
+- Audit v10 section H (0 flags; also checks the calibration data has no 8-gram overlap with the test sentences).
+  Macros YMono*; sec:llm Calibration paragraph rewritten to cover g + g2; intro bullet updated. Body 8.08 incl. heading,
+  all gates 0.

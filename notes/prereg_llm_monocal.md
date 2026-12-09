@@ -40,3 +40,16 @@ mean, def10_raw, synth10_raw, def10_mono, synth10_mono (the raw arms are re-judg
 Descriptive: b* values, calibration F1 curves, def10_mono breaks, recall cost of the bias, comparison with g's b*.
 If reading 1 fails, the paper says that neither calibration set stops over-production and leaves output calibration
 of new LLM rows as open.
+
+## Outcome (2026-12-08; results/llm_newtok_monocal.json, audit_v10 section H 0 flags)
+All 6 calibration jobs and 12 judge jobs completed; nothing deviated from the plan above.
+1. Fixes writing: **fails.** synth10_mono breaks generation in 3 of 6 cells (Qwen2.5-7B s1/s2, chrF 2.6 and 3.0 below the
+   mean arm; Llama-3.1-8B s2, 1.03 below). It no longer breaks in either Qwen2.5-1.5B cell or Llama s1.
+2. Usage written best: **holds** (synth10_mono F1 > def10_mono F1 in 6 of 6 cells).
+3. Keeps reading: **holds** (pooled synth10_mono - synth10_raw +0.2 / +0.3 points under Qwen / Gemma; CI lower bounds
+   -0.02 / +0.04 points).
+Descriptive: b* for usage is -4 to -6 (g: 0 to -5.5); the Wikipedia text exposes over-production the teacher examples hid
+(at b = 0, usage false emissions 965-8,231 per cell). Usage precision 3-25% -> 16-48%, F1 0.06-0.30 -> 0.16-0.37, recall
+falls (e.g. 0.20 -> 0.11 in 1.5B). Definition rows: b* -16 (the grid edge) in 4 cells, -12 and -1 / -4 elsewhere; they
+still break in 6/6. As pre-registered, the paper says neither calibration set stops over-production and leaves output
+calibration of new LLM rows open; it reports the precision gain.

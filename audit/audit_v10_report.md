@@ -224,6 +224,55 @@
   [OK] gemma pooled synth10_cal - synth10_raw: 0.001998 vs 0.001997924113792062
   [OK] readings {'fixes_writing': False, 'usage_written_best': True, 'keeps_reading': True}
 
+## H. g2: output calibration fit on monolingual Wikipedia text
+
+  [OK] qwen2.5-1.5b_s1 calibration: 765 sentences, 0 bad, 765 distinct, 1097 held-out occurrences
+  [OK] qwen2.5-1.5b_s1 def10: b* -1.0 (calibration F1 0.003 -> 0.003; fp 18934 -> 13200)
+  [OK] qwen2.5-1.5b_s1 synth10: b* -4.0 (calibration F1 0.071 -> 0.161; fp 4789 -> 264)
+  [OK] qwen2.5-1.5b_s1 def10_raw    recall 0.040 precision 0.001 F1 0.002 chrF 10.4 (mean 30.4) breaks True
+  [OK] qwen2.5-1.5b_s1 synth10_raw  recall 0.196 precision 0.059 F1 0.091 chrF 25.8 (mean 30.4) breaks True
+  [OK] qwen2.5-1.5b_s1 def10_mono   recall 0.030 precision 0.002 F1 0.003 chrF 14.3 (mean 30.4) breaks True
+  [OK] qwen2.5-1.5b_s1 synth10_mono recall 0.106 precision 0.442 F1 0.171 chrF 29.8 (mean 30.4) breaks False
+  [OK] qwen2.5-1.5b_s2 calibration: 774 sentences, 0 bad, 774 distinct, 1085 held-out occurrences
+  [OK] qwen2.5-1.5b_s2 def10: b* -4.0 (calibration F1 0.002 -> 0.008; fp 19952 -> 2384)
+  [OK] qwen2.5-1.5b_s2 synth10: b* -4.0 (calibration F1 0.041 -> 0.119; fp 8231 -> 498)
+  [OK] qwen2.5-1.5b_s2 def10_raw    recall 0.025 precision 0.001 F1 0.002 chrF 17.5 (mean 30.1) breaks True
+  [OK] qwen2.5-1.5b_s2 synth10_raw  recall 0.219 precision 0.033 F1 0.058 chrF 26.0 (mean 30.1) breaks True
+  [OK] qwen2.5-1.5b_s2 def10_mono   recall 0.007 precision 0.006 F1 0.007 chrF 27.7 (mean 30.1) breaks True
+  [OK] qwen2.5-1.5b_s2 synth10_mono recall 0.105 precision 0.360 F1 0.162 chrF 29.7 (mean 30.1) breaks False
+  [OK] qwen2.5-7b_s1 calibration: 765 sentences, 0 bad, 765 distinct, 1097 held-out occurrences
+  [OK] qwen2.5-7b_s1 def10: b* -12.0 (calibration F1 0.033 -> 0.080; fp 8218 -> 1332)
+  [OK] qwen2.5-7b_s1 synth10: b* -4.0 (calibration F1 0.121 -> 0.159; fp 2773 -> 1217)
+  [OK] qwen2.5-7b_s1 def10_raw    recall 0.215 precision 0.019 F1 0.035 chrF 17.8 (mean 34.9) breaks True
+  [OK] qwen2.5-7b_s1 synth10_raw  recall 0.305 precision 0.055 F1 0.094 chrF 30.0 (mean 34.9) breaks True
+  [OK] qwen2.5-7b_s1 def10_mono   recall 0.157 precision 0.095 F1 0.119 chrF 29.4 (mean 34.9) breaks True
+  [OK] qwen2.5-7b_s1 synth10_mono recall 0.276 precision 0.160 F1 0.202 chrF 32.3 (mean 34.9) breaks True
+  [OK] qwen2.5-7b_s2 calibration: 774 sentences, 0 bad, 774 distinct, 1085 held-out occurrences
+  [OK] qwen2.5-7b_s2 def10: b* -16.0 (calibration F1 0.028 -> 0.077; fp 8463 -> 743)
+  [OK] qwen2.5-7b_s2 synth10: b* -6.0 (calibration F1 0.114 -> 0.166; fp 2714 -> 766)
+  [OK] qwen2.5-7b_s2 def10_raw    recall 0.187 precision 0.018 F1 0.033 chrF 18.1 (mean 34.5) breaks True
+  [OK] qwen2.5-7b_s2 synth10_raw  recall 0.317 precision 0.096 F1 0.147 chrF 28.3 (mean 34.5) breaks True
+  [OK] qwen2.5-7b_s2 def10_mono   recall 0.108 precision 0.099 F1 0.103 chrF 31.5 (mean 34.5) breaks True
+  [OK] qwen2.5-7b_s2 synth10_mono recall 0.258 precision 0.274 F1 0.265 chrF 31.5 (mean 34.5) breaks True
+  [OK] llama3.1-8b_s1 calibration: 765 sentences, 0 bad, 765 distinct, 1097 held-out occurrences
+  [OK] llama3.1-8b_s1 def10: b* -16.0 (calibration F1 0.044 -> 0.094; fp 2181 -> 610)
+  [OK] llama3.1-8b_s1 synth10: b* -6.0 (calibration F1 0.307 -> 0.348; fp 965 -> 308)
+  [OK] llama3.1-8b_s1 def10_raw    recall 0.108 precision 0.046 F1 0.065 chrF 6.1 (mean 30.6) breaks True
+  [OK] llama3.1-8b_s1 synth10_raw  recall 0.381 precision 0.245 F1 0.299 chrF 28.9 (mean 30.6) breaks True
+  [OK] llama3.1-8b_s1 def10_mono   recall 0.094 precision 0.130 F1 0.109 chrF 27.1 (mean 30.6) breaks True
+  [OK] llama3.1-8b_s1 synth10_mono recall 0.305 precision 0.484 F1 0.374 chrF 30.1 (mean 30.6) breaks False
+  [OK] llama3.1-8b_s2 calibration: 774 sentences, 0 bad, 774 distinct, 1085 held-out occurrences
+  [OK] llama3.1-8b_s2 def10: b* -16.0 (calibration F1 0.026 -> 0.101; fp 2612 -> 450)
+  [OK] llama3.1-8b_s2 synth10: b* -6.0 (calibration F1 0.226 -> 0.292; fp 1545 -> 506)
+  [OK] llama3.1-8b_s2 def10_raw    recall 0.069 precision 0.016 F1 0.026 chrF 5.2 (mean 30.3) breaks True
+  [OK] llama3.1-8b_s2 synth10_raw  recall 0.385 precision 0.247 F1 0.301 chrF 27.7 (mean 30.3) breaks True
+  [OK] llama3.1-8b_s2 def10_mono   recall 0.088 precision 0.094 F1 0.091 chrF 26.8 (mean 30.3) breaks True
+  [OK] llama3.1-8b_s2 synth10_mono recall 0.316 precision 0.428 F1 0.364 chrF 29.3 (mean 30.3) breaks True
+  break counts {'def10_raw': 6, 'synth10_raw': 6, 'def10_mono': 6, 'synth10_mono': 3} vs stored {'def10_raw': 6, 'synth10_raw': 6, 'def10_mono': 6, 'synth10_mono': 3}
+  [OK] qwen pooled synth10_mono - synth10_raw: 0.001998 vs 0.001997924113792076
+  [OK] gemma pooled synth10_mono - synth10_raw: 0.002879 vs 0.002878779416145357
+  [OK] readings {'fixes_writing': False, 'usage_written_best': True, 'keeps_reading': True}
+
 ## Summary
 
 0 flagged item(s):

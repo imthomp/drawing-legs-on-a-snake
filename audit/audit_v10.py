@@ -16,6 +16,9 @@ llm_newtok, teacher_train_data, llm_teacher_data, cluster_sensitivity, coverage_
      its (tp, fp, fn); writing recall / precision / chrF / breaks recomputed from the raw outputs vs
      results/llm_newtok_calib.json; judge items == prediction files; pooled synth10_cal - synth10_raw; readings;
      reproduction of the d outputs by the raw arms (descriptive)
+  H. g2 (calibration on Wikipedia text, notes/prereg_llm_monocal.md): calibration sentences contain their character and
+     share no 8-gram with the test sentences; b* re-chosen from the stored curve; writing metrics, breaks, judge items,
+     pooled synth10_mono - synth10_raw and readings recomputed vs results/llm_newtok_monocal.json
 Writes audit/audit_v10_report.md."""
 import json
 import re
@@ -264,6 +267,81 @@ ok = all(mine[k] == GC[k] for k in mine)
 say(f'  [{"OK" if ok else "DIFF"}] readings {mine}')
 if not ok:
     FAIL.append('g readings')
+
+say('\n## H. g2: output calibration fit on monolingual Wikipedia text\n')
+MC = json.load(open(R / 'llm_newtok_monocal.json'))
+HARMS = ['def10_raw', 'synth10_raw', 'def10_mono', 'synth10_mono']
+hbreak, hf1 = Counter(), {}
+calib = {sp: jl(D / f'mono_calib{sp}.jsonl') for sp in SPLITS}
+for llm, sp in GCELLS:
+    d = R / 'llm_newtok' / llm / sp.lstrip('_'); H = heldout('nllb-600M', sp); c = f'{llm}{sp}'
+    wm = json.load(open(d / 'write_mean.json', encoding='utf-8'))
+    # calibration data: held-out characters only, no 8-character overlap with this cell's test sentences, sizes match
+    grams = {r[i:i + 8] for r in wm['ref_zh'] for i in range(len(r) - 7)}
+    cs = calib[sp]
+    bad = sum(r['char'] not in H or r['char'] not in r['zh'] or any(r['zh'][i:i + 8] in grams for i in range(len(r['zh']) - 7)) for r in cs)
+    mc = json.load(open(d / 'monocal.json'))
+    n_ref = sum(sum(1 for ch in r['zh'] if ch in H) for r in cs)
+    say(f'  [{"OK" if not bad and mc["calib_sentences"] == len(cs) else "DIFF"}] {c} calibration: {len(cs)} sentences, '
+        f'{bad} bad, {len({r["zh"] for r in cs})} distinct, {n_ref} held-out occurrences')
+    if bad or mc['calib_sentences'] != len(cs) or len({r['zh'] for r in cs}) != len(cs):
+        FAIL.append(f'g2 calibration data {c}')
+    for arm, info in mc['arms'].items():
+        cur = {float(k): v for k, v in info['curve'].items()}
+        f1s = {b: 2 * tp / (2 * tp + fp + fn) if tp + fp + fn else 0.0 for b, (tp, fp, fn, _) in cur.items()}
+        best = max(f1s.values()); b = max(k for k, v in f1s.items() if v == best)
+        ok = b == info['bias'] == MC['writing'][c]['bias'][arm] and all(abs(f1s[k] - cur[k][3]) < 1e-12 for k in cur) \
+            and all(v[0] + v[2] == n_ref for v in cur.values()) and sorted(cur) == [-16.0, -12.0, -8.0, -6.0, -4.0, -2.0, -1.0, 0.0] \
+            and len(info['pseudo_source']) == len(cs)
+        say(f'  [{"OK" if ok else "DIFF"}] {c} {arm}: b* {b} (calibration F1 {f1s[0.0]:.3f} -> {f1s[b]:.3f}; fp {cur[0.0][1]} -> {cur[b][1]})')
+        if not ok:
+            FAIL.append(f'g2 bias {c} {arm}')
+    base = CHRF().corpus_score(wm['predictions'], [wm['ref_zh']]).score
+    for a in HARMS:
+        w = json.load(open(d / f'write_{a}.json', encoding='utf-8'))
+        mt = rn = em = 0
+        for raw, ref in zip(w['raw'], w['ref_zh']):
+            e = Counter(chr(int(x, 16)) for x in PH.findall(raw))
+            if set(e) - H:
+                FAIL.append(f'g2 placeholder of a non-held-out character {c} {a}')
+            rc = Counter(ch for ch in ref if ch in H)
+            mt += sum(min(v, e[k]) for k, v in rc.items()); rn += sum(rc.values()); em += sum(e.values())
+        chrf = CHRF().corpus_score(w['predictions'], [w['ref_zh']]).score
+        prec = mt / em if em else None
+        brk = (prec is not None and prec < 0.10) or base - chrf > 1
+        x = MC['writing'][c][a]
+        ok = w['ref_zh'] == wm['ref_zh'] and abs(mt / rn - x['recall']) < 1e-12 and em == x['emissions'] and abs(chrf - x['chrf']) < 1e-9 \
+            and brk == x['breaks'] and (prec is None or abs(prec - x['precision']) < 1e-12)
+        hbreak[a] += brk
+        p_, r_ = prec or 0.0, mt / rn
+        hf1[c, a] = 2 * p_ * r_ / (p_ + r_) if p_ + r_ else 0.0
+        say(f'  [{"OK" if ok else "DIFF"}] {c} {a:12s} recall {mt / rn:.3f} precision {"n/a" if prec is None else f"{prec:.3f}"} '
+            f'F1 {hf1[c, a]:.3f} chrF {chrf:.1f} (mean {base:.1f}) breaks {brk}')
+        if not ok:
+            FAIL.append(f'g2 writing {c} {a}')
+say(f'  break counts {dict(hbreak)} vs stored {MC["breaks_in_cells"]}')
+if any(hbreak[k] != v for k, v in MC['breaks_in_cells'].items()):
+    FAIL.append('g2 break counts')
+for j, jt in JUDGES.items():
+    dsum = 0.0
+    for llm, sp in GCELLS:
+        by = defaultdict(dict)
+        for it in jl(R / f'llm_word_judge_items_newtokmono{sp}_{llm}{jt}.jsonl'):
+            by[it['system']][it['idx']] = it
+        for a in ['mean', *HARMS]:
+            preds = json.load(open(R / 'llm_newtok' / llm / sp.lstrip('_') / f'zs_preds_{a}.json', encoding='utf-8'))['predictions']
+            if [by[a][i]['hyp'] for i in sorted(by[a])] != preds:
+                FAIL.append(f'g2 items != preds {llm}{sp}{jt} {a}')
+        rate = {a: sum(v['p_yes'] > .5 for v in by[a].values()) / len(by[a]) for a in ['synth10_raw', 'synth10_mono']}
+        dsum += rate['synth10_mono'] - rate['synth10_raw']
+    check(f'{j} pooled synth10_mono - synth10_raw', dsum / len(GCELLS), MC['reading'][j]['synth10_mono-synth10_raw']['point'])
+mine = {'fixes_writing': hbreak['synth10_mono'] <= 1,
+        'usage_written_best': sum(hf1[f'{llm}{sp}', 'synth10_mono'] > hf1[f'{llm}{sp}', 'def10_mono'] for llm, sp in GCELLS) >= 5,
+        'keeps_reading': all(MC['reading'][j]['synth10_mono-synth10_raw']['ci'][0] > -0.03 for j in JUDGES)}
+ok = all(mine[k] == MC[k] for k in mine)
+say(f'  [{"OK" if ok else "DIFF"}] readings {mine}')
+if not ok:
+    FAIL.append('g2 readings')
 
 say('\n## Summary\n'); say(f'{len(FAIL)} flagged item(s):'); [say(f'- {x}') for x in FAIL]
 (ROOT / 'audit' / 'audit_v10_report.md').write_text('\n'.join(OUT) + '\n')

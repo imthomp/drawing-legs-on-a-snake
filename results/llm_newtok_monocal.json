@@ -1,0 +1,487 @@
+{
+ "writing": {
+  "qwen2.5-1.5b_s1": {
+   "mean": {
+    "recall": 0.0,
+    "precision": null,
+    "emissions": 0,
+    "own_token_emissions": 616,
+    "chrf": 30.43930852674373,
+    "f1": 0.0,
+    "breaks": false
+   },
+   "def10_raw": {
+    "recall": 0.03957528957528957,
+    "precision": 0.001139331962429834,
+    "emissions": 35986,
+    "own_token_emissions": 475,
+    "chrf": 10.409468509667255,
+    "f1": 0.002214899249095133,
+    "breaks": true
+   },
+   "synth10_raw": {
+    "recall": 0.19594594594594594,
+    "precision": 0.059322033898305086,
+    "emissions": 3422,
+    "own_token_emissions": 399,
+    "chrf": 25.807117490385746,
+    "f1": 0.09107222969941678,
+    "breaks": true
+   },
+   "def10_mono": {
+    "recall": 0.029922779922779922,
+    "precision": 0.0016885451277302685,
+    "emissions": 18359,
+    "own_token_emissions": 527,
+    "chrf": 14.300138854319341,
+    "f1": 0.003196700180458881,
+    "breaks": true
+   },
+   "synth10_mono": {
+    "recall": 0.10617760617760617,
+    "precision": 0.44176706827309237,
+    "emissions": 249,
+    "own_token_emissions": 526,
+    "chrf": 29.78464562759273,
+    "f1": 0.17120622568093385,
+    "breaks": false
+   },
+   "bias": {
+    "def10": -1.0,
+    "synth10": -4.0
+   },
+   "calib_f1": {
+    "def10": [
+     0.00279176429532878,
+     0.0029333705824835872
+    ],
+    "synth10": [
+     0.07142857142857142,
+     0.1608108108108108
+    ]
+   }
+  },
+  "qwen2.5-1.5b_s2": {
+   "mean": {
+    "recall": 0.0,
+    "precision": null,
+    "emissions": 0,
+    "own_token_emissions": 603,
+    "chrf": 30.053378785909395,
+    "f1": 0.0,
+    "breaks": false
+   },
+   "def10_raw": {
+    "recall": 0.024640657084188913,
+    "precision": 0.0007879444499162809,
+    "emissions": 30459,
+    "own_token_emissions": 563,
+    "chrf": 17.4710957756687,
+    "f1": 0.0015270575509814526,
+    "breaks": true
+   },
+   "synth10_raw": {
+    "recall": 0.21868583162217659,
+    "precision": 0.03346425765907306,
+    "emissions": 6365,
+    "own_token_emissions": 396,
+    "chrf": 26.013203512842203,
+    "f1": 0.058046055320888405,
+    "breaks": true
+   },
+   "def10_mono": {
+    "recall": 0.007186858316221766,
+    "precision": 0.00625,
+    "emissions": 1120,
+    "own_token_emissions": 586,
+    "chrf": 27.713567862252862,
+    "f1": 0.0066857688634192934,
+    "breaks": true
+   },
+   "synth10_mono": {
+    "recall": 0.10472279260780287,
+    "precision": 0.36042402826855124,
+    "emissions": 283,
+    "own_token_emissions": 505,
+    "chrf": 29.742715259708262,
+    "f1": 0.162291169451074,
+    "breaks": false
+   },
+   "bias": {
+    "def10": -4.0,
+    "synth10": -4.0
+   },
+   "calib_f1": {
+    "def10": [
+     0.001709807646639753,
+     0.008039046798736722
+    ],
+    "synth10": [
+     0.041005151929344966,
+     0.11883541295306001
+    ]
+   }
+  },
+  "qwen2.5-7b_s1": {
+   "mean": {
+    "recall": 0.0,
+    "precision": null,
+    "emissions": 0,
+    "own_token_emissions": 707,
+    "chrf": 34.860627766262034,
+    "f1": 0.0,
+    "breaks": false
+   },
+   "def10_raw": {
+    "recall": 0.21525096525096524,
+    "precision": 0.019040300546448088,
+    "emissions": 11712,
+    "own_token_emissions": 534,
+    "chrf": 17.77397989017892,
+    "f1": 0.03498588013806088,
+    "breaks": true
+   },
+   "synth10_raw": {
+    "recall": 0.305019305019305,
+    "precision": 0.055235098758958226,
+    "emissions": 5721,
+    "own_token_emissions": 460,
+    "chrf": 29.99421955123821,
+    "f1": 0.0935326328252183,
+    "breaks": true
+   },
+   "def10_mono": {
+    "recall": 0.15733590733590733,
+    "precision": 0.09543325526932084,
+    "emissions": 1708,
+    "own_token_emissions": 634,
+    "chrf": 29.398322852568043,
+    "f1": 0.11880466472303204,
+    "breaks": true
+   },
+   "synth10_mono": {
+    "recall": 0.27606177606177607,
+    "precision": 0.15968732551647125,
+    "emissions": 1791,
+    "own_token_emissions": 566,
+    "chrf": 32.31536180280064,
+    "f1": 0.20233463035019453,
+    "breaks": true
+   },
+   "bias": {
+    "def10": -12.0,
+    "synth10": -4.0
+   },
+   "calib_f1": {
+    "def10": [
+     0.03273495248152059,
+     0.07984189723320158
+    ],
+    "synth10": [
+     0.12135922330097088,
+     0.15910898965791567
+    ]
+   }
+  },
+  "qwen2.5-7b_s2": {
+   "mean": {
+    "recall": 0.0,
+    "precision": null,
+    "emissions": 0,
+    "own_token_emissions": 670,
+    "chrf": 34.466078999174414,
+    "f1": 0.0,
+    "breaks": false
+   },
+   "def10_raw": {
+    "recall": 0.1868583162217659,
+    "precision": 0.018252933507170794,
+    "emissions": 9971,
+    "own_token_emissions": 782,
+    "chrf": 18.066359756362402,
+    "f1": 0.03325719506624029,
+    "breaks": true
+   },
+   "synth10_raw": {
+    "recall": 0.31724845995893225,
+    "precision": 0.09581395348837209,
+    "emissions": 3225,
+    "own_token_emissions": 396,
+    "chrf": 28.349170930450413,
+    "f1": 0.14717789949988094,
+    "breaks": true
+   },
+   "def10_mono": {
+    "recall": 0.10780287474332649,
+    "precision": 0.09887005649717515,
+    "emissions": 1062,
+    "own_token_emissions": 571,
+    "chrf": 31.460968762530143,
+    "f1": 0.1031434184675835,
+    "breaks": true
+   },
+   "synth10_mono": {
+    "recall": 0.25770020533880905,
+    "precision": 0.2737186477644493,
+    "emissions": 917,
+    "own_token_emissions": 453,
+    "chrf": 31.501863912470835,
+    "f1": 0.2654680063458488,
+    "breaks": true
+   },
+   "bias": {
+    "def10": -16.0,
+    "synth10": -6.0
+   },
+   "calib_f1": {
+    "def10": [
+     0.02829117191533299,
+     0.07680168332456602
+    ],
+    "synth10": [
+     0.11417225117895259,
+     0.1664190193164933
+    ]
+   }
+  },
+  "llama3.1-8b_s1": {
+   "mean": {
+    "recall": 0.0,
+    "precision": null,
+    "emissions": 0,
+    "own_token_emissions": 585,
+    "chrf": 30.59423063890126,
+    "f1": 0.0,
+    "breaks": false
+   },
+   "def10_raw": {
+    "recall": 0.10810810810810811,
+    "precision": 0.04610951008645533,
+    "emissions": 2429,
+    "own_token_emissions": 244,
+    "chrf": 6.104711471125921,
+    "f1": 0.06464646464646465,
+    "breaks": true
+   },
+   "synth10_raw": {
+    "recall": 0.3812741312741313,
+    "precision": 0.2453416149068323,
+    "emissions": 1610,
+    "own_token_emissions": 211,
+    "chrf": 28.914556123017366,
+    "f1": 0.2985638699924414,
+    "breaks": true
+   },
+   "def10_mono": {
+    "recall": 0.09362934362934362,
+    "precision": 0.13020134228187918,
+    "emissions": 745,
+    "own_token_emissions": 751,
+    "chrf": 27.117148016347986,
+    "f1": 0.10892756878158338,
+    "breaks": true
+   },
+   "synth10_mono": {
+    "recall": 0.305019305019305,
+    "precision": 0.48392036753445633,
+    "emissions": 653,
+    "own_token_emissions": 295,
+    "chrf": 30.067317040196894,
+    "f1": 0.374185908821788,
+    "breaks": false
+   },
+   "bias": {
+    "def10": -16.0,
+    "synth10": -6.0
+   },
+   "calib_f1": {
+    "def10": [
+     0.0441527446300716,
+     0.09380234505862646
+    ],
+    "synth10": [
+     0.3070607553366174,
+     0.3480305702527925
+    ]
+   }
+  },
+  "llama3.1-8b_s2": {
+   "mean": {
+    "recall": 0.0,
+    "precision": null,
+    "emissions": 0,
+    "own_token_emissions": 578,
+    "chrf": 30.328511746733287,
+    "f1": 0.0,
+    "breaks": false
+   },
+   "def10_raw": {
+    "recall": 0.06878850102669405,
+    "precision": 0.01599808978032474,
+    "emissions": 4188,
+    "own_token_emissions": 89,
+    "chrf": 5.173755984049432,
+    "f1": 0.025958930647036034,
+    "breaks": true
+   },
+   "synth10_raw": {
+    "recall": 0.38501026694045176,
+    "precision": 0.24736147757255936,
+    "emissions": 1516,
+    "own_token_emissions": 257,
+    "chrf": 27.726699439020415,
+    "f1": 0.3012048192771084,
+    "breaks": true
+   },
+   "def10_mono": {
+    "recall": 0.08829568788501027,
+    "precision": 0.09429824561403509,
+    "emissions": 912,
+    "own_token_emissions": 496,
+    "chrf": 26.801931127695187,
+    "f1": 0.09119830328738071,
+    "breaks": true
+   },
+   "synth10_mono": {
+    "recall": 0.3162217659137577,
+    "precision": 0.4283727399165508,
+    "emissions": 719,
+    "own_token_emissions": 287,
+    "chrf": 29.28083677596227,
+    "f1": 0.36385115180153577,
+    "breaks": true
+   },
+   "bias": {
+    "def10": -16.0,
+    "synth10": -6.0
+   },
+   "calib_f1": {
+    "def10": [
+     0.02563417890520694,
+     0.10142238713667286
+    ],
+    "synth10": [
+     0.22596964586846544,
+     0.29200214707461086
+    ]
+   }
+  }
+ },
+ "reading": {
+  "qwen": {
+   "synth10_mono-synth10_raw": {
+    "point": 0.001997924113792076,
+    "ci": [
+     -0.00021767441403517716,
+     0.004421465774897692
+    ]
+   },
+   "rates": {
+    "qwen2.5-1.5b_s1": {
+     "mean": 0.10416666666666667,
+     "def10_raw": 0.13411458333333334,
+     "synth10_raw": 0.1953125,
+     "def10_mono": 0.1328125,
+     "synth10_mono": 0.19661458333333334
+    },
+    "qwen2.5-1.5b_s2": {
+     "mean": 0.10187667560321716,
+     "def10_raw": 0.14209115281501342,
+     "synth10_raw": 0.2064343163538874,
+     "def10_mono": 0.14209115281501342,
+     "synth10_mono": 0.2064343163538874
+    },
+    "qwen2.5-7b_s1": {
+     "mean": 0.12239583333333333,
+     "def10_raw": 0.15625,
+     "synth10_raw": 0.29296875,
+     "def10_mono": 0.17447916666666666,
+     "synth10_mono": 0.2942708333333333
+    },
+    "qwen2.5-7b_s2": {
+     "mean": 0.14075067024128687,
+     "def10_raw": 0.128686327077748,
+     "synth10_raw": 0.2292225201072386,
+     "def10_mono": 0.16353887399463807,
+     "synth10_mono": 0.23190348525469168
+    },
+    "llama3.1-8b_s1": {
+     "mean": 0.11848958333333333,
+     "def10_raw": 0.17057291666666666,
+     "synth10_raw": 0.32421875,
+     "def10_mono": 0.17317708333333334,
+     "synth10_mono": 0.32421875
+    },
+    "llama3.1-8b_s2": {
+     "mean": 0.14209115281501342,
+     "def10_raw": 0.16621983914209115,
+     "synth10_raw": 0.3203753351206434,
+     "def10_mono": 0.17828418230563003,
+     "synth10_mono": 0.32707774798927614
+    }
+   }
+  },
+  "gemma": {
+   "synth10_mono-synth10_raw": {
+    "point": 0.002878779416145357,
+    "ci": [
+     0.0003949539793405804,
+     0.005546544342806557
+    ]
+   },
+   "rates": {
+    "qwen2.5-1.5b_s1": {
+     "mean": 0.2916666666666667,
+     "def10_raw": 0.32421875,
+     "synth10_raw": 0.4596354166666667,
+     "def10_mono": 0.3268229166666667,
+     "synth10_mono": 0.4622395833333333
+    },
+    "qwen2.5-1.5b_s2": {
+     "mean": 0.289544235924933,
+     "def10_raw": 0.32707774798927614,
+     "synth10_raw": 0.41152815013404825,
+     "def10_mono": 0.32707774798927614,
+     "synth10_mono": 0.4128686327077748
+    },
+    "qwen2.5-7b_s1": {
+     "mean": 0.3346354166666667,
+     "def10_raw": 0.3932291666666667,
+     "synth10_raw": 0.5768229166666666,
+     "def10_mono": 0.4140625,
+     "synth10_mono": 0.578125
+    },
+    "qwen2.5-7b_s2": {
+     "mean": 0.339142091152815,
+     "def10_raw": 0.33109919571045576,
+     "synth10_raw": 0.4865951742627346,
+     "def10_mono": 0.4008042895442359,
+     "synth10_mono": 0.4973190348525469
+    },
+    "llama3.1-8b_s1": {
+     "mean": 0.3515625,
+     "def10_raw": 0.3854166666666667,
+     "synth10_raw": 0.5989583333333334,
+     "def10_mono": 0.3958333333333333,
+     "synth10_mono": 0.6002604166666666
+    },
+    "llama3.1-8b_s2": {
+     "mean": 0.3900804289544236,
+     "def10_raw": 0.3753351206434316,
+     "synth10_raw": 0.5924932975871313,
+     "def10_mono": 0.3967828418230563,
+     "synth10_mono": 0.5924932975871313
+    }
+   }
+  }
+ },
+ "breaks_in_cells": {
+  "def10_raw": 6,
+  "synth10_raw": 6,
+  "def10_mono": 6,
+  "synth10_mono": 3
+ },
+ "fixes_writing": false,
+ "usage_written_best": true,
+ "keeps_reading": true
+}

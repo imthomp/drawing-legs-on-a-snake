@@ -2687,3 +2687,5 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   Consensus: the comparison is the contribution; "five to ten real pairs" and "safe to generate" (recipe row never
   tested in writing) are unsupported in the abstract. Fixed: Conclusion overflow onto p9, stale Limitations sentence,
   Gemma seed count. Framing decision and optional experiments are with Isaac (triage.md).
+- Correction: Ringger and Richardson saw the draft in October (Richardson: "quite a bit more work"; Ringger: pick one
+  paper). The update goes as a reply in that thread (combined email, mt-rl session).

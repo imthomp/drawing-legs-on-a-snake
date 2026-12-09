@@ -32,8 +32,13 @@ fixed (page overflow, stale Limitations, Gemma seed count). Margin now stated as
 **Advisors (corrected 2026-12-08 from Isaac's email history):** Steve Richardson read the October draft; Dr. Ringger
 received it but never opened it (knows the paper only from a short email summary). Richardson said it needed "quite a bit more work", and Ringger asked Isaac to pick ONE paper (Isaac paused this one).
 The update is a reply in that thread to both advisors, combined with the other projects' updates and drafted in the
-mt-rl-policy-effects session; do not send a separate one. Proposed batch
-(not queued, awaiting Isaac): extra seeds, recipe-row writing, LLM-rewrite baseline, ~80 jobs / ~110 A100-h.
+mt-rl-policy-effects session; do not send a separate one. **RUNNING (2026-12-09, Isaac approved all three):**
+- h (notes/prereg_recipe_baseline.md): recipe row (synth10_prior) in writing, 4 DL_intozh_synth10_prior jobs.
+- i: LLM-rewriting baseline (prompt amended once after the smoke; see prereg), DL_rewrite -> 8 DL_judgerewrite.
+- s (notes/prereg_seeds.md): seeds 1-2, 64 trainings + post/pack/judges (DL_seed_*), suffix <sp>r<seed> with
+  symlinked data (scripts/slurm/submit_seeds.sh links), --untagged_seed. Placement: soonest A100/H100, never standby.
+When done: `PYTHONPATH=src .venv/bin/python src/recipe_analyze.py` (h, i) and `src/seeds_analyze.py` (s); outcomes into
+the preregs, audit_v10 sections, macros, paper (headline numbers switch to seed-averaged estimates).
 **Next: Isaac decides framing (recommend analysis-first + one hedged recipe sentence) and whether to run the recipe-row
 writing test / extra seeds; then apply the triage S fixes.**
 Isaac: read the paper, human-eval packet, renew cluster account (expires ~Jan 5).

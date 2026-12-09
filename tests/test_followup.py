@@ -351,3 +351,27 @@ def test_run_tag_seed_default_unchanged_and_untagged():
     assert T.run_tag('mean_cjk', False, None, 2, '_few50') == 'mean_cjk_s2_few50'  # old behaviour kept
     assert T.run_tag('mean_cjk', False, None, 2, '_few50', untagged_seed=True) == 'mean_cjk_few50'
     assert T.run_tag('unk', True, 'all', 1) == 'lora_selrad_s1'
+
+
+def test_seeds_pooled_share_and_seed_aware_shapes():
+    import numpy as np
+
+    import seeds_analyze as SA
+    sys_ = ['mean', 'gm_full_ctx_py', 'full50', 'synth10_prior', 'synth20_prior']
+    ok = {'mean': np.zeros(4), 'full50': np.ones(4), 'gm_full_ctx_py': np.array([1, 0, 0, 0.]),
+          'synth10_prior': np.array([1, 1, 1, 0.]), 'synth20_prior': np.array([1, 1, 0, 0.])}
+    cells = [{'ok': [ok, ok, ok], 'clusters': ['a', 'b', 'c', 'd']}]
+    s = SA.summarize(cells, sys_, ['synth10_prior', 'synth20_prior'], [('synth10_prior', 'synth20_prior')], np.random.default_rng(0))
+    assert s['share_synth10_prior']['point'] == 0.75 and abs(s['synth10_prior-synth20_prior']['point'] - 0.25) < 1e-12
+    rs = SA.seed_aware(cells, sys_, np.random.default_rng(1), n=50)
+    assert rs[0]['mean'].shape == (50,) and np.all(rs[0]['full50'] == 1)
+
+
+def test_seeds_readings_thresholds():
+    import seeds_analyze as SA
+    def j(share, lo10_20, lo_prior, lo_def):
+        return {'confirmation': {'share_synth10_prior': {'point': share}, 'synth10_prior-synth20_prior': {'ci': [lo10_20, 1]},
+                                 'synth10_prior-gm_full_ctx_py': {'ci': [lo_prior, 1]}},
+                'pilot': {'synth10_mean-def10_mean': {'ci': [lo_def, 1]}}}
+    r = SA.readings({'qwen': j(0.77, 0.01, 0.01, 0.1), 'gemma': j(0.86, -0.01, 0.02, 0.1)})
+    assert r == {'s1_three_quarters': False, 's2_ten_beats_twenty': False, 's3_usage_beats_definitions': True, 's4_usage_beats_prior': True}

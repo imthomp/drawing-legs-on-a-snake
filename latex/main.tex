@@ -40,7 +40,7 @@ Needs to Learn a Character It Cannot Read}
   \texttt{isaacmthomp@gmail.com}
 }
 
-\input{macros}
+\input{generated/macros}
 
 \begin{document}
 \maketitle
@@ -94,7 +94,7 @@ NLLB-200 (all sizes) has a dedicated token for only \CovNllbKnown{} of \CovCjkRa
 \section{Reading with Real Data}
 \label{sec:reading}
 
-\input{table_remedies}
+\input{generated/table_remedies}
 
 With real pairs, one new embedding per character is what lets the model use the data (Table~\ref{tab:remedies}). Fine-tuning with LoRA \citep{hu-etal-2022-lora} on the same pairs but with \texttt{<unk>} kept leaves judged accuracy on NLLB-3.3B where it was (\JMNllbBigUnk{} $\to$ \JMNllbBigLoraUnk), while the frozen fix raises it from \JMNllbBigUnk{} to \JMNllbBigEmb{} (Gemma: \JGNllbBigUnk{} to \JGNllbBigEmb). Pinyin substitution recovers names as well as the embeddings (name-only sentences \JMNllbBigLoraSelPinyinName{} vs.\ \JMNllbBigLoraEmbName) but not ordinary words (\JMNllbBigLoraSelPinyinOther{} vs.\ \JMNllbBigLoraEmbOther): sound suffices to transliterate a name but carries no meaning to translate. The fix adds \ParamsAddedPctNllbBig{} of parameters to NLLB-3.3B and leaves every unaffected output byte-identical (all \UnaffectedN{} unaffected sentences of a \NewsSampleN-sentence sample). A byte-fallback LLM, Qwen2.5-7B, is still better into English (\JMNllbBigQwen), but NLLB remains far ahead of it into low-resource languages, where the fix, trained only on Chinese--English pairs, changes chrF++ by \LRLowMin{} to \LRLowMax{} points (Appendix Table~\ref{tab:lowres}).
 
@@ -114,7 +114,7 @@ A character's definition does help. Our \emph{dictionary prior} reads the charac
 \subsection{Use: LLM-Written Examples}
 \label{sec:usage}
 
-\input{table_usage}
+\input{generated/table_usage}
 
 For every held-out character (\YTeachChars{} across the pilot splits), Qwen2.5-32B-Instruct receives the character, its pinyin, and its dictionary entry, and writes \YTeachRequested{} natural sentences that use it, each with an English translation. The same model is our primary judge, so we also use examples from a second teacher (\S\ref{sec:information}); they outscore Qwen's own examples under the Qwen judge, which argues against the judge favouring its own examples. We keep pairs whose Chinese contains the character and shares no \YLeakN-character substring with any test sentence (\YTeachKept{} of \YTeachParsed{} pairs kept). Held-out rows start from the dictionary prior and train on the first ten or twenty pairs per character, together with the zero-data training set.
 
@@ -125,7 +125,7 @@ Usage beats definition in every cell (Table~\ref{tab:usage}). In the pilot, twen
 \subsection{Matching Information and Mechanism}
 \label{sec:information}
 
-\input{table_info}
+\input{generated/table_info}
 
 The comparison so far confounds two things. The usage arm gives the model more information, since the LLM adds its own knowledge to the dictionary, and a different mechanism, since it trains on pairs where the prior only initializes. A pre-registered experiment separates them (Table~\ref{tab:info}). Three arms start from the mean embedding and train on ten pairs per held-out character. The first uses LLM examples written with the dictionary entry in the prompt, and the second LLM examples written from the character alone, with no pinyin or entry (\YNodictChars{} characters). The third turns the dictionary itself into training pairs: the character alone paired with one of its senses, cycling through the senses. Most entries are short: the ten pairs hold a median of \YDefSensesMedian{} distinct senses, and for \YDefOneSense{} of characters one sense repeats ten times.
 
@@ -134,7 +134,7 @@ The comparison so far confounds two things. The usage arm gives the model more i
 \section{Writing the Character}
 \label{sec:writing}
 
-\input{table_writing}
+\input{generated/table_writing}
 
 \begin{figure}[t]
 \centering
@@ -152,7 +152,7 @@ This comparison confounds evidence with training: every form, sound, and definit
 \section{Beyond NLLB: New Tokens in an LLM}
 \label{sec:llm}
 
-\input{table_llm}
+\input{generated/table_llm}
 
 LLMs read every character through byte fallback but face the same question whenever a token is added. We take the held-out characters of two NLLB-600M splits and replace each with a fresh token on an unused embedding row, in Qwen2.5-1.5B-Instruct (tied embeddings, like NLLB) and Qwen2.5-7B-Instruct (untied); Llama-3.1-8B-Instruct \citep{dubey-etal-2024-llama} joins as a descriptive third model. We freeze everything else and train the new rows on translation pairs in both directions, posed as chat prompts. Starts and training sets mirror the NLLB arms; the reference trains on every real pair (over-long pairs are dropped, an amendment made before these runs). A pre-registered validity check passed: the reference raises judged reading accuracy over the mean row by \YLlmGate{} points, with intervals excluding zero.
 
@@ -211,7 +211,7 @@ A linear probe on frozen encoder states recovers the Kangxi radical of held-out 
 
 \paragraph{Forgetting.} Other models have too few unreadable characters with data to hold out. We therefore simulate missing tokens by replacing \FPZhNllbForgot{} known tokens with distinct characters the model cannot read. The dictionary entry closes \FPZhNllbGlossCtxGap{} of the gap to the original embedding on NLLB and \FPZhMtmGlossCtxGap{} on M2M-100 (Table~\ref{tab:forget}).
 
-\input{table_forget}
+\input{generated/table_forget}
 
 \paragraph{Truncation.} Inputs are truncated at \MaxLen{} source tokens; re-running with \TruncLongLen{} tokens changes each representation's $\Delta$COMET by \TruncShiftMin{} to \TruncShiftMax.
 
@@ -238,25 +238,25 @@ Without the dictionary, the pinyin and dictionary lines are removed and nothing 
 \label{app:chuvash}
 \emph{Purpose.} A pre-registered test of whether the result for form extends from characters to letters.
 
-\input{table_chuvash}
+\input{generated/table_chuvash}
 Chuvash is not supported by NLLB, which cannot read \YChvForms{} of its letter forms: the Cyrillic letters with a breve or diaeresis and the cedilla capital. We give each form a new row, translate the FLORES+ devtest into English with the model frozen, and compare rows without parallel data against rows trained on ten or all \YChvTrainPairs{} real pairs of a public corpus (Table~\ref{tab:chuvash}). Here the form of a letter is its base letter, a prior far more direct than a radical. Training on every pair raises chrF++ over the mean row by \YChvSmallFullDelta{} (NLLB-600M) and \YChvBigFullDelta{} (NLLB-3.3B), so the fix works. None of the three pre-registered readings holds. The base letter helps NLLB-3.3B (\YChvBigPartsDelta{} points, CI \YChvBigPartsDeltaCI) but not NLLB-600M (\YChvSmallPartsDelta, CI \YChvSmallPartsDeltaCI). Usage adds \YChvSmallUsageDelta{} and \YChvBigUsageDelta{} points: the LLM teacher wrote usable examples for only \YChvUsageForms{} of the \YChvForms{} forms, and many of those repeat or mix in Latin letters, as in Cantonese. Unlike for Chinese, the mean row is worse than leaving the letter unknown, and on NLLB-3.3B no row without data beats the unknown token. A letter inside a word may be better left as a gap than filled with a wrong row. Form therefore can help where it is a readable base letter, but only in the larger model, and never past leaving the letter unknown.
 
 \section{Additional Tables}
 \emph{Purpose.} Full results behind the summaries in the main text. They cover the second judge (Table~\ref{tab:gemma}), other models (Tables~\ref{tab:remedies-app} and~\ref{tab:init-app}), and robustness over splits (Table~\ref{tab:zs-rob}). Further tables give sentence-level metrics (Table~\ref{tab:unk}), decomposed inputs (Table~\ref{tab:decomp}, Figure~\ref{fig:erasure}), settings (Tables~\ref{tab:hyper} and~\ref{tab:stats}), and examples (Table~\ref{tab:examples}).
-\input{table_gemma}
-\input{table_zsbounds}
-\input{table_zs}
-\input{table_breadth}
-\input{table_init}
-\input{table_zs_rob}
-\input{table_fewshot}
-\input{table_remedies_app}
-\input{table_lowres}
-\input{table_zsconf}
-\input{table_init_app}
-\input{table_unk}
-\input{table_decomp}
-\input{examples_table}
-\input{appendix_tables}
+\input{generated/table_gemma}
+\input{generated/table_zsbounds}
+\input{generated/table_zs}
+\input{generated/table_breadth}
+\input{generated/table_init}
+\input{generated/table_zs_rob}
+\input{generated/table_fewshot}
+\input{generated/table_remedies_app}
+\input{generated/table_lowres}
+\input{generated/table_zsconf}
+\input{generated/table_init_app}
+\input{generated/table_unk}
+\input{generated/table_decomp}
+\input{generated/examples_table}
+\input{generated/appendix_tables}
 
 \end{document}

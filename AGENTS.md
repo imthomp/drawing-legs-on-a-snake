@@ -7,7 +7,7 @@
 - Layout (legacy, kept as is until after submission): experiment and analysis code in `src/` (flat modules, imported
   with `PYTHONPATH=src`), entry points and the macro generator in `scripts/`, independent audits in `audit/`, the paper
   in `latex/` (see `latex/README.md`), tests in `tests/`.
-- Paper numbers: `scripts/generate_macros_v2.py` is the single writer of `results/ssot.json` and `latex/macros.tex`;
+- Paper numbers: `scripts/generate_macros_v2.py` is the single writer of `results/ssot.json` and `latex/generated/macros.tex` (and every `latex/generated/table_*.tex`);
   tables are generated too. Never hand-type a number; `scripts/check_hardcoded.py` must report 0 literals.
 - Before committing: `.venv/bin/python -m pytest` (torch-dependent tests run only locally; CI skips them) and
   `uvx ruff check .` (pyflakes + syntax rules only; do not mass-reformat). Every bug fix gets a regression test.

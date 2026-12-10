@@ -112,9 +112,9 @@ for m in MM:
     check(f'{m} component meanings delta', (W['comp_meaning_ctx'] - W['mean']).mean(), f'ZR{MM[m]}CompMeaningDelta')
 
 say('\n## E. Rebuilt tables\n')
-defined = set(re.findall(r'\\newcommand\{\\([A-Za-z]+)\}', (L / 'macros.tex').read_text()))
+defined = set(re.findall(r'\\newcommand\{\\([A-Za-z]+)\}', (L / 'generated' / 'macros.tex').read_text()))
 for t in ['table_zs.tex', 'table_forget.tex']:
-    used = set(re.findall(r'\\([A-Z][A-Za-z]+)', (L / t).read_text())) - {'Huge'}
+    used = set(re.findall(r'\\([A-Z][A-Za-z]+)', (L / 'generated' / t).read_text())) - {'Huge'}
     used = {u for u in used if u.startswith(('ZsJ', 'ZR', 'FS', 'FP', 'Zs'))}
     miss = [u for u in used if u not in defined or u not in SSOT]
     say(f'  {t}: {len(used)} data macros, undefined or unsourced: {miss}')

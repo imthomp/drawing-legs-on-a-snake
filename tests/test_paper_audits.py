@@ -1,4 +1,4 @@
-"""Data audits on the paper's numbers: latex/macros.tex must be exactly the rendering of results/ssot.json, every number
+"""Data audits on the paper's numbers: latex/generated/macros.tex must be exactly the rendering of results/ssot.json, every number
 the LaTeX uses must come from it, and the derived headline quantities must follow from their inputs."""
 import json
 import re
@@ -10,6 +10,7 @@ from paper_text import read_macros
 
 ROOT = Path(__file__).resolve().parent.parent
 LATEX = ROOT / 'latex'
+GEN = LATEX / 'generated'  # macros.tex and every table_*.tex (written by scripts/generate_macros_v2.py)
 BUILTIN = {'Delta', 'IfFontExistsTF'}  # LaTeX/xeCJK commands that look like data macros
 
 
@@ -20,11 +21,21 @@ def ssot():
 
 @pytest.fixture(scope='module')
 def macros():
-    return read_macros(LATEX / 'macros.tex')
+    return read_macros(GEN / 'macros.tex')
+
+
+def all_tex():
+    return sorted(LATEX.glob('*.tex')) + sorted(GEN.glob('*.tex'))
 
 
 def sources():
-    return [f for f in sorted(LATEX.glob('*.tex')) if f.name != 'macros.tex']
+    return [f for f in all_tex() if f.name != 'macros.tex']
+
+
+def tables():
+    t = sorted(GEN.glob('table_*.tex'))
+    assert len(t) >= 10, 'table files not found: a moved folder would make the table checks pass vacuously'
+    return t
 
 
 def test_macros_are_exactly_the_ssot(ssot, macros):
@@ -37,7 +48,7 @@ def test_every_ssot_entry_names_its_source(ssot):
 
 
 def test_every_capitalized_macro_used_is_defined(macros):
-    alltex = ''.join(f.read_text(encoding='utf-8') for f in LATEX.glob('*.tex'))
+    alltex = ''.join(f.read_text(encoding='utf-8') for f in all_tex())
     local = set(re.findall(r'\\(?:newcommand|providecommand|def)\{?\\([A-Za-z]+)', alltex))
     missing = {}
     for f in sources():
@@ -66,7 +77,7 @@ def test_information_shares_agree_across_two_independent_scripts():
 
 
 def test_table_cells_trace_to_ssot_entries(ssot):
-    for f in sorted(LATEX.glob('table_*.tex')):
+    for f in tables():
         used = set(re.findall(r'\\([A-Z][A-Za-z]+)', f.read_text(encoding='utf-8'))) - BUILTIN
         assert [u for u in used if u not in ssot or not ssot[u].get('source')] == [], f.name
 

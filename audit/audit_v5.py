@@ -184,9 +184,9 @@ for k, lo, hi in [('nllb-600M+fix', 0.6e9, 0.7e9), ('nllb-3.3B+fix', 3.3e9, 3.5e
 # ── I. traceability ──
 say('\n## I. Traceability\n')
 used = set()
-for f in [L / 'main.tex'] + sorted(L.glob('table_*.tex')) + [L / 'appendix_tables.tex', L / 'examples_table.tex']:
+for f in [L / 'main.tex'] + sorted((L / 'generated').glob('table_*.tex')) + [L / 'generated' / 'appendix_tables.tex', L / 'generated' / 'examples_table.tex']:
     used |= set(re.findall(r'\\([A-Za-z]+)', re.sub(r'%.*', '', f.read_text())))
-defined = set(re.findall(r'\\newcommand\{\\([A-Za-z]+)\}', (L / 'macros.tex').read_text()))
+defined = set(re.findall(r'\\newcommand\{\\([A-Za-z]+)\}', (L / 'generated' / 'macros.tex').read_text()))
 missing_ssot = [k for k in used & defined if k not in SSOT]
 pend = [k for k in used & defined if SSOT.get(k, {}).get('source') == 'PENDING']
 tabs = [f.name for f in L.glob('*.tex') if '\t' in f.read_text()]
@@ -195,7 +195,7 @@ if missing_ssot or pend or tabs: FAIL.append('traceability')
 sc = subprocess.run(['python3', str(ROOT / 'scripts' / 'check_hardcoded.py')], capture_output=True, text=True).stdout.strip().split('\n')[-1]
 say(f'  literal scanner: {sc}')
 if not sc.startswith('0 unexplained'): FAIL.append('scanner')
-log = (L / 'main.log').read_text(errors='ignore')
+log = (L / 'build' / 'main.log').read_text(errors='ignore')
 say(f'  LaTeX: undefined refs/citations: {len(re.findall(r"undefined", log))}; overfull boxes > 10pt: {len(re.findall(r"Overfull .hbox .([1-9][0-9]+)", log))}')
 
 say('\n## Summary\n'); say(f'{len(FAIL)} flagged item(s):'); [say(f'- {x}') for x in FAIL]

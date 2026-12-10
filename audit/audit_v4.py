@@ -371,9 +371,9 @@ say(f'FLORES+ Hant sentences in Traditional training pairs: {sum(p["zh"].strip()
 # ───────────────────────── C. traceability ─────────────────────────
 say('\n## C. Traceability\n')
 used = set()
-for f in [L / 'main.tex'] + sorted(L.glob('table_*.tex')):
+for f in [L / 'main.tex'] + sorted((L / 'generated').glob('table_*.tex')):
     used |= set(re.findall(r'\\([A-Za-z]+)', re.sub(r'%.*', '', f.read_text())))
-defined = set(re.findall(r'\\newcommand\{\\([A-Za-z]+)\}', (L / 'macros.tex').read_text()))
+defined = set(re.findall(r'\\newcommand\{\\([A-Za-z]+)\}', (L / 'generated' / 'macros.tex').read_text()))
 mac_used = used & defined
 miss_src = []
 for k in mac_used:
@@ -382,7 +382,7 @@ for k in mac_used:
     if not any(Path(str(c).split('(')[0]).exists() or glob.glob(str(c)) for c in cands): miss_src.append((k, srcf))
 say(f'macros used in main.tex + tables: {len(mac_used)}; all in ssot: {all(k in SSOT for k in mac_used)}; with unresolvable source file: {len(miss_src)}')
 for k, s in sorted(miss_src)[:30]: say(f'  {k}: {s}')
-stale = [f.name for f in L.glob('table_*.tex') if f.name.replace('.tex', '') not in (L / 'main.tex').read_text()]
+stale = [f.name for f in (L / 'generated').glob('table_*.tex') if f.name.replace('.tex', '') not in (L / 'main.tex').read_text()]
 say(f'table files not \\input by main.tex: {stale}')
 
 say('\n## Summary\n')

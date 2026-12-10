@@ -6,16 +6,16 @@ The current paper is `main.tex`.
 
 | File | Contents |
 |---|---|
-| `main.tex` | The paper (Framing Y, rewritten 2026-12-07; the previous framing is in `archive/main_framing_x_2026-12-07.tex`) |
+| `main.tex` | The paper ("Form, Meaning, or Use?"). Built PDF: `build/main.pdf`. Old drafts are in `archive/` |
 
 | `custom.bib` | Bibliography |
 
 ## Generated: do not edit by hand
 
-`macros.tex`, `table_*.tex`, `appendix_tables.tex`, `examples_table.tex`
+Everything in `generated/`: `macros.tex`, `table_*.tex`, `appendix_tables.tex`, `examples_table.tex`
 
 These are written by `scripts/generate_macros_v2.py`, which reads `results/ssot.json`. Every number in the paper is a
-macro from `macros.tex`. To change a number or a table, change the generator or the results, then rerun it.
+macro from `generated/macros.tex`. To change a number or a table, change the generator or the results, then rerun it.
 `scripts/check_hardcoded.py` must report 0 numeric literals.
 
 Figures in use: `figures/fewshot_judge.pdf` (from `src/plot_fewshot.py`) and `figures/v2_erasure.pdf`.

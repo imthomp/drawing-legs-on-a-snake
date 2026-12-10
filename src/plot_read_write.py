@@ -17,8 +17,8 @@ R = ROOT / 'results'
 DEF, USE, REAL = '#257de0', '#f47230', '#00b894'  # validated categorical slots 1-3 (dataviz palette)
 ARMS = [('def10', 'def10_mean', 'definitions', DEF, 's'), ('defsent10', 'defsent10_mean', 'def. sentences', DEF, 's'),
         ('defsentnp10', 'defsentnp10_mean', 'def. sentences,\nno pinyin', DEF, 's'),
-        ('synth10', 'synth10_mean', 'usage', USE, 'o'), ('nodict10', 'nodict10_mean', 'usage, no dict.', USE, 'o'),
-        ('gsynth10', 'gsynth10_mean', 'usage, Gemma-4', USE, 'o')]
+        ('synth10', 'synth10_mean', 'examples', USE, 'o'), ('nodict10', 'nodict10_mean', 'examples, no dict.', USE, 'o'),
+        ('gsynth10', 'gsynth10_mean', 'examples, Gemma-4', USE, 'o')]
 
 
 def reading():
@@ -56,8 +56,8 @@ def main():
         if xlo is not None:
             ax.plot([xlo, xhi], [y, y], color=c, lw=1, alpha=0.5, zorder=2)
         ax.scatter([x], [y], color=c, marker=mk, s=28, zorder=3, edgecolors='#ffffff', linewidths=0.8)
-    OFF = {'definitions': (-7, 4), 'def. sentences': (-4, 6), 'def. sentences,\nno pinyin': (4, -10), 'usage': (-6, 6),
-           'usage, no dict.': (4, -9), 'usage, Gemma-4': (-6, 6), 'every real pair': (-6, -9)}
+    OFF = {'definitions': (-7, 4), 'def. sentences': (-4, 6), 'def. sentences,\nno pinyin': (4, -10), 'examples': (-6, 6),
+           'examples, no dict.': (4, -9), 'examples, Gemma-4': (-6, 6), 'every real pair': (-6, -9)}
     for x, y, *_, lab, c, mk in pts:
         dx, dy = OFF[lab]
         ax.annotate(lab, (x, y), xytext=(dx, dy), textcoords='offset points', fontsize=7.5, color='#0b0b0b',

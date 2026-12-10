@@ -37,6 +37,14 @@ mt-rl-policy-effects session; do not send a separate one. **RUNNING (2026-12-09,
 - i: LLM-rewriting baseline (prompt amended once after the smoke; see prereg), DL_rewrite -> 8 DL_judgerewrite.
 - s (notes/prereg_seeds.md): seeds 1-2, 64 trainings + post/pack/judges (DL_seed_*), suffix <sp>r<seed> with
   symlinked data (scripts/slurm/submit_seeds.sh links), --untagged_seed. Placement: soonest A100/H100, never standby.
+**Seeds status 2026-12-10:** last two 3.3B chains running (s1r2 prior, s4r1 synth10/20 training), then pack + judges.
+h and i finished 2026-12-09 but are NOT yet analysed.
+**Isaac's line edits applied 2026-12-10:** abstract tightened; "arm" -> "condition" everywhere; "examples" defined once
+(use = example sentences); real pair, condition, cell defined in Setup; idiom removed; colons/semicolons cut in body;
+new body figure fig:evidence (src/plot_evidence.py) with tab:info moved to the appendix; contamination detail moved to
+the appendix; table ranges as [min, max]; General Standard table cited (prc-2013-general); CJK mono font set (the 【】
+of the judge prompt were missing before). Body 7.91 of 8 pages. Open from his list: a zero-data qualitative example
+in the body (proposed, not built).
 When done: `PYTHONPATH=src .venv/bin/python src/recipe_analyze.py` (h, i) and `src/seeds_analyze.py` (s); outcomes into
 the preregs, audit_v10 sections, macros, paper (headline numbers switch to seed-averaged estimates).
 **Next: Isaac decides framing (recommend analysis-first + one hedged recipe sentence) and whether to run the recipe-row

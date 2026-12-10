@@ -8,12 +8,12 @@
 New-token row & Qwen & Gemma & recall & precision & chrF vs.\ mean \\
 \midrule
 Definition start (gloss), no training & 41\% {\scriptsize(27\%--58\%)} & 42\% {\scriptsize(31\%--55\%)} & 0\% & 0.0\% & 0.0 \\
-Definitions: 10 pairs & 17\% {\scriptsize(7\%--28\%)} & 15\% {\scriptsize(5\%--26\%)} & 2\%--22\% & 0.1\%--4.6\% & $-$25.2--$-$12.6 \\
-Usage: 10 LLM pairs & 85\% {\scriptsize(71\%--101\%)} & 85\% {\scriptsize(74\%--98\%)} & 20\%--39\% & 3.3\%--24.7\% & $-$6.1--$-$1.7 \\
-Definition start + usage & 80\% {\scriptsize(66\%--98\%)} & 90\% {\scriptsize(78\%--104\%)} & 20\%--38\% & 3.0\%--24.4\% & $-$7.1--$-$1.9 \\
-Every real pair (reference) & -- & -- & 32\%--49\% & 8.3\%--29.6\% & $-$2.8--$-$1.0 \\
+Definitions: 10 pairs & 17\% {\scriptsize(7\%--28\%)} & 15\% {\scriptsize(5\%--26\%)} & [2\%, 22\%] & [0.1\%, 4.6\%] & [$-$25.2, $-$12.6] \\
+10 LLM examples & 85\% {\scriptsize(71\%--101\%)} & 85\% {\scriptsize(74\%--98\%)} & [20\%, 39\%] & [3.3\%, 24.7\%] & [$-$6.1, $-$1.7] \\
+Definition start + 10 LLM examples & 80\% {\scriptsize(66\%--98\%)} & 90\% {\scriptsize(78\%--104\%)} & [20\%, 38\%] & [3.0\%, 24.4\%] & [$-$7.1, $-$1.9] \\
+Every real pair (reference) & -- & -- & [32\%, 49\%] & [8.3\%, 29.6\%] & [$-$2.8, $-$1.0] \\
 \bottomrule
 \end{tabular}
-\caption{New tokens in a decoder-only LLM (Qwen2.5-1.5B- and Qwen2.5-7B-Instruct, pre-registered; Llama-3.1-8B-Instruct added in the rerun, descriptive; NLLB held-out characters of two splits, all weights frozen except the new rows). Reading: pooled share of the reference gain over the four Qwen cells, with character-clustered 95\% CIs. Writing, over all six cells: recall and precision of the new tokens in English$\to$Chinese output and chrF change against the untrained mean row; n/a = never emitted.}
+\caption{New tokens in a decoder-only LLM (Qwen2.5-1.5B- and Qwen2.5-7B-Instruct, pre-registered; Llama-3.1-8B-Instruct added in the rerun, descriptive; NLLB held-out characters of two splits, all weights frozen except the new rows). Reading: pooled share of the reference gain over the four Qwen cells, with character-clustered 95\% CIs. Writing, as [min, max] over all six cells: recall and precision of the new tokens in English$\to$Chinese output and chrF change against the untrained mean row; n/a = never emitted.}
 \label{tab:llm}
 \end{table*}

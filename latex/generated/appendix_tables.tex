@@ -95,7 +95,9 @@ Probe test split & \CEProbeNTest{} held-out characters; lowest Wilson \CILevel\%
 \label{tab:stats}
 \end{table}
 
-\paragraph{Judge prompt.} System prompt and user template, verbatim from \texttt{src/llm\_word\_judge.py}. The unknown characters of the source (for zero-data experiments: the held-out ones) are marked with 【】. One forward pass per (sentence, system); the score is $P(\textit{yes})/(P(\textit{yes})+P(\textit{no}))$ from the next-token distribution (\textit{yes}/\textit{Yes}, \textit{no}/\textit{No} summed), and a sentence is judged correct if it exceeds 0.5, so a sentence with several marked characters is correct only if the judge accepts all of them. Systems are judged independently. Gemma-2, which has no system role, receives the system text at the start of the user turn.
+\paragraph{Judge prompt.} Below are the system prompt and the user template, copied verbatim from the judge script of our code (\texttt{src/\allowbreak llm\_word\_judge.py}). The unknown characters of the source (in zero-data experiments, the held-out ones) are marked with 【】. Each sentence and system takes one forward pass. The score is $P(\textit{yes})/(P(\textit{yes})+P(\textit{no}))$ from the next-token distribution (\textit{yes}/\textit{Yes}, \textit{no}/\textit{No} summed), and a sentence is judged correct if it exceeds 0.5, so a sentence with several marked characters is correct only if the judge accepts all of them. Systems are judged independently. Gemma-2, which has no system role, receives the system text at the start of the user turn.
+
+
 \begin{footnotesize}\begin{verbatim}
 You are a careful bilingual Chinese-
 English translation evaluator. You judge

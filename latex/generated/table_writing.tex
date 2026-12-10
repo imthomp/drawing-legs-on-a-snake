@@ -7,29 +7,29 @@ Family & Row & Recall & Precision & Emissions & $\Delta$chrF vs.\ mean \\
 \midrule
 Mean & mean (no information) & 0\% & -- & 0 & 0.0 \\
 \addlinespace[2pt]
-Form & radical prior & 1\%--2\% & 0.01\%--0.03\% & 56,910--111,799 & $-$11.8--$-$7.0 \\
- & components & 0\%--1\% & 0.01\%--0.04\% & 5,097--47,792 & $-$5.8--$-$0.7 \\
- & glyph & 0\%--1\% & 0.01\%--0.05\% & 4,603--46,541 & $-$5.8--$-$0.6 \\
+Form & radical prior & [1\%, 2\%] & [0.01\%, 0.03\%] & [56\,910, 111\,799] & [$-$11.8, $-$7.0] \\
+ & components & [0\%, 1\%] & [0.01\%, 0.04\%] & [5\,097, 47\,792] & [$-$5.8, $-$0.7] \\
+ & glyph & [0\%, 1\%] & [0.01\%, 0.05\%] & [4\,603, 46\,541] & [$-$5.8, $-$0.6] \\
 \addlinespace[2pt]
 Sound & pinyin & 0\% & -- & 0 & 0.0 \\
 \addlinespace[2pt]
-Definition & gloss (raw) & 0\% & 0.00\% & 4,332--35,610 & $-$4.2--$-$0.5 \\
- & gloss (mapped) & 2\%--7\% & 0.03\%--0.10\% & 52,530--119,154 & $-$12.2--$-$6.5 \\
- & dictionary prior & 8\%--13\% & 0.25\%--0.54\% & 15,051--44,921 & $-$5.4--$-$2.1 \\
+Definition & gloss (raw) & 0\% & 0.00\% & [4\,332, 35\,610] & [$-$4.2, $-$0.5] \\
+ & gloss (mapped) & [2\%, 7\%] & [0.03\%, 0.10\%] & [52\,530, 119\,154] & [$-$12.2, $-$6.5] \\
+ & dictionary prior & [8\%, 13\%] & [0.25\%, 0.54\%] & [15\,051, 44\,921] & [$-$5.4, $-$2.1] \\
 \addlinespace[2pt]
-Usage & 20 LLM examples, prior start & 15\%--20\% & 80\%--85\% & 198--242 & 0.0--$+$0.4 \\
+Use & 20 LLM examples, prior start & [15\%, 20\%] & [80\%, 85\%] & [198, 242] & [0.0, $+$0.4] \\
 \addlinespace[2pt]
-Real data & every real pair & 28\%--34\% & 76\%--81\% & 358--405 & $+$0.4--$+$0.8 \\
+Real data & every real pair & [28\%, 34\%] & [76\%, 81\%] & [358, 405] & [$+$0.4, $+$0.8] \\
 \midrule
 \multicolumn{6}{l}{\emph{Trained into Chinese from the mean row on ten pairs per character (follow-up, pre-registered)}} \\
-Definition & dictionary senses & 1\%--2\% & 82\%--100\% & 11--23 & $-$0.1--0.0 \\
- & definitional sentences & 6\%--8\% & 84\%--93\% & 64--88 & 0.0--$+$0.3 \\
- & the same, pinyin forbidden & 4\%--7\% & 92\%--95\% & 48--74 & $-$0.1--$+$0.3 \\
-Usage & LLM examples & 11\%--14\% & 85\%--87\% & 131--161 & $+$0.1--$+$0.3 \\
- & the same, no dictionary & 12\%--17\% & 84\%--90\% & 142--187 & 0.0--$+$0.4 \\
- & Gemma-4 examples & 15\%--18\% & 84\%--89\% & 174--197 & $+$0.2--$+$0.5 \\
+Definition & dictionary senses & [1\%, 2\%] & [82\%, 100\%] & [11, 23] & [$-$0.1, 0.0] \\
+ & definitional sentences & [6\%, 8\%] & [84\%, 93\%] & [64, 88] & [0.0, $+$0.3] \\
+ & the same, pinyin forbidden & [4\%, 7\%] & [92\%, 95\%] & [48, 74] & [$-$0.1, $+$0.3] \\
+Use & LLM examples & [11\%, 14\%] & [85\%, 87\%] & [131, 161] & [$+$0.1, $+$0.3] \\
+ & the same, no dictionary & [12\%, 17\%] & [84\%, 90\%] & [142, 187] & [0.0, $+$0.4] \\
+ & Gemma-4 examples & [15\%, 18\%] & [84\%, 89\%] & [174, 197] & [$+$0.2, $+$0.5] \\
 \bottomrule
 \end{tabular}
-\caption{Writing characters with no parallel data (English$\to$Chinese, pre-registered). Recall and precision of the held-out characters in the output, number of held-out characters emitted, and chrF change against the mean row; ranges over NLLB-600M and NLLB-3.3B on two held-out splits. In the upper block every row except usage and real data is swapped into the same trained model; in the lower block every row is trained, and $\Delta$chrF is against the mean row of the same model and split.}
+\caption{Writing characters with no parallel data (English$\to$Chinese, pre-registered). Recall and precision of the held-out characters in the output, number of held-out characters emitted, and chrF change against the mean row; ranges [min, max] over NLLB-600M and NLLB-3.3B on two held-out splits. In the upper block every row except the examples and real data is swapped into the same trained model; in the lower block every row is trained, and $\Delta$chrF is against the mean row of the same model and split.}
 \label{tab:writing}
 \end{table*}

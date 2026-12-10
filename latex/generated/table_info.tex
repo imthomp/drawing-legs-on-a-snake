@@ -9,15 +9,15 @@ Information, training path & Qwen & Gemma & Qwen & Gemma \\
 \midrule
 Dictionary prior (initialized, no training) & 54\% {\scriptsize(41\%--68\%)} & 49\% {\scriptsize(36\%--62\%)} & 58\% {\scriptsize(43\%--74\%)} & 54\% {\scriptsize(39\%--70\%)} \\
 Definitions: 10 pairs (character $\to$ sense) & 46\% {\scriptsize(31\%--60\%)} & 39\% {\scriptsize(25\%--54\%)} & 54\% {\scriptsize(36\%--72\%)} & 46\% {\scriptsize(29\%--64\%)} \\
-Usage: 10 LLM examples, dictionary in prompt & 85\% {\scriptsize(67\%--108\%)} & 78\% {\scriptsize(66\%--91\%)} & 85\% {\scriptsize(63\%--113\%)} & 73\% {\scriptsize(58\%--87\%)} \\
-Usage: 10 LLM examples, no dictionary & 90\% {\scriptsize(72\%--112\%)} & 85\% {\scriptsize(71\%--100\%)} & 94\% {\scriptsize(74\%--120\%)} & 87\% {\scriptsize(73\%--102\%)} \\
+10 LLM examples, dictionary in prompt & 85\% {\scriptsize(67\%--108\%)} & 78\% {\scriptsize(66\%--91\%)} & 85\% {\scriptsize(63\%--113\%)} & 73\% {\scriptsize(58\%--87\%)} \\
+10 LLM examples, no dictionary & 90\% {\scriptsize(72\%--112\%)} & 85\% {\scriptsize(71\%--100\%)} & 94\% {\scriptsize(74\%--120\%)} & 87\% {\scriptsize(73\%--102\%)} \\
 \midrule
 Definitional sentences: 10 LLM pairs$^{\dagger}$ & 63\% {\scriptsize(47\%--79\%)} & 58\% {\scriptsize(45\%--72\%)} & -- & -- \\
 \quad the same, pinyin forbidden$^{\dagger}$ & 61\% {\scriptsize(48\%--75\%)} & 58\% {\scriptsize(46\%--70\%)} & -- & -- \\
-Usage, Gemma-4 teacher: 10 pairs$^{\dagger}$ & 101\% {\scriptsize(83\%--122\%)} & 95\% {\scriptsize(84\%--107\%)} & -- & -- \\
+10 LLM examples, Gemma-4 teacher$^{\dagger}$ & 101\% {\scriptsize(83\%--122\%)} & 95\% {\scriptsize(84\%--107\%)} & -- & -- \\
 FOCUS-style monolingual prior$^{\dagger}$ & 47\% {\scriptsize(31\%--64\%)} & 36\% {\scriptsize(23\%--51\%)} & -- & -- \\
 \bottomrule
 \end{tabular}
-\caption{Matching information and mechanism (pre-registered; pilot splits, both models). Recovered share of the full-data gain, with character-clustered 95\% CIs. The three trained arms start from the mean embedding and train on ten pairs per held-out character. Coverage-matched: sentences whose held-out characters have pairs in all three arms (descriptive, added after the results). $^{\dagger}$Follow-up arms, pre-registered separately and judged in a separate run of the same judges; their coverage-matched values are in the text.}
+\caption{Matching information and mechanism (pre-registered; pilot splits, both models). Recovered share of the full-data gain, with character-clustered 95\% CIs. The three trained conditions start from the mean embedding and train on ten pairs per held-out character. Coverage-matched: sentences whose held-out characters have pairs in all three conditions (descriptive, added after the results). $^{\dagger}$Follow-up conditions, pre-registered separately and judged in a separate run of the same judges; their coverage-matched values are in the text.}
 \label{tab:info}
 \end{table*}

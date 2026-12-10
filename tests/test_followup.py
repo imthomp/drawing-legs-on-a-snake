@@ -346,6 +346,8 @@ def test_recipe_readings():
 
 
 def test_run_tag_seed_default_unchanged_and_untagged():
+    import pytest
+    pytest.importorskip('torch')  # CI has no torch
     import train_unk_embeddings as T
     assert T.run_tag('mean_cjk', False, None, 0, '_few50') == 'mean_cjk_few50'
     assert T.run_tag('mean_cjk', False, None, 2, '_few50') == 'mean_cjk_s2_few50'  # old behaviour kept

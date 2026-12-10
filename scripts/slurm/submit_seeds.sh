@@ -43,6 +43,26 @@ links() {  # data for suffix <sp>r<r> = symlinks to the <sp> files (identical da
 }
 links
 [ "$WHAT" = links ] && exit 0
+if [ "$WHAT" = redo ]; then  # bash submit_seeds.sh redo MODEL SUFFIX: rerun the prior step and everything after it
+  m=$2; S=$3; sp=${S%r*}; r=${S##*r}
+  if [ $m = nllb-3.3B ]; then bf=--bf16; a=--bf16; b=""; T=2:40:00; else bf=""; a=""; b=--bf16; T=2:10:00; fi
+  TRAIN="\$P src/train_unk_embeddings.py --model $m --init mean_cjk $bf --epochs 3 --eval_at 100000 --seed $r --untagged_seed"
+  R="src/zs_rich_priors.py --model $m --suffix $S --only gm_full_ctx_py --save_inits gm_full_ctx_py"
+  PO=$(gpu 96G 1:50:00 -J DL_seed_prior${S}_$m -o logs/DL_seed_prior${S}_${m}_%j.out --wrap="$E0; (\$P $R $a || \$P $R $b)")
+  if [ $sp = _s3 ] || [ $sp = _s4 ]; then
+    A1=$(gpu 128G $T --dependency=afterok:$PO -J DL_seed_synth10_prior${S}_$m -o logs/DL_seed_synth10_prior${S}_${m}_%j.out --wrap="$E0; $TRAIN --data unk_train_pairs_k50_zs_${m}${S}_synth10.jsonl --out unk_v3_synth${S}/$m --tag_suffix _synth10_prior --init_override results/unk_v3_zs${S}/$m/zs_rich_inits.pt gm_full_ctx_py")
+    A2=$(gpu 128G $T --dependency=afterok:$PO -J DL_seed_synth20_prior${S}_$m -o logs/DL_seed_synth20_prior${S}_${m}_%j.out --wrap="$E0; $TRAIN --data unk_train_pairs_k50_zs_${m}${S}_synth20.jsonl --out unk_v3_synth${S}/$m --tag_suffix _synth20_prior --init_override results/unk_v3_zs${S}/$m/zs_rich_inits.pt gm_full_ctx_py")
+    PK=$(cpu 8G 0:15:00 --dependency=afterok:$A1:$A2 -J DL_seed_pack${S}_$m -o logs/DL_seed_pack${S}_${m}_%j.out --wrap="$E0; \$P src/prep_ref_judge.py $m $S && \$P src/prep_ref_judge.py $m $S unk_v3_synth${S} mean_cjk_synth10_prior synth10_prior && \$P src/prep_ref_judge.py $m $S unk_v3_synth${S} mean_cjk_synth20_prior synth20_prior")
+    V="mean gm_full_ctx_py full50 synth10_prior synth20_prior"; TAG=_zsteach${S}_$m
+  else
+    PK=$(cpu 8G 0:15:00 --dependency=afterok:$PO -J DL_seed_pack${S}_$m -o logs/DL_seed_pack${S}_${m}_%j.out --wrap="$E0; \$P src/prep_ref_judge.py $m $S && \$P src/prep_ref_judge.py $m $S unk_v3_info${S} mean_cjk_synth10_mean synth10_mean && \$P src/prep_ref_judge.py $m $S unk_v3_info${S} mean_cjk_def10_mean def10_mean")
+    V="mean gm_full_ctx_py full50 synth10_mean def10_mean"; TAG=_zsinfo${S}_$m
+  fi
+  for jm in $JUDGES; do
+    gpu 100G 0:40:00 --dependency=afterok:$PK -J DL_seed_judge${S}_$m -o logs/DL_seed_judge${S}_${m}_%j.out --wrap="$E0; JUDGE_MODEL=$jm \$P src/llm_word_judge.py --only_zs --model $m --suffix $S --tag $TAG --zs_variants $V" >/dev/null
+  done
+  echo "redo $m$S prior=$PO pack=$PK"; exit 0
+fi
 
 for m in nllb-600M nllb-3.3B; do
   if [ $m = nllb-3.3B ]; then bf=--bf16; a=--bf16; b=""; T=2:40:00; TF=2:55:00; TP=1:15:00; else bf=""; a=""; b=--bf16; T=2:10:00; TF=2:20:00; TP=0:40:00; fi

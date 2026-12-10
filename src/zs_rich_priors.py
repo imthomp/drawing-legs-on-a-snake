@@ -175,9 +175,12 @@ def main():
     held = test_pool('simp'); df = held[[bool(Hs & set(z)) for z in held.zh]].reset_index(drop=True)
     ref = json.load(open(out / 'zs_preds_mean.json'))['predictions']
     with torch.no_grad(): W[hid] = mean_init.to(W)
-    with torch.autocast('cuda', dtype=torch.bfloat16, enabled=a.bf16): chk = U.translate(model, tok, list(df.zh[:50]), cfg['bos'], newmap)
-    nrep = sum(x == y for x, y in zip(chk, ref[:50])); print('mean-init reproduction', nrep, '/ 50', flush=True)
-    assert nrep >= 45, 'precision does not match the original zero-data evaluation'
+    # reproduction check on whole batches of 32, as eval_swapped translated them (a ragged last batch changes padding,
+    # which flips a few greedy outputs in bf16: 44/50 on a seed run, 2026-12-10); 90% must match
+    NCHK = min(64, len(df))
+    with torch.autocast('cuda', dtype=torch.bfloat16, enabled=a.bf16): chk = U.translate(model, tok, list(df.zh[:NCHK]), cfg['bos'], newmap)
+    nrep = sum(x == y for x, y in zip(chk, ref[:NCHK])); print('mean-init reproduction', nrep, '/', NCHK, flush=True)
+    assert nrep >= 0.9 * NCHK, 'precision does not match the original zero-data evaluation'
     for v, rows in I.items():
         if a.only and v not in a.only: continue
         with torch.no_grad(): W[hid] = rows.to(W)

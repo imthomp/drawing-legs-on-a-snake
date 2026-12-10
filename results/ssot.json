@@ -9820,6 +9820,16 @@
   "display": "279",
   "source": "name_examples.json"
  },
+ "YExEligible": {
+  "raw": 25,
+  "display": "25",
+  "source": "zs_example.json (sentences where both judges reject mean and prior and accept synth10_prior and full50)"
+ },
+ "YExSents": {
+  "raw": 1397,
+  "display": "1,397",
+  "source": "zs_example.json (judged sentences, NLLB-3.3B confirmation cells)"
+ },
  "NEUntouchedOnly": {
   "raw": 7,
   "display": "7",

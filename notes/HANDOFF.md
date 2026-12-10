@@ -43,8 +43,8 @@ h and i finished 2026-12-09 but are NOT yet analysed.
 (use = example sentences); real pair, condition, cell defined in Setup; idiom removed; colons/semicolons cut in body;
 new body figure fig:evidence (src/plot_evidence.py) with tab:info moved to the appendix; contamination detail moved to
 the appendix; table ranges as [min, max]; General Standard table cited (prc-2013-general); CJK mono font set (the 【】
-of the judge prompt were missing before). Body 7.91 of 8 pages. Open from his list: a zero-data qualitative example
-in the body (proposed, not built).
+of the judge prompt were missing before). Body 7.91 of 8 pages. Zero-data example tab:zsexample added in the body
+(镁; src/zero_data_example.py); Cantonese moved to the appendix to fit. Body 7.87 of 8.
 When done: `PYTHONPATH=src .venv/bin/python src/recipe_analyze.py` (h, i) and `src/seeds_analyze.py` (s); outcomes into
 the preregs, audit_v10 sections, macros, paper (headline numbers switch to seed-averaged estimates).
 **Next: Isaac decides framing (recommend analysis-first + one hedged recipe sentence) and whether to run the recipe-row

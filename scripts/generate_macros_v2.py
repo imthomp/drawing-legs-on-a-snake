@@ -525,6 +525,10 @@ for m, M in [('nllb-600M', 'Nllb'), ('opus-mt', 'Opus'), ('m2m100-1.2B', 'Mtm')]
     add(f'SV{M}HeldAllUnk', v['heldout_share_all_unk'], pct(v['heldout_share_all_unk']), S_)
 ne = json.load(open(R / 'name_examples.json'))
 add('NEFixOnly', ne['targets_fix_only'], str(ne['targets_fix_only']), 'name_examples.json')
+if (R / 'zs_example.json').is_file():
+    ZX_ = json.loads((R / 'zs_example.json').read_text())
+    add('YExEligible', ZX_['eligible'], str(ZX_['eligible']), 'zs_example.json (sentences where both judges reject mean and prior and accept synth10_prior and full50)')
+    add('YExSents', ZX_['sentences'], comma(ZX_['sentences']), 'zs_example.json (judged sentences, NLLB-3.3B confirmation cells)')
 add('NEUntouchedOnly', ne['targets_untouched_only'], str(ne['targets_untouched_only']), 'name_examples.json')
 
 import glob as _g

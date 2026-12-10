@@ -2712,3 +2712,10 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   【】 markers were missing (no CJK mono font); both fixed. Appendix D purpose stated (ARR checklist details).
 - Ten vs twenty is still unexplained; the text now says so and reports the second-ten follow-up. Seeds will test noise.
 - Gates: prose 0, pdf 0 (body 7.91 of 8), check_hardcoded 0, pytest, ruff, repokit 0 errors.
+- Later: body qualitative example tab:zsexample (src/zero_data_example.py -> latex/generated/table_zsexample.tex,
+  results/zs_example.json, macros YExEligible/YExSents). 镁 "magnesium", NLLB-3.3B confirmation cell _s4: mean row
+  "potassium chloride", dictionary prior "mercury", ten examples and every real pair "magnesium". Hand-picked (stated in
+  the caption) among 25 of 1,397 sentences where both judges reject mean and prior and accept examples and reference.
+  tests/test_zero_data_example.py traces every row to the judge items (skips in CI, where items are untracked).
+  To fit: Cantonese section moved to the appendix (still sec:cantonese), pinyin follow-up details and cluster sizes
+  moved to app:grid. Body 7.87 of 8. Gates 0.

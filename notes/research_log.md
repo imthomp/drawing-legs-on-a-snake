@@ -2740,3 +2740,7 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   results/seeds.json; 76%/77%), the ten-vs-twenty text says the gap is training noise, sec:information adds the
   seed-averaged lead of examples over definitions, Limitations updated. tab:usage caption marks it single-seed.
   To fit: tab:remedies (real-data remedies) moved to the appendix; its numbers stay in sec:reading text. Body 7.91.
+- Framing decided (Isaac: "do whatever you think is best"): analysis-first. Abstract leads with the question (form,
+  meaning, or use?) and answers it; the recipe and the rewrite comparison follow. Intro bullets reordered: form, meaning,
+  use, writing, practical recipe (rewrite better for names), LLMs. Softened "definitions help only as an initialization":
+  definitional sentences reach 58-63% vs the prior's 49-54%, so "about half, as initialization or training data".

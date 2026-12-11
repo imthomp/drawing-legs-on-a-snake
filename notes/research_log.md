@@ -2765,3 +2765,7 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   Pilot twenty-example share prints 79.99% (two decimals) so it does not read as meeting the 80% bar.
   Generator lint fix: the margin code had rebound the `glob` alias `_g`; renamed and tied to SBMargin by an assert.
   New test tests/test_recipe_split_ci.py. Body 7.88/8; all gates 0.
+- Power check for prereg w (src/wordsplit_power.py, no GPU): examples minus prior on never-shown words is +0.6 (Qwen)
+  / +3.0 (Gemma) points; a w-sized run gives 95% half-widths of 3-6 points (3-seed mean), 40-125 share points with the
+  pre-registered estimator. w1 cannot resolve, w2 is trivial from a prior start. Recommended not running w; scope the
+  "use" claim instead (prereg file status updated).

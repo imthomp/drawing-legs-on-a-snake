@@ -12,9 +12,10 @@ ruff, repokit 0 errors. Body 7.88 of 8 pages.
   app:rewritesplit (body keeps one sentence); judge kappa (YJudgeKappa) and 65/68 scoped; CIs called single-run;
   per-seed table tab:seeds + split-name mapping in the appendix; reference can exceed 100%; multiplicity, simulated
   scope and A100/H100 sentences in Limitations; seen/new-words paragraph in sec:usage (src/context_split.py).
-- NEXT: Isaac approves or edits notes/prereg_wordsplit.md (DRAFT). Then implement (heldout_chars --exclude_splits,
-  A/B bigram data script, synth10nob selection, submit script, analysis), commit the prereg final, launch (~70 GPU-h).
-  After w: rewrite the "use" wording per readings w1-w4.
+- Prereg w power-checked (src/wordsplit_power.py): cannot resolve (expected effect 0.6-3 points vs half-width 3-6).
+  Recommended NOT running it. NEXT (pending Isaac): scope "use does the work" in abstract/intro/conclusion to what
+  the context split shows (examples' lead over the prior comes from words they contain; on new words they match the
+  prior and still beat definitions as training pairs).
 - Human evaluation is still the critical path (Isaac).
 
 ## Earlier (2026-12-08, night): every pre-registered follow-up (incl. g2) is done and in the paper

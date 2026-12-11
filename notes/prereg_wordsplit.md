@@ -1,6 +1,14 @@
 # Pre-registration w: do examples teach the character or only the words they show? (DRAFT 2026-12-10, before any run)
 
-Status: DRAFT for Isaac's approval. Nothing below has been generated, trained or judged. Commit this file before the
+Status (2026-12-10, late): NOT RUN, recommended against after a power check (src/wordsplit_power.py,
+results/wordsplit_power.json, existing outputs only). Expected w1 effect = examples minus prior on never-shown words
+in the confirmation run: +0.6 points (Qwen) and +3.0 points (Gemma) of judged accuracy, 3-seed mean. At w's size
+(2 cells, 205 characters, ~330-380 B-sentences) the 95% half-width is 3-6 points for the 3-seed mean and 40-125
+points of share for the pre-registered share estimator, so w1 could not resolve; even all four confirmation cells give
++-2.4/3.3 points. w2 is nearly guaranteed by the prior start (the prior alone recovers about half), so it is not
+informative. Decision pending with Isaac.
+
+Original status: DRAFT for Isaac's approval. Nothing below has been generated, trained or judged. Commit this file before the
 first job is submitted; any change after that is an amendment, dated, with its reason.
 
 ## Why

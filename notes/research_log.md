@@ -2736,3 +2736,7 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   Body 7.91 of 8; gates 0.
 - Seeds DONE and analysed (notes/prereg_seeds.md Outcome): s1, s3, s4 hold; s2 fails (ten vs twenty is seed noise).
   Not yet in the paper: headline numbers are to switch to seed-averaged estimates (prereg).
+- Seeds written into the paper: abstract, intro bullet and sec:usage now give seed-averaged shares (YSeed* macros from
+  results/seeds.json; 76%/77%), the ten-vs-twenty text says the gap is training noise, sec:information adds the
+  seed-averaged lead of examples over definitions, Limitations updated. tab:usage caption marks it single-seed.
+  To fit: tab:remedies (real-data remedies) moved to the appendix; its numbers stay in sec:reading text. Body 7.91.

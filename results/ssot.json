@@ -46095,6 +46095,167 @@
   "display": "33\\%",
   "source": "recipe_baseline.json (rewrite outputs with a pinyin tone mark)"
  },
+ "YSeedN": {
+  "raw": 3,
+  "display": "three",
+  "source": "seeds_analyze.py (SEEDS = 0, 1, 2)"
+ },
+ "YSeedTenQ": {
+  "raw": 0.7565755737079675,
+  "display": "76\\%",
+  "source": "seeds.json (qwen, confirmation, share_synth10_prior, mean over seeds)"
+ },
+ "YSeedTenCIQ": {
+  "raw": [
+   0.5780581441522886,
+   0.9291082532070888
+  ],
+  "display": "58\\%--93\\%",
+  "source": "seeds.json (qwen, confirmation, share_synth10_prior, seed-aware CI)"
+ },
+ "YSeedTwentyQ": {
+  "raw": 0.6831867537019449,
+  "display": "68\\%",
+  "source": "seeds.json (qwen, confirmation, share_synth20_prior, mean over seeds)"
+ },
+ "YSeedTwentyCIQ": {
+  "raw": [
+   0.4799252925330155,
+   0.8685512302115571
+  ],
+  "display": "48\\%--87\\%",
+  "source": "seeds.json (qwen, confirmation, share_synth20_prior, seed-aware CI)"
+ },
+ "YSeedPriorQ": {
+  "raw": 0.5489847045781637,
+  "display": "55\\%",
+  "source": "seeds.json (qwen, confirmation, share_gm_full_ctx_py, mean over seeds)"
+ },
+ "YSeedPriorCIQ": {
+  "raw": [
+   0.42866370973913576,
+   0.6653639915442389
+  ],
+  "display": "43\\%--67\\%",
+  "source": "seeds.json (qwen, confirmation, share_gm_full_ctx_py, seed-aware CI)"
+ },
+ "YSeedTenMinusTwentyQ": {
+  "raw": 0.07338882000602254,
+  "display": "7",
+  "source": "seeds.json (qwen, synth10_prior-synth20_prior, share points)"
+ },
+ "YSeedTenMinusTwentyCIQ": {
+  "raw": [
+   -0.06440044058142838,
+   0.22278414620764178
+  ],
+  "display": "$-$6 to $+$22",
+  "source": "seeds.json (qwen, CI of synth10_prior-synth20_prior, share points)"
+ },
+ "YSeedTenMinusPriorQ": {
+  "raw": 0.20759086912980373,
+  "display": "21",
+  "source": "seeds.json (qwen, synth10_prior-gm_full_ctx_py, share points)"
+ },
+ "YSeedTenMinusPriorCIQ": {
+  "raw": [
+   0.03327949796555112,
+   0.3856534723481917
+  ],
+  "display": "$+$3 to $+$39",
+  "source": "seeds.json (qwen, CI of synth10_prior-gm_full_ctx_py, share points)"
+ },
+ "YSeedUseMinusDefQ": {
+  "raw": 0.3950850832776534,
+  "display": "40",
+  "source": "seeds.json (qwen, synth10_mean-def10_mean, share points)"
+ },
+ "YSeedUseMinusDefCIQ": {
+  "raw": [
+   0.1856883948996058,
+   0.648044342321385
+  ],
+  "display": "$+$19 to $+$65",
+  "source": "seeds.json (qwen, CI of synth10_mean-def10_mean, share points)"
+ },
+ "YSeedTenG": {
+  "raw": 0.7724184914614493,
+  "display": "77\\%",
+  "source": "seeds.json (gemma, confirmation, share_synth10_prior, mean over seeds)"
+ },
+ "YSeedTenCIG": {
+  "raw": [
+   0.6204276862601463,
+   0.9415489301195147
+  ],
+  "display": "62\\%--94\\%",
+  "source": "seeds.json (gemma, confirmation, share_synth10_prior, seed-aware CI)"
+ },
+ "YSeedTwentyG": {
+  "raw": 0.7516390711093771,
+  "display": "75\\%",
+  "source": "seeds.json (gemma, confirmation, share_synth20_prior, mean over seeds)"
+ },
+ "YSeedTwentyCIG": {
+  "raw": [
+   0.5990155779809776,
+   0.9097600843812501
+  ],
+  "display": "60\\%--91\\%",
+  "source": "seeds.json (gemma, confirmation, share_synth20_prior, seed-aware CI)"
+ },
+ "YSeedPriorG": {
+  "raw": 0.5377629829326827,
+  "display": "54\\%",
+  "source": "seeds.json (gemma, confirmation, share_gm_full_ctx_py, mean over seeds)"
+ },
+ "YSeedPriorCIG": {
+  "raw": [
+   0.407010582143111,
+   0.6550870128172639
+  ],
+  "display": "41\\%--66\\%",
+  "source": "seeds.json (gemma, confirmation, share_gm_full_ctx_py, seed-aware CI)"
+ },
+ "YSeedTenMinusTwentyG": {
+  "raw": 0.02077942035207207,
+  "display": "2",
+  "source": "seeds.json (gemma, synth10_prior-synth20_prior, share points)"
+ },
+ "YSeedTenMinusTwentyCIG": {
+  "raw": [
+   -0.10561579074035658,
+   0.15223963056980386
+  ],
+  "display": "$-$11 to $+$15",
+  "source": "seeds.json (gemma, CI of synth10_prior-synth20_prior, share points)"
+ },
+ "YSeedTenMinusPriorG": {
+  "raw": 0.23465550852876646,
+  "display": "23",
+  "source": "seeds.json (gemma, synth10_prior-gm_full_ctx_py, share points)"
+ },
+ "YSeedTenMinusPriorCIG": {
+  "raw": [
+   0.07306697669127833,
+   0.4273715984184444
+  ],
+  "display": "$+$7 to $+$43",
+  "source": "seeds.json (gemma, CI of synth10_prior-gm_full_ctx_py, share points)"
+ },
+ "YSeedUseMinusDefG": {
+  "raw": 0.42039061589675236,
+  "display": "42",
+  "source": "seeds.json (gemma, synth10_mean-def10_mean, share points)"
+ },
+ "YSeedUseMinusDefCIG": {
+  "raw": [
+   0.2590944581984526,
+   0.5913084413715057
+  ],
+  "display": "$+$26 to $+$59",
+  "source": "seeds.json (gemma, CI of synth10_mean-def10_mean, share points)"
+ },
  "YSynthMean": {
   "raw": {
    "qwen": 0.8533891163014686,

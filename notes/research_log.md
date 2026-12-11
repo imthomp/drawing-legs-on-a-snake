@@ -2744,3 +2744,15 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   meaning, or use?) and answers it; the recipe and the rewrite comparison follow. Intro bullets reordered: form, meaning,
   use, writing, practical recipe (rewrite better for names), LLMs. Softened "definitions help only as an initialization":
   definitional sentences reach 58-63% vs the prior's 49-54%, so "about half, as initialization or training data".
+
+## 2026-12-10 (night): outside review + panel 4 -> context split; prereg w drafted
+
+- Outside review (pasted by Isaac): are we measuring reading or contextual association? Descriptive analysis
+  src/context_split.py (results/context_split.json; seeds 0-2, both judges, seed-aware CIs). Confirmation sentences
+  whose CJK bigram around the character also occurs in its ten examples ("seen", 1,212) vs not ("new", 1,224):
+  examples 92/91% vs prior 63/65% on seen (lead CI > 0); 56/67% vs 50/47% on new (lead CI includes 0). Fresh
+  characters (not in the pilot): lead 11/10 points, CI includes 0. Pilot matched comparison: examples minus definitions
+  on new contexts +43/+41 points, CIs above 0 (definitions 17/22%, examples 60/63%).
+- notes/prereg_wordsplit.md DRAFTED (not approved, nothing run): fresh split _s5 (205 chars never in _s1-_s4), test
+  bigrams randomly split A/B per character, synth10nob = first ten of the 20 kept teacher pairs with no B bigram;
+  3 seeds; readings w1-w4. Awaiting Isaac's approval before any job.

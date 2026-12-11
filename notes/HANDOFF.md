@@ -42,8 +42,11 @@ h/i ANALYSED 2026-12-10 (notes/prereg_recipe_baseline.md Outcome): h1 holds; i n
 names, recipe on other words); IN the paper (sec:usage paragraph, Setup, sec:writing, Limitations). s1r2 3.3B chain resubmitted on A100 (prior 16267492 ->
 pack 16267493 -> judges 16267507/16267522); seeds DONE and analysed 2026-12-10 (s1, s3, s4 hold; s2 fails: ten vs twenty is noise);
 IN the paper (headline numbers seed-averaged, ten-vs-twenty = noise; tab:remedies moved to appendix to fit).
-Framing DECIDED 2026-12-10: analysis-first (abstract + bullets rewritten). No jobs queued.
-Next: panel 4, human eval (Isaac), Isaac's question drill.
+Framing DECIDED 2026-12-10: analysis-first. Panel 4 DONE (3/3/3.0; notes/panel_2026-12-10/triage.md).
+Context split done (src/context_split.py): examples' lead over the prior is not established in new contexts; examples
+beat definitions there. prereg w (notes/prereg_wordsplit.md) DRAFTED, awaiting Isaac's approval; then implement
+(heldout_chars --exclude_splits, wordsplit data, submit script) and launch. Quick fixes from the triage: in progress.
+Human eval (Isaac) is the critical path.
 **Isaac's line edits applied 2026-12-10:** abstract tightened; "arm" -> "condition" everywhere; "examples" defined once
 (use = example sentences); real pair, condition, cell defined in Setup; idiom removed; colons/semicolons cut in body;
 new body figure fig:evidence (src/plot_evidence.py) with tab:info moved to the appendix; contamination detail moved to

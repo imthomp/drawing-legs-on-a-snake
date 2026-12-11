@@ -1614,6 +1614,28 @@ def cell_range(vals, f, bracket=False):
     return f'[{f(lo)}, {f(hi)}]' if bracket else f'{f(lo)}--{f(hi)}'
 
 
+if (R / 'recipe_baseline.json').is_file():  # h and i (notes/prereg_recipe_baseline.md)
+    RB_ = json.loads((R / 'recipe_baseline.json').read_text())
+    assert RB_['h1_recipe_safe_to_generate'] and not RB_['i1_recipe_beats_rewrite'] and not RB_['i2_rewrite_beats_recipe']
+    for J_, jn in [('Q', 'qwen'), ('G', 'gemma')]:
+        rd = RB_['reading'][jn]
+        add(f'YRw{J_}', rd['share_rewrite']['point'], pct(rd['share_rewrite']['point']), f'recipe_baseline.json ({jn}, pooled rewrite share)')
+        c = rd['synth10_prior-rewrite']
+        add(f'YRwDiff{J_}', c['point'], sgn(100 * c['point'], f1), f'recipe_baseline.json ({jn}, synth10_prior - rewrite, points)')
+        add(f'YRwDiffCI{J_}', c['ci'], f"{sgn(100 * c['ci'][0], f1)} to {sgn(100 * c['ci'][1], f1)}", f'recipe_baseline.json ({jn}, CI of synth10_prior - rewrite, points)')
+        sp_ = RB_['split_descriptive'][jn]
+        for sy, mk in [('rewrite', 'Rw'), ('synth10_prior', 'Ten')]:
+            for k, mk2 in [('names', 'Names'), ('other', 'Other')]:
+                add(f'YSplit{mk}{mk2}{J_}', sp_[sy][k]['rate'], pct(sp_[sy][k]['rate']), f'recipe_baseline.json ({jn}, judged correct, {sy}, {k} sentences, descriptive)')
+    W_ = RB_['writing']
+    add('YRecipeBreaks', sum(W_[c]['synth10_prior']['breaks'] for c in W_), str(sum(W_[c]['synth10_prior']['breaks'] for c in W_)), 'recipe_baseline.json (cells where synth10_prior breaks writing)')
+    add('YRecipeWriteCells', len(W_), str(len(W_)), 'recipe_baseline.json (writing cells)')
+    pr_ = [W_[c]['synth10_prior']['precision'] for c in W_]
+    add('YRecipeWritePrec', pr_, jrange(pr_), 'recipe_baseline.json (synth10_prior writing precision, range over cells)')
+    fb_ = [v['fallback'] / v['n'] for v in RB_['rewrite_stats'].values()]
+    add('YRwFallback', fb_, jrange(fb_), 'recipe_baseline.json (share of sentences the rewrite left unchanged, range over cells)')
+    add('YRwTone', RB_['split_descriptive']['rewrite_tone_share'], pct(RB_['split_descriptive']['rewrite_tone_share']), 'recipe_baseline.json (rewrite outputs with a pinyin tone mark)')
+
 if (R / 'reviewer_information.json').is_file():
     INFO = json.loads((R / 'reviewer_information.json').read_text())
     for macro, s in [('YSynthMean', 'synth10_mean'), ('YNodictMean', 'nodict10_mean'), ('YDefMean', 'def10_mean'), ('YPriorInfo', 'gm_full_ctx_py')]:

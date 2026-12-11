@@ -45984,6 +45984,117 @@
   "display": "79\\%",
   "source": "into_zh_summary.json (_s1, few50, precision)"
  },
+ "YRwQ": {
+  "raw": 0.39143769365061887,
+  "display": "39\\%",
+  "source": "recipe_baseline.json (qwen, pooled rewrite share)"
+ },
+ "YRwDiffQ": {
+  "raw": 0.04971016543228103,
+  "display": "$+$5.0",
+  "source": "recipe_baseline.json (qwen, synth10_prior - rewrite, points)"
+ },
+ "YRwDiffCIQ": {
+  "raw": [
+   0.023105697638622854,
+   0.07584971392866764
+  ],
+  "display": "$+$2.3 to $+$7.6",
+  "source": "recipe_baseline.json (qwen, CI of synth10_prior - rewrite, points)"
+ },
+ "YSplitRwNamesQ": {
+  "raw": 0.1953405017921147,
+  "display": "20\\%",
+  "source": "recipe_baseline.json (qwen, judged correct, rewrite, names sentences, descriptive)"
+ },
+ "YSplitRwOtherQ": {
+  "raw": 0.12298747763864043,
+  "display": "12\\%",
+  "source": "recipe_baseline.json (qwen, judged correct, rewrite, other sentences, descriptive)"
+ },
+ "YSplitTenNamesQ": {
+  "raw": 0.12365591397849462,
+  "display": "12\\%",
+  "source": "recipe_baseline.json (qwen, judged correct, synth10_prior, names sentences, descriptive)"
+ },
+ "YSplitTenOtherQ": {
+  "raw": 0.20259391771019677,
+  "display": "20\\%",
+  "source": "recipe_baseline.json (qwen, judged correct, synth10_prior, other sentences, descriptive)"
+ },
+ "YRwG": {
+  "raw": 0.9418056551798963,
+  "display": "94\\%",
+  "source": "recipe_baseline.json (gemma, pooled rewrite share)"
+ },
+ "YRwDiffG": {
+  "raw": -0.02984568129065067,
+  "display": "$-$3.0",
+  "source": "recipe_baseline.json (gemma, synth10_prior - rewrite, points)"
+ },
+ "YRwDiffCIG": {
+  "raw": [
+   -0.06664172943372722,
+   0.005398355279143541
+  ],
+  "display": "$-$6.7 to $+$0.5",
+  "source": "recipe_baseline.json (gemma, CI of synth10_prior - rewrite, points)"
+ },
+ "YSplitRwNamesG": {
+  "raw": 0.5663082437275986,
+  "display": "57\\%",
+  "source": "recipe_baseline.json (gemma, judged correct, rewrite, names sentences, descriptive)"
+ },
+ "YSplitRwOtherG": {
+  "raw": 0.3135062611806798,
+  "display": "31\\%",
+  "source": "recipe_baseline.json (gemma, judged correct, rewrite, other sentences, descriptive)"
+ },
+ "YSplitTenNamesG": {
+  "raw": 0.25448028673835127,
+  "display": "25\\%",
+  "source": "recipe_baseline.json (gemma, judged correct, synth10_prior, names sentences, descriptive)"
+ },
+ "YSplitTenOtherG": {
+  "raw": 0.3542039355992844,
+  "display": "35\\%",
+  "source": "recipe_baseline.json (gemma, judged correct, synth10_prior, other sentences, descriptive)"
+ },
+ "YRecipeBreaks": {
+  "raw": 0,
+  "display": "0",
+  "source": "recipe_baseline.json (cells where synth10_prior breaks writing)"
+ },
+ "YRecipeWriteCells": {
+  "raw": 4,
+  "display": "4",
+  "source": "recipe_baseline.json (writing cells)"
+ },
+ "YRecipeWritePrec": {
+  "raw": [
+   0.9024390243902439,
+   0.8734177215189873,
+   0.8591549295774648,
+   0.8909090909090909
+  ],
+  "display": "86\\%--90\\%",
+  "source": "recipe_baseline.json (synth10_prior writing precision, range over cells)"
+ },
+ "YRwFallback": {
+  "raw": [
+   0.22861150070126227,
+   0.22514619883040934,
+   0.22159887798036465,
+   0.22660818713450293
+  ],
+  "display": "22\\%--23\\%",
+  "source": "recipe_baseline.json (share of sentences the rewrite left unchanged, range over cells)"
+ },
+ "YRwTone": {
+  "raw": 0.329277022190408,
+  "display": "33\\%",
+  "source": "recipe_baseline.json (rewrite outputs with a pinyin tone mark)"
+ },
  "YSynthMean": {
   "raw": {
    "qwen": 0.8533891163014686,

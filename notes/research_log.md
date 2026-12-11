@@ -2730,3 +2730,7 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   A100 (cs-1-1), the rerun ran on an H100 (cs-2-2); bf16 greedy decoding differs across GPU types. Not loosened.
   submit_seeds.sh redo takes an optional tier (TIERS env in gpu()); resubmitted with a100: prior 16267492 (cs-1-3),
   pack 16267493, judges 16267507/16267522.
+- h/i written into the paper (Isaac OK'd the recommendation): sec:usage paragraph "Against an LLM rewrite" (judges split;
+  descriptive names/other split from recipe_analyze.split_descriptive), Setup judge sentence qualified, recipe row in
+  writing sentence in sec:writing, Limitations and pre-registration list updated. Macros YRw*, YSplit*, YRecipe*.
+  Body 7.91 of 8; gates 0.

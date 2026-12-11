@@ -32,3 +32,13 @@ under both judges:
   lies above 0.
 Descriptive: per-seed pooled shares, the seed standard deviation of each arm's judged-correct rate per cell.
 Headline numbers in the paper switch to the seed-averaged estimates with seed-aware CIs, whatever the readings.
+
+## Outcome (analysed 2026-12-10, src/seeds_analyze.py -> results/seeds.json; seeds 0-2, seed-aware bootstrap)
+
+- **s1 HOLDS:** seed-averaged confirmation share of ten examples 75.7% [57.8, 92.9] (Qwen), 77.2% [62.0, 94.2] (Gemma),
+  inside 65-85%.
+- **s2 FAILS:** ten minus twenty +7.3 points of share [-6.4, +22.3] (Qwen), +2.1 [-10.6, +15.2] (Gemma). The
+  single-seed ten-beats-twenty gap is not distinguishable from training-seed noise.
+- **s3 HOLDS:** pilot, examples minus definitions +39.5 [18.6, 64.8] (Qwen), +42.0 [25.9, 59.1] (Gemma).
+- **s4 HOLDS:** confirmation, ten examples minus the dictionary prior +20.8 [3.3, 38.6] (Qwen), +23.5 [7.3, 42.7] (Gemma).
+- Note: s1r2 NLLB-3.3B prior step rerun on an A100 to match the GPU type of its reference outputs (research log).

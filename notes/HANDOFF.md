@@ -40,7 +40,8 @@ mt-rl-policy-effects session; do not send a separate one. **RUNNING (2026-12-09,
 **Seeds status 2026-12-10:** last two 3.3B chains running (s1r2 prior, s4r1 synth10/20 training), then pack + judges.
 h/i ANALYSED 2026-12-10 (notes/prereg_recipe_baseline.md Outcome): h1 holds; i neither (judges split, rewrite wins on
 names, recipe on other words); IN the paper (sec:usage paragraph, Setup, sec:writing, Limitations). s1r2 3.3B chain resubmitted on A100 (prior 16267492 ->
-pack 16267493 -> judges 16267507/16267522); after it, run src/seeds_analyze.py.
+pack 16267493 -> judges 16267507/16267522); seeds DONE and analysed 2026-12-10 (s1, s3, s4 hold; s2 fails: ten vs twenty is noise);
+NEXT: switch headline numbers to seed-averaged estimates (macros from results/seeds.json), rewrite the ten-vs-twenty text.
 **Isaac's line edits applied 2026-12-10:** abstract tightened; "arm" -> "condition" everywhere; "examples" defined once
 (use = example sentences); real pair, condition, cell defined in Setup; idiom removed; colons/semicolons cut in body;
 new body figure fig:evidence (src/plot_evidence.py) with tab:info moved to the appendix; contamination detail moved to

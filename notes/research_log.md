@@ -2734,3 +2734,5 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   descriptive names/other split from recipe_analyze.split_descriptive), Setup judge sentence qualified, recipe row in
   writing sentence in sec:writing, Limitations and pre-registration list updated. Macros YRw*, YSplit*, YRecipe*.
   Body 7.91 of 8; gates 0.
+- Seeds DONE and analysed (notes/prereg_seeds.md Outcome): s1, s3, s4 hold; s2 fails (ten vs twenty is seed noise).
+  Not yet in the paper: headline numbers are to switch to seed-averaged estimates (prereg).

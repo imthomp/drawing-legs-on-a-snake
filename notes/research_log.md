@@ -2719,3 +2719,14 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
   tests/test_zero_data_example.py traces every row to the judge items (skips in CI, where items are untracked).
   To fit: Cantonese section moved to the appendix (still sec:cantonese), pinyin follow-up details and cluster sizes
   moved to app:grid. Body 7.87 of 8. Gates 0.
+
+## 2026-12-10 (later): h/i analysed; s1r2 3.3B prior redone on A100
+
+- h1 holds (recipe row safe to generate, 0/4 cells break). i: neither reading; judges disagree in direction (Qwen:
+  recipe > rewrite; Gemma: rewrite >= recipe). Descriptive split: rewrite wins on names (tone-marked pinyin), recipe
+  wins on other words, under both judges. Details in notes/prereg_recipe_baseline.md. Not yet in the paper (Isaac to
+  decide framing).
+- DL_seed_prior_s1r2_nllb-3.3B failed its reproduction check (42/64): the reference zs_preds_mean.json was written on an
+  A100 (cs-1-1), the rerun ran on an H100 (cs-2-2); bf16 greedy decoding differs across GPU types. Not loosened.
+  submit_seeds.sh redo takes an optional tier (TIERS env in gpu()); resubmitted with a100: prior 16267492 (cs-1-3),
+  pack 16267493, judges 16267507/16267522.

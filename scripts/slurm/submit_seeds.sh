@@ -13,7 +13,7 @@ E0='module purge; module load python/3.12 cuda/12.8.1-jesavxf cudnn/8.9.7.29-12-
 BYURC=$HOME/tools/byurc/bin/byurc
 gpu() {  # mem walltime [sbatch args...]; soonest non-standby A100/H100 placement
   local mem=$1 walltime=$2 best="" bt="9999" t s place; shift 2
-  for t in h100 a100; do
+  for t in ${TIERS:-h100 a100}; do  # TIERS=a100 pins the GPU type (bf16 greedy output differs across A100/H100)
     s=$("$BYURC" pick-partition --tier $t --eta --walltime "$walltime" --mem "$mem" --cpus 8 --queue-anyway --format detail 2>/dev/null \
         | awk 'NR>1 && $3!="standby" {print $4; exit}')
     if [ -n "$s" ] && [[ "$s" < "$bt" ]]; then bt=$s; best=$t; fi
@@ -43,12 +43,14 @@ links() {  # data for suffix <sp>r<r> = symlinks to the <sp> files (identical da
 }
 links
 [ "$WHAT" = links ] && exit 0
-if [ "$WHAT" = redo ]; then  # bash submit_seeds.sh redo MODEL SUFFIX: rerun the prior step and everything after it
-  m=$2; S=$3; sp=${S%r*}; r=${S##*r}
+if [ "$WHAT" = redo ]; then  # bash submit_seeds.sh redo MODEL SUFFIX [TIER]: rerun the prior step and everything after it
+  # TIER (a100|h100) pins the prior step to the GPU type that wrote zs_preds_mean.json: its reproduction check compares
+  # bf16 greedy outputs, which differ across GPU types (42/64 on H100 vs an A100 reference, s1r2 3.3B, 2026-12-10)
+  m=$2; S=$3; sp=${S%r*}; r=${S##*r}; PT=${4:-}
   if [ $m = nllb-3.3B ]; then bf=--bf16; a=--bf16; b=""; T=2:40:00; else bf=""; a=""; b=--bf16; T=2:10:00; fi
   TRAIN="\$P src/train_unk_embeddings.py --model $m --init mean_cjk $bf --epochs 3 --eval_at 100000 --seed $r --untagged_seed"
   R="src/zs_rich_priors.py --model $m --suffix $S --only gm_full_ctx_py --save_inits gm_full_ctx_py"
-  PO=$(gpu 96G 1:50:00 -J DL_seed_prior${S}_$m -o logs/DL_seed_prior${S}_${m}_%j.out --wrap="$E0; (\$P $R $a || \$P $R $b)")
+  PO=$(TIERS=${PT:-h100 a100} gpu 96G 1:50:00 -J DL_seed_prior${S}_$m -o logs/DL_seed_prior${S}_${m}_%j.out --wrap="$E0; (\$P $R $a || \$P $R $b)")
   if [ $sp = _s3 ] || [ $sp = _s4 ]; then
     A1=$(gpu 128G $T --dependency=afterok:$PO -J DL_seed_synth10_prior${S}_$m -o logs/DL_seed_synth10_prior${S}_${m}_%j.out --wrap="$E0; $TRAIN --data unk_train_pairs_k50_zs_${m}${S}_synth10.jsonl --out unk_v3_synth${S}/$m --tag_suffix _synth10_prior --init_override results/unk_v3_zs${S}/$m/zs_rich_inits.pt gm_full_ctx_py")
     A2=$(gpu 128G $T --dependency=afterok:$PO -J DL_seed_synth20_prior${S}_$m -o logs/DL_seed_synth20_prior${S}_${m}_%j.out --wrap="$E0; $TRAIN --data unk_train_pairs_k50_zs_${m}${S}_synth20.jsonl --out unk_v3_synth${S}/$m --tag_suffix _synth20_prior --init_override results/unk_v3_zs${S}/$m/zs_rich_inits.pt gm_full_ctx_py")

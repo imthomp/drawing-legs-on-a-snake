@@ -75,3 +75,17 @@ Prompt used for the full run:
 1. This file (committed first). 2. Code: src/rewrite_baseline.py (prompts / translate stages), src/recipe_analyze.py
 (readings h1, i1/i2), tests. 3. Smoke: 16 sentences of one cell, rewrite + translate, no judging. 4. Full runs: 4 h jobs,
 1 rewrite job (all cells) -> 8 judge jobs. 5. Outcome recorded below, then audit, macros, paper.
+
+## Outcome (analysed 2026-12-10, src/recipe_analyze.py -> results/recipe_baseline.json)
+
+- **h1 HOLDS:** the recipe row (synth10_prior) breaks English->Chinese generation in 0/4 cells (recall 12-15%,
+  precision 86-90%, chrF change -0.12 to -0.28).
+- **i: neither i1 nor i2.** The judges disagree in direction. Qwen: rewrite recovers 39% [17, 58] of the reference
+  gain, recipe 77% [63, 91]; recipe minus rewrite +5.0 points of judged accuracy [+2.3, +7.6]. Gemma: rewrite 94%
+  [76, 117], recipe 77% [65, 88]; recipe minus rewrite -3.0 [-6.7, +0.5]. Rewrite fell back to the original sentence
+  for 22-23% of sentences per cell.
+- Descriptive (added after the result): the disagreement is about names. On name-only sentences the rewrite (which
+  writes tone-marked pinyin that NLLB copies, e.g. "Fù Kūnbǎo"; 33% of rewrite outputs contain a tone mark) beats the
+  recipe under both judges (Qwen 20% vs 12% judged correct; Gemma 57% vs 25%). On other sentences the recipe beats the
+  rewrite under both (Qwen 20% vs 12%; Gemma 35% vs 31%). Gemma accepts the pinyin names far more often than Qwen,
+  which is what flips the pooled direction. Consistent with sec:reading (pinyin recovers names, not words).

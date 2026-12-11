@@ -33746,6 +33746,26 @@
   "display": "63--76\\%",
   "source": "fewshot_judge.csv: (mean init, n=10 real pairs - n=0) / (n=50 - n=0), all sentences, Qwen judge, range over the two NLLB sizes"
  },
+ "YPriorOnePairShare": {
+  "raw": [
+   0.7752808988764045,
+   0.7777777777777776
+  ],
+  "display": "78\\%",
+  "source": "fewshot_judge.csv: (static gloss + pinyin prior start, n=1 real pair - mean n=0) / (mean n=50 - mean n=0), Qwen, range over NLLB sizes (descriptive, panel 4 W3)"
+ },
+ "YMarginTestedShare": {
+  "raw": [
+   0.27168539325842705,
+   0.2984,
+   0.3291176470588235,
+   0.3291428571428571,
+   0.33583333333333326,
+   0.46080000000000004
+  ],
+  "display": "27\\%--46\\%",
+  "source": "SBMargin / Qwen reference gain in the cells the equivalence tests used (_s0 NLLB-600M/3.3B, _s1/_s2 x both), range"
+ },
  "FSFiftyAdded": {
   "raw": 12281,
   "display": "12,281",
@@ -46022,6 +46042,32 @@
   "display": "20\\%",
   "source": "recipe_baseline.json (qwen, judged correct, synth10_prior, other sentences, descriptive)"
  },
+ "YSplitDiffNamesQ": {
+  "raw": -0.07168458781362007,
+  "display": "$-$7",
+  "source": "recipe_baseline.json (qwen, synth10_prior - rewrite, names, points, descriptive)"
+ },
+ "YSplitDiffCINamesQ": {
+  "raw": [
+   -0.15278135738831616,
+   0.0
+  ],
+  "display": "$-$15 to 0",
+  "source": "recipe_baseline.json (qwen, CI, names, character bootstrap)"
+ },
+ "YSplitDiffOtherQ": {
+  "raw": 0.07960644007155634,
+  "display": "$+$8",
+  "source": "recipe_baseline.json (qwen, synth10_prior - rewrite, other, points, descriptive)"
+ },
+ "YSplitDiffCIOtherQ": {
+  "raw": [
+   0.05439489716458247,
+   0.1063938320602
+  ],
+  "display": "$+$5 to $+$11",
+  "source": "recipe_baseline.json (qwen, CI, other, character bootstrap)"
+ },
  "YRwG": {
   "raw": 0.9418056551798963,
   "display": "94\\%",
@@ -46059,6 +46105,32 @@
   "raw": 0.3542039355992844,
   "display": "35\\%",
   "source": "recipe_baseline.json (gemma, judged correct, synth10_prior, other sentences, descriptive)"
+ },
+ "YSplitDiffNamesG": {
+  "raw": -0.3118279569892473,
+  "display": "$-$31",
+  "source": "recipe_baseline.json (gemma, synth10_prior - rewrite, names, points, descriptive)"
+ },
+ "YSplitDiffCINamesG": {
+  "raw": [
+   -0.38552239260070587,
+   -0.23817965367965369
+  ],
+  "display": "$-$39 to $-$24",
+  "source": "recipe_baseline.json (gemma, CI, names, character bootstrap)"
+ },
+ "YSplitDiffOtherG": {
+  "raw": 0.040697674418604654,
+  "display": "$+$4",
+  "source": "recipe_baseline.json (gemma, synth10_prior - rewrite, other, points, descriptive)"
+ },
+ "YSplitDiffCIOtherG": {
+  "raw": [
+   0.006704365571582144,
+   0.07307360155345098
+  ],
+  "display": "$+$1 to $+$7",
+  "source": "recipe_baseline.json (gemma, CI, other, character bootstrap)"
  },
  "YRecipeBreaks": {
   "raw": 0,
@@ -46099,6 +46171,230 @@
   "raw": 3,
   "display": "three",
   "source": "seeds_analyze.py (SEEDS = 0, 1, 2)"
+ },
+ "YJudgeAgree": {
+  "raw": [
+   0.8434782608695652,
+   0.8409356725146199,
+   0.7840112201963534,
+   0.7926900584795321
+  ],
+  "display": "78\\%--84\\%",
+  "source": "judge items _zsteach_s3/_s4 seed 0 (share of items both judges label alike, range over 4 cells)"
+ },
+ "YJudgeKappa": {
+  "raw": [
+   0.47773905619332124,
+   0.5351089588377724,
+   0.46543917899185,
+   0.5060936262575895
+  ],
+  "display": "0.47--0.54",
+  "source": "same, Cohen kappa"
+ },
+ "YJudgeGemmaYes": {
+  "raw": [
+   0.8853046594982079,
+   0.8731617647058824,
+   0.9142857142857143,
+   0.8772919605077574
+  ],
+  "display": "87\\%--91\\%",
+  "source": "same, share of disagreements where Gemma accepts and Qwen rejects"
+ },
+ "YCxSeenN": {
+  "raw": 1212,
+  "display": "1,212",
+  "source": "context_split.json"
+ },
+ "YCxNewN": {
+  "raw": 1224,
+  "display": "1,224",
+  "source": "context_split.json"
+ },
+ "YCxSeenTenQ": {
+  "raw": 0.9197627628370988,
+  "display": "92\\%",
+  "source": "context_split.json (qwen, seen, ten examples)"
+ },
+ "YCxSeenPriorQ": {
+  "raw": 0.6276637266610261,
+  "display": "63\\%",
+  "source": "context_split.json (qwen, seen, prior)"
+ },
+ "YCxSeenLeadQ": {
+  "raw": 0.2920990361760727,
+  "display": "29",
+  "source": "context_split.json (qwen, seen, ten examples - prior, share points)"
+ },
+ "YCxSeenLeadCIQ": {
+  "raw": [
+   0.0558100355483082,
+   0.5827023009725779
+  ],
+  "display": "$+$6 to $+$58",
+  "source": "context_split.json (qwen, seen, CI)"
+ },
+ "YCxNewTenQ": {
+  "raw": 0.5613377018793363,
+  "display": "56\\%",
+  "source": "context_split.json (qwen, new, ten examples)"
+ },
+ "YCxNewPriorQ": {
+  "raw": 0.5025542756204439,
+  "display": "50\\%",
+  "source": "context_split.json (qwen, new, prior)"
+ },
+ "YCxNewLeadQ": {
+  "raw": 0.058783426258892456,
+  "display": "6",
+  "source": "context_split.json (qwen, new, ten examples - prior, share points)"
+ },
+ "YCxNewLeadCIQ": {
+  "raw": [
+   -0.20989359016460538,
+   0.3285515835355073
+  ],
+  "display": "$-$21 to $+$33",
+  "source": "context_split.json (qwen, new, CI)"
+ },
+ "YCxFreshTenQ": {
+  "raw": 0.6995643344538865,
+  "display": "70\\%",
+  "source": "context_split.json (qwen, fresh, ten examples)"
+ },
+ "YCxFreshPriorQ": {
+  "raw": 0.5865410255844768,
+  "display": "59\\%",
+  "source": "context_split.json (qwen, fresh, prior)"
+ },
+ "YCxFreshLeadQ": {
+  "raw": 0.1130233088694097,
+  "display": "11",
+  "source": "context_split.json (qwen, fresh, ten examples - prior, share points)"
+ },
+ "YCxFreshLeadCIQ": {
+  "raw": [
+   -0.13887687203251178,
+   0.3034660905744402
+  ],
+  "display": "$-$14 to $+$30",
+  "source": "context_split.json (qwen, fresh, CI)"
+ },
+ "YCxPilotNewTenQ": {
+  "raw": 0.5979089762378819,
+  "display": "60\\%",
+  "source": "context_split.json (qwen, pilot new, ten examples)"
+ },
+ "YCxPilotNewDefQ": {
+  "raw": 0.1722761174004679,
+  "display": "17\\%",
+  "source": "context_split.json (qwen, pilot new, definitions)"
+ },
+ "YCxPilotNewLeadQ": {
+  "raw": 0.42563285883741403,
+  "display": "43",
+  "source": "context_split.json (qwen, pilot new, examples - definitions)"
+ },
+ "YCxPilotNewLeadCIQ": {
+  "raw": [
+   0.0527713951681376,
+   0.9160464464007962
+  ],
+  "display": "$+$5 to $+$92",
+  "source": "context_split.json (qwen, pilot new, CI)"
+ },
+ "YCxSeenTenG": {
+  "raw": 0.9132062884771767,
+  "display": "91\\%",
+  "source": "context_split.json (gemma, seen, ten examples)"
+ },
+ "YCxSeenPriorG": {
+  "raw": 0.6512034780805706,
+  "display": "65\\%",
+  "source": "context_split.json (gemma, seen, prior)"
+ },
+ "YCxSeenLeadG": {
+  "raw": 0.2620028103966063,
+  "display": "26",
+  "source": "context_split.json (gemma, seen, ten examples - prior, share points)"
+ },
+ "YCxSeenLeadCIG": {
+  "raw": [
+   0.041055005206039864,
+   0.5835404363314828
+  ],
+  "display": "$+$4 to $+$58",
+  "source": "context_split.json (gemma, seen, CI)"
+ },
+ "YCxNewTenG": {
+  "raw": 0.6670054407029252,
+  "display": "67\\%",
+  "source": "context_split.json (gemma, new, ten examples)"
+ },
+ "YCxNewPriorG": {
+  "raw": 0.4655081249021186,
+  "display": "47\\%",
+  "source": "context_split.json (gemma, new, prior)"
+ },
+ "YCxNewLeadG": {
+  "raw": 0.20149731580080651,
+  "display": "20",
+  "source": "context_split.json (gemma, new, ten examples - prior, share points)"
+ },
+ "YCxNewLeadCIG": {
+  "raw": [
+   -0.07397490301968652,
+   0.47995423729129827
+  ],
+  "display": "$-$7 to $+$48",
+  "source": "context_split.json (gemma, new, CI)"
+ },
+ "YCxFreshTenG": {
+  "raw": 0.7619624947747491,
+  "display": "76\\%",
+  "source": "context_split.json (gemma, fresh, ten examples)"
+ },
+ "YCxFreshPriorG": {
+  "raw": 0.6600639987378448,
+  "display": "66\\%",
+  "source": "context_split.json (gemma, fresh, prior)"
+ },
+ "YCxFreshLeadG": {
+  "raw": 0.10189849603690422,
+  "display": "10",
+  "source": "context_split.json (gemma, fresh, ten examples - prior, share points)"
+ },
+ "YCxFreshLeadCIG": {
+  "raw": [
+   -0.0854783461595101,
+   0.3112036711159312
+  ],
+  "display": "$-$9 to $+$31",
+  "source": "context_split.json (gemma, fresh, CI)"
+ },
+ "YCxPilotNewTenG": {
+  "raw": 0.6296262997328351,
+  "display": "63\\%",
+  "source": "context_split.json (gemma, pilot new, ten examples)"
+ },
+ "YCxPilotNewDefG": {
+  "raw": 0.21526296456207894,
+  "display": "22\\%",
+  "source": "context_split.json (gemma, pilot new, definitions)"
+ },
+ "YCxPilotNewLeadG": {
+  "raw": 0.41436333517075613,
+  "display": "41",
+  "source": "context_split.json (gemma, pilot new, examples - definitions)"
+ },
+ "YCxPilotNewLeadCIG": {
+  "raw": [
+   0.15320830412605355,
+   0.7018598917326733
+  ],
+  "display": "$+$15 to $+$70",
+  "source": "context_split.json (gemma, pilot new, CI)"
  },
  "YSeedTenQ": {
   "raw": 0.7565755737079675,
@@ -47493,7 +47789,7 @@
  },
  "YPilotSynthTwentyQ": {
   "raw": 0.7998936511758569,
-  "display": "80\\%",
+  "display": "79.99\\%",
   "source": "pilot_decision.json (pooled synth20_prior, qwen)"
  },
  "YPilotPriorQ": {

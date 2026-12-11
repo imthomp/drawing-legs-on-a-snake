@@ -3,15 +3,20 @@
 \centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccccccc}
 \toprule
- & \multicolumn{2}{c}{Pilot ($s_2,s_3$)} & \multicolumn{2}{c}{Confirmation ($s_4,s_5$)} & \multicolumn{2}{c}{All 8 cells} & \multicolumn{2}{c}{95\% CI (all 8)} \\
+ & \multicolumn{2}{c}{Pilot ($s_2,s_3$)} & \multicolumn{2}{c}{Confirmation ($s_4,s_5$)} & \multicolumn{2}{c}{All 8 cells} & \multicolumn{2}{c}{95\% CI} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
 Start + training & Qwen & Gemma & Qwen & Gemma & Qwen & Gemma & Qwen & Gemma \\
 \midrule
 Dictionary prior (no examples) & 54\% & 49\% & 54\% & 53\% & 54\% & 51\% & 44\%--64\% & 41\%--61\% \\
 10 LLM examples & 86\% & 82\% & 77\% & 77\% & 81\% & 79\% & 69\%--93\% & 69\%--89\% \\
 20 LLM examples & 80\% & 75\% & 62\% & 72\% & 69\% & 73\% & 55\%--82\% & 63\%--84\% \\
+\midrule
+\multicolumn{9}{l}{\emph{Mean over three training seeds (confirmation; CI for a single training run)}} \\
+Dictionary prior (no examples) & -- & -- & 55\% & 54\% & -- & -- & 43\%--67\% & 41\%--66\% \\
+10 LLM examples & -- & -- & 76\% & 77\% & -- & -- & 58\%--93\% & 62\%--94\% \\
+20 LLM examples & -- & -- & 68\% & 75\% & -- & -- & 48\%--87\% & 60\%--91\% \\
 \bottomrule
 \end{tabular}
-\caption{Characters with no parallel data, one training seed (seed-averaged estimates are in the text): share of the gain from training on every real pair that each condition recovers, pooled over NLLB-600M and NLLB-3.3B and two held-out splits per run, under each judge. Example rows start from the dictionary prior and train on LLM-written example pairs. CIs resample characters. The all-8 pooling was not pre-registered and is descriptive.}
+\caption{Characters with no parallel data: share of the gain from training on every real pair that each condition recovers, pooled over NLLB-600M and NLLB-3.3B and two held-out splits per run, under each judge. Example rows start from the dictionary prior and train on LLM-written example pairs. CIs resample characters. The all-8 pooling was not pre-registered and is descriptive; its CIs are in the upper rows, and the lower rows give the confirmation CIs over seeds and characters.}
 \label{tab:usage}
 \end{table*}

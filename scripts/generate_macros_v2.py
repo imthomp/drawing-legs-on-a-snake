@@ -1116,6 +1116,28 @@ for _n, _w in [(5, 'Five'), (10, 'Ten')]:
     _sh = sorted((_fm[m, _n] - _fm[m, 0]) / (_fm[m, 50] - _fm[m, 0]) for m in ['nllb-600M', 'nllb-3.3B'])
     add(f'YReal{_w}Share', _sh, f'{pct(_sh[0])}--{pct(_sh[1])}'.replace('\\%--', '--'),
         f'fewshot_judge.csv: (mean init, n={_n} real pairs - n=0) / (n=50 - n=0), all sentences, Qwen judge, range over the two NLLB sizes')
+def jrange_(v):
+    v = sorted(v)
+    a_, b_ = pct(v[0]), pct(v[-1])
+    return a_ if a_ == b_ else f'{a_}--{b_}'
+
+
+_fp = FJ[(FJ.init == 'gloss_mapped2_pinyin1') & (FJ.subset == 'all')].set_index(['model', 'n']).correct
+_sh = sorted((_fp[m, 1] - _fm[m, 0]) / (_fm[m, 50] - _fm[m, 0]) for m in ['nllb-600M', 'nllb-3.3B'])
+add('YPriorOnePairShare', _sh, jrange_(_sh), 'fewshot_judge.csv: (static gloss + pinyin prior start, n=1 real pair - mean n=0) / (mean n=50 - mean n=0), Qwen, range over NLLB sizes (descriptive, panel 4 W3)')
+_SB_MARGIN = 0.03  # structure_bounds.MARGIN (asserted against SBMargin below)
+# Equivalence margin as a share of the reference gain IN THE CELLS TESTED (Qwen; split _s0 from the few-shot curve,
+# pilot _s1/_s2 from the information experiment's judge items), not the confirmation cells (panel 4 W4)
+_gains = [(_fm[m, 50] - _fm[m, 0]) for m in ['nllb-600M', 'nllb-3.3B']]
+for _m in ['nllb-600M', 'nllb-3.3B']:
+    for _sp in ['_s1', '_s2']:
+        _it = [json.loads(_l) for _l in open(R / f'llm_word_judge_items_zsinfo{_sp}_{_m}.jsonl', encoding='utf-8')]
+        _rate = lambda sy: np.mean([_i['p_yes'] > 0.5 for _i in _it if _i['system'] == sy])  # noqa: E731
+        _gains.append(_rate('full50') - _rate('mean'))
+_ms = sorted(_SB_MARGIN / x for x in _gains)
+add('YMarginTestedShare', _ms, jrange_(_ms), 'SBMargin / Qwen reference gain in the cells the equivalence tests used (_s0 NLLB-600M/3.3B, _s1/_s2 x both), range')
+
+
 def fewshot_table():
     inits = [('mean', 'mean'), ('static gloss + pinyin', 'gloss_mapped2_pinyin1'), ('static gloss + pinyin (1:1)', 'gloss_mapped_pinyin'),
              ('static gloss or pinyin, by character', 'perchar'), ('radical', 'radical'), (r'pred.\ structure', 'pred_struct'), (r'pred.\ glyph', 'pred_glyph')]
@@ -1192,6 +1214,7 @@ add('GSigAgree', sig_same, str(sig_same), 'judge_compare.csv (same p<.05 status,
 add('GSigFlip', flip, str(flip), 'judge_compare.csv (significant under both judges, opposite sign)')
 SB = pd.read_csv(R / 'structure_bounds.csv'); STRU = ['radical', 'pred_struct', 'pred_struct2', 'pred_stroke', 'pred_glyph', 'phon_series', 'phon_comp', 'sem_radical', 'struct_known', 'stroke_known', 'glyph_known']
 add('SBMargin', 3, '3', 'structure_bounds.py MARGIN')
+assert abs(SSOT['SBMargin']['raw'] / 100 - _SB_MARGIN) < 1e-12
 z = SB[(SB.judge == 'qwen') & (SB.exp == 'zero-data') & SB.init.isin(STRU) & (SB.subset == 'all')]
 add('SBZsCells', len(z), str(len(z)), 'structure_bounds.csv'); add('SBZsEquiv', int(z.equivalent.sum()), str(int(z.equivalent.sum())), 'structure_bounds.csv')
 add('SBZsSig', int((z.p_cluster < .05).sum()), str(int((z.p_cluster < .05).sum())), 'structure_bounds.csv')
@@ -1627,6 +1650,10 @@ if (R / 'recipe_baseline.json').is_file():  # h and i (notes/prereg_recipe_basel
         for sy, mk in [('rewrite', 'Rw'), ('synth10_prior', 'Ten')]:
             for k, mk2 in [('names', 'Names'), ('other', 'Other')]:
                 add(f'YSplit{mk}{mk2}{J_}', sp_[sy][k]['rate'], pct(sp_[sy][k]['rate']), f'recipe_baseline.json ({jn}, judged correct, {sy}, {k} sentences, descriptive)')
+        for k, mk2 in [('names', 'Names'), ('other', 'Other')]:
+            d_ = sp_['recipe_minus_rewrite'][k]
+            add(f'YSplitDiff{mk2}{J_}', d_['point'], sgn(100 * d_['point'], lambda x: f'{x:.0f}'), f'recipe_baseline.json ({jn}, synth10_prior - rewrite, {k}, points, descriptive)')
+            add(f'YSplitDiffCI{mk2}{J_}', d_['ci'], f"{sgn(100 * d_['ci'][0], lambda x: f'{x:.0f}')} to {sgn(100 * d_['ci'][1], lambda x: f'{x:.0f}')}", f'recipe_baseline.json ({jn}, CI, {k}, character bootstrap)')
     W_ = RB_['writing']
     add('YRecipeBreaks', sum(W_[c]['synth10_prior']['breaks'] for c in W_), str(sum(W_[c]['synth10_prior']['breaks'] for c in W_)), 'recipe_baseline.json (cells where synth10_prior breaks writing)')
     add('YRecipeWriteCells', len(W_), str(len(W_)), 'recipe_baseline.json (writing cells)')
@@ -1641,6 +1668,40 @@ if (R / 'seeds.json').is_file():  # s (notes/prereg_seeds.md): seed-averaged est
     assert SD_['s1_three_quarters'] and SD_['s3_usage_beats_definitions'] and SD_['s4_usage_beats_prior'] and not SD_['s2_ten_beats_twenty']
     add('YSeedN', 3, 'three', 'seeds_analyze.py (SEEDS = 0, 1, 2)')
     pts_ = lambda v: f'{100 * v:.0f}'  # noqa: E731
+    _agr, _kap, _gq = [], [], []
+    for _m in ['nllb-600M', 'nllb-3.3B']:
+        for _sp in ['_s3', '_s4']:
+            _v = {}
+            for _jt in ['', '_gemma-2-27b-it']:
+                for _l in open(R / f'llm_word_judge_items_zsteach{_sp}_{_m}{_jt}.jsonl', encoding='utf-8'):
+                    _i = json.loads(_l)
+                    _v.setdefault((_i['idx'], _i['system']), {})[_jt] = _i['p_yes'] > 0.5
+            _pairs = [(x[''], x['_gemma-2-27b-it']) for x in _v.values() if len(x) == 2]
+            _a = np.mean([q == g for q, g in _pairs]); _pq = np.mean([q for q, _ in _pairs]); _pg = np.mean([g for _, g in _pairs])
+            _pe = _pq * _pg + (1 - _pq) * (1 - _pg)
+            _agr.append(_a); _kap.append((_a - _pe) / (1 - _pe))
+            _dis = [(q, g) for q, g in _pairs if q != g]
+            _gq.append(np.mean([g and not q for q, g in _dis]))
+    add('YJudgeAgree', _agr, jrange(_agr), 'judge items _zsteach_s3/_s4 seed 0 (share of items both judges label alike, range over 4 cells)')
+    add('YJudgeKappa', _kap, '--'.join(dict.fromkeys([f'{min(_kap):.2f}', f'{max(_kap):.2f}'])), 'same, Cohen kappa')
+    add('YJudgeGemmaYes', _gq, jrange(_gq), 'same, share of disagreements where Gemma accepts and Qwen rejects')
+    if (R / 'context_split.json').is_file():
+        CX_ = json.loads((R / 'context_split.json').read_text())
+        add('YCxSeenN', CX_['counts']['seen'], comma(CX_['counts']['seen']), 'context_split.json'); add('YCxNewN', CX_['counts']['new'], comma(CX_['counts']['new']), 'context_split.json')
+        for J_, jn in [('Q', 'qwen'), ('G', 'gemma')]:
+            for sub, mk in [('seen', 'Seen'), ('new', 'New'), ('fresh', 'Fresh')]:
+                x_ = CX_['judges'][jn][sub]
+                add(f'YCx{mk}Ten{J_}', x_['share_synth10_prior']['point'], pct(x_['share_synth10_prior']['point']), f'context_split.json ({jn}, {sub}, ten examples)')
+                add(f'YCx{mk}Prior{J_}', x_['share_gm_full_ctx_py']['point'], pct(x_['share_gm_full_ctx_py']['point']), f'context_split.json ({jn}, {sub}, prior)')
+                d_ = x_['synth10_prior-gm_full_ctx_py']
+                add(f'YCx{mk}Lead{J_}', d_['point'], pts_(d_['point']), f'context_split.json ({jn}, {sub}, ten examples - prior, share points)')
+                add(f'YCx{mk}LeadCI{J_}', d_['ci'], f"{sgn(100 * d_['ci'][0], lambda x: f'{x:.0f}')} to {sgn(100 * d_['ci'][1], lambda x: f'{x:.0f}')}", f'context_split.json ({jn}, {sub}, CI)')
+            x_ = CX_['judges'][jn]['pilot_new']
+            add(f'YCxPilotNewTen{J_}', x_['share_synth10_mean']['point'], pct(x_['share_synth10_mean']['point']), f'context_split.json ({jn}, pilot new, ten examples)')
+            add(f'YCxPilotNewDef{J_}', x_['share_def10_mean']['point'], pct(x_['share_def10_mean']['point']), f'context_split.json ({jn}, pilot new, definitions)')
+            d_ = x_['synth10_mean-def10_mean']
+            add(f'YCxPilotNewLead{J_}', d_['point'], pts_(d_['point']), f'context_split.json ({jn}, pilot new, examples - definitions)')
+            add(f'YCxPilotNewLeadCI{J_}', d_['ci'], f"{sgn(100 * d_['ci'][0], lambda x: f'{x:.0f}')} to {sgn(100 * d_['ci'][1], lambda x: f'{x:.0f}')}", f'context_split.json ({jn}, pilot new, CI)')
     for J_, jn in [('Q', 'qwen'), ('G', 'gemma')]:
         c_, p_ = SD_['judges'][jn]['confirmation'], SD_['judges'][jn]['pilot']
         for mk, k in [('Ten', 'share_synth10_prior'), ('Twenty', 'share_synth20_prior'), ('Prior', 'share_gm_full_ctx_py')]:
@@ -1649,6 +1710,22 @@ if (R / 'seeds.json').is_file():  # s (notes/prereg_seeds.md): seed-averaged est
         for mk, k, blk_ in [('TenMinusTwenty', 'synth10_prior-synth20_prior', c_), ('TenMinusPrior', 'synth10_prior-gm_full_ctx_py', c_), ('UseMinusDef', 'synth10_mean-def10_mean', p_)]:
             add(f'YSeed{mk}{J_}', blk_[k]['point'], pts_(blk_[k]['point']), f'seeds.json ({jn}, {k}, share points)')
             add(f'YSeed{mk}CI{J_}', blk_[k]['ci'], f"{sgn(100 * blk_[k]['ci'][0], lambda x: f'{x:.0f}')} to {sgn(100 * blk_[k]['ci'][1], lambda x: f'{x:.0f}')}", f'seeds.json ({jn}, CI of {k}, share points)')
+
+if (R / 'seeds.json').is_file():  # per-seed pooled shares (panel 4 W5)
+    SDp_ = json.loads((R / 'seeds.json').read_text())['judges']
+    rows = []
+    for setn, arms in [('confirmation', [('gm_full_ctx_py', 'Prior'), ('synth10_prior', '10 examples, prior'), ('synth20_prior', '20 examples, prior')]),
+                       ('pilot', [('gm_full_ctx_py', 'Prior'), ('synth10_mean', '10 examples, mean'), ('def10_mean', '10 definitions, mean')])]:
+        rows.append(r'\multicolumn{7}{l}{\emph{' + ('Confirmation ($s_4,s_5$)' if setn == 'confirmation' else 'Pilot ($s_2,s_3$)') + r'}} \\')
+        for v, name in arms:
+            vals = [pct(SDp_[j][setn]['per_seed'][k][v]) for j in ['qwen', 'gemma'] for k in range(3)]
+            rows.append(f'{name} & ' + ' & '.join(vals) + r' \\')
+    T = [r'\begin{table}[t]', r'\centering\small\setlength{\tabcolsep}{2pt}', r'\begin{tabular}{lcccccc}', r'\toprule',
+         r' & \multicolumn{3}{c}{Qwen judge} & \multicolumn{3}{c}{Gemma judge} \\', r'\cmidrule(lr){2-4}\cmidrule(lr){5-7}',
+         r'Condition & seed 0 & 1 & 2 & seed 0 & 1 & 2 \\', r'\midrule', *rows, r'\bottomrule', r'\end{tabular}',
+         r'\caption{Recovered share per training seed (pooled over NLLB-600M and NLLB-3.3B and two splits; pre-registered). Seed 0 is the original run. \emph{Prior} is the dictionary prior; \emph{prior} and \emph{mean} after a training set name the initialization. The prior is not trained, so it varies only through the zero-data and reference runs.}',
+         r'\label{tab:seeds}', r'\end{table}']
+    (ROOT / 'latex' / 'generated' / 'table_seeds.tex').write_text('% AUTO-GENERATED by scripts/generate_macros_v2.py\n' + '\n'.join(T) + '\n')
 
 if (R / 'reviewer_information.json').is_file():
     INFO = json.loads((R / 'reviewer_information.json').read_text())
@@ -1943,7 +2020,9 @@ for run, fname in [('Pilot', 'pilot_decision.json'), ('Conf', 'confirmation_deci
         for j, J in J2.items():
             for v, V in [('synth10_prior', 'SynthTen'), ('synth20_prior', 'SynthTwenty'), ('gm_full_ctx_py', 'Prior')]:
                 if v in DEC['pooled'][j]:
-                    add(f'Y{run}{V}{J}', DEC['pooled'][j][v], pct(DEC['pooled'][j][v]), f'{fname} (pooled {v}, {j})')
+                    x_ = DEC['pooled'][j][v]
+                    # 0.7999 must not print as the 80% bar it missed (panel 4 W6b): two decimals when rounding would reach a bar
+                    add(f'Y{run}{V}{J}', x_, pct(x_, 2) if pct(x_) != pct(x_, 2).replace('.00', '') and round(100 * x_) % 10 == 0 else pct(x_), f'{fname} (pooled {v}, {j})')
         add(f'Y{run}Verdict', DEC['verdict'], DEC['verdict'], fname)
         add(f'Y{run}Primary', DEC['primary'], {'synth10_prior': 'ten', 'synth20_prior': 'twenty'}[DEC['primary']], fname)
         beats = {j: sum(c[f"rate_{DEC['primary']}"] > c['rate_gm_full_ctx_py'] for k, c in DEC['cells'].items() if k.startswith(j + '|')) for j in J2}
@@ -2045,11 +2124,19 @@ if all((R / f).is_file() for f in ['pilot_decision.json', 'confirmation_decision
         cells = [pct(P_[j][v]) for j in J2] + [pct(C_[j][v]) for j in J2] + [pct(A_[f'{j}|all'][v]) for j in J2]
         ci_ = [f"{pct(RC_[f'all8|{j}']['pooled_ci'][v][0])}--{pct(RC_[f'all8|{j}']['pooled_ci'][v][1])}" if v in RC_[f'all8|{j}']['pooled_ci'] else '--' for j in J2]
         rows.append(f'{name} & ' + ' & '.join(cells) + ' & ' + ' & '.join(ci_) + r' \\')
+    if (R / 'seeds.json').is_file():  # seed-averaged confirmation rows (panel 4 W6a)
+        SDc_ = {j: json.loads((R / 'seeds.json').read_text())['judges'][j]['confirmation'] for j in J2}
+        rows.append(r'\midrule')
+        rows.append(r'\multicolumn{9}{l}{\emph{Mean over three training seeds (confirmation; CI for a single training run)}} \\')
+        for v, name in [('gm_full_ctx_py', 'Dictionary prior (no examples)'), ('synth10_prior', '10 LLM examples'), ('synth20_prior', '20 LLM examples')]:
+            pp_ = [pct(SDc_[j][f'share_{v}']['point']) for j in J2]
+            cc_ = [f"{pct(SDc_[j][f'share_{v}']['ci'][0])}--{pct(SDc_[j][f'share_{v}']['ci'][1])}" for j in J2]
+            rows.append(f'{name} & -- & -- & ' + ' & '.join(pp_) + ' & -- & -- & ' + ' & '.join(cc_) + r' \\')
     T = [r'\begin{table*}[t]', r'\centering\small\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{lcccccccc}', r'\toprule',
-         r' & \multicolumn{2}{c}{Pilot ($s_2,s_3$)} & \multicolumn{2}{c}{Confirmation ($s_4,s_5$)} & \multicolumn{2}{c}{All 8 cells} & \multicolumn{2}{c}{95\% CI (all 8)} \\',
+         r' & \multicolumn{2}{c}{Pilot ($s_2,s_3$)} & \multicolumn{2}{c}{Confirmation ($s_4,s_5$)} & \multicolumn{2}{c}{All 8 cells} & \multicolumn{2}{c}{95\% CI} \\',
          r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}', r'Start + training & Qwen & Gemma & Qwen & Gemma & Qwen & Gemma & Qwen & Gemma \\', r'\midrule',
          *rows, r'\bottomrule', r'\end{tabular}',
-         r'\caption{Characters with no parallel data, one training seed (seed-averaged estimates are in the text): share of the gain from training on every real pair that each condition recovers, pooled over NLLB-600M and NLLB-3.3B and two held-out splits per run, under each judge. Example rows start from the dictionary prior and train on LLM-written example pairs. CIs resample characters. The all-8 pooling was not pre-registered and is descriptive.}',
+         r'\caption{Characters with no parallel data: share of the gain from training on every real pair that each condition recovers, pooled over NLLB-600M and NLLB-3.3B and two held-out splits per run, under each judge. Example rows start from the dictionary prior and train on LLM-written example pairs. CIs resample characters. The all-8 pooling was not pre-registered and is descriptive; its CIs are in the upper rows, and the lower rows give the confirmation CIs over seeds and characters.}',
          r'\label{tab:usage}', r'\end{table*}']
     (ROOT / 'latex' / 'generated' / 'table_usage.tex').write_text('% AUTO-GENERATED by scripts/generate_macros_v2.py\n' + '\n'.join(T) + '\n')
 

@@ -2,7 +2,22 @@
 
 Details and history are in notes/research_log.md. This file is the current state and what comes next.
 
-## RESUME HERE (2026-12-08, night): every pre-registered follow-up (incl. g2) is done and in the paper
+## RESUME HERE (2026-12-10, late night): panel-4 quick fixes applied; prereg w awaits Isaac
+No DL_ jobs queued or running. Everything committed and pushed. Gates: prose 0, pdf 0, check_hardcoded 0, pytest,
+ruff, repokit 0 errors. Body 7.88 of 8 pages.
+- Panel 4 (notes/panel_2026-12-10/triage.md) "claims that must change": all applied except scoping "use does the
+  work" in the abstract/intro/conclusion, which waits for experiment w. Exchange rate dropped (from the prior, ten
+  examples ~ one real pair, YPriorOnePairShare); margin over tested cells (YMarginTestedShare 27-46%); definitions
+  "two fifths to three fifths"; abstract names the missed bar; rewrite names/other split with CIs moved to appendix
+  app:rewritesplit (body keeps one sentence); judge kappa (YJudgeKappa) and 65/68 scoped; CIs called single-run;
+  per-seed table tab:seeds + split-name mapping in the appendix; reference can exceed 100%; multiplicity, simulated
+  scope and A100/H100 sentences in Limitations; seen/new-words paragraph in sec:usage (src/context_split.py).
+- NEXT: Isaac approves or edits notes/prereg_wordsplit.md (DRAFT). Then implement (heldout_chars --exclude_splits,
+  A/B bigram data script, synth10nob selection, submit script, analysis), commit the prereg final, launch (~70 GPU-h).
+  After w: rewrite the "use" wording per readings w1-w4.
+- Human evaluation is still the critical path (Isaac).
+
+## Earlier (2026-12-08, night): every pre-registered follow-up (incl. g2) is done and in the paper
 No DL_ jobs queued or running. Everything committed and pushed. Gates: prose 0, pdf 0, check_hardcoded 0,
 pytest, ruff, audit_v10 0 flags, audit_chuvash 0 flags. Body 7.93 of 8 pages (no room: any addition needs a trim).
 **Results now in the paper:**

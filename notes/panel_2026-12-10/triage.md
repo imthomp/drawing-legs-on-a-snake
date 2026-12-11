@@ -8,6 +8,8 @@ with its own code (seed-averaged shares, seed-aware CIs, rewrite shares and cont
 "Verified" = checked by me against code/data on 2026-12-10.
 
 ## Claims that must change (verified)
+Status 2026-12-10 late: all rows below applied in the paper except the "use" scope in abstract/intro/conclusion
+(waits for prereg w; Limitations already scoped). Fresh-character and seen/new-word analyses in sec:usage.
 | issue | raised by | verified | fix | effort |
 |---|---|---|---|---|
 | "Ten examples are worth five to ten real pairs" compares a mean-start real-pair curve (split s1, single seed, Qwen) with prior-start examples on the confirmation splits. From a prior start, ONE real pair already gives 78% (600M and 3.3B; results/fewshot_judge.csv, static-gloss+pinyin prior) | methods (W3), AC, domain | yes (recomputed: prior start 1 pair 78/78%, 2 pairs 90/83%; mean start 5 pairs 56/71%, 10 pairs 76/63%) | drop the exchange rate from intro and sec:usage; state the matched-start fact instead (descriptive): from the dictionary prior, ten examples do about as well as one real pair, and from the mean row about as well as ten | S |

@@ -85,7 +85,33 @@ def split():
                     tone[0] += bool(TONE.search(r['hyp']))
                     tone[1] += 1
         out[j] = {s_: {k: {'correct': c, 'n': n, 'rate': c / n} for k, (c, n) in v.items()} for s_, v in acc.items()}
+        out[j]['recipe_minus_rewrite'] = split_ci(jt)
     return out | {'rewrite_tone_share': tone[0] / tone[1]}
+
+
+def split_ci(jt, n=B, seed=0):
+    """Descriptive: synth10_prior minus rewrite judged-correct rate on names / other sentences, pooled over the 4 cells,
+    with a 95% interval from a bootstrap over held-out characters (first marked character; one draw shared by cells)."""
+    rows = []
+    for m, sp in RCELLS:
+        lines = (ROOT / 'results' / f'llm_word_judge_items_zsrewrite{sp}_{m}{jt}.jsonl').read_text(encoding='utf-8').splitlines()
+        by = {}
+        for r in map(json.loads, lines):
+            if r['system'] in ('synth10_prior', 'rewrite'):
+                by.setdefault(r['idx'], {'src': r['src'], 'names': r['name_only']})[r['system']] = float(r['p_yes'] > 0.5)
+        for v in by.values():
+            ch = (re.findall('【(.)', v['src']) or ['?'])[0]
+            rows.append((ch, 'names' if v['names'] else 'other', v['synth10_prior'] - v['rewrite']))
+    keys = sorted({r[0] for r in rows})
+    pos = {k: i for i, k in enumerate(keys)}
+    W = np.random.default_rng(seed).multinomial(len(keys), np.full(len(keys), 1 / len(keys)), size=n).astype(float)
+    res = {}
+    for sub in ('names', 'other'):
+        idx = np.array([pos[r[0]] for r in rows if r[1] == sub])
+        d = np.array([r[2] for r in rows if r[1] == sub])
+        w = W[:, idx]
+        res[sub] = {'point': float(d.mean()), 'ci': ci((w @ d) / w.sum(1))}
+    return res
 
 
 def readings(W, R):

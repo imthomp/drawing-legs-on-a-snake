@@ -2756,3 +2756,12 @@ moving to cs reset time limits to 1 day, so set --time explicitly.
 - notes/prereg_wordsplit.md DRAFTED (not approved, nothing run): fresh split _s5 (205 chars never in _s1-_s4), test
   bigrams randomly split A/B per character, synth10nob = first ten of the 20 kept teacher pairs with no B bigram;
   3 seeds; readings w1-w4. Awaiting Isaac's approval before any job.
+
+- Panel-4 quick fixes applied (see triage status line): exchange rate replaced by "ten examples ~ one real pair from
+  the prior" (78% for one pair), margin 27-46% of the gain in the tested cells, judge agreement on headline cells
+  (78-84% raw, kappa 0.47-0.54, 87-91% of disagreements Gemma-yes), rewrite names/other differences with
+  character-clustered CIs (names Q -7 [-15,0], G -31 [-39,-24]; other Q +8 [+5,+11], G +4 [+1,+7]) moved to the
+  appendix, per-seed table tab:seeds, split-name mapping, Limitations (simulated scope, multiplicity, GPU types).
+  Pilot twenty-example share prints 79.99% (two decimals) so it does not read as meeting the 80% bar.
+  Generator lint fix: the margin code had rebound the `glob` alias `_g`; renamed and tied to SBMargin by an assert.
+  New test tests/test_recipe_split_ci.py. Body 7.88/8; all gates 0.

@@ -22,6 +22,7 @@ ALLOW = [
     r'KANJIDIC2', r'2013 Table of General Standard', r'\$R\^2\$', r's2tw', r'CC BY-SA 4\.0', r'WMT24\+\+', r'\bWMT24\b', r'Gemma-2-27B-it', r'Gemma-4-31B', r'Llama-3\.1(?:-8B(?:-Instruct)?)?', r'\$p<0\.05\$', r'MADLAD-400(?: 3B)?', r'mBART-50', r'NLLB-1\.3B', r'F\\textsubscript\{1\}',  # model / dataset names (v4)
     r'P\(\\textit\{yes\}\)>0\.5', r'95\\% CI', r'\b2:1\b',  # method settings: judge threshold, CI level, prior weight
     r'\$s_[1-5](?:,s_[1-5])?\$',  # held-out split labels s1-s5 (names, not quantities)
+    r'\bA100\b', r'\bH100\b', r'\bbf16\b', r'\\texttt\{\\_s[0-9]\}',  # GPU / dtype names; split file suffixes (identifiers)
     r'\bM2M\b', r'MetricX-24', r'Qwen2\.5', r'(?<=& )3\.3B', r'(?<=& )7B', r'(?<=& )600M',  # model names (split table header)
 ]
 STRIP = [
